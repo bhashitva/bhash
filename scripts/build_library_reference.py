@@ -291,7 +291,7 @@ def render_type(page, api_type, types, meta, methods, descriptions, notes, examp
            link(page, OUTPUT.relative_to(ROOT) / "README.md", "सभी प्रकार"), "",
            introduction, "", f"**प्रकार** · {KINDS[api_type['kind']]} · {code('मानक.' + title)}", ""]
     if internal:
-        out += ["**रनटाइम का सहायक प्रकार।** इसके सीधे उपयोग के लिए नीचे अभिकलन के कार्यान्वयन के अंश देखें।", ""]
+        out += ["**रनटाइम का सहायक प्रकार।** इसके सीधे उपयोग के लिए नीचे संहिता के कार्यान्वयन के अंश देखें।", ""]
     if api_type["parents"]:
         base_links = []
         for parent in api_type["parents"]:
@@ -347,11 +347,11 @@ def render_index(page, types, meta):
     groups = defaultdict(list)
     for api_type in types:
         groups[api_type["source"]].append(api_type)
-    out = [INTRO.rstrip(), "", "# मानक अभिकलन की प्रकार सूची (Standard Library API)", "",
+    out = [INTRO.rstrip(), "", "# मानक संहिता की प्रकार सूची (Standard Library API)", "",
            f"भाष संकलक के {code('मानक')} संकुल में {len(types)} सार्वजनिक प्रकार हैं। हर नाम से उसके निर्माता, फलन, मापदंड, फल, क्षेत्र और कोड उदाहरण खोलें।", "",
            f"आम तौर पर {code('आयात मानक.प्रकार;')} से नाम आयात करें। साझा फलन के लिए प्रकार का नाम, और सदस्य फलन के लिए बनी वस्तु का नाम उपयोग करें।", "",
            "यह सूची default legacy profile के हस्ताक्षर दिखाती है। Strict profile में अनुपस्थित परिणाम और सर्ववस्तु सीमा nullable होते हैं; JSON null का प्रकार सर्ववस्तु? है। " + link(page, "tutorial/null-safety/README.md", "रिक्त-सुरक्षा और migration के नियम") + " भी पढ़ें।", "",
-           "**रनटाइम** चिह्न वाले प्रकार संकलक या अभिकलन की अंदरूनी व्यवस्था के लिए हैं।", "",
+           "**रनटाइम** चिह्न वाले प्रकार संकलक या संहिता की अंदरूनी व्यवस्था के लिए हैं।", "",
            "## विषय (Topics)", ""]
     for index, (source, (name, _)) in enumerate(GROUPS.items(), 1):
         out.append(f"- [{name}](#विषय-{index})")

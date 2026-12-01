@@ -67,7 +67,7 @@ Install or update from the [Visual Studio Marketplace](https://marketplace.visua
 
 ## Jupyter kernel
 
-Install the wheel in the Python environment running the Jupyter server, then restart the server and reload the page. Open the Hindi starter notebook and use **⌨ शब्द/ढाँचे** for keyword/construct lookup or **📚 अभिकलन** for standard-library API lookup. Both support Hindi/English search and code insertion. See the [kernel installation guide](editors/jupyter/README.md) and [Hindi lookup tutorial](tutorial/jupyter-library-lookup/README.md).
+Install the wheel in the Python environment running the Jupyter server, then restart the server and reload the page. Open the Hindi starter notebook and use **⌨ शब्द/ढाँचे** for keyword/construct lookup or **📚 संहिता** for standard-library API lookup. Both support Hindi/English search and code insertion. See the [kernel installation guide](editors/jupyter/README.md) and [Hindi lookup tutorial](tutorial/jupyter-library-lookup/README.md).
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |

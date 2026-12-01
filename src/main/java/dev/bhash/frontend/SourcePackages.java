@@ -146,7 +146,7 @@ public final class SourcePackages {
     }
     public static void noEntry(ProjectLoader.Project project) throws IOException {
         for(var source:project.sources()){
-            var parsed=source.parse();if(!parsed.valid())throw failure("BH8001","अभिकलन का स्रोत जाँचें।",source.name()+": "+parsed.diagnostics());
+            var parsed=source.parse();if(!parsed.valid())throw failure("BH8001","संहिता का स्रोत जाँचें।",source.name()+": "+parsed.diagnostics());
             for(var function:parsed.tree().functionDecl())if(Identifiers.key(function.IDENTIFIER().getText()).equals(Identifiers.key("मुख्य")))
                 throw graphError("Library packages must not declare a global मुख्य entry point: "+source.name());
         }

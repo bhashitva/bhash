@@ -70,7 +70,7 @@ insert और update पर element nullability भी जाँची जाए
 Overload resolution nullable/non-nullable signatures को अलग overload बनाने का
 माध्यम न बनाए; इससे JVM erasure और null literal की अस्पष्टता से बचेंगे।
 
-## अभिकलन और विदेशी सीमाएँ (Libraries and foreign boundaries)
+## संहिता और विदेशी सीमाएँ (Libraries and foreign boundaries)
 
 खोज में परिणाम न मिलना, मानचित्र में अनुपस्थित कुंजी, JSON null, SQL NULL, वैकल्पिक
 HTTP fields और ORM nullable columns के अनुबंध की अलग audit करें। जहाँ अनुपस्थिति

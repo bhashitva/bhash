@@ -2,7 +2,7 @@
 
 [English guide](../../docs/package-distribution.en.md)
 
-संकुल (Package) संस्करण वाला Bhash स्रोत अभिकलन है। उसके साथ प्रकारयुक्त C
+संकुल (Package) संस्करण वाला Bhash स्रोत संहिता है। उसके साथ प्रकारयुक्त C
 binding भी हो सकती है। नई `package` commands नाम खोजना, विवरण देखना, जोड़ना,
 बदलना, संग्रह बनाना और स्थानीय सूची में प्रकाशित करना देती हैं। छोटी JSON सूची
 GitHub या अन्य HTTPS स्थान पर रख सकते हैं; अलग registry server आवश्यक नहीं है।
@@ -12,7 +12,7 @@ GitHub या अन्य HTTPS स्थान पर रख सकते ह�
 0.1.17 के शामिल संकलक में हैं। [तैयार JAR डाउनलोड करें](https://github.com/bhashitva/bhash/releases/tag/bhash-0.30.0)।
 नीचे `bhash-compiler.jar` उस JAR का संक्षिप्त नाम है।
 
-## १. अभिकलन खोजना (Discovery)
+## १. संहिता खोजना (Discovery)
 
 ```sh
 java -jar bhash-compiler.jar package search text
@@ -97,9 +97,9 @@ java -jar bhash-compiler.jar deps verify my-app --offline
 करते। नई checkout में `deps restore` manifest/lock से स्रोत लाता है; सूची की
 आवश्यकता नहीं है। स्रोत/provider cache में हों तो `--offline` जोड़ें।
 
-## ४. अपना स्रोत अभिकलन बनाना (Authoring and packing)
+## ४. अपनी स्रोत संहिता बनाना (Authoring and packing)
 
-[पूरा अभिकलन](../../packages/examples/text-utils/) और
+[पूरी संहिता](../../packages/examples/text-utils/) और
 [उपयोगकर्ता application](../../examples/package-reuse/) देखें। Manifest:
 
 ```properties
@@ -179,7 +179,7 @@ authenticate नहीं करता; उसकी मौजूदा download
 
 ## ७. लक्ष्य और परीक्षण (Targets and validation)
 
-स्रोत अभिकलन JVM, CLR, native और browser में चलता है, यदि उसकी API/capability
+स्रोत संहिता JVM, CLR, native और browser में चलती है, यदि उसकी API/capability
 उस लक्ष्य में उपलब्ध हो। Native के GC roots/ownership नियम वही हैं। Installation
 से C binding browser/Android में उपलब्ध नहीं हो जाती; matching host artifacts
 चाहिए। Git स्रोत के लिए Git चाहिए। पूरा prebuilt JVM/CLR provider उपयोग करने

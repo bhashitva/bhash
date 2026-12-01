@@ -267,7 +267,7 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
             var emitter=new ManagedEmitter(sourceName,target);
             emitter.browser=browser;
             String result=emitter.program(prepare(sourceName,resolution,emitter,requireEntry),requireEntry);
-            if(browser && !emitter.foreignCalls.isEmpty())throw new CompilationException("[BH8103] बाहरी C अभिकलन browser/Playground में समर्थित नहीं हैं। — Native bindings are unavailable in the isolated browser runtime.");
+            if(browser && !emitter.foreignCalls.isEmpty())throw new CompilationException("[BH8103] बाहरी C संहिताएँ browser/Playground में समर्थित नहीं हैं। — Native bindings are unavailable in the isolated browser runtime.");
             return result;
         }
         catch (Invalid error) { throw new CompilationException(resolution.describe(error.getMessage())); }
@@ -469,7 +469,7 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
             .append(adapter).append(jvm?"::binding,":".binding,").append(binding.module().functions().indexOf(contract)).append(",new int[]{").append(String.join(",",kinds))
             .append("},new ").append(jvm?"Object":"object").append("[]{").append(String.join(",",arguments)).append("},").append(kind).append(");\n");
         if(contract.result().errors().isEmpty()){
-            output.append("if(raw.status!=0)throw new BhashRuntime.Failure(\"[BH8105] बाहरी अभिकलन ने असफल या अमान्य परिणाम दिया।\");\n");
+            output.append("if(raw.status!=0)throw new BhashRuntime.Failure(\"[BH8105] बाहरी संहिता ने असफल या अमान्य परिणाम दिया।\");\n");
             output.append(function.result==Type.VOID?"return;":"return "+foreignJavaValue(function.result,"raw",false,wire)+";");
         }else{
             var family=function.result.object;
@@ -489,7 +489,7 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
                     .append("(new ").append(errorType.java).append('(').append(types.get(0).java).append(".from(").append(code).append("L),")
                     .append(hostString(mapping.message())).append(",new ").append(constructor.tag).append("()));\n");
             }
-            output.append("throw new BhashRuntime.Failure(\"[BH8105] बाहरी अभिकलन ने असफल या अमान्य परिणाम दिया।\");\n");
+            output.append("throw new BhashRuntime.Failure(\"[BH8105] बाहरी संहिता ने असफल या अमान्य परिणाम दिया।\");\n");
         }
         output.append("}catch(").append(runtime).append(".Failure error){throw new BhashRuntime.Failure(").append(jvm?"error.getMessage()":"error.Message")
             .append(");}finally{try{if(raw!=null && raw.resource!=null)raw.resource.releaseUnbound();}finally{").append(fence).append("(keepAlive);}}}\n");

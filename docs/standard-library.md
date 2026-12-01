@@ -3,7 +3,7 @@
 Start with the [complete Hindi class and API index](../tutorial/standard-library/reference/README.md).
 Each page lists public constructors, overloads, parameters, results, fields, and usage examples.
 
-**हिन्दी:** [मानक अभिकलन की पूरी प्रकार सूची](../tutorial/standard-library/reference/README.md)
+**हिन्दी:** [मानक संहिता की पूरी प्रकार सूची](../tutorial/standard-library/reference/README.md)
 से शुरू करें। हर पृष्ठ में सार्वजनिक निर्माता, सभी ओवरलोड, मापदंड, फल, क्षेत्र और उपयोग के उदाहरण हैं।
 
 For collection algorithms, buffered streams, scoped cleanup, paths/directories,
@@ -253,7 +253,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/standard-lib
 python -m http.server 8000 --directory target/standard-web
 ```
 
-The playground has a **मानक अभिकलन · Standard library** example. The desktop
+The playground has a **मानक संहिता · Standard library** example. The desktop
 read-only example `examples/standard-library/files.bhash` accepts a UTF-8 file path
 from the console. Use the usual .NET 10 + wasm-tools prerequisites for browser builds.
 

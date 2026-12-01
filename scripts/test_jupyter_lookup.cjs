@@ -62,7 +62,7 @@ async function main(){
   const source=()=>page.evaluate(()=>window.__bhashNotebook.content.model.cells.get(0).sharedModel.getSource());
   const lookup=page.locator('#bhash-standard-library'),search=lookup.locator('#library-search');
   const open=async()=>{
-    const button=page.getByText('📚 अभिकलन',{exact:true}).filter({visible:true});
+    const button=page.getByText('📚 संहिता',{exact:true}).filter({visible:true});
     if(await button.isVisible())await button.click();else await page.evaluate(()=>window.jupyterapp.commands.execute('bhash:standard-library'));
     await search.waitFor();await search.click();
   };

@@ -1,6 +1,6 @@
 # त्रुटियाँ और संयुक्त उपयोग (Errors and Recipes)
 
-[मानक अभिकलन का सूचकांक](README.md) · [त्रुटियों का पूरा उदाहरण](examples/07-errors.bhash) · [अपेक्षित आउटपुट](examples/07-errors.expected.txt)
+[मानक संहिता का सूचकांक](README.md) · [त्रुटियों का पूरा उदाहरण](examples/07-errors.bhash) · [अपेक्षित आउटपुट](examples/07-errors.expected.txt)
 
 ## अपवाद सँभालना (Exception Handling)
 

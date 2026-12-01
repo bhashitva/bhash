@@ -13,7 +13,7 @@ programs while you edit.
 - [रिक्त-सुरक्षा (Null safety)](https://github.com/bhashitva/bhash/blob/main/tutorial/null-safety/README.md): परियोजना में `nullSafety=strict` चुनें; `T?`, `?.`, `??` और flow diagnostics सभी compiler targets में समान हैं।
 
 - [भाष में प्रोग्रामिंग (Hindi book)](https://github.com/bhashitva/bhash/blob/main/book/README.md) has guided chapters, a downloadable PDF, and an offline companion ZIP.
-- [मानक अभिकलन का हिन्दी API संदर्भ (Standard library API reference)](https://github.com/bhashitva/bhash/blob/main/tutorial/standard-library/reference/README.md) lists types, constructors, methods, parameters, return values, and examples.
+- [मानक संहिता का हिन्दी API संदर्भ (Standard library API reference)](https://github.com/bhashitva/bhash/blob/main/tutorial/standard-library/reference/README.md) lists types, constructors, methods, parameters, return values, and examples.
 
 In the Command Palette, run **Bhash: Open Hindi Book** or **Bhash: Open Hindi API Reference**.
 
@@ -27,7 +27,7 @@ The bundled compiler adds package discovery, exact-version installation and upda
 
 [English package guide](https://github.com/bhashitva/bhash/blob/main/docs/package-distribution.en.md) · [हिन्दी पैकेज अभ्यास](https://github.com/bhashitva/bhash/blob/main/tutorial/package-distribution/README.md)
 
-## Standard library lookup / मानक अभिकलन खोज
+## Standard library lookup / मानक संहिता खोज
 
 Run **Bhash: Standard Library Lookup** from the Command Palette, use the book icon in a Bhash editor's title bar, or click **Bhash Library** in the status bar. The reference opens beside your source. Search Hindi or English names (including `मानक.पाठ्य.बाँटो`), filter types/members/topics, and inspect constructors, overloads, parameters, return types, Hindi explanations and examples. The same catalog and interface are shared with the Playground.
 
@@ -47,7 +47,7 @@ The catalog ships in the extension and works offline, in Restricted Mode, on loc
 
 The bundled compiler adds typed C-library bindings and `मानक.संपीड़न`: bounded zlib/gzip compression, typed errors and GC-safe resource ownership on JVM, desktop .NET and native targets. Verified providers are bundled for Linux x64 (glibc 2.35+), Windows x64 and macOS 14+ Apple Silicon. Users of compression do not need zlib headers, a C compiler or a separate system zlib installation. Native application compilation still needs the supported native SDK.
 
-**हिन्दी:** `मानक.संपीड़न` से जेडलिब/गज़िप डेटा बनाएँ और खोलें। प्रदाता पैकेज में शामिल हैं; अभिकलन अपने-आप डाउनलोड नहीं होता। [हिन्दी संपीड़न अभ्यास](https://github.com/bhashitva/bhash/blob/main/tutorial/compression/README.md) और [प्रकारयुक्त C बाइंडिंग मार्गदर्शिका](https://github.com/bhashitva/bhash/blob/main/docs/typed-c-library-bindings.md) पढ़ें। ब्राउज़र/Playground और Android में C bindings उपलब्ध नहीं हैं; संकलक स्पष्ट BH8103 निदान देता है। Native runtime ABI remains 18; the separate C-binding ABI is 1.
+**हिन्दी:** `मानक.संपीड़न` से जेडलिब/गज़िप डेटा बनाएँ और खोलें। प्रदाता पैकेज में शामिल हैं; संहिता अपने-आप डाउनलोड नहीं होती। [हिन्दी संपीड़न अभ्यास](https://github.com/bhashitva/bhash/blob/main/tutorial/compression/README.md) और [प्रकारयुक्त C बाइंडिंग मार्गदर्शिका](https://github.com/bhashitva/bhash/blob/main/docs/typed-c-library-bindings.md) पढ़ें। ब्राउज़र/Playground और Android में C bindings उपलब्ध नहीं हैं; संकलक स्पष्ट BH8103 निदान देता है। Native runtime ABI remains 18; the separate C-binding ABI is 1.
 
 ## Tagged unions in 0.27.0 / विकल्पसमूह
 
@@ -401,7 +401,7 @@ See [the standard library guide](../../docs/standard-library.md) and the Hindi
 reference tutorials for [application foundations](../../tutorial/application-foundations/README.md),
 [networking](../../tutorial/networking/README.md) and [SQLite](../../tutorial/sqlite/README.md).
 
-**हिन्दी:** [मानक अभिकलन](../../docs/standard-library.md) और [आधार](../../tutorial/application-foundations/README.md), [नेटवर्क](../../tutorial/networking/README.md) तथा [SQLite](../../tutorial/sqlite/README.md) के हिन्दी उदाहरण देखें।
+**हिन्दी:** [मानक संहिता](../../docs/standard-library.md) और [आधार](../../tutorial/application-foundations/README.md), [नेटवर्क](../../tutorial/networking/README.md) तथा [SQLite](../../tutorial/sqlite/README.md) के हिन्दी उदाहरण देखें।
 
 ## HTTP servers and web applications
 

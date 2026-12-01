@@ -29,9 +29,9 @@ The picker uses the same grammar-generated keyword list as highlighting and
 completion, including contextual `विकल्पसमूह` and `मिलान`. Its controls work
 with mouse, touch, or keyboard, and remain available while editing offline.
 
-### मानक अभिकलन खोजें (Library lookup)
+### मानक संहिता खोजें (Library lookup)
 
-संपादक के ऊपर **अभिकलन · Library** खोलें। हिन्दी नाम या अंग्रेज़ी अर्थ से
+संपादक के ऊपर **संहिता · Library** खोलें। हिन्दी नाम या अंग्रेज़ी अर्थ से
 खोजें, जैसे `पाठ्य`, `split`, `math` या `database`। बाईं सूची से प्रकार या
 सदस्य चुनें। दाईं ओर निर्माता, फलन, ओवरलोड, मापदंड, फल का प्रकार, हिन्दी
 विवरण और संबंधित कोड अंश मिलते हैं। छोटे फ़ोन पर चयन का विवरण अलग दृश्य
@@ -43,7 +43,7 @@ with mouse, touch, or keyboard, and remain available while editing offline.
 अलग आयात जोड़ना आवश्यक नहीं है। चयन करने से क्रमानुदेश नहीं चलता। Undo,
 Escape और स्पष्ट बंद करने का बटन उपलब्ध हैं।
 
-खोज पूरे मानक अभिकलन की है। फ़ाइल, डेटाबेस, सर्वर और संपीड़न की होस्ट
+खोज पूरे मानक संहिता की है। फ़ाइल, डेटाबेस, सर्वर और संपीड़न की होस्ट
 सुविधाएँ Playground में पूरी तरह उपलब्ध नहीं हैं; विवरण में लक्ष्य की
 सीमाएँ पढ़ें। हस्ताक्षर default legacy profile के हैं; strict रिक्त-सुरक्षा
 की भिन्नताएँ प्रकार की टिप्पणियों में हैं। संदर्भ और कोड अंश editor के साथ

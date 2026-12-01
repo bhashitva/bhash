@@ -24,7 +24,7 @@ export function captureTarget(panel) {
 export function checkTarget(target) {
   if(!target||!isBhash(target.panel)||!target.panel.content.widgets.includes(target.cell))throw Error('पहले Bhash नोटबुक का code कक्ष चुनें। · Select a Bhash code cell.');
   if(target.panel.content.model.readOnly||target.cell.editor?.getOption('readOnly'))throw Error('यह नोटबुक केवल पढ़ने के लिए है। · The notebook is read-only.');
-  if(target.cell.model.sharedModel.getSource()!==target.source)throw Error('कक्ष बदल गया है। स्थान चुनकर अभिकलन फिर खोलें। · Cell changed; select it and reopen the lookup.');
+  if(target.cell.model.sharedModel.getSource()!==target.source)throw Error('कक्ष बदल गया है। स्थान चुनकर संहिता फिर खोलें। · Cell changed; select it and reopen the lookup.');
 }
 export function preparedInsertion(template,source,start,end,kind='call') {
   if(kind==='keywords')return {text:keywordInsertion(template,source.slice(0,start),source.slice(end)),selection:null};
