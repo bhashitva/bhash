@@ -1,0 +1,29 @@
+name: Stage verified Playground 0.30.1 for deployment
+on:
+  push:
+    branches: [release/sanhita-0.30.1]
+    paths: ['.github/workflows/stage-playground-0301.yml']
+permissions:
+  contents: read
+  packages: write
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Download and verify the published image
+        run: |
+          set -euo pipefail
+          curl -fLSs --retry 3 'https://github.com/bhashitva/bhash/releases/download/playground-0.30.1/bhash-playground-0.30.1-linux-amd64.tar.gz' -o playground.tar.gz
+          echo '52155023afd2ba7a255e7b220b3b797b6765c33eff58e94cc9da5760f148438b  playground.tar.gz' | sha256sum --check
+          docker load -i playground.tar.gz
+          test "$(docker image inspect bhash-playground:0.30.1 --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')" = 75a70c4069a6b6ef47550bd891486638a106a8e3
+      - name: Publish the identical image for deployment
+        env:
+          GHCR_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker tag bhash-playground:0.30.1 ghcr.io/bhashitva/bhash-playground:0.30.1
+          docker push ghcr.io/bhashitva/bhash-playground:0.30.1
+          docker image inspect ghcr.io/bhashitva/bhash-playground:0.30.1 --format '{{ index .RepoDigests 0 }}' >> "$GITHUB_STEP_SUMMARY"
