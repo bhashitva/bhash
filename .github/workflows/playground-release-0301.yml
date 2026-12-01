@@ -1,0 +1,76 @@
+name: Publish Bhash Playground 0.30.1
+on:
+  push:
+    branches: [release/sanhita-0.30.1]
+    paths: ['.github/workflows/playground-release-0301.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  RELEASE_SHA: 75a70c4069a6b6ef47550bd891486638a106a8e3
+jobs:
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.RELEASE_SHA }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/analytics_test.cjs
+      - run: node --test playground/src/*.test.mjs
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/playground/Dockerfile
+          load: true
+          tags: bhash-playground:0.30.1
+          labels: org.opencontainers.image.revision=${{ env.RELEASE_SHA }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Validate Compose and rootless offline container
+        run: |
+          PLAY_DOMAIN=play.example.org RUN_DOMAIN=run.example.org ACME_EMAIL=test@example.org docker compose config --quiet
+          docker run -d --name playground --read-only --tmpfs /tmp:rw,size=2g,uid=10001,gid=10001 -e BHASH_ORIGIN=http://localhost:8080 -e BHASH_RUN_ORIGIN=http://127.0.0.1:8080 --network none --mount type=volume,target=/data bhash-playground:0.30.1
+          for attempt in $(seq 1 60); do docker exec playground curl -fsS http://localhost:8080/api/health && break || sleep 2; done
+          docker exec playground curl -fsS http://localhost:8080/api/health
+          docker exec playground sh -c 'test "$(id -u)" = 10001'
+          docker exec playground sh -c 'mkdir -p /tmp/test; printf "फलन मुख्य() -> शून्य { लिखो(१); }" > /tmp/test/main.bhash; java -jar /opt/bhash/compiler.jar compile /tmp/test/main.bhash --target wasm-browser -o /tmp/test/web'
+          docker exec playground sh -c 'printf "फलन मुख्य() -> शून्य { लिखो(अज्ञात); }" > /tmp/test/invalid.bhash; if java -jar /opt/bhash/compiler.jar compile /tmp/test/invalid.bhash --target wasm-browser -o /tmp/test/invalid-web > /tmp/test/diagnostic.txt 2>&1; then exit 1; fi; grep -F "अज्ञात" /tmp/test/diagnostic.txt'
+      - name: Container logs
+        if: always()
+        run: docker logs playground || true
+      - name: Export the tested Playground image
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          docker save bhash-playground:0.30.1 | gzip -n -1 > dist/bhash-playground-0.30.1-linux-amd64.tar.gz
+          (cd dist && sha256sum bhash-playground-0.30.1-linux-amd64.tar.gz > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bhash-playground-0.30.1
+          path: dist/
+          if-no-files-found: error
+  publish:
+    needs: container
+    if: github.ref == 'refs/heads/release/sanhita-0.30.1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bhash-playground-0.30.1
+          path: dist
+      - name: Publish the tested Playground container
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum -c SHA256SUMS
+          gh release create playground-0.30.1 --repo "$GITHUB_REPOSITORY" --target "$RELEASE_SHA" --latest=false --title "Bhash Playground 0.30.1" --notes "Linux x64 Playground container with the संहिता lookup label and a prebuilt browser runtime. Verify SHA256SUMS and load the archive with docker load. See the deployment guide in the tagged source for the required editor and execution origins." bhash-playground-0.30.1-linux-amd64.tar.gz SHA256SUMS
