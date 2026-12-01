@@ -1,0 +1,26 @@
+services:
+  editor:
+    image: bhash-playground:0.30.1-cli-b901bce
+    pull_policy: build
+    build:
+      context: https://github.com/bhashitva/bhash.git#b901bcecd0daa8847da551a8555c23390accd33c
+      dockerfile_inline: |
+        FROM node:24-alpine AS editor
+        WORKDIR /src/playground
+        COPY playground/package*.json ./
+        RUN npm ci --no-audit --no-fund
+        COPY playground/ ./
+        COPY deploy/analytics/ /src/deploy/analytics/
+        COPY src/main/antlr4/Bhash.g4 /src/src/main/antlr4/Bhash.g4
+        COPY LICENSE NOTICE LICENSING.md THIRD_PARTY_NOTICES.md /src/
+        RUN npm run build
+        FROM bhash-playground:0.30.0-5da8b37
+        LABEL org.bhashitva.playground.frontend.revision=b901bcecd0daa8847da551a8555c23390accd33c
+        COPY --from=editor /src/playground/dist/ /opt/bhash/web/
+    entrypoint: ["/bin/sh", "-ec"]
+    command: ["grep -F संहिता /opt/bhash/web/index.html >/dev/null && ! grep -F पुस्तकालय /opt/bhash/web/index.html && grep -F '/releases/tag/bhash-0.30.1' /opt/bhash/web/index.html >/dev/null && echo verified-cli-0.30.1 && sleep 180"]
+    healthcheck:
+      disable: true
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
