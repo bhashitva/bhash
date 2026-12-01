@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.30.1
+
+- Use **संहिता** for Hindi library lookup and bundle compiler 0.30.1.
+
 ## 0.30.0
 
 - Bundle compiler 0.30.0 with package search, info, add, update, pack and publish.

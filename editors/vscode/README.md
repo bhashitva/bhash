@@ -19,6 +19,10 @@ In the Command Palette, run **Bhash: Open Hindi Book** or **Bhash: Open Hindi AP
 
 कमांड पैलेट से **Bhash: Open Hindi Book** या **Bhash: Open Hindi API Reference** चलाएँ।
 
+## What's new in 0.30.1 / इस रिलीज़ में
+
+The Hindi library lookup uses **संहिता**. This release bundles Bhash compiler 0.30.1, which uses the same terminology in its diagnostics.
+
 ## What's new in 0.30.0 / इस रिलीज़ में
 
 The bundled compiler adds package discovery, exact-version installation and updates, reproducible source archives, and publishing to a local package index. Run `java -jar <compiler.jar> package search` in a terminal; `package info`, `add`, `update`, `pack` and `publish` complete the workflow. Git is required for Git packages. Existing project build/run commands use the saved dependency declarations and lockfile; they do not silently query an index or publish anything. The Playground remains isolated and cannot install arbitrary dependencies.
