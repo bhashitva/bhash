@@ -14,7 +14,7 @@ Windows या Linux के x86-64 कंप्यूटर पर JDK 17 या
 | NDK (Side by side) | 28.2.13676358 |
 | Android Emulator और x86-64 की Android 10 छवि | एमुलेटर के लिए API 29 की छवि चुनें। |
 
-निर्माण में NDK का अपना Clang इस्तेमाल होता है। अलग LLVM, C विकास औज़ार या Windows पर WSL लगाने की आवश्यकता नहीं है। पहली बार Gradle और Android पुस्तकालय डाउनलोड करने के लिए इंटरनेट चाहिए।
+निर्माण में NDK का अपना Clang इस्तेमाल होता है। अलग LLVM, C विकास औज़ार या Windows पर WSL लगाने की आवश्यकता नहीं है। पहली बार Gradle और Android संहिताएँ डाउनलोड करने के लिए इंटरनेट चाहिए।
 
 अगर एक से अधिक JDK हैं तो `JAVA_HOME` को JDK 17 या 21 पर रखें। `ANDROID_HOME` को Android SDK के मूल फ़ोल्डर पर रखें। Android Studio किसी प्रोजेक्ट में SDK का पथ `local.properties` की `sdk.dir` प्रविष्टि में भी लिख सकता है। ये पथ आपके कंप्यूटर के हैं, इसलिए `local.properties` को Git में जोड़ने की ज़रूरत नहीं है।
 

@@ -19,7 +19,7 @@ library availability still depend on the target.
 **हिन्दी:** grammar वाक्यरचना तय करती है। `check` केवल वाक्यरचना और `compile`/
 `run` नाम, प्रकार तथा नियंत्रण-प्रवाह भी जाँचते हैं। JVM के लिए Java, CLR के
 लिए C#, browser के लिए .NET WebAssembly और native के लिए LLVM IR बनता है। भाषा
-के नियम साझा हैं; होस्ट और पुस्तकालय उपलब्धता लक्ष्य के अनुसार जाँचें।
+के नियम साझा हैं; होस्ट और संहिता उपलब्धता लक्ष्य के अनुसार जाँचें।
 
 | Target / लक्ष्य | Execution and scope / निष्पादन और दायरा |
 | --- | --- |
@@ -40,7 +40,7 @@ availability. See [native distribution](native-releases.md), [Windows](native-wi
 **हिन्दी:** native अब केवल पूर्णांक और literal पाठ वाला Linux प्रयोग नहीं है।
 वर्ग, अनुबंध, generics, संग्रह, अपवाद, closures, async, रिक्त-सुरक्षा और
 विकल्पसमूह उपलब्ध हैं। Compiler को Java और native निर्माण को लक्ष्य का
-toolchain चाहिए। कुछ पुस्तकालय provider/system dependency माँगते हैं। Android
+toolchain चाहिए। कुछ संहिताएँ provider/system dependency माँगती हैं। Android
 की C/JNI सीमा अलग है; सभी desktop API वहाँ उपलब्ध न मानें।
 
 ## 1. Source and lexical rules
@@ -373,7 +373,7 @@ alignment and numeric precision; this is a library function, not interpolation
 syntax. See the [Hindi formatting guide](../tutorial/standard-library/08-formatting.md).
 
 **हिन्दी:** `मानक.पाठ्य.स्वरूप` में क्रमांक वाले placeholders, alignment और
-संख्यात्मक precision हैं। यह पुस्तकालय फलन है, भाषा में interpolation syntax नहीं।
+संख्यात्मक precision हैं। यह संहिता फलन है, भाषा में interpolation syntax नहीं।
 
 Strings are immutable sequences of Unicode scalars; their physical representation
 may differ by backend. Text has no indexing or character type yet. Manual memory-management syntax is not implemented. Managed targets use host GC; native
@@ -488,7 +488,7 @@ binding. Equality/hashing follow the scalar, structural record/union and ordinar
 reference-identity rules. See the [Hindi Set guide](../tutorial/standard-library/09-sets.md)
 and [complete API](../tutorial/standard-library/reference/types/समुच्चय.md).
 
-**हिन्दी:** `मानक.समुच्चय<त>` पुस्तकालय का insertion-order वाला invariant Set है।
+**हिन्दी:** `मानक.समुच्चय<त>` संहिता का insertion-order वाला invariant Set है।
 जोड़ना, हटाना और सदस्यता जाँचना तार्किक परिणाम देते हैं। संघ, प्रतिच्छेद और अंतर
 नए समुच्चय देते हैं। `प्रत्येक` में एक प्रकारयुक्त तत्व लें। समानता/hash में
 scalar, अभिलेख/विकल्पसमूह और reference identity के सामान्य नियम लागू हैं।
@@ -872,7 +872,7 @@ library contracts, not new language keywords. Begin with the
 [complete Hindi API index](../tutorial/standard-library/reference/README.md),
 [Hindi book](../book/README.md) and [tutorial index](../tutorial/README.md).
 
-**हिन्दी:** यह पृष्ठ भाषा के नियम देता है। मानक पुस्तकालय में पाठ/स्वरूपण,
+**हिन्दी:** यह पृष्ठ भाषा के नियम देता है। मानक संहिता में पाठ/स्वरूपण,
 गणित/random, JSON, समय, streams/files/paths, configuration/logging/testing,
 HTTP/TLS/WebSocket, authentication, database, ORM और migrations हैं। ये नए
 कीवर्ड नहीं हैं; API की लक्ष्य और स्थापना शर्तें लागू हैं। पूरी हिन्दी सूची,

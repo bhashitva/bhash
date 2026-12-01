@@ -307,5 +307,5 @@ public record ForeignManifest(String packageName, String contractVersion, String
         try { return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(text.getBytes(StandardCharsets.UTF_8))); }
         catch (NoSuchAlgorithmException impossible) { throw new AssertionError(impossible); }
     }
-    private static IOException failure(String detail) { return new IOException("[BH8101] बाहरी पुस्तकालय का प्रकारयुक्त अनुबंध जाँचें। — " + detail); }
+    private static IOException failure(String detail) { return new IOException("[BH8101] बाहरी संहिता का प्रकारयुक्त अनुबंध जाँचें। — " + detail); }
 }

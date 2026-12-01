@@ -2,7 +2,7 @@
 
 Bundles compiler **0.30.0**, including package distribution and reuse. Existing keyword/construct and standard-library lookups remain included. Package management is a compiler CLI workflow, not notebook cell syntax; configure project dependencies outside the kernel. Restart the kernel after upgrading.
 
-**हिन्दी:** संकलक 0.30.0 में निश्चित संस्करण, lockfile और जाँच-योग्य स्रोत संग्रह वाला पैकेज कार्यप्रवाह है। पैकेज कमांड टर्मिनल में चलाएँ; वे notebook कक्ष के भाषा-वाक्य नहीं हैं। शब्द/ढाँचे और पुस्तकालय खोज शामिल रहती हैं।
+**हिन्दी:** संकलक 0.30.0 में निश्चित संस्करण, lockfile और जाँच-योग्य स्रोत संग्रह वाला पैकेज कार्यप्रवाह है। पैकेज कमांड टर्मिनल में चलाएँ; वे notebook कक्ष के भाषा-वाक्य नहीं हैं। शब्द/ढाँचे और संहिता खोज शामिल रहती हैं।
 
 [English guide](https://github.com/bhashitva/bhash/blob/main/docs/package-distribution.en.md) · [हिन्दी अभ्यास](https://github.com/bhashitva/bhash/blob/main/tutorial/package-distribution/README.md)
 
@@ -30,7 +30,7 @@ For Notebook 7, replace `[lab]` with `[notebook]` in the first command. Download
 
 Search `class`, `वर्ग`, `foreach` or `प्रत्येक` in **⌨ शब्द/ढाँचे**. Use **Keywords/Constructs** and topic filters, select a result, inspect its preview and insert it into the selected Bhash code cell. `print` under Constructs inserts `लिखो();` with the cursor inside the parentheses; fill it with `"नमस्ते!"` and run the cell yourself.
 
-**हिन्दी:** सूची और उदाहरण offline हैं। छोटे पैनल में परिणाम चुनने पर विवरण खुलता है; **← खोज के नतीजे** से वापस जाएँ। केवल शब्द, पूरा ढाँचा या पुस्तकालय की कॉल डालना source संपादन है; उससे कोई कक्ष अपने-आप नहीं चलता।
+**हिन्दी:** सूची और उदाहरण offline हैं। छोटे पैनल में परिणाम चुनने पर विवरण खुलता है; **← खोज के नतीजे** से वापस जाएँ। केवल शब्द, पूरा ढाँचा या संहिता की कॉल डालना source संपादन है; उससे कोई कक्ष अपने-आप नहीं चलता।
 
 Search `absolute` or `निरपेक्ष`, choose the integer overload and insert the call. Replace the selected placeholder with `-३`, then run the cell yourself:
 

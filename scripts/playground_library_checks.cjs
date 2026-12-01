@@ -5,7 +5,7 @@ const fs=require('node:fs');
 module.exports=async function libraryChecks(page){
   fs.mkdirSync('target/library-ui',{recursive:true});
   const dialog=page.locator('#library-dialog');
-  const search=page.getByLabel('पुस्तकालय खोजें · Search library',{exact:true});
+  const search=page.getByLabel('संहिता खोजें · Search library',{exact:true});
   const source=page.getByRole('textbox',{name:'Bhash source code',exact:true});
   const write=async value=>{
     // Use real editor keystrokes, including when a snippet field is active.
