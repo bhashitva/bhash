@@ -88,15 +88,15 @@ public final class NativeModules {
     public static Value invoke(String identity,Supplier<Binding> factory,int function,int[] kinds,Object[] arguments,int resultKind){
         Binding binding=MODULES.computeIfAbsent(identity,ignored->{
             try{Binding value=factory.get();String core=value.coreHash();
-                if(value.abi()!=1 || value.layout()==0 || core==null || !core.matches("[a-f0-9]{64}"))throw new Failure("बाहरी पुस्तकालय ABI असंगत है।");
+                if(value.abi()!=1 || value.layout()==0 || core==null || !core.matches("[a-f0-9]{64}"))throw new Failure("बाहरी अभिकलन ABI असंगत है।");
                 return value;
-            }catch(LinkageError error){throw new Failure("बाहरी पुस्तकालय ABI अधूरा या असंगत है; matching provider स्थापित करें।");}
+            }catch(LinkageError error){throw new Failure("बाहरी अभिकलन ABI अधूरा या असंगत है; matching provider स्थापित करें।");}
         });
         Context context=CURRENT.get();
         if(context==null){context=new Context(binding);if(context.pointer==0){Value failed=new Value();failed.status=6;return failed;}CURRENT.set(context);}
         synchronized(context){
             context.owner();context.references();if(context.binding.drain(context.pointer)!=0)throw new Failure("बाहरी संसाधन की सफ़ाई विफल हुई।");
-            if(!context.binding.coreHash().equals(binding.coreHash()) || context.binding.layout()!=binding.layout())throw new Failure("बाहरी पुस्तकालयों का native runtime असंगत है; एक ही वितरण के bindings लें और runtime पुनः शुरू करें।");
+            if(!context.binding.coreHash().equals(binding.coreHash()) || context.binding.layout()!=binding.layout())throw new Failure("बाहरी अभिकलनों का native runtime असंगत है; एक ही वितरण के bindings लें और runtime पुनः शुरू करें।");
             Value value=new Value();
             long[] scalars=new long[arguments.length];byte[][] buffers=new byte[arguments.length][];
             for(int i=0;i<arguments.length;i++){
@@ -123,11 +123,11 @@ public final class NativeModules {
                 if(Boolean.getBoolean("bhash.ffi.gcStress")){System.gc();context.references();if(context.binding.drain(context.pointer)!=0)throw new Failure("बाहरी संसाधन की सफ़ाई विफल हुई।");}
                 raw=binding.invoke(context.pointer,function,scalars,buffers);
                 if(Boolean.getBoolean("bhash.ffi.gcStress"))System.gc();
-                if(raw==null || raw.length!=4)throw new Failure("बाहरी पुस्तकालय ने अमान्य परिणाम दिया।");
+                if(raw==null || raw.length!=4)throw new Failure("बाहरी अभिकलन ने अमान्य परिणाम दिया।");
                 value.status=((Number)raw[0]).intValue();value.scalar=((Number)raw[1]).longValue();value.bytes=(byte[])raw[2];
                 if(value.status==0 && resource!=null){
                     resource.token=value.scalar;resource.record=((Number)raw[3]).longValue();
-                    if(resource.token==0 || resource.record==0)throw new Failure("बाहरी पुस्तकालय का संसाधन अमान्य है।");
+                    if(resource.token==0 || resource.record==0)throw new Failure("बाहरी अभिकलन का संसाधन अमान्य है।");
                     value.resource=resource;transferred=true;
                 }
                 return value;
@@ -174,7 +174,7 @@ public final class NativeModules {
             }
             if(!hash(target).equals(expected))throw new IOException("Native cache checksum mismatch");
             return target;
-        }catch(IOException | RuntimeException failure){throw new Failure("बाहरी पुस्तकालय लोड नहीं हुआ: "+failure.getMessage());}
+        }catch(IOException | RuntimeException failure){throw new Failure("बाहरी अभिकलन लोड नहीं हुआ: "+failure.getMessage());}
     }
     private static String hash(Path path)throws IOException {
         if(Files.size(path)>134217728)throw new IOException("Native binding exceeds 128 MiB");

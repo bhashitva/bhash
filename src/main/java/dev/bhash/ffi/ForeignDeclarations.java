@@ -30,7 +30,7 @@ public final class ForeignDeclarations {
     }
     /** Read-only navigation text only; the compiler uses the typed tree above. */
     public static String documentation(ForeignManifest module){
-        var text=new StringBuilder("\n// प्रकारयुक्त बाहरी पुस्तकालय: "+module.packageName()+"\n");
+        var text=new StringBuilder("\n// प्रकारयुक्त बाहरी अभिकलन: "+module.packageName()+"\n");
         var owners=new LinkedHashMap<String,List<ForeignManifest.Function>>();module.functions().forEach(f->owners.computeIfAbsent(f.owner(),ignored->new ArrayList<>()).add(f));
         module.resources().forEach(r->owners.computeIfAbsent(r.name(),ignored->new ArrayList<>()));
         for(var entry:owners.entrySet()){

@@ -34,7 +34,7 @@ export function mountLibraryBrowser(insert, rememberSelection, options={}) {
     detail.scrollTop=0;
     detail.append(element('p',member?member.description:type.description,'library-description'));
     if(type.browser==='host') detail.append(element('p','स्थानीय लक्ष्य · इस API की होस्ट सुविधाएँ Playground में पूरी तरह उपलब्ध नहीं हैं। JVM, .NET या native लक्ष्य और मार्गदर्शिका देखें।','library-target'));
-    else if(type.browser==='check') detail.append(element('p','लक्ष्य की सीमाएँ · सभी पुस्तकालय API ब्राउज़र में नहीं चलतीं। उपयोग से पहले नीचे दी मार्गदर्शिका पढ़ें।','library-target'));
+    else if(type.browser==='check') detail.append(element('p','लक्ष्य की सीमाएँ · सभी अभिकलन API ब्राउज़र में नहीं चलतीं। उपयोग से पहले नीचे दी मार्गदर्शिका पढ़ें।','library-target'));
     else detail.append(element('span','ब्राउज़र में उपलब्ध · Browser','library-badge'));
     if(type.internal || member?.internal)detail.append(element('p','रनटाइम सहायक API · सामान्य अनुप्रयोग के लिए ऊपर के सार्वजनिक आवरणों को प्राथमिकता दें।','library-target'));
     const actions=element('div','','library-detail-actions');
@@ -108,7 +108,7 @@ export function mountLibraryBrowser(insert, rememberSelection, options={}) {
     dialog.returnValue='';
     if(options.embedded)dialog.setAttribute('open','');else dialog.showModal();$('library-search').focus();$('library-notice').textContent='';
     if(index){render();return;}
-    $('library-count').textContent='पुस्तकालय लोड हो रहा है…';
+    $('library-count').textContent='अभिकलन लोड हो रहा है…';
     try {
       loading??=(options.catalog?Promise.resolve(options.catalog):fetch(options.catalogUrl||'./library.json').then(response=>{if(!response.ok)throw Error('Library unavailable');return response.json();})).then(catalog=>libraryIndex(catalog));
       index=await loading;

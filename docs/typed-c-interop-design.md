@@ -1,4 +1,4 @@
-# प्रकारयुक्त बाहरी पुस्तकालय सहयोग (Typed External-library Interoperability)
+# प्रकारयुक्त बाहरी अभिकलन सहयोग (Typed External-library Interoperability)
 
 **स्थिति: स्वीकृत; कार्यान्वयन जारी है।**
 
@@ -7,7 +7,7 @@
 
 ## १. उद्देश्य और सीमा (Purpose and Scope)
 
-भाष अनुप्रयोग पहले से उपलब्ध C पुस्तकालयों का उपयोग प्रकार-जाँचे हुए API से कर
+भाष अनुप्रयोग पहले से उपलब्ध C अभिकलनों का उपयोग प्रकार-जाँचे हुए API से कर
 सकें। अनुप्रयोग लेखक सामान्य भाष मान, `मानक.परिणाम` और `संसाधन` प्रयोग करें।
 उन्हें pointer, स्मृति आवंटन या `free` का प्रबंधन नहीं करना पड़े। Binding लेखक
 बाहरी अनुबंध बताए और आवश्यकता पर छोटा C अनुकूलक (shim) उपलब्ध कराए।
@@ -207,8 +207,8 @@ cleanup अनुबंध माने। इसी milestone में नय�
 या allocation तक न फैले। JNI local reference या .NET movable address C में न रहे।
 Host keepalive व्यवस्था wrapper को boundary lease समाप्त होने तक जीवित रखे।
 
-C पुस्तकालय की त्रुटि फिर भी process को खराब या समाप्त कर सकती है। यह अनुबंध
-generated marshaling को नियंत्रित करता है; **यह sandbox या किसी बाहरी C पुस्तकालय
+C अभिकलन की त्रुटि फिर भी process को खराब या समाप्त कर सकती है। यह अनुबंध
+generated marshaling को नियंत्रित करता है; **यह sandbox या किसी बाहरी C अभिकलन
 की memory safety का प्रमाण नहीं है**। Native faults से उबरने का वादा नहीं होगा।
 
 ## ८. निष्पादन, Async और निरस्तीकरण (Execution and Cancellation)
@@ -394,7 +394,7 @@ binding अपने घोषित capability tags से परे process �
 यह desktop feature सार्वजनिक Playground में third-party native loading न खोले।
 
 [zlib license](https://zlib.net/zlib_license.html) रखें, source changes पहचानें और
-notices/provenance दें। दूसरे पुस्तकालयों के लिए redistribution की अनुमति अपने आप
+notices/provenance दें। दूसरे अभिकलनों के लिए redistribution की अनुमति अपने आप
 न मानें; producer उनका license record दे।
 
 ## १४. उपकरण और प्रलेखन (Tooling and Documentation)

@@ -106,7 +106,7 @@ public final class ProjectLoader {
         var paths = new ArrayList<Path>(files);
         Path binding = metadata.foreignPath();
         if(binding!=null) {
-            if(Files.size(binding)>262144)throw new IOException("[BH8101] बाहरी पुस्तकालय का अनुबंध 256 KiB से बड़ा है।");
+            if(Files.size(binding)>262144)throw new IOException("[BH8101] बाहरी अभिकलन का अनुबंध 256 KiB से बड़ा है।");
             String text=read(binding,overlays);
             var foreign=dev.bhash.ffi.ForeignManifest.parse(text,false).at(root);
             paths.add(binding);sources.add(new SourceFile(binding.toString(),text,metadata.strictNulls(),foreign));manifests.add(binding);

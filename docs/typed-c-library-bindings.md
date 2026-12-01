@@ -1,4 +1,4 @@
-# प्रकारयुक्त C पुस्तकालय बाइंडिंग (Typed C-library bindings)
+# प्रकारयुक्त C अभिकलन बाइंडिंग (Typed C-library bindings)
 
 [English version](typed-c-library-bindings.en.md)
 
@@ -14,7 +14,7 @@ types, ownership, errors और प्रत्येक host के artifact ha
 सत्यापित उदाहरण [counter contract](../src/test/ffi/counter/bhash.ffi.json),
 [C implementation](../src/test/ffi/counter/fixture.c) और
 [भाष उपयोग](../src/test/ffi/counter/program.bhash) हैं। यह उदाहरण संपीड़न से
-अलग पुस्तकालय है; compiler उसके नाम के लिए विशेष नियम नहीं रखता।
+अलग अभिकलन है; compiler उसके नाम के लिए विशेष नियम नहीं रखता।
 
 ```sh
 java -jar bhash-compiler.jar deps lock path/to/project

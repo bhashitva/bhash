@@ -20,7 +20,7 @@ static void bh_ffi_dispose(void *memory) {
     pending->release(foreign_context,pending->function,&pending->value);
 }
 void bh_ffi_require_status(int32_t status,const void *location) {
-    if(status)runtime_error(location,"[BH8105] बाहरी पुस्तकालय ने असफल या अमान्य परिणाम दिया।");
+    if(status)runtime_error(location,"[BH8105] बाहरी अभिकलन ने असफल या अमान्य परिणाम दिया।");
 }
 void bh_ffi_close(void *value,const void *location) {
     bh_instance(value,location);bh_object *object=find_object(value);

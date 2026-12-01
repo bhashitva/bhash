@@ -5,7 +5,7 @@ portable lexical paths, directory operations, scoped resource cleanup,
 configuration, structured logging and a process-isolated Bhash test runner.
 Hindi reference examples are in [the tutorial](../tutorial/application-foundations/README.md).
 
-**हिन्दी:** इस पुस्तकालय में संग्रह कलन, buffered binary प्रवाह, पथ, निर्देशिका, दायरे की संसाधन सफ़ाई, विन्यास, संरचित लॉग और अलग प्रक्रिया वाला परीक्षण चालक हैं। [हिन्दी उदाहरण](../tutorial/application-foundations/README.md) देखें।
+**हिन्दी:** इस अभिकलन में संग्रह कलन, buffered binary प्रवाह, पथ, निर्देशिका, दायरे की संसाधन सफ़ाई, विन्यास, संरचित लॉग और अलग प्रक्रिया वाला परीक्षण चालक हैं। [हिन्दी उदाहरण](../tutorial/application-foundations/README.md) देखें।
 
 The public classes are bundled source in `मानक`. Imports, aliases and explicit
 generic arguments work like user-defined packages. Algorithms and application
