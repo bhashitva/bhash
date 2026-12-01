@@ -1,6 +1,6 @@
 # Bhash / भाष
 
-Compiler/VS Code **0.30.0** and Jupyter **0.1.17** include package distribution and reuse: discover libraries, add/update exact versions, retain checked lockfiles and prepare reproducible source releases. [English guide](docs/package-distribution.en.md) · [हिन्दी अभ्यास](tutorial/package-distribution/README.md).
+Compiler and VS Code **0.30.1** and Jupyter **0.1.18** include package distribution and reuse: discover libraries, add/update exact versions, retain checked lockfiles and prepare reproducible source releases. [English guide](docs/package-distribution.en.md) · [हिन्दी अभ्यास](tutorial/package-distribution/README.md).
 
 [License: Apache 2.0](LICENSE) · [Support Bhash development](https://www.zeffy.com/en-US/donation-form/knowledge-without-language-barriers)
 
@@ -11,21 +11,22 @@ All three targets support the same factorial source.
 
 ## Download and run Bhash / भाष डाउनलोड करें
 
-[Browse all Bhash downloads by publication date](DOWNLOADS.md), including the Hindi book PDF and offline ZIP.
+[Browse all Bhash downloads by publication date](DOWNLOADS.md).
 
 | Environment | Get started |
 | --- | --- |
-| Command line | [Download the prebuilt compiler JAR and checksum](DOWNLOADS.md#standalone-compiler). Use a full JDK 17+. |
-| VS Code | [Install Bhash from the Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash) or [download the VSIX](DOWNLOADS.md#vs-code-extension). |
-| Jupyter | [Get the prebuilt kernel wheel and Hindi starter notebook](DOWNLOADS.md#jupyter-kernel). |
+| Command line | [Download compiler 0.30.1 and its checksum](DOWNLOADS.md#standalone-compiler). Use a full JDK 17+. |
+| VS Code | [Install Bhash 0.30.1 from the Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash) or [download the VSIX](DOWNLOADS.md#vs-code-extension). |
+| Jupyter | [Get Jupyter 0.1.18 and the Hindi starter notebook](DOWNLOADS.md#jupyter-kernel). |
+| Hindi book | [Download the 1.3.2 PDF or offline ZIP](DOWNLOADS.md#hindi-programming-book). |
+| Browser | [Open the Playground](https://play.bhashitva.org/) or [download the Playground 0.30.1 container](DOWNLOADS.md#playground-container). |
 
-Jupyter package 0.1.16 adds **⌨ शब्द/ढाँचे** for Hindi/English keyword and construct search, previews and editable insertion.
+The Jupyter kernel includes **⌨ शब्द/ढाँचे** for Hindi/English keyword and construct search, previews and editable insertion.
 
 JupyterLab/Notebook users can browse the standard-library reference in Hindi or English,
 insert qualified calls, and add example cells. See the [Hindi notebook lookup guide](tutorial/jupyter-library-lookup/README.md).
 
 **हिन्दी:** JupyterLab/Notebook में मानक वर्ग और फलन खोजें, कॉल डालें और उदाहरण का नया कक्ष बनाएँ। [हिन्दी मार्गदर्शिका](tutorial/jupyter-library-lookup/README.md) देखें।
-| Browser | [Open the Playground](https://play.bhashitva.org/). |
 
 After verifying the checksum, save the downloaded JAR as `bhash-compiler.jar`. From a UTF-8 terminal, run it with your own source file:
 
