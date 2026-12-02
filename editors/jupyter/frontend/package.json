@@ -21,7 +21,7 @@
   },
   "overrides": {
     "@jupyterlab/apputils": {
-      "sanitize-html": "2.18.0"
+      "sanitize-html": "2.18.2"
     },
     "mermaid": {
       "katex": "0.18.2"
