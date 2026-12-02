@@ -540,6 +540,6 @@
   },
   "icon": "images/bhash-icon.png",
   "overrides": {
-    "minimatch": "11.0.7"
+    "minimatch": "11.0.10"
   }
 }
