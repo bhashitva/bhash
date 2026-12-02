@@ -37,6 +37,7 @@ Install or update from the [Visual Studio Marketplace](https://marketplace.visua
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
+| [0.30.2](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.2) | 2026-12-02 07:13 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.2/bhash-vscode-0.30.2.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.2/bhash-vscode-0.30.2.vsix.sha256) |
 | [0.30.1](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.1) | 2026-12-01 08:26 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.1/bhash-vscode-0.30.1.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.1/bhash-vscode-0.30.1.vsix.sha256) |
 | [0.30.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.0) | 2026-11-24 02:29 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.0/bhash-vscode-0.30.0.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.0/bhash-vscode-0.30.0.vsix.sha256) |
 | [0.29.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.29.0) | 2026-11-20 19:19 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.29.0/bhash-vscode-0.29.0.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.29.0/bhash-vscode-0.29.0.vsix.sha256) |

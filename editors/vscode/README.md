@@ -19,6 +19,12 @@ In the Command Palette, run **Bhash: Open Hindi Book** or **Bhash: Open Hindi AP
 
 कमांड पैलेट से **Bhash: Open Hindi Book** या **Bhash: Open Hindi API Reference** चलाएँ।
 
+## What's new in 0.30.2 / इस रिलीज़ में
+
+This security update bundles patched `minimatch` 11.0.10 and includes Bhash compiler 0.30.1.
+
+**हिन्दी:** इस सुरक्षा अद्यतन में `minimatch` 11.0.10 और भाष संकलक 0.30.1 शामिल हैं।
+
 ## What's new in 0.30.1 / इस रिलीज़ में
 
 The Hindi library lookup uses **संहिता**. This release bundles Bhash compiler 0.30.1, which uses the same terminology in its diagnostics.
