@@ -1,0 +1,114 @@
+name: Publish Bhash for VS Code 0.30.2
+on:
+  push:
+    branches: [release/vscode-0.30.2]
+    paths: ['.github/workflows/release-vscode-0302.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-vscode-0.30.2
+  cancel-in-progress: false
+
+env:
+  VSIX: bhash-vscode-0.30.2.vsix
+  TAG: vscode-0.30.2
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: editors/vscode/package-lock.json
+      - name: Download and verify the released compiler
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download bhash-0.30.1 --pattern 'bhash-compiler-0.30.1.jar*' --dir target
+          cd target
+          sha256sum --check bhash-compiler-0.30.1.jar.sha256
+          cp bhash-compiler-0.30.1.jar bhash-compiler-0.1.0-SNAPSHOT.jar
+          java -jar bhash-compiler-0.1.0-SNAPSHOT.jar ffi verify compression --offline
+      - run: npm ci --prefix editors/vscode --no-audit --no-fund
+      - run: npm run package --prefix editors/vscode
+      - run: npm test --prefix editors/vscode
+      - name: Verify the packaged version, dependencies and compiler
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          root = Path("editors/vscode/node_modules")
+          for package, expected in [("minimatch", "11.0.10"), ("cross-spawn", "7.1.2")]:
+              assert json.loads((root / package / "package.json").read_text())["version"] == expected
+          with ZipFile("target/bhash-vscode-0.30.2.vsix") as vsix:
+              assert vsix.testzip() is None
+              manifest = json.loads(vsix.read("extension/package.json"))
+              assert (manifest["publisher"], manifest["name"], manifest["version"]) == ("bhashitva", "bhash", "0.30.2")
+              assert "minimatch 11.0.10\n" in vsix.read("extension/THIRD_PARTY_CLIENT_NOTICES.txt").decode()
+              assert not any(name.startswith("extension/node_modules/") for name in vsix.namelist())
+              assert vsix.read("extension/dist/extension.js")
+              assert vsix.read("extension/server/bhash-compiler.jar") == Path("target/bhash-compiler-0.30.1.jar").read_bytes()
+          PY
+          cd target
+          sha256sum "$VSIX" > "$VSIX.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bhash-vscode-0.30.2
+          path: |
+            target/bhash-vscode-0.30.2.vsix
+            target/bhash-vscode-0.30.2.vsix.sha256
+          if-no-files-found: error
+
+  github:
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bhash-vscode-0.30.2
+      - name: Publish the verified VSIX to GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check "$VSIX.sha256"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --latest=false --title "Bhash VS Code extension 0.30.2" \
+            --notes "Security update for the VS Code extension. Bundles patched minimatch 11.0.10 and Bhash compiler 0.30.1." \
+            "$VSIX" "$VSIX.sha256"
+
+  marketplace:
+    needs: github
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bhash-vscode-0.30.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Publish the same verified VSIX to Visual Studio Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -z "$VSCE_PAT" ]; then
+            echo "::notice::Marketplace publishing requires a signed-in publisher or the existing VSCE_PAT repository secret."
+            exit 0
+          fi
+          sha256sum --check "$VSIX.sha256"
+          npx --yes --package @vscode/vsce@4.1.0 vsce publish --packagePath "$VSIX"
