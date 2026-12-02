@@ -1,6 +1,6 @@
 # Bhash / भाष
 
-Compiler and VS Code **0.30.1** and Jupyter **0.1.18** include package distribution and reuse: discover libraries, add/update exact versions, retain checked lockfiles and prepare reproducible source releases. [English guide](docs/package-distribution.en.md) · [हिन्दी अभ्यास](tutorial/package-distribution/README.md).
+Compiler **0.30.1**, VS Code **0.30.2**, and Jupyter **0.1.18** include package distribution and reuse: discover libraries, add/update exact versions, retain checked lockfiles and prepare reproducible source releases. [English guide](docs/package-distribution.en.md) · [हिन्दी अभ्यास](tutorial/package-distribution/README.md).
 
 [License: Apache 2.0](LICENSE) · [Support Bhash development](https://www.zeffy.com/en-US/donation-form/knowledge-without-language-barriers)
 
@@ -16,7 +16,7 @@ All three targets support the same factorial source.
 | Environment | Get started |
 | --- | --- |
 | Command line | [Download compiler 0.30.1 and its checksum](DOWNLOADS.md#standalone-compiler). Use a full JDK 17+. |
-| VS Code | [Install Bhash 0.30.1 from the Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash) or [download the VSIX](DOWNLOADS.md#vs-code-extension). |
+| VS Code | [Download the Bhash 0.30.2 VSIX](DOWNLOADS.md#vs-code-extension) or [view Bhash on the Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash). |
 | Jupyter | [Get Jupyter 0.1.18 and the Hindi starter notebook](DOWNLOADS.md#jupyter-kernel). |
 | Hindi book | [Download the 1.3.2 PDF or offline ZIP](DOWNLOADS.md#hindi-programming-book). |
 | Browser | [Open the Playground](https://play.bhashitva.org/) or [download the Playground 0.30.1 container](DOWNLOADS.md#playground-container). |

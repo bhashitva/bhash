@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.30.2
+
+- Bundle `minimatch` 11.0.10 to address the reported pattern-matching security issues.
+- Update the packaging toolchain to `cross-spawn` 7.1.2.
+
 ## 0.30.1
 
 - Use **संहिता** for Hindi library lookup and bundle compiler 0.30.1.
