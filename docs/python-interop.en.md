@@ -1,0 +1,62 @@
+# Python interoperability on the local JVM
+
+[हिन्दी](python-interop.md)
+
+Use the JVM target and set `BHASH_PYTHON` to the absolute path of a trusted
+CPython 3.10+ executable. Bhash starts one persistent worker on the first Python
+call. Other programs run without Python.
+
+To create a project-local environment, run
+`python scripts/setup_python_interop.py target/bhash-python`. Add `--numpy`
+for a pinned NumPy wheel and set `BHASH_PYTHON` to the path printed by the
+script. CPython 3.11 is the CI interpreter for the pinned wheel.
+
+| Hindi API | Python function | Meaning |
+|---|---|---|
+| `सांख्यिकी.माध्य` | `statistics.mean` | Arithmetic mean |
+| `सांख्यिकी.माध्यिका` | `statistics.median` | Median |
+| `सांख्यिकी.मानकविचलन` | `statistics.stdev` | Sample standard deviation |
+| `सांख्यिकी.अंकगणितीयमाध्य` | `numpy.mean` | Arithmetic mean with NumPy |
+| `सांख्यिकी.प्रसरण` | `numpy.var` | Population variance |
+
+The statistics functions accept `सूची<दशमलव>` and return `दशमलव`.
+Python errors and non-finite results raise a Bhash exception. Call an original
+English Python function using `पाइथन.आह्वान(module, function, arguments)`.
+Provide the positional arguments as a JSON array in a string. The return value
+is a JSON string. For example, `पाइथन.आह्वान("math", "sqrt", "[9]")` returns
+the text `3.0`.
+
+## Execution model
+
+The worker uses isolated Python startup and a versioned, one-megabyte UTF-8
+request/response protocol. Library console output is discarded. Python runs with
+the current account's filesystem and network permissions. Run these bindings
+only with trusted programs, interpreters and packages.
+
+The JVM program uses a 30-second timeout per request. A timeout or interrupted
+call terminates the worker and ends the session. Starting a fresh program opens
+a fresh session. Java integrations can close a session to cancel active
+requests. The bridge's Java binding API supports finite numeric lists, JSON
+values, and worker-owned object handles. Handles stay within a session and can
+be closed explicitly. The Bhash JSON call exposes values representable in JSON.
+
+## Source integration
+
+The [Hindi data science glossary](python-interop.md#data-science-terminology)
+records the names for future statistics and machine learning bindings.
+
+The standard-library catalog supplies signatures and types through the existing
+resolver and type checker. The JVM emitter binds the calls to a small runtime
+adapter. The JVM compiler packages the adapter and worker only when a program
+uses them. The existing typed C interop pipeline has separate manifests and
+target-specific native adapters.
+
+The remaining milestones are source-level external binding manifests and handles,
+pandas/openpyxl, Matplotlib and notebook display, CLR, WASM/Pyodide and the hosted
+Playground, then VS Code and Yantra workflows. The worker currently exposes bounded
+JSON frames. Bulk array transfer and host capability controls for shared or
+browser environments need separate implementations.
+
+Run the optional integration tests with `BHASH_TEST_PYTHON` set to the
+interpreter path and `mvn -Dtest=PythonSessionTest test`. Set
+`BHASH_TEST_NUMPY=1` to include the NumPy tests.

@@ -32,7 +32,14 @@ def main():
     with tempfile.TemporaryDirectory(prefix="bhash-lessons-") as temporary:
         for lesson in catalog:
             directory = lessons / lesson["path"]
-            for role in ("example", "challenge", "solution"):
+            # Starters are intentionally unfinished, but must still compile.
+            lesson_units = (
+                ("example", [lesson["example"]]),
+                ("challenge", []),
+                ("solution", lesson["cases"]),
+                *lesson.get("supplemental", {}).items(),
+            )
+            for role, cases in lesson_units:
                 source = directory / (role + ".bhash")
                 if source.is_file():
                     covered.add(source)
@@ -45,8 +52,6 @@ def main():
                 invoke(["java", "-jar", str(compiler), "compile", str(source),
                         "--target", args.target, "-o", str(output)])
                 units += 1
-                # Starters are intentionally unfinished, but must still compile.
-                cases = [lesson["example"]] if role == "example" else lesson["cases"] if role == "solution" else []
                 command = (["java", "-Xverify:all", "-jar", str(output)] if args.target == "jvm"
                            else [os.environ.get("BHASH_DOTNET", "dotnet"), str(output / "BhashProgram.dll")])
                 for case in cases:

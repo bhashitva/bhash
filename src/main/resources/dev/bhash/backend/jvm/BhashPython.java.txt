@@ -1,0 +1,75 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import dev.bhash.python.PythonSession;
+import dev.bhash.python.StatisticsBindings;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParseException;
+import com.google.gson.Strictness;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Collections;
+
+final class BhashPython {
+    private static final Gson JSON = new GsonBuilder().setStrictness(Strictness.STRICT).create();
+    private static PythonSession session;
+
+    private BhashPython() {}
+
+    private static synchronized PythonSession session() throws IOException {
+        if (session == null) {
+            String interpreter = System.getenv("BHASH_PYTHON");
+            if (interpreter == null || interpreter.isBlank()) {
+                throw new IOException("Set BHASH_PYTHON to the absolute path of a trusted CPython interpreter.");
+            }
+            var worker = new PythonSession(Path.of(interpreter), Duration.ofSeconds(30));
+            try {
+                Runtime.getRuntime().addShutdownHook(new Thread(worker::close, "bhash-python-shutdown"));
+                session = worker;
+            } catch (RuntimeException error) {
+                worker.close();
+                throw error;
+            }
+        }
+        return session;
+    }
+
+    private static double calculate(String name, BhashRuntime.BList<Double> input) {
+        var values = new ArrayList<Double>();
+        for (double value : BhashRuntime.instance(input)) values.add(value);
+        try {
+            return StatisticsBindings.calculate(session(), name, values, false);
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+            throw new BhashRuntime.BException("Python request interrupted");
+        } catch (IOException | IllegalArgumentException error) {
+            throw new BhashRuntime.BException(error.getMessage());
+        }
+    }
+
+    static double pythonMean(BhashRuntime.BList<Double> input) { return calculate("माध्य", input); }
+    static double pythonMedian(BhashRuntime.BList<Double> input) { return calculate("माध्यिका", input); }
+    static double pythonStdev(BhashRuntime.BList<Double> input) { return calculate("मानकविचलन", input); }
+    static double pythonNumpyMean(BhashRuntime.BList<Double> input) { return calculate("अंकगणितीयमाध्य", input); }
+    static double pythonVariance(BhashRuntime.BList<Double> input) { return calculate("प्रसरण", input); }
+
+    static String pythonCall(String module, String function, String arguments) {
+        try {
+            var parsed = JSON.fromJson(arguments, JsonElement.class);
+            if (parsed == null || !parsed.isJsonArray())
+                throw new IllegalArgumentException("Python arguments must be a JSON array");
+            var values = parsed.getAsJsonArray();
+            var binding = new PythonSession.Binding(module, function,
+                Collections.nCopies(values.size(), PythonSession.Argument.JSON), PythonSession.Result.JSON);
+            return session().call(binding, values.asList().toArray()).toString();
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+            throw new BhashRuntime.BException("Python request interrupted");
+        } catch (IOException | IllegalArgumentException | JsonParseException error) {
+            throw new BhashRuntime.BException(error.getMessage());
+        }
+    }
+}

@@ -100,6 +100,22 @@
     "example": {
       "input": "",
       "output": "१२\n"
+    },
+    "supplemental": {
+      "bus-groups": [
+        {
+          "input": "०\n४०\n",
+          "output": "०\n"
+        },
+        {
+          "input": "८०\n४०\n",
+          "output": "२\n"
+        },
+        {
+          "input": "८१\n४०\n",
+          "output": "३\n"
+        }
+      ]
     }
   },
   {

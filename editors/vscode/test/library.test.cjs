@@ -22,7 +22,8 @@ function fixture(language='bhash') {
 }
 test('bundled catalog and shared renderer are available offline with a restricted CSP',async()=>{
     const f=fixture();await f.lookup.open();
-    assert.equal(catalog.types.length,131);assert.equal(catalog.types.reduce((n,t)=>n+t.members.length,0),940);
+    const source=JSON.parse(fs.readFileSync(path.join(root,'../../playground/public/library.json'),'utf8'));
+    assert.deepEqual(catalog,source);
     assert.match(f.panel.webview.html,/default-src 'none'/);assert.match(f.panel.webview.html,/script-src 'nonce-[a-f0-9]{48}'/);
     assert.ok(!f.panel.webview.html.includes('unsafe-inline'));assert.ok(!f.panel.webview.html.includes('unsafe-eval'));
     assert.ok(f.panel.webview.html.includes('data-catalog='));assert.equal(f.panel.options.localResourceRoots.length,1);

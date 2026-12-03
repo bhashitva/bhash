@@ -1,0 +1,163 @@
+// SPDX-License-Identifier: Apache-2.0
+package dev.bhash;
+
+import com.google.gson.JsonPrimitive;
+import com.google.gson.JsonNull;
+import dev.bhash.python.PythonSession;
+import dev.bhash.python.StatisticsBindings;
+import dev.bhash.backend.CompilationException;
+import dev.bhash.backend.ManagedEmitter;
+import dev.bhash.backend.Target;
+import dev.bhash.backend.jvm.JvmCompiler;
+import dev.bhash.frontend.SourceFile;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
+import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.jar.JarFile;
+
+import static dev.bhash.python.PythonSession.Argument.JSON;
+import static dev.bhash.python.PythonSession.Argument.HANDLE;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
+
+class PythonSessionTest {
+    private static final String PROGRAM = """
+        आयात मानक.सांख्यिकी;
+        आयात मानक.पाइथन;
+        फलन मुख्य() -> शून्य {
+            स्थिर नमूना: सूची<दशमलव> = नया सूची<दशमलव>{१.०, २.०, ६.०};
+            लिखो(सांख्यिकी.माध्य(नमूना) == ३.०);
+            लिखो(सांख्यिकी.माध्यिका(नमूना) == २.०);
+            लिखो(पाइथन.आह्वान("builtins", "str", "[null]"));
+            प्रयास { लिखो(पाइथन.आह्वान("builtins", "str", "[null,]")); }
+            पकड़ो (दोष: अपवाद) { लिखो("invalid JSON"); }
+        }
+        """;
+
+    private Path python() {
+        String executable = System.getenv("BHASH_TEST_PYTHON");
+        assumeTrue(executable != null && !executable.isBlank(), "Set BHASH_TEST_PYTHON to opt in");
+        return Path.of(executable);
+    }
+
+    private PythonSession session() throws IOException {
+        return new PythonSession(python(), Duration.ofSeconds(10));
+    }
+
+    @Test
+    void hindiStatisticsAndOptionalEnglishAliases() throws Exception {
+        try (var worker = session()) {
+            assertEquals(3, StatisticsBindings.calculate(worker, "माध्य", List.of(1, 2, 6), false));
+            assertEquals(2, StatisticsBindings.calculate(worker, "median", List.of(1, 2, 6), true));
+            assertThrows(IllegalArgumentException.class,
+                () -> StatisticsBindings.calculate(worker, "median", List.of(1, 2, 6), false));
+            assertThrows(PythonSession.PythonError.class,
+                () -> StatisticsBindings.calculate(worker, "मानकविचलन", List.of(1), false));
+            assertEquals(3, StatisticsBindings.calculate(worker, "माध्यिका", List.of(3), false));
+        }
+    }
+
+    @Test
+    void numpyResultsMatchReferenceValues() throws Exception {
+        assumeTrue("1".equals(System.getenv("BHASH_TEST_NUMPY")), "Set BHASH_TEST_NUMPY=1 to opt in");
+        try (var worker = session()) {
+            assertEquals(3, StatisticsBindings.calculate(worker, "अंकगणितीयमाध्य", List.of(1, 2, 6), false));
+            assertEquals(14.0 / 3, StatisticsBindings.calculate(worker, "प्रसरण", List.of(1, 2, 6), false), 1e-12);
+        }
+    }
+
+    @Test
+    void handlesStayInTheirSessionAndCanBeReleased() throws Exception {
+        var list = new PythonSession.Binding("builtins", "list", List.of(JSON), PythonSession.Result.HANDLE);
+        var length = new PythonSession.Binding("builtins", "len", List.of(HANDLE), PythonSession.Result.NUMBER);
+        var print = new PythonSession.Binding("builtins", "print", List.of(JSON), PythonSession.Result.JSON);
+        var string = new PythonSession.Binding("builtins", "str", List.of(JSON), PythonSession.Result.JSON);
+        try (var worker = session(); var other = session()) {
+            var unicode = new JsonPrimitive("माध्य");
+            worker.call(print, unicode);
+            assertEquals(unicode, worker.call(string, unicode));
+            assertEquals(new JsonPrimitive("None"), worker.call(string, JsonNull.INSTANCE));
+            var handle = (PythonSession.Handle) worker.call(list, unicode);
+            assertEquals(5.0, worker.call(length, handle));
+            assertThrows(IllegalArgumentException.class, () -> other.call(length, handle));
+            handle.close();
+            handle.close();
+            assertThrows(IllegalArgumentException.class, () -> worker.call(length, handle));
+        }
+    }
+
+    @Test
+    void timeoutClosesWorker() throws Exception {
+        var sleep = new PythonSession.Binding("time", "sleep", List.of(JSON), PythonSession.Result.JSON);
+        try (var worker = new PythonSession(python(), Duration.ofMillis(500))) {
+            assertEquals("Python request timed out",
+                assertThrows(IOException.class, () -> worker.call(sleep, new JsonPrimitive(60))).getMessage());
+            assertEquals("Python session is closed",
+                assertThrows(IOException.class, () -> worker.call(sleep, new JsonPrimitive(0))).getMessage());
+        }
+    }
+
+    @Test
+    void oversizedResponsesLeaveProtocolUsable() throws Exception {
+        var repeat = new PythonSession.Binding("operator", "mul", List.of(JSON, JSON), PythonSession.Result.JSON);
+        try (var worker = session()) {
+            assertThrows(PythonSession.PythonError.class,
+                () -> worker.call(repeat, new JsonPrimitive("x"), new JsonPrimitive(1_048_576)));
+            assertEquals(new JsonPrimitive("xx"),
+                worker.call(repeat, new JsonPrimitive("x"), new JsonPrimitive(2)));
+        }
+    }
+
+    @Test
+    void localJvmJarIncludesWorkerAndStatistics(@TempDir Path temp) throws Exception {
+        var interpreter = python();
+        boolean numpy = "1".equals(System.getenv("BHASH_TEST_NUMPY"));
+        var output = temp.resolve("statistics.jar");
+        var programSource = numpy ? PROGRAM.replace(
+            "लिखो(सांख्यिकी.माध्य(नमूना) == ३.०);",
+            "लिखो(सांख्यिकी.अंकगणितीयमाध्य(नमूना) == ३.०);") : PROGRAM;
+        new JvmCompiler().compile("statistics.bhash", programSource, output);
+        var java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
+        var builder = new ProcessBuilder(java, "-Dfile.encoding=UTF-8", "-jar", output.toString())
+            .redirectErrorStream(true);
+        builder.environment().put("BHASH_PYTHON", interpreter.toString());
+        var program = builder.start();
+        try {
+            assertTrue(program.waitFor(30, TimeUnit.SECONDS));
+            var result = new String(program.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+            assertEquals(0, program.exitValue(), result);
+            assertEquals("सत्य\nसत्य\n\"None\"\ninvalid JSON\n", result.replace("\r\n", "\n"));
+        } finally {
+            program.destroyForcibly();
+        }
+    }
+
+    @Test
+    void otherTargetsRejectLocalPythonBindings() {
+        var source = List.of(new SourceFile("statistics.bhash", PROGRAM));
+        String message = "Python bindings require the local JVM target";
+        assertTrue(assertThrows(CompilationException.class,
+            () -> ManagedEmitter.emit(source, Target.CLR)).getMessage().contains(message));
+        assertTrue(assertThrows(CompilationException.class,
+            () -> ManagedEmitter.emitForBrowser(source)).getMessage().contains(message));
+        assertTrue(assertThrows(CompilationException.class,
+            () -> ManagedEmitter.core(source)).getMessage().contains(message));
+    }
+
+    @Test
+    void ordinaryJvmJarOmitsPython(@TempDir Path temp) throws Exception {
+        var output = temp.resolve("plain.jar");
+        new JvmCompiler().compile("plain.bhash",
+            "फलन मुख्य() -> शून्य { लिखो(\"BhashPython.pythonCall\"); }", output);
+        try (var jar = new JarFile(output.toFile())) {
+            assertNull(jar.getJarEntry("dev/bhash/python/worker.py"));
+            assertNull(jar.getJarEntry("BhashPython.class"));
+        }
+    }
+}
