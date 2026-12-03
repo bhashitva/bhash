@@ -5,6 +5,8 @@
 `पाइथनबंधन.घोषितकरो` reads a JSON declaration and returns a typed Bhash
 binding value. Keep the declaration in Bhash source or read it from a file.
 Declaring a binding checks its shape and does not start Python.
+Use declarations from trusted sources. The declaration selects which Python
+function runs with your account's permissions.
 
 ```json
 {"module":"operator","function":"getitem","parameters":["handle","json"],"result":"json"}

@@ -191,6 +191,37 @@ class PythonSessionTest {
     }
 
     @Test
+    void declarationRejectsDuplicateFieldsAndLongInvalidNamesWithoutPython(@TempDir Path temp) throws Exception {
+        String source = """
+            आयात मानक.पाइथनबंधन;
+            आयात मानक.पाठ्य;
+            फलन मुख्य() -> शून्य {
+                प्रयास { पाइथनबंधन.घोषितकरो("{\\"module\\":\\"math\\",\\"module\\":\\"time\\",\\"function\\":\\"sleep\\",\\"parameters\\":[],\\"result\\":\\"json\\"}"); }
+                पकड़ो (दोष: अपवाद) { लिखो(दोष.संदेश); }
+                स्थिर मॉड्यूल = पाठ्य.दोहराओ("a.", २००००) + "!";
+                प्रयास { पाइथनबंधन.घोषितकरो("{\\"module\\":\\"" + मॉड्यूल + "\\",\\"function\\":\\"f\\",\\"parameters\\":[],\\"result\\":\\"json\\"}"); }
+                पकड़ो (दोष: अपवाद) { लिखो(दोष.संदेश); }
+            }
+            """;
+        assertEquals("Duplicate Python binding field: module\nInvalid Python module or function name\n",
+            runPythonProgram(temp, "declaration", source, null, 30_000));
+    }
+
+    @Test
+    void fullHandleTableRejectsCallBeforeChangingPythonObject() throws Exception {
+        var create = new PythonSession.Binding("builtins", "dict", List.of(), PythonSession.Result.HANDLE);
+        var set = new PythonSession.Binding("operator", "setitem", List.of(HANDLE, JSON, JSON), PythonSession.Result.HANDLE);
+        var length = new PythonSession.Binding("builtins", "len", List.of(HANDLE), PythonSession.Result.NUMBER);
+        try (var worker = session(); var object = (PythonSession.Handle) worker.call(create)) {
+            for (int count = 1; count < 1024; count++) worker.call(create);
+            var error = assertThrows(PythonSession.PythonError.class,
+                () -> worker.call(set, object, new JsonPrimitive("key"), new JsonPrimitive(1)));
+            assertTrue(error.getMessage().contains("Python object limit reached"));
+            assertEquals(0.0, worker.call(length, object));
+        }
+    }
+
+    @Test
     void opaqueHandlesRequireFactoryAndLocalTarget(@TempDir Path temp) throws Exception {
         String fixture = Files.readString(Path.of("src/test/resources/python/bindings.bhash"));
         var source = List.of(new SourceFile("bindings.bhash", fixture));
@@ -206,15 +237,19 @@ class PythonSessionTest {
     }
 
     private String runPythonFixture(Path temp, String fixture, long timeout) throws Exception {
-        Path interpreter = python();
-        String name = fixture + ".bhash";
-        String source = Files.readString(Path.of("src/test/resources/python", name));
+        return runPythonProgram(temp, fixture,
+            Files.readString(Path.of("src/test/resources/python", fixture + ".bhash")), python(), timeout);
+    }
+
+    private String runPythonProgram(Path temp, String fixture, String source, Path interpreter,
+                                    long timeout) throws Exception {
         Path output = temp.resolve(fixture + ".jar");
-        new JvmCompiler().compile(name, source, output);
+        new JvmCompiler().compile(fixture + ".bhash", source, output);
         var java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
         var builder = new ProcessBuilder(java, "-Dfile.encoding=UTF-8", "-Dbhash.python.timeoutMillis=" + timeout,
             "-jar", output.toString()).redirectErrorStream(true);
-        builder.environment().put("BHASH_PYTHON", interpreter.toString());
+        if (interpreter == null) builder.environment().remove("BHASH_PYTHON");
+        else builder.environment().put("BHASH_PYTHON", interpreter.toString());
         var program = builder.start();
         try {
             assertTrue(program.waitFor(20, TimeUnit.SECONDS));

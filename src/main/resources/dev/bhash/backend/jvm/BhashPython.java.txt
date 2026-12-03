@@ -6,18 +6,23 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.Strictness;
+import com.google.gson.stream.JsonToken;
 import java.io.IOException;
+import java.io.StringReader;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Set;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 
 final class BhashPython {
     private static final Gson JSON = new GsonBuilder().setStrictness(Strictness.STRICT).create();
+    private static final Pattern PYTHON_IDENTIFIER = Pattern.compile("[A-Za-z_][A-Za-z_0-9]*");
     private static PythonSession session;
 
     private BhashPython() {}
@@ -89,18 +94,14 @@ final class BhashPython {
 
     static Object pythonDeclare(String declaration) {
         try {
-            var parsed = JSON.fromJson(declaration, JsonElement.class);
-            if (parsed == null || !parsed.isJsonObject())
-                throw new IllegalArgumentException("Expected a Python binding declaration object");
-            var fields = parsed.getAsJsonObject();
+            var fields = readDeclaration(declaration);
             if (!fields.keySet().equals(Set.of("module", "function", "parameters", "result"))
                     || !fields.get("parameters").isJsonArray())
                 throw new IllegalArgumentException("A Python binding requires module, function, parameters and result");
             String module = declarationText(fields.get("module"));
             String function = declarationText(fields.get("function"));
-            String identifier = "[A-Za-z_][A-Za-z_0-9]*";
-            if (!module.matches(identifier + "(\\." + identifier + ")*") || !function.matches(identifier))
-                throw new IllegalArgumentException("Invalid Python module or function name");
+            for (var component : module.split("\\.", -1)) requireIdentifier(component);
+            requireIdentifier(function);
             var parameters = new ArrayList<PythonSession.Argument>();
             for (var parameter : fields.getAsJsonArray("parameters")) {
                 parameters.add(switch (declarationText(parameter)) {
@@ -116,9 +117,33 @@ final class BhashPython {
                 default -> throw new IllegalArgumentException("Python result must be json, number or handle");
             };
             return new PythonSession.Binding(module, function, parameters, result);
-        } catch (IllegalArgumentException | JsonParseException error) {
+        } catch (IOException | IllegalArgumentException | JsonParseException error) {
             throw new BhashRuntime.BException(error.getMessage());
         }
+    }
+
+    private static JsonObject readDeclaration(String declaration) throws IOException {
+        var fields = new JsonObject();
+        try (var reader = JSON.newJsonReader(new StringReader(BhashRuntime.instance(declaration)))) {
+            if (reader.peek() != JsonToken.BEGIN_OBJECT)
+                throw new IllegalArgumentException("Expected a Python binding declaration object");
+            reader.beginObject();
+            while (reader.hasNext()) {
+                String name = reader.nextName();
+                if (fields.has(name))
+                    throw new IllegalArgumentException("Duplicate Python binding field: " + name);
+                fields.add(name, JSON.fromJson(reader, JsonElement.class));
+            }
+            reader.endObject();
+            if (reader.peek() != JsonToken.END_DOCUMENT)
+                throw new IllegalArgumentException("Expected one Python binding declaration object");
+        }
+        return fields;
+    }
+
+    private static void requireIdentifier(String name) {
+        if (!PYTHON_IDENTIFIER.matcher(name).matches())
+            throw new IllegalArgumentException("Invalid Python module or function name");
     }
 
     private static <T> Object invokeBound(Object declaration, String json, BhashRuntime.BList<T> objects,
