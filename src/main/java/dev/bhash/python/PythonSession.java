@@ -85,13 +85,17 @@ public final class PythonSession implements AutoCloseable {
         if (!executable.isAbsolute() || !Files.isRegularFile(executable)) {
             throw new IllegalArgumentException("Expected an absolute path to CPython");
         }
-        String bootstrap;
-        try (var source = PythonSession.class.getResourceAsStream("worker.py")) {
-            if (source == null) throw new IOException("Missing CPython worker resource");
-            // A single ASCII argument avoids Windows command-line quoting of embedded Python source.
-            var worker = Base64.getEncoder().encodeToString(source.readAllBytes());
-            bootstrap = "exec(__import__('base64').b64decode('" + worker + "'))";
+        var source = new ByteArrayOutputStream();
+        for (String name : List.of("excel.py", "worker.py")) {
+            try (var resource = PythonSession.class.getResourceAsStream(name)) {
+                if (resource == null) throw new IOException("Missing CPython resource: " + name);
+                resource.transferTo(source);
+                source.write('\n');
+            }
         }
+        // A single ASCII argument avoids Windows command-line quoting of embedded Python source.
+        var worker = Base64.getEncoder().encodeToString(source.toByteArray());
+        String bootstrap = "exec(__import__('base64').b64decode('" + worker + "'))";
         var launcher = new ProcessBuilder(executable.toString(), "-I", "-X", "utf8", "-c", bootstrap)
             .redirectError(ProcessBuilder.Redirect.DISCARD);
         process = launcher.start();

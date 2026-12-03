@@ -1,0 +1,80 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Optional, local workbook operations for the Bhash CPython worker."""
+
+from itertools import chain
+import os
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+
+def _xlsx_path(value):
+    path = Path(value)
+    if path.suffix.lower() != ".xlsx":
+        raise ValueError("Expected a local .xlsx workbook path")
+    return path
+
+
+def _dataframe(value):
+    from pandas import DataFrame
+
+    if not isinstance(value, DataFrame):
+        raise TypeError("Expected a pandas DataFrame handle")
+    return value
+
+
+def _read_sheet(path, sheet):
+    from pandas import read_excel
+
+    # Opening the path ourselves keeps pandas from interpreting it as a URL.
+    with _xlsx_path(path).open("rb") as source:
+        return read_excel(source, sheet_name=sheet, engine="openpyxl",
+                          keep_default_na=False, na_values=[""])
+
+
+def _group_sum(value, group, amount):
+    from numpy import isfinite
+    from pandas import to_numeric
+
+    frame = _dataframe(value)
+    if group == amount:
+        raise ValueError("Group and numeric columns must be different")
+    columns = frame[[group, amount]].copy()
+    columns[amount] = to_numeric(columns[amount], errors="raise").astype(float)
+    summary = columns.groupby(group, sort=False, dropna=True)[amount].sum(min_count=1).reset_index()
+    if not isfinite(columns[amount].dropna()).all() or not isfinite(summary[amount].dropna()).all():
+        raise ValueError("Spreadsheet amounts and totals must be finite")
+    return summary
+
+
+def _write_sheet(value, path, sheet):
+    from openpyxl import Workbook
+    from pandas import isna
+
+    destination = _xlsx_path(path)
+    frame = _dataframe(value)
+    if not 1 <= len(sheet) <= 31:
+        raise ValueError("Excel sheet names must contain 1 to 31 characters")
+    workbook = Workbook()
+    staging = None
+    try:
+        worksheet = workbook.active
+        worksheet.title = sheet
+        for row_number, row in enumerate(
+            chain([tuple(frame.columns)], frame.itertuples(index=False, name=None)), start=1
+        ):
+            for column_number, item in enumerate(row, start=1):
+                cell = worksheet.cell(row_number, column_number, None if isna(item) else item)
+                if isinstance(item, str):
+                    cell.data_type = "s"
+        with NamedTemporaryFile(dir=destination.parent, prefix=".bhash-excel-", delete=False) as file:
+            staging = Path(file.name)
+            workbook.save(file)
+        # Publish only a complete workbook and fail atomically if the name exists.
+        os.link(staging, destination)
+    finally:
+        workbook.close()
+        if staging is not None:
+            staging.unlink(missing_ok=True)
+
+
+EXCEL_BINDINGS = {"read_sheet": _read_sheet, "group_sum": _group_sum, "write_sheet": _write_sheet}

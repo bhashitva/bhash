@@ -46,7 +46,10 @@ def serve():
                         raise ValueError("Unknown result type")
                     if kind == "handle" and len(handles) >= MAX_HANDLES:
                         raise ValueError("Python object limit reached")
-                    value = getattr(importlib.import_module(".".join(module)), name)(*(
+                    module_name = ".".join(module)
+                    function = (EXCEL_BINDINGS[name] if module_name == "_bhash_excel"
+                                else getattr(importlib.import_module(module_name), name))
+                    value = function(*(
                         handles[arg["handle"]] if "handle" in arg else arg["value"]
                         for arg in request["args"]
                     ))

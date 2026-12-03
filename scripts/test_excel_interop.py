@@ -1,0 +1,84 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Test the optional pandas/openpyxl workflow through packaged Bhash JVM programs."""
+
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLES = ROOT / "src/test/resources/python"
+
+
+def run(*command, env=None):
+    result = subprocess.run(command, env=env, check=False, capture_output=True,
+                            encoding="utf-8", timeout=120)
+    if result.returncode:
+        raise RuntimeError(f"{command}\n{result.stdout}\n{result.stderr}")
+    return result.stdout
+
+
+def make_input(path):
+    from openpyxl import Workbook
+
+    workbook = Workbook()
+    sheet = workbook.active
+    sheet.title = "बिक्री"
+    for row in [
+        ("क्षेत्र", "राशि"), ("उत्तर", 12), ("दक्षिण", 5), ("उत्तर", None),
+        ("उत्तर", 8.5), ("पूर्व", None), (None, 90), ("NA", 3), ("=2+2", 7),
+    ]:
+        sheet.append(row)
+    sheet["A9"].data_type = "s"
+    workbook.save(path)
+    workbook.close()
+
+
+def main():
+    from openpyxl import load_workbook
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--jar", type=Path, default=ROOT / "target/bhash-compiler-0.1.0-SNAPSHOT.jar")
+    parser.add_argument("--java", default="java")
+    args = parser.parse_args()
+
+    with TemporaryDirectory(prefix="bhash-excel-") as directory:
+        temp = Path(directory)
+        source = temp / "input.xlsx"
+        destination = temp / "summary.xlsx"
+        make_input(source)
+        original = source.read_bytes()
+        env = {**os.environ, "BHASH_PYTHON": sys.executable}
+
+        jars = {}
+        for fixture in ("excel-summary", "excel-failures"):
+            jars[fixture] = temp / f"{fixture}.jar"
+            run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(args.jar), "compile",
+                str(EXAMPLES / f"{fixture}.bhash"), "--target", "jvm", "-o", str(jars[fixture]))
+
+        run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(jars["excel-summary"]),
+            str(source), str(destination), env=env)
+        result = load_workbook(destination, read_only=True, data_only=False)
+        try:
+            assert result.sheetnames == ["सारांश"], result.sheetnames
+            rows = list(result["सारांश"].values)
+            assert rows == [
+                ("क्षेत्र", "राशि"), ("उत्तर", 20.5), ("दक्षिण", 5),
+                ("पूर्व", None), ("NA", 3), ("=2+2", 7),
+            ], rows
+            assert result["सारांश"]["A6"].data_type == "s"
+        finally:
+            result.close()
+
+        output = run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(jars["excel-failures"]),
+                     str(source), str(source), env=env)
+        assert output == "read failed\ninput released\nwrite failed\noutput released\n", output
+        assert source.read_bytes() == original, "An existing workbook was modified"
+        assert not list(temp.glob(".bhash-excel-*")), "Temporary workbook leaked"
+        print("PASS Excel round trip, literal text, blank cells, no overwrite and handle cleanup")
+
+
+if __name__ == "__main__":
+    main()

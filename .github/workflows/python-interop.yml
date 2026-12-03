@@ -27,11 +27,19 @@ jobs:
           python-version: '3.11'
       - shell: bash
         run: |
-          python scripts/setup_python_interop.py target/python-ci --numpy
+          python scripts/setup_python_interop.py target/python-ci --excel
           if [[ "$RUNNER_OS" == Windows ]]; then
             python_path="$(cygpath -w "$PWD/target/python-ci/Scripts/python.exe")"
           else
             python_path="$PWD/target/python-ci/bin/python"
           fi
           printf 'BHASH_TEST_PYTHON=%s\nBHASH_TEST_NUMPY=1\n' "$python_path" >> "$GITHUB_ENV"
-      - run: mvn --batch-mode --no-transfer-progress "-Dtest=PythonSessionTest" test
+      - run: mvn --batch-mode --no-transfer-progress "-Dtest=PythonSessionTest" package
+      - shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            interpreter=target/python-ci/Scripts/python.exe
+          else
+            interpreter=target/python-ci/bin/python
+          fi
+          "$interpreter" scripts/test_excel_interop.py

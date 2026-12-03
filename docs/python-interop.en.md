@@ -54,7 +54,10 @@ target-specific native adapters.
 See [declarative bindings and object handles](python-bindings.en.md) for
 binding schemas, typed results and resource cleanup.
 
-The remaining milestones include pandas/openpyxl, Matplotlib and notebook
+See [Excel summaries with pandas and openpyxl](python-excel.en.md) for the
+optional spreadsheet workflow.
+
+The remaining milestones include Matplotlib and notebook
 display, CLR, WASM/Pyodide and the hosted
 Playground, then VS Code and Yantra workflows. The worker currently exposes bounded
 JSON frames. Bulk array transfer and host capability controls for shared or

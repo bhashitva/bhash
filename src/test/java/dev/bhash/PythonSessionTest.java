@@ -175,6 +175,7 @@ class PythonSessionTest {
             "फलन मुख्य() -> शून्य { लिखो(\"BhashPython.pythonCall\"); }", output);
         try (var jar = new JarFile(output.toFile())) {
             assertNull(jar.getJarEntry("dev/bhash/python/worker.py"));
+            assertNull(jar.getJarEntry("dev/bhash/python/excel.py"));
             assertNull(jar.getJarEntry("BhashPython.class"));
         }
     }
@@ -182,6 +183,15 @@ class PythonSessionTest {
     @Test
     void declarativeBindingsUseAndReleaseOpaqueHandles(@TempDir Path temp) throws Exception {
         assertEquals("३.०\n3\nreleased\n", runPythonFixture(temp, "bindings", 30_000));
+    }
+
+    @Test
+    void excelCallsRejectNonJvmTargets() throws Exception {
+        String fixture = Files.readString(Path.of("src/test/resources/python/excel-summary.bhash"));
+        var source = List.of(new SourceFile("excel-summary.bhash", fixture));
+        assertThrows(CompilationException.class, () -> ManagedEmitter.emit(source, Target.CLR));
+        assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(source));
+        assertThrows(CompilationException.class, () -> ManagedEmitter.core(source));
     }
 
     @Test
