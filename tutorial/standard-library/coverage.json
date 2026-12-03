@@ -471,5 +471,65 @@
     "document": "06-files.md",
     "anchor": "write-bytes",
     "example": "examples/06-files.bhash"
+  },
+  {
+    "owner": "सांख्यिकी",
+    "name": "माध्य",
+    "signatures": [
+      "सांख्यिकी|माध्य|pythonMean|दशमलव|मानक: सूची<दशमलव>"
+    ],
+    "document": "10-python.md",
+    "anchor": "mean",
+    "example": "examples/jvm/python.bhash"
+  },
+  {
+    "owner": "सांख्यिकी",
+    "name": "माध्यिका",
+    "signatures": [
+      "सांख्यिकी|माध्यिका|pythonMedian|दशमलव|मानक: सूची<दशमलव>"
+    ],
+    "document": "10-python.md",
+    "anchor": "median",
+    "example": "examples/jvm/python.bhash"
+  },
+  {
+    "owner": "सांख्यिकी",
+    "name": "मानकविचलन",
+    "signatures": [
+      "सांख्यिकी|मानकविचलन|pythonStdev|दशमलव|मानक: सूची<दशमलव>"
+    ],
+    "document": "10-python.md",
+    "anchor": "sample-standard-deviation",
+    "example": "examples/jvm/python.bhash"
+  },
+  {
+    "owner": "सांख्यिकी",
+    "name": "अंकगणितीयमाध्य",
+    "signatures": [
+      "सांख्यिकी|अंकगणितीयमाध्य|pythonNumpyMean|दशमलव|मानक: सूची<दशमलव>"
+    ],
+    "document": "10-python.md",
+    "anchor": "numpy-mean",
+    "example": "examples/jvm/python.bhash"
+  },
+  {
+    "owner": "सांख्यिकी",
+    "name": "प्रसरण",
+    "signatures": [
+      "सांख्यिकी|प्रसरण|pythonVariance|दशमलव|मानक: सूची<दशमलव>"
+    ],
+    "document": "10-python.md",
+    "anchor": "population-variance",
+    "example": "examples/jvm/python.bhash"
+  },
+  {
+    "owner": "पाइथन",
+    "name": "आह्वान",
+    "signatures": [
+      "पाइथन|आह्वान|pythonCall|पाठ|मॉड्यूल: पाठ, फलननाम: पाठ, तर्क: पाठ"
+    ],
+    "document": "10-python.md",
+    "anchor": "python-call",
+    "example": "examples/jvm/python.bhash"
   }
 ]

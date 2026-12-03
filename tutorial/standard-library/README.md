@@ -13,13 +13,14 @@
 | [पाठ के साथ काम (Text and Strings)](01-text.md) | 17 |
 | [साँचे से पाठ बनाना (String Formatting)](08-formatting.md) | 1 |
 | [संख्यात्मक गणना (Mathematics)](02-math.md) | 13 |
+| [पाइथन और सांख्यिकी (Python and Statistics)](10-python.md) | 6 |
 | [यादृच्छिक अनुक्रम (Pseudorandom Numbers)](03-random.md) | 3 |
 | [जेसन डेटा पढ़ना और बनाना (JSON Parsing and Serialization)](04-json.md) | 2 |
 | [समय और दिनांक (UTC Date and Time)](05-time.md) | 6 |
 | [फ़ाइलों के साथ काम (File I/O)](06-files.md) | 6 |
 | [त्रुटियाँ और संयोजन (Errors and Recipes)](07-errors-and-recipes.md) | सामान्य गलतियाँ और संयुक्त उपयोग |
 
-इन अध्यायों में **४८ अलग फ़ंक्शन और ५१ हस्ताक्षर** हैं। निरपेक्ष, न्यूनतम और अधिकतम में पूर्णांक/दशमलव के दो-दो ओवरलोड हैं। नीचे का सूचकांक हर फ़ंक्शन तक सीधे पहुँचाता है।
+इन अध्यायों में **५३ अलग फ़ंक्शन और ५६ हस्ताक्षर** हैं। निरपेक्ष, न्यूनतम और अधिकतम में पूर्णांक/दशमलव के दो-दो ओवरलोड हैं। नीचे का सूचकांक हर फ़ंक्शन तक सीधे पहुँचाता है।
 
 [समुच्चय (Set)](09-sets.md) में `मानक.समुच्चय<त>` की सदस्यता, पुनरावृत्ति
 और समुच्चय क्रियाओं का उदाहरण है।
@@ -92,6 +93,12 @@ Compiler का default पथ target/bhash-compiler-0.1.0-SNAPSHOT.jar है�
 
 | module | फ़ंक्शन (English) |
 | --- | --- |
+| मानक.सांख्यिकी | [माध्य (Mean)](10-python.md#mean) |
+| मानक.सांख्यिकी | [माध्यिका (Median)](10-python.md#median) |
+| मानक.सांख्यिकी | [मानकविचलन (Sample Standard Deviation)](10-python.md#sample-standard-deviation) |
+| मानक.सांख्यिकी | [अंकगणितीयमाध्य (NumPy Mean)](10-python.md#numpy-mean) |
+| मानक.सांख्यिकी | [प्रसरण (Population Variance)](10-python.md#population-variance) |
+| मानक.पाइथन | [आह्वान (Python Call)](10-python.md#python-call) |
 | मानक.पाठ्य | [लंबाई (Length)](01-text.md#लंबाई-length) |
 | मानक.पाठ्य | [अंश (Substring / Slice)](01-text.md#अंश-substring--slice) |
 | मानक.पाठ्य | [खोजो (Index Of / Find)](01-text.md#खोजो-index-of--find) |
