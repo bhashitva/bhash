@@ -40,9 +40,12 @@ public final class JvmCompiler {
     private static void copyPythonRuntime(Path classes) throws IOException {
         copyRuntimeClass(dev.bhash.python.PythonSession.class, classes);
         copyRuntimeClass(dev.bhash.python.StatisticsBindings.class, classes);
-        try (var input = JvmCompiler.class.getResourceAsStream("/dev/bhash/python/worker.py")) {
-            if (input == null) throw new IOException("Missing CPython worker resource");
-            Files.copy(input, classes.resolve("dev/bhash/python/worker.py"));
+        for (String name : List.of("worker.py", "excel.py")) {
+            String resource = "dev/bhash/python/" + name;
+            try (var input = JvmCompiler.class.getResourceAsStream("/" + resource)) {
+                if (input == null) throw new IOException("Missing CPython resource: " + resource);
+                Files.copy(input, classes.resolve(resource));
+            }
         }
         var gson = com.google.gson.Gson.class.getProtectionDomain().getCodeSource().getLocation();
         try (var dependency = new JarInputStream(gson.openStream())) {

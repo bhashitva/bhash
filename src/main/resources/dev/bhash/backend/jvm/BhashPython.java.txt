@@ -8,6 +8,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonPrimitive;
 import com.google.gson.Strictness;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
@@ -16,6 +17,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.regex.Pattern;
@@ -23,6 +25,14 @@ import java.util.regex.Pattern;
 final class BhashPython {
     private static final Gson JSON = new GsonBuilder().setStrictness(Strictness.STRICT).create();
     private static final Pattern PYTHON_IDENTIFIER = Pattern.compile("[A-Za-z_][A-Za-z_0-9]*");
+    private static final PythonSession.Argument VALUE = PythonSession.Argument.JSON;
+    private static final PythonSession.Argument HANDLE = PythonSession.Argument.HANDLE;
+    private static final PythonSession.Binding EXCEL_READ = new PythonSession.Binding(
+        "_bhash_excel", "read_sheet", List.of(VALUE, VALUE), PythonSession.Result.HANDLE);
+    private static final PythonSession.Binding EXCEL_SUM = new PythonSession.Binding(
+        "_bhash_excel", "group_sum", List.of(HANDLE, VALUE, VALUE), PythonSession.Result.HANDLE);
+    private static final PythonSession.Binding EXCEL_WRITE = new PythonSession.Binding(
+        "_bhash_excel", "write_sheet", List.of(HANDLE, VALUE, VALUE), PythonSession.Result.JSON);
     private static PythonSession session;
 
     private BhashPython() {}
@@ -198,6 +208,33 @@ final class BhashPython {
             Thread.currentThread().interrupt();
             throw new BhashRuntime.BException("Python request interrupted");
         } catch (IOException error) {
+            throw new BhashRuntime.BException(error.getMessage());
+        }
+    }
+
+    static Object pythonExcelRead(String path, String sheet) {
+        return excelCall(EXCEL_READ, excelText(path), excelText(sheet));
+    }
+
+    static Object pythonExcelSum(Object frame, String group, String amount) {
+        return excelCall(EXCEL_SUM, frame, excelText(group), excelText(amount));
+    }
+
+    static void pythonExcelWrite(Object frame, String path, String sheet) {
+        excelCall(EXCEL_WRITE, frame, excelText(path), excelText(sheet));
+    }
+
+    private static JsonPrimitive excelText(String value) {
+        return new JsonPrimitive(BhashRuntime.instance(value));
+    }
+
+    private static Object excelCall(PythonSession.Binding binding, Object... arguments) {
+        try {
+            return session().call(binding, arguments);
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+            throw new BhashRuntime.BException("Python request interrupted");
+        } catch (IOException | IllegalArgumentException error) {
             throw new BhashRuntime.BException(error.getMessage());
         }
     }
