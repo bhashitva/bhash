@@ -1,0 +1,34 @@
+# Export a Matplotlib bar chart on the local JVM
+
+[हिन्दी](python-plot.md) · [Excel worksheet summary](python-excel.en.md)
+
+With CPython 3.11 or newer, run
+`python scripts/setup_python_interop.py target/bhash-plot --plot` and set
+`BHASH_PYTHON` to the absolute executable path it prints. This optional
+environment includes the Excel workflow and Matplotlib 3.11.2.
+
+`चित्रण.स्तंभपीएनजी(summary, path, title, fontPath)` takes the handle of a
+two-column worksheet summary. It uses the first column for the categories and
+the second for bar heights. Rows with blank categories or totals are omitted.
+It writes a new PNG with Matplotlib's headless Agg renderer. The output
+directory must exist. On Linux and macOS it must support hard links.
+An existing file is preserved.
+
+Pass the path to a font with the characters in the title, headings, and
+category names, such as [Noto Sans Devanagari](https://github.com/google/fonts/tree/main/ofl/notosansdevanagari).
+Matplotlib 3.11 shapes conjuncts and vowel marks from the original Unicode text.
+The font and workbook should come from trusted sources.
+
+The [runnable example](../src/test/resources/python/excel-chart.bhash) reads
+`बिक्री`, totals `राशि` by `क्षेत्र`, and exports the result. It releases
+both DataFrame handles in `अंततः`. The renderer clears its figure on success
+or failure.
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/excel-chart.bhash --target jvm -o target/excel-chart.jar
+java -jar target/excel-chart.jar input.xlsx sales.png /path/to/NotoSansDevanagari.ttf
+```
+
+The Python equivalents are `Figure`, `FigureCanvasAgg`, `Axes.bar` and
+`Figure.savefig`. Use ASCII filename arguments if your Windows Java launcher
+cannot represent other characters. Hindi worksheet and chart text remains Unicode.

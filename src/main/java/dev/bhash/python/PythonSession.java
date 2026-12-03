@@ -29,6 +29,7 @@ import java.util.concurrent.TimeoutException;
 
 /** One opt-in CPython process for trusted local code. Closing cancels in-flight work. */
 public final class PythonSession implements AutoCloseable {
+    public static final List<String> WORKER_RESOURCES = List.of("files.py", "excel.py", "plot.py", "worker.py");
     private static final int MAX_FRAME = 1_048_576;
     private static final Gson JSON = new GsonBuilder().serializeNulls().create();
 
@@ -86,7 +87,7 @@ public final class PythonSession implements AutoCloseable {
             throw new IllegalArgumentException("Expected an absolute path to CPython");
         }
         var source = new ByteArrayOutputStream();
-        for (String name : List.of("excel.py", "worker.py")) {
+        for (String name : WORKER_RESOURCES) {
             try (var resource = PythonSession.class.getResourceAsStream(name)) {
                 if (resource == null) throw new IOException("Missing CPython resource: " + name);
                 resource.transferTo(source);

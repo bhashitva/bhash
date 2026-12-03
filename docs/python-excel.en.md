@@ -21,8 +21,8 @@ have a blank total. Invalid amounts and non-finite totals raise a Bhash
 exception. Text such as `NA` or `=2+2` remains text in the output workbook.
 
 Reads use local `.xlsx` files. Writing creates a new workbook with one sheet
-and fails if the destination already exists. The output directory must exist
-and support hard links for atomic publication of the complete workbook.
+and fails if the destination already exists. The output directory must exist.
+On Linux and macOS it must support hard links to publish the complete workbook.
 
 Both reading and grouping return `पाइथनवस्तु` handles. Use
 `पाइथनवस्तु.बंदकरो` in `अंततः` to release each handle on success or failure.
@@ -41,3 +41,5 @@ still contain Hindi and other Unicode.
 
 From the spreadsheet environment, run `python scripts/test_excel_interop.py`
 to generate a Hindi workbook fixture and check the complete round trip.
+
+To plot the totals instead, see [Matplotlib chart export](python-plot.en.md).

@@ -438,6 +438,10 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
 
     private String pythonCall(Function method, List<Expr> arguments) {
         String name = method.intrinsic;
+        if (name.equals("pythonBarPng")) {
+            return "BhashPython.pythonBarPng(" + pythonValue(arguments.get(0)) + ","
+                + join(arguments.subList(1, arguments.size())) + ")";
+        }
         if (name.equals("pythonExcelRead")) {
             return "new " + method.result.java + "(BhashPython.pythonExcelRead(" + join(arguments) + "))";
         }

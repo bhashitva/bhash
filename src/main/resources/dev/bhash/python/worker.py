@@ -16,6 +16,7 @@ IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
 
 
 def serve():
+    providers = {"_bhash_excel": EXCEL_BINDINGS, "_bhash_plot": PLOT_BINDINGS}
     # Keep library output and accidental reads away from the protocol pipes.
     with os.fdopen(os.dup(0), "rb") as requests, os.fdopen(os.dup(1), "wb") as responses:
         os.set_inheritable(requests.fileno(), False)
@@ -47,7 +48,7 @@ def serve():
                     if kind == "handle" and len(handles) >= MAX_HANDLES:
                         raise ValueError("Python object limit reached")
                     module_name = ".".join(module)
-                    function = (EXCEL_BINDINGS[name] if module_name == "_bhash_excel"
+                    function = (providers[module_name][name] if module_name in providers
                                 else getattr(importlib.import_module(module_name), name))
                     value = function(*(
                         handles[arg["handle"]] if "handle" in arg else arg["value"]
