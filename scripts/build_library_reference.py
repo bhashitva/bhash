@@ -48,6 +48,7 @@ GUIDES = {
     "पाइथनबंधन": "docs/python-bindings.md",
     "पाइथनवस्तु": "docs/python-bindings.md",
     "एक्सेल": "docs/python-excel.md",
+    "चित्रण": "docs/python-plot.md",
     "कूटशब्द": "tutorial/authentication/README.md",
     "सुरक्षा": "tutorial/authentication/README.md",
 }

@@ -33,6 +33,8 @@ final class BhashPython {
         "_bhash_excel", "group_sum", List.of(HANDLE, VALUE, VALUE), PythonSession.Result.HANDLE);
     private static final PythonSession.Binding EXCEL_WRITE = new PythonSession.Binding(
         "_bhash_excel", "write_sheet", List.of(HANDLE, VALUE, VALUE), PythonSession.Result.JSON);
+    private static final PythonSession.Binding BAR_PNG = new PythonSession.Binding(
+        "_bhash_plot", "bar_png", List.of(HANDLE, VALUE, VALUE, VALUE), PythonSession.Result.JSON);
     private static PythonSession session;
 
     private BhashPython() {}
@@ -213,22 +215,26 @@ final class BhashPython {
     }
 
     static Object pythonExcelRead(String path, String sheet) {
-        return excelCall(EXCEL_READ, excelText(path), excelText(sheet));
+        return dataCall(EXCEL_READ, textValue(path), textValue(sheet));
     }
 
     static Object pythonExcelSum(Object frame, String group, String amount) {
-        return excelCall(EXCEL_SUM, frame, excelText(group), excelText(amount));
+        return dataCall(EXCEL_SUM, frame, textValue(group), textValue(amount));
     }
 
     static void pythonExcelWrite(Object frame, String path, String sheet) {
-        excelCall(EXCEL_WRITE, frame, excelText(path), excelText(sheet));
+        dataCall(EXCEL_WRITE, frame, textValue(path), textValue(sheet));
     }
 
-    private static JsonPrimitive excelText(String value) {
+    static void pythonBarPng(Object frame, String path, String title, String fontPath) {
+        dataCall(BAR_PNG, frame, textValue(path), textValue(title), textValue(fontPath));
+    }
+
+    private static JsonPrimitive textValue(String value) {
         return new JsonPrimitive(BhashRuntime.instance(value));
     }
 
-    private static Object excelCall(PythonSession.Binding binding, Object... arguments) {
+    private static Object dataCall(PythonSession.Binding binding, Object... arguments) {
         try {
             return session().call(binding, arguments);
         } catch (InterruptedException error) {

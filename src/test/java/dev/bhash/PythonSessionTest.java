@@ -176,6 +176,7 @@ class PythonSessionTest {
         try (var jar = new JarFile(output.toFile())) {
             assertNull(jar.getJarEntry("dev/bhash/python/worker.py"));
             assertNull(jar.getJarEntry("dev/bhash/python/excel.py"));
+            assertNull(jar.getJarEntry("dev/bhash/python/plot.py"));
             assertNull(jar.getJarEntry("BhashPython.class"));
         }
     }

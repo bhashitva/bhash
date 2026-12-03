@@ -40,7 +40,7 @@ public final class JvmCompiler {
     private static void copyPythonRuntime(Path classes) throws IOException {
         copyRuntimeClass(dev.bhash.python.PythonSession.class, classes);
         copyRuntimeClass(dev.bhash.python.StatisticsBindings.class, classes);
-        for (String name : List.of("worker.py", "excel.py")) {
+        for (String name : dev.bhash.python.PythonSession.WORKER_RESOURCES) {
             String resource = "dev/bhash/python/" + name;
             try (var input = JvmCompiler.class.getResourceAsStream("/" + resource)) {
                 if (input == null) throw new IOException("Missing CPython resource: " + resource);

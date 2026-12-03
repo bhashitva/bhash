@@ -2,9 +2,7 @@
 """Optional, local workbook operations for the Bhash CPython worker."""
 
 from itertools import chain
-import os
 from pathlib import Path
-from tempfile import NamedTemporaryFile
 
 
 def _xlsx_path(value):
@@ -55,7 +53,6 @@ def _write_sheet(value, path, sheet):
     if not 1 <= len(sheet) <= 31:
         raise ValueError("Excel sheet names must contain 1 to 31 characters")
     workbook = Workbook()
-    staging = None
     try:
         worksheet = workbook.active
         worksheet.title = sheet
@@ -66,15 +63,9 @@ def _write_sheet(value, path, sheet):
                 cell = worksheet.cell(row_number, column_number, None if isna(item) else item)
                 if isinstance(item, str):
                     cell.data_type = "s"
-        with NamedTemporaryFile(dir=destination.parent, prefix=".bhash-excel-", delete=False) as file:
-            staging = Path(file.name)
-            workbook.save(file)
-        # Publish only a complete workbook and fail atomically if the name exists.
-        os.link(staging, destination)
+        _publish_file(destination, ".bhash-excel-", workbook.save)
     finally:
         workbook.close()
-        if staging is not None:
-            staging.unlink(missing_ok=True)
 
 
 EXCEL_BINDINGS = {"read_sheet": _read_sheet, "group_sum": _group_sum, "write_sheet": _write_sheet}

@@ -57,8 +57,10 @@ binding schemas, typed results and resource cleanup.
 See [Excel summaries with pandas and openpyxl](python-excel.en.md) for the
 optional spreadsheet workflow.
 
-The remaining milestones include Matplotlib and notebook
-display, CLR, WASM/Pyodide and the hosted
+See [Matplotlib chart export](python-plot.en.md) to turn a worksheet summary
+into a PNG on the local JVM.
+
+The remaining milestones include notebook display, CLR, WASM/Pyodide and the hosted
 Playground, then VS Code and Yantra workflows. The worker currently exposes bounded
 JSON frames. Bulk array transfer and host capability controls for shared or
 browser environments need separate implementations.
