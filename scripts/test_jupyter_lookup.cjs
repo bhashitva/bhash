@@ -67,7 +67,9 @@ async function main(){
     await search.waitFor();await search.click();
   };
   phase='insert';await prepare();await open();await lookup.locator('#library-results .library-result').first().waitFor();
-  assert.match(await lookup.locator('#library-total').innerText(),/131.*940/);
+  const catalog=require('../playground/public/library.json');
+  const members=catalog.types.reduce((count,type)=>count+type.members.length,0);
+  assert.equal(await lookup.locator('#library-total').innerText(),`${catalog.types.length} प्रकार · ${members} सदस्य`);
   await search.fill('निरपेक्ष');assert.equal(await lookup.locator('#library-results .library-result').count(),2);await lookup.locator('#library-results .library-result').filter({hasText:'पूर्णांक'}).click();
   assert.match(await lookup.locator('#library-detail').innerText(),/Parameters/);await lookup.locator('#library-detail .library-insert').click();
   assert.equal(await source(),'मानक.गणित.निरपेक्ष(मानक)');assert.equal(await page.evaluate(()=>window.__bhashNotebook.content.model.cells.get(0).executionCount),null);

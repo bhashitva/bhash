@@ -84,7 +84,7 @@ public final class JvmCompiler {
             }
             Path classes = Files.createDirectory(temporary.resolve("classes"));
             var javaFiles=new ArrayList<Path>(List.of(program,runtime,standard));
-            if (java.contains("BhashPython.python")) {
+            if (java.startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER)) {
                 Path helper = temporary.resolve("BhashPython.java");
                 try (var input = JvmCompiler.class.getResourceAsStream("BhashPython.java.txt")) {
                     if (input == null) throw new IOException("Missing JVM Python runtime source");

@@ -35,6 +35,8 @@ class PythonSessionTest {
             लिखो(सांख्यिकी.माध्य(नमूना) == ३.०);
             लिखो(सांख्यिकी.माध्यिका(नमूना) == २.०);
             लिखो(पाइथन.आह्वान("builtins", "str", "[null]"));
+            प्रयास { लिखो(पाइथन.आह्वान("builtins", "str", "[null,]")); }
+            पकड़ो (दोष: अपवाद) { लिखो("invalid JSON"); }
         }
         """;
 
@@ -130,7 +132,7 @@ class PythonSessionTest {
             assertTrue(program.waitFor(30, TimeUnit.SECONDS));
             var result = new String(program.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
             assertEquals(0, program.exitValue(), result);
-            assertEquals("सत्य\nसत्य\n\"None\"\n", result.replace("\r\n", "\n"));
+            assertEquals("सत्य\nसत्य\n\"None\"\ninvalid JSON\n", result.replace("\r\n", "\n"));
         } finally {
             program.destroyForcibly();
         }
@@ -151,7 +153,8 @@ class PythonSessionTest {
     @Test
     void ordinaryJvmJarOmitsPython(@TempDir Path temp) throws Exception {
         var output = temp.resolve("plain.jar");
-        new JvmCompiler().compile("plain.bhash", "फलन मुख्य() -> शून्य { लिखो(१); }", output);
+        new JvmCompiler().compile("plain.bhash",
+            "फलन मुख्य() -> शून्य { लिखो(\"BhashPython.pythonCall\"); }", output);
         try (var jar = new JarFile(output.toFile())) {
             assertNull(jar.getJarEntry("dev/bhash/python/worker.py"));
             assertNull(jar.getJarEntry("BhashPython.class"));

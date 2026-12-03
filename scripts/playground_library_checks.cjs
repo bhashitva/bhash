@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const catalog=require('../playground/public/library.json');
 
 module.exports=async function libraryChecks(page){
   fs.mkdirSync('target/library-ui',{recursive:true});
@@ -23,7 +24,8 @@ module.exports=async function libraryChecks(page){
   await search.press(modifier+'+Enter');assert.equal(await dialog.isVisible(),true);
   await page.getByRole('button',{name:'और नतीजे दिखाएँ · More',exact:true}).click();
   assert.ok(await page.locator('.library-result').count()>60);
-  assert.ok((await page.locator('#library-total').innerText()).includes('131'));
+  const members=catalog.types.reduce((count,type)=>count+type.members.length,0);
+  assert.equal(await page.locator('#library-total').innerText(),`${catalog.types.length} प्रकार · ${members} सदस्य`);
   await search.fill('split');assert.equal(await result('बाँटो').count(),1);await result('बाँटो').click();
   assert.ok((await page.locator('#library-detail').innerText()).includes('विभाजक'));
   assert.ok((await page.locator('#library-detail').innerText()).includes('सूची<पाठ>'));

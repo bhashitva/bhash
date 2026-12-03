@@ -13,6 +13,7 @@ import org.antlr.v4.runtime.Token;
 
 /** Shared semantic checking and source lowering for JVM and CLR. User names are mangled. */
 public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> {
+    public static final String PYTHON_RUNTIME_HEADER = "// Requires Bhash Python runtime\n";
     static final String SET_ELEMENTS = "तत्व";
     enum CollectionKind { ARRAY, LIST, MAP, BUFFER }
     record CollectionKey(CollectionKind kind,List<Type> arguments) {}
@@ -127,6 +128,7 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
     private final Map<String,ArrayFactory> arrayFactories = new LinkedHashMap<>();
     private final Deque<Map<String, Binding>> scopes = new ArrayDeque<>();
     private final StringBuilder output = new StringBuilder();
+    private boolean usesPythonRuntime;
     private final List<String> diagnostics = new ArrayList<>();
     private static final int MAX_DIAGNOSTICS = 50;
     private Type returnType;
@@ -426,7 +428,8 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         if (!diagnostics.isEmpty()) throw new Invalid(String.join("\n", diagnostics));
         for (int i=0;i<constructorId;i++) output.append(target==Target.JVM?"public static final class ":"public sealed class ").append("CtorTag").append(i).append(" {}\n");
         for (var factory:arrayFactories.values()) output.append(factory.code.replace("() ->",target==Target.JVM?"() ->":"() =>"));
-        return output.append("}\n").toString();
+        output.append("}\n");
+        return usesPythonRuntime ? PYTHON_RUNTIME_HEADER + output : output.toString();
     }
 
     private void emitForeignFunction(Function function) {
@@ -1885,6 +1888,7 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
             boolean python=method.intrinsic.startsWith("python");
             if(python && (target!=Target.JVM || notebook!=null))
                 throw error(at,"पाइथन बंधन स्थानीय JVM लक्ष्य पर उपलब्ध हैं। — Python bindings require the local JVM target.");
+            usesPythonRuntime |= python;
             return tagged(new Expr(method.result,(python?"BhashPython.":"BhashStandard.")+method.intrinsic+"("+join(arguments)+")",true));
         }
         if(method.foreign!=null)foreignCalls.add(method.foreign);
