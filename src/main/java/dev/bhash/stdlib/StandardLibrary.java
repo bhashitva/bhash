@@ -19,7 +19,7 @@ public final class StandardLibrary {
         var owners=new LinkedHashMap<String,List<String[]>>();
         try {
             var catalog=new StringBuilder();
-            for(String name:List.of("api.txt","foundation-api.txt","network-api.txt","sqlite-api.txt","postgres-api.txt","server-api.txt","auth-api.txt","async-database-api.txt"))try(var input=StandardLibrary.class.getResourceAsStream("/dev/bhash/stdlib/"+name)) {
+            for(String name:List.of("api.txt","foundation-api.txt","network-api.txt","sqlite-api.txt","postgres-api.txt","server-api.txt","auth-api.txt","async-database-api.txt","python-bindings-api.txt"))try(var input=StandardLibrary.class.getResourceAsStream("/dev/bhash/stdlib/"+name)) {
                 if(input==null)throw new IOException("Missing standard library signature catalog: "+name);
                 catalog.append(new String(input.readAllBytes(),StandardCharsets.UTF_8)).append('\n');
             }

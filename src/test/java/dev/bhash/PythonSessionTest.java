@@ -14,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
@@ -93,6 +94,23 @@ class PythonSessionTest {
     }
 
     @Test
+    void releasedObjectIsCollectibleWhileWorkerStaysAlive() throws Exception {
+        var create = new PythonSession.Binding("collections", "UserList", List.of(), PythonSession.Result.HANDLE);
+        var weak = new PythonSession.Binding("weakref", "proxy", List.of(HANDLE), PythonSession.Result.HANDLE);
+        var length = new PythonSession.Binding("builtins", "len", List.of(HANDLE), PythonSession.Result.NUMBER);
+        try (var worker = session();
+             var object = (PythonSession.Handle) worker.call(create);
+             var proxy = (PythonSession.Handle) worker.call(weak, object)) {
+            object.close();
+            assertTrue(assertThrows(PythonSession.PythonError.class, () -> worker.call(length, proxy))
+                .getMessage().startsWith("ReferenceError:"));
+            try (var replacement = (PythonSession.Handle) worker.call(create)) {
+                assertEquals(0.0, worker.call(length, replacement));
+            }
+        }
+    }
+
+    @Test
     void timeoutClosesWorker() throws Exception {
         var sleep = new PythonSession.Binding("time", "sleep", List.of(JSON), PythonSession.Result.JSON);
         try (var worker = new PythonSession(python(), Duration.ofMillis(500))) {
@@ -158,6 +176,53 @@ class PythonSessionTest {
         try (var jar = new JarFile(output.toFile())) {
             assertNull(jar.getJarEntry("dev/bhash/python/worker.py"));
             assertNull(jar.getJarEntry("BhashPython.class"));
+        }
+    }
+
+    @Test
+    void declarativeBindingsUseAndReleaseOpaqueHandles(@TempDir Path temp) throws Exception {
+        assertEquals("३.०\n3\nreleased\n", runPythonFixture(temp, "bindings", 30_000));
+    }
+
+    @Test
+    void declarativeHandlesCannotSurviveWorkerTimeout(@TempDir Path temp) throws Exception {
+        assertEquals("Python request timed out\nPython session is closed\nclosed\n",
+            runPythonFixture(temp, "timeout", 3_000));
+    }
+
+    @Test
+    void opaqueHandlesRequireFactoryAndLocalTarget(@TempDir Path temp) throws Exception {
+        String fixture = Files.readString(Path.of("src/test/resources/python/bindings.bhash"));
+        var source = List.of(new SourceFile("bindings.bhash", fixture));
+        assertThrows(CompilationException.class, () -> ManagedEmitter.emit(source, Target.CLR));
+        assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(source));
+        assertThrows(CompilationException.class, () -> ManagedEmitter.core(source));
+        assertThrows(CompilationException.class, () -> new JvmCompiler().compile("construct.bhash", """
+            आयात मानक.पाइथनवस्तु;
+            फलन मुख्य() -> शून्य {
+                स्थिर वस्तु = नया पाइथनवस्तु();
+            }
+            """, temp.resolve("invalid.jar")));
+    }
+
+    private String runPythonFixture(Path temp, String fixture, long timeout) throws Exception {
+        Path interpreter = python();
+        String name = fixture + ".bhash";
+        String source = Files.readString(Path.of("src/test/resources/python", name));
+        Path output = temp.resolve(fixture + ".jar");
+        new JvmCompiler().compile(name, source, output);
+        var java = Path.of(System.getProperty("java.home"), "bin", "java").toString();
+        var builder = new ProcessBuilder(java, "-Dfile.encoding=UTF-8", "-Dbhash.python.timeoutMillis=" + timeout,
+            "-jar", output.toString()).redirectErrorStream(true);
+        builder.environment().put("BHASH_PYTHON", interpreter.toString());
+        var program = builder.start();
+        try {
+            assertTrue(program.waitFor(20, TimeUnit.SECONDS));
+            var result = new String(program.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+            assertEquals(0, program.exitValue(), result);
+            return result.replace("\r\n", "\n");
+        } finally {
+            program.destroyForcibly();
         }
     }
 }

@@ -51,8 +51,11 @@ adapter. The JVM compiler packages the adapter and worker only when a program
 uses them. The existing typed C interop pipeline has separate manifests and
 target-specific native adapters.
 
-The remaining milestones are source-level external binding manifests and handles,
-pandas/openpyxl, Matplotlib and notebook display, CLR, WASM/Pyodide and the hosted
+See [declarative bindings and object handles](python-bindings.en.md) for
+binding schemas, typed results and resource cleanup.
+
+The remaining milestones include pandas/openpyxl, Matplotlib and notebook
+display, CLR, WASM/Pyodide and the hosted
 Playground, then VS Code and Yantra workflows. The worker currently exposes bounded
 JSON frames. Bulk array transfer and host capability controls for shared or
 browser environments need separate implementations.

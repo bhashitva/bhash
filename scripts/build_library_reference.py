@@ -45,6 +45,8 @@ GUIDES = {
     "समुच्चय": "tutorial/standard-library/09-sets.md",
     "सांख्यिकी": "docs/python-interop.md",
     "पाइथन": "docs/python-interop.md",
+    "पाइथनबंधन": "docs/python-bindings.md",
+    "पाइथनवस्तु": "docs/python-bindings.md",
     "कूटशब्द": "tutorial/authentication/README.md",
     "सुरक्षा": "tutorial/authentication/README.md",
 }

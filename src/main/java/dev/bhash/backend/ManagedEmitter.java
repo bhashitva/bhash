@@ -64,6 +64,10 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         boolean unionFamily() { return unionKind()==1; }
         boolean unionCase() { return unionKind()==2; }
         boolean foreign() { return declaration!=null && declaration.start instanceof LocatedToken t && t.foreignOwner()!=null; }
+        boolean opaquePython() {
+            return methods.values().stream().flatMap(List::stream).anyMatch(
+                method -> "pythonDeclare".equals(method.intrinsic) || "pythonRelease".equals(method.intrinsic));
+        }
         final List<ClassInfo> contracts = new ArrayList<>();
         ParserRuleContext at() { return enumeration!=null?enumeration:declaration == null ? contract : declaration; }
         boolean isInterface() { return contract != null; }
@@ -430,6 +434,27 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         for (var factory:arrayFactories.values()) output.append(factory.code.replace("() ->",target==Target.JVM?"() ->":"() =>"));
         output.append("}\n");
         return usesPythonRuntime ? PYTHON_RUNTIME_HEADER + output : output.toString();
+    }
+
+    private String pythonCall(Function method, List<Expr> arguments) {
+        String name = method.intrinsic;
+        if (name.equals("pythonDeclare")) {
+            return "new " + method.result.java + "(BhashPython.pythonDeclare(" + join(arguments) + "))";
+        }
+        if (name.equals("pythonRelease")) {
+            return "BhashPython.pythonRelease(" + pythonValue(arguments.get(0)) + ")";
+        }
+        if (name.startsWith("pythonBound")) {
+            String call = "BhashPython." + name + "(" + pythonValue(arguments.get(0))
+                + "," + arguments.get(1).java + "," + arguments.get(2).java
+                + ",pythonObject->BhashRuntime.instance(pythonObject).pythonValue)";
+            return name.equals("pythonBoundHandle") ? "new " + method.result.java + "(" + call + ")" : call;
+        }
+        return "BhashPython." + name + "(" + join(arguments) + ")";
+    }
+
+    private String pythonValue(Expr argument) {
+        return "BhashRuntime.instance(" + argument.java + ").pythonValue";
     }
 
     private void emitForeignFunction(Function function) {
@@ -832,6 +857,10 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         if (!definition.contracts.isEmpty()) output.append(target==Target.JVM?" implements ":definition.parent==null?" : ":",")
                 .append(String.join(",",definition.contracts.stream().map(c->c.java).toList()));
         output.append(" {\n");
+        if (target == Target.JVM && definition.opaquePython()) {
+            output.append("private Object pythonValue; private ").append(definition.java)
+                .append("(Object value) { pythonValue = value; }\n");
+        }
         if(!browser && definition.foreign())output.append("public ").append(target==Target.JVM?"dev.bhash.ffi.NativeModules":"BhashForeign").append(".Resource foreignResource; public ")
             .append(definition.java).append('(').append(target==Target.JVM?"dev.bhash.ffi.NativeModules":"BhashForeign").append(".Resource value){foreignResource=value;value.bind(this);}\n");
         Map<Field, String> initializers = new LinkedHashMap<>();
@@ -1889,7 +1918,8 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
             if(python && (target!=Target.JVM || notebook!=null))
                 throw error(at,"पाइथन बंधन स्थानीय JVM लक्ष्य पर उपलब्ध हैं। — Python bindings require the local JVM target.");
             usesPythonRuntime |= python;
-            return tagged(new Expr(method.result,(python?"BhashPython.":"BhashStandard.")+method.intrinsic+"("+join(arguments)+")",true));
+            if (python) return tagged(new Expr(method.result, pythonCall(method, arguments), true));
+            return tagged(new Expr(method.result,"BhashStandard."+method.intrinsic+"("+join(arguments)+")",true));
         }
         if(method.foreign!=null)foreignCalls.add(method.foreign);
         String receiver=method.shared?method.owner.java:memberReceiver(object, method.owner, method.access);

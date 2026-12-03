@@ -41,11 +41,10 @@ def serve():
                     name = request["function"]
                     if not all(IDENTIFIER.fullmatch(part) for part in [*module, name]):
                         raise ValueError("Expected a dotted module and a function identifier")
-                    args = [
+                    value = getattr(importlib.import_module(".".join(module)), name)(*(
                         handles[arg["handle"]] if "handle" in arg else arg["value"]
                         for arg in request["args"]
-                    ]
-                    value = getattr(importlib.import_module(".".join(module)), name)(*args)
+                    ))
                     kind = request["result"]
                     if kind == "handle":
                         if len(handles) >= MAX_HANDLES:
@@ -69,6 +68,8 @@ def serve():
                 if created is not None:
                     del handles[created]
                 payload = encode({"error": type(error).__name__, "message": str(error)[:2048]})
+            # A response must not retain an extra reference between requests.
+            value = None
             responses.write(payload)
             responses.flush()
 
