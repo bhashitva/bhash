@@ -1881,7 +1881,12 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
             analysis.calls.put(at, method);
             if (object.base) analysis.baseCalls.add(at);
         }
-        if(method.intrinsic!=null)return tagged(new Expr(method.result,"BhashStandard."+method.intrinsic+"("+join(arguments)+")",true));
+        if(method.intrinsic!=null){
+            boolean python=method.intrinsic.startsWith("python");
+            if(python && (target!=Target.JVM || notebook!=null))
+                throw error(at,"पाइथन बंधन स्थानीय JVM लक्ष्य पर उपलब्ध हैं। — Python bindings require the local JVM target.");
+            return tagged(new Expr(method.result,(python?"BhashPython.":"BhashStandard.")+method.intrinsic+"("+join(arguments)+")",true));
+        }
         if(method.foreign!=null)foreignCalls.add(method.foreign);
         String receiver=method.shared?method.owner.java:memberReceiver(object, method.owner, method.access);
         String marker=method.foreign==null?"":"/*bhash-ffi:"+method.foreign.module().fingerprint()+"*/";

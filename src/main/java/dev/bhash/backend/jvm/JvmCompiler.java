@@ -31,10 +31,30 @@ public final class JvmCompiler {
         compileJava(ManagedEmitter.emitNotebook(sources, cell), output, true,sources);
     }
 
-    private static void copyNativeRuntime(Class<?> type,Path classes)throws IOException {
+    private static void copyRuntimeClass(Class<?> type,Path classes)throws IOException {
         String name=type.getName().replace('.','/')+".class";Path destination=classes.resolve(name);Files.createDirectories(destination.getParent());
-        try(var input=type.getResourceAsStream("/"+name)){if(input==null)throw new IOException("Missing JVM FFI runtime class: "+name);Files.copy(input,destination);}
-        for(var nested:type.getDeclaredClasses())copyNativeRuntime(nested,classes);
+        try(var input=type.getResourceAsStream("/"+name)){if(input==null)throw new IOException("Missing JVM runtime class: "+name);Files.copy(input,destination);}
+        for(var nested:type.getDeclaredClasses())copyRuntimeClass(nested,classes);
+    }
+
+    private static void copyPythonRuntime(Path classes) throws IOException {
+        copyRuntimeClass(dev.bhash.python.PythonSession.class, classes);
+        copyRuntimeClass(dev.bhash.python.StatisticsBindings.class, classes);
+        try (var input = JvmCompiler.class.getResourceAsStream("/dev/bhash/python/worker.py")) {
+            if (input == null) throw new IOException("Missing CPython worker resource");
+            Files.copy(input, classes.resolve("dev/bhash/python/worker.py"));
+        }
+        var gson = com.google.gson.Gson.class.getProtectionDomain().getCodeSource().getLocation();
+        try (var dependency = new JarInputStream(gson.openStream())) {
+            for (JarEntry entry; (entry = dependency.getNextJarEntry()) != null;) {
+                String name = entry.getName();
+                if (name.startsWith("com/google/gson/") && name.endsWith(".class")) {
+                    Path destination = classes.resolve(name);
+                    Files.createDirectories(destination.getParent());
+                    Files.copy(dependency, destination);
+                }
+            }
+        }
     }
     private void compileJava(String java, Path output, boolean disposable,List<SourceFile> sources) throws IOException, CompilationException {
         boolean sqlite=java.contains("BhashStandard.db");
@@ -64,8 +84,17 @@ public final class JvmCompiler {
             }
             Path classes = Files.createDirectory(temporary.resolve("classes"));
             var javaFiles=new ArrayList<Path>(List.of(program,runtime,standard));
+            if (java.contains("BhashPython.python")) {
+                Path helper = temporary.resolve("BhashPython.java");
+                try (var input = JvmCompiler.class.getResourceAsStream("BhashPython.java.txt")) {
+                    if (input == null) throw new IOException("Missing JVM Python runtime source");
+                    Files.copy(input, helper);
+                }
+                copyPythonRuntime(classes);
+                javaFiles.add(helper);
+            }
             if(java.contains("dev.bhash.ffi.NativeModules")){
-                copyNativeRuntime(dev.bhash.ffi.NativeModules.class,classes);
+                copyRuntimeClass(dev.bhash.ffi.NativeModules.class,classes);
                 var modules=new LinkedHashMap<String,dev.bhash.ffi.ForeignManifest>();
                 for(var source:sources)if(source.foreign()!=null)modules.putIfAbsent(source.foreign().fingerprint(),source.foreign());
                 var bundled=dev.bhash.ffi.ForeignCatalog.compression();if(java.contains(dev.bhash.ffi.ForeignJniGenerator.className(bundled)))modules.putIfAbsent(bundled.fingerprint(),bundled);

@@ -17,7 +17,8 @@ WEB_SAFE = {'पाठ्य', 'गणित', 'यादृच्छिक', '�
     'संग्रह', 'रूपांतरण', 'समूहन', 'पूर्णांकक्रम', 'परिणाम', 'इकाई'}
 HOST_GROUPS = {'__bhash_sqlite__.bhash', '__bhash_database__.bhash', '__bhash_migrations__.bhash',
     '__bhash_web__.bhash', '__bhash_auth__.bhash', '__bhash_websocket__.bhash', '__bhash_async_database__.bhash'}
-HOST_TYPES = {'फ़ाइल', 'प्रवाह', 'पथ', 'निर्देशिका', 'विन्यास', 'लेखा', 'संपीड़न'}
+HOST_TYPES = {'फ़ाइल', 'प्रवाह', 'पथ', 'निर्देशिका', 'विन्यास', 'लेखा', 'संपीड़न',
+    'सांख्यिकी', 'पाइथन'}
 
 
 def document(path):

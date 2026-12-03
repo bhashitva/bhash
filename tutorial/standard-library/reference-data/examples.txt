@@ -18,3 +18,5 @@
 संपीड़नदोष|tutorial/compression/README.md|tutorial/compression/errors.bhash
 डेटा|tutorial/database-providers/migrations.bhash::डेटा.एसक्यूलाइट|tutorial/database-providers/sqlserver.md::डेटा.एसक्यूएलसर्वर
 फ़ाइल|tutorial/standard-library/examples/06-files.bhash::स्थिर पढ़ी: बाइटबफ़र|tutorial/standard-library/06-files.md::स्थिर पढ़ी: बाइटबफ़र
+सांख्यिकी|docs/python-interop.md::सांख्यिकी.माध्य(नमूना)|docs/python-interop.md::सांख्यिकी.प्रसरण(नमूना)
+पाइथन|docs/python-interop.md::आह्वान("math"|docs/python-interop.md::आह्वान("statistics"
