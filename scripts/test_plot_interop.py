@@ -12,9 +12,11 @@ from test_excel_interop import EXAMPLES, ROOT, make_input, run
 
 
 def verify_cleanup(source, directory, font):
+    from matplotlib import rc_context, rcParams
     from matplotlib.figure import Figure
     from matplotlib.ft2font import FT2Font
     from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from PIL import Image
 
     face = FT2Font(font)
     face.set_size(14, 144)
@@ -40,8 +42,11 @@ def verify_cleanup(source, directory, font):
         assert not figure.axes
 
     destination = directory / "cleanup.png"
-    with patch.object(Figure, "clear", clear):
+    with rc_context({"text.usetex": True, "savefig.bbox": "tight"}), patch.object(Figure, "clear", clear):
         helpers["_bar_png"](frame, str(destination), "क्षेत्रवार बिक्री", str(font))
+        assert rcParams["text.usetex"] and rcParams["savefig.bbox"] == "tight"
+        with Image.open(destination) as image:
+            assert image.size == (1152, 648)
         original_png = destination.read_bytes()
         try:
             helpers["_bar_png"](frame, str(destination), "क्षेत्रवार बिक्री", str(font))

@@ -5,6 +5,7 @@ from pathlib import Path
 
 
 def _bar_png(value, path, title, font_path):
+    from matplotlib import rc_context
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
     from matplotlib.font_manager import FontProperties
@@ -30,21 +31,22 @@ def _bar_png(value, path, title, font_path):
     for label in [title, group, amount, *labels]:
         if any(ord(char) not in charmap for char in label if char not in "\n\u200c\u200d"):
             raise ValueError("The chart font does not cover all label characters")
-    text = dict(fontproperties=font, language="hi", parse_math=False, usetex=False)
+    text = dict(fontproperties=font, language="hi")
 
-    figure = Figure(figsize=(8, 4.5), dpi=144, layout="constrained")
-    try:
-        FigureCanvasAgg(figure)
-        axes = figure.subplots()
-        positions = range(len(labels))
-        axes.bar(positions, amounts, color="#365c8d")
-        axes.set_xticks(positions, labels, **text)
-        axes.set_title(title, **text)
-        axes.set_xlabel(group, **text)
-        axes.set_ylabel(amount, **text)
-        _publish_file(destination, ".bhash-chart-", lambda file: figure.savefig(file, format="png"))
-    finally:
-        figure.clear()
+    with rc_context({"text.usetex": False, "text.parse_math": False, "savefig.bbox": None}):
+        figure = Figure(figsize=(8, 4.5), dpi=144, layout="constrained")
+        try:
+            FigureCanvasAgg(figure)
+            axes = figure.subplots()
+            positions = range(len(labels))
+            axes.bar(positions, amounts, color="#365c8d")
+            axes.set_xticks(positions, labels, **text)
+            axes.set_title(title, **text)
+            axes.set_xlabel(group, **text)
+            axes.set_ylabel(amount, **text)
+            _publish_file(destination, ".bhash-chart-", lambda file: figure.savefig(file, format="png"))
+        finally:
+            figure.clear()
 
 
 PLOT_BINDINGS = {"bar_png": _bar_png}
