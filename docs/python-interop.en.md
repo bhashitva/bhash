@@ -42,6 +42,9 @@ be closed explicitly. The Bhash JSON call exposes values representable in JSON.
 
 ## Source integration
 
+The [Hindi data science glossary](python-interop.md#data-science-terminology)
+records the names for future statistics and machine learning bindings.
+
 The standard-library catalog supplies signatures and types through the existing
 resolver and type checker. The JVM emitter binds the calls to a small runtime
 adapter. The JVM compiler packages the adapter and worker only when a program

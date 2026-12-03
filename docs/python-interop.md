@@ -56,3 +56,16 @@ NumPy के तय संस्करण के लिए `--numpy` जोड�
 
 शब्दावली के लिए [NCERT की सांख्यिकी अभ्यास सामग्री](https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/mathematics%28hindi%29/khep215.pdf)
 और [CSTT की गणित शब्दावली](https://www.cstt.education.gov.in/sites/default/files/learners-glossary-mathematics-eng-hindi.pdf#page=84) देखें।
+
+<a id="data-science-terminology"></a>
+
+## डेटा विज्ञान की शब्दावली
+
+आगामी सांख्यिकी और मशीन लर्निंग संहिताओं में ये नाम उपयोग करें।
+
+| English | हिन्दी |
+| --- | --- |
+| Regression | समाश्रयण |
+| Model | निदर्श |
+| Prediction | प्रागुक्ति |
+| Clustering | गुच्छन |
