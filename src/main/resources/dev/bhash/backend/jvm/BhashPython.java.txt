@@ -5,16 +5,24 @@ import dev.bhash.python.StatisticsBindings;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.Strictness;
+import com.google.gson.stream.JsonToken;
 import java.io.IOException;
+import java.io.StringReader;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.regex.Pattern;
 
 final class BhashPython {
     private static final Gson JSON = new GsonBuilder().setStrictness(Strictness.STRICT).create();
+    private static final Pattern PYTHON_IDENTIFIER = Pattern.compile("[A-Za-z_][A-Za-z_0-9]*");
     private static PythonSession session;
 
     private BhashPython() {}
@@ -25,7 +33,8 @@ final class BhashPython {
             if (interpreter == null || interpreter.isBlank()) {
                 throw new IOException("Set BHASH_PYTHON to the absolute path of a trusted CPython interpreter.");
             }
-            var worker = new PythonSession(Path.of(interpreter), Duration.ofSeconds(30));
+            long timeout = Long.parseLong(System.getProperty("bhash.python.timeoutMillis", "30000"));
+            var worker = new PythonSession(Path.of(interpreter), Duration.ofMillis(timeout));
             try {
                 Runtime.getRuntime().addShutdownHook(new Thread(worker::close, "bhash-python-shutdown"));
                 session = worker;
@@ -58,10 +67,7 @@ final class BhashPython {
 
     static String pythonCall(String module, String function, String arguments) {
         try {
-            var parsed = JSON.fromJson(arguments, JsonElement.class);
-            if (parsed == null || !parsed.isJsonArray())
-                throw new IllegalArgumentException("Python arguments must be a JSON array");
-            var values = parsed.getAsJsonArray();
+            var values = jsonArguments(arguments);
             var binding = new PythonSession.Binding(module, function,
                 Collections.nCopies(values.size(), PythonSession.Argument.JSON), PythonSession.Result.JSON);
             return session().call(binding, values.asList().toArray()).toString();
@@ -69,6 +75,129 @@ final class BhashPython {
             Thread.currentThread().interrupt();
             throw new BhashRuntime.BException("Python request interrupted");
         } catch (IOException | IllegalArgumentException | JsonParseException error) {
+            throw new BhashRuntime.BException(error.getMessage());
+        }
+    }
+
+    private static JsonArray jsonArguments(String arguments) {
+        var parsed = JSON.fromJson(arguments, JsonElement.class);
+        if (parsed == null || !parsed.isJsonArray())
+            throw new IllegalArgumentException("Python arguments must be a JSON array");
+        return parsed.getAsJsonArray();
+    }
+
+    private static String declarationText(JsonElement element) {
+        if (element == null || !element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString())
+            throw new IllegalArgumentException("Expected a string in the Python binding declaration");
+        return element.getAsString();
+    }
+
+    static Object pythonDeclare(String declaration) {
+        try {
+            var fields = readDeclaration(declaration);
+            if (!fields.keySet().equals(Set.of("module", "function", "parameters", "result"))
+                    || !fields.get("parameters").isJsonArray())
+                throw new IllegalArgumentException("A Python binding requires module, function, parameters and result");
+            String module = declarationText(fields.get("module"));
+            String function = declarationText(fields.get("function"));
+            for (var component : module.split("\\.", -1)) requireIdentifier(component);
+            requireIdentifier(function);
+            var parameters = new ArrayList<PythonSession.Argument>();
+            for (var parameter : fields.getAsJsonArray("parameters")) {
+                parameters.add(switch (declarationText(parameter)) {
+                    case "json" -> PythonSession.Argument.JSON;
+                    case "handle" -> PythonSession.Argument.HANDLE;
+                    default -> throw new IllegalArgumentException("Python parameters must be json or handle");
+                });
+            }
+            var result = switch (declarationText(fields.get("result"))) {
+                case "json" -> PythonSession.Result.JSON;
+                case "number" -> PythonSession.Result.NUMBER;
+                case "handle" -> PythonSession.Result.HANDLE;
+                default -> throw new IllegalArgumentException("Python result must be json, number or handle");
+            };
+            return new PythonSession.Binding(module, function, parameters, result);
+        } catch (IOException | IllegalArgumentException | JsonParseException error) {
+            throw new BhashRuntime.BException(error.getMessage());
+        }
+    }
+
+    private static JsonObject readDeclaration(String declaration) throws IOException {
+        var fields = new JsonObject();
+        try (var reader = JSON.newJsonReader(new StringReader(BhashRuntime.instance(declaration)))) {
+            if (reader.peek() != JsonToken.BEGIN_OBJECT)
+                throw new IllegalArgumentException("Expected a Python binding declaration object");
+            reader.beginObject();
+            while (reader.hasNext()) {
+                String name = reader.nextName();
+                if (fields.has(name))
+                    throw new IllegalArgumentException("Duplicate Python binding field: " + name);
+                fields.add(name, JSON.fromJson(reader, JsonElement.class));
+            }
+            reader.endObject();
+            if (reader.peek() != JsonToken.END_DOCUMENT)
+                throw new IllegalArgumentException("Expected one Python binding declaration object");
+        }
+        return fields;
+    }
+
+    private static void requireIdentifier(String name) {
+        if (!PYTHON_IDENTIFIER.matcher(name).matches())
+            throw new IllegalArgumentException("Invalid Python module or function name");
+    }
+
+    private static <T> Object invokeBound(Object declaration, String json, BhashRuntime.BList<T> objects,
+                                          Function<T, Object> unwrap, PythonSession.Result result) {
+        var binding = (PythonSession.Binding) declaration;
+        try {
+            if (binding.result() != result)
+                throw new IllegalArgumentException("Python invocation does not match the declared result");
+            var values = jsonArguments(json);
+            var handles = BhashRuntime.instance(objects).iterator();
+            var arguments = new ArrayList<Object>();
+            int index = 0;
+            for (var parameter : binding.parameters()) {
+                if (parameter == PythonSession.Argument.HANDLE && handles.hasNext()) {
+                    arguments.add(unwrap.apply(handles.next()));
+                } else if (parameter == PythonSession.Argument.JSON && index < values.size()) {
+                    arguments.add(values.get(index++));
+                } else {
+                    throw new IllegalArgumentException("Missing Python argument for declared parameter");
+                }
+            }
+            if (handles.hasNext() || index != values.size())
+                throw new IllegalArgumentException("Too many arguments for the Python binding");
+            return session().call(binding, arguments.toArray());
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+            throw new BhashRuntime.BException("Python request interrupted");
+        } catch (IOException | IllegalArgumentException | JsonParseException error) {
+            throw new BhashRuntime.BException(error.getMessage());
+        }
+    }
+
+    static <T> Object pythonBoundHandle(Object binding, String json, BhashRuntime.BList<T> objects,
+                                       Function<T, Object> unwrap) {
+        return invokeBound(binding, json, objects, unwrap, PythonSession.Result.HANDLE);
+    }
+
+    static <T> String pythonBoundJson(Object binding, String json, BhashRuntime.BList<T> objects,
+                                     Function<T, Object> unwrap) {
+        return invokeBound(binding, json, objects, unwrap, PythonSession.Result.JSON).toString();
+    }
+
+    static <T> double pythonBoundNumber(Object binding, String json, BhashRuntime.BList<T> objects,
+                                       Function<T, Object> unwrap) {
+        return (double) invokeBound(binding, json, objects, unwrap, PythonSession.Result.NUMBER);
+    }
+
+    static void pythonRelease(Object object) {
+        try {
+            ((PythonSession.Handle) object).close();
+        } catch (InterruptedException error) {
+            Thread.currentThread().interrupt();
+            throw new BhashRuntime.BException("Python request interrupted");
+        } catch (IOException error) {
             throw new BhashRuntime.BException(error.getMessage());
         }
     }

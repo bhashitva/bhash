@@ -41,15 +41,16 @@ def serve():
                     name = request["function"]
                     if not all(IDENTIFIER.fullmatch(part) for part in [*module, name]):
                         raise ValueError("Expected a dotted module and a function identifier")
-                    args = [
+                    kind = request["result"]
+                    if kind not in ("json", "number", "handle"):
+                        raise ValueError("Unknown result type")
+                    if kind == "handle" and len(handles) >= MAX_HANDLES:
+                        raise ValueError("Python object limit reached")
+                    value = getattr(importlib.import_module(".".join(module)), name)(*(
                         handles[arg["handle"]] if "handle" in arg else arg["value"]
                         for arg in request["args"]
-                    ]
-                    value = getattr(importlib.import_module(".".join(module)), name)(*args)
-                    kind = request["result"]
+                    ))
                     if kind == "handle":
-                        if len(handles) >= MAX_HANDLES:
-                            raise ValueError("Python object limit reached")
                         created = next_handle
                         handles[created] = value
                         next_handle += 1
@@ -60,8 +61,6 @@ def serve():
                         value = float(value)
                         if not math.isfinite(value):
                             raise ValueError("Expected a finite number")
-                    elif kind != "json":
-                        raise ValueError("Unknown result type")
                 else:
                     raise ValueError("Unknown operation")
                 payload = encode({"value": value})
@@ -69,6 +68,8 @@ def serve():
                 if created is not None:
                     del handles[created]
                 payload = encode({"error": type(error).__name__, "message": str(error)[:2048]})
+            # A response must not retain an extra reference between requests.
+            value = None
             responses.write(payload)
             responses.flush()
 

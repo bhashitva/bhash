@@ -20,3 +20,5 @@
 फ़ाइल|tutorial/standard-library/examples/06-files.bhash::स्थिर पढ़ी: बाइटबफ़र|tutorial/standard-library/06-files.md::स्थिर पढ़ी: बाइटबफ़र
 सांख्यिकी|docs/python-interop.md::सांख्यिकी.माध्य(नमूना)|docs/python-interop.md::सांख्यिकी.प्रसरण(नमूना)
 पाइथन|docs/python-interop.md::आह्वान("math"|docs/python-interop.md::आह्वान("statistics"
+पाइथनबंधन|src/test/resources/python/bindings.bhash::पाइथनबंधन.दशमलवपाओ|src/test/resources/python/bindings.bhash::पाइथनबंधन.पाठपाओ
+पाइथनवस्तु|src/test/resources/python/bindings.bhash::पाइथनवस्तु.बंदकरो|src/test/resources/python/timeout.bhash::पाइथनवस्तु.बंदकरो
