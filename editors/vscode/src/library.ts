@@ -38,7 +38,7 @@ export class LibraryLookup implements vscode.Disposable {
         // Another open request may have completed while the files were loading.
         const existing=this.panel as vscode.WebviewPanel|undefined;
         if(existing){existing.reveal(existing.viewColumn);return;}
-        const panel=vscode.window.createWebviewPanel('bhash.library','भाष पुस्तकालय · Bhash Library',vscode.ViewColumn.Beside,
+        const panel=vscode.window.createWebviewPanel('bhash.library','भाष संहिता · Bhash Library',vscode.ViewColumn.Beside,
             {enableScripts:true,localResourceRoots:[root],retainContextWhenHidden:true});
         this.panel=panel;
         const uri=(name:string)=>escapeHtml(panel.webview.asWebviewUri(vscode.Uri.joinPath(root,name)).toString());
@@ -85,7 +85,7 @@ export function registerLibraryLookup(context:vscode.ExtensionContext) {
     const lookup=new LibraryLookup(context);
     context.subscriptions.push(lookup,vscode.commands.registerCommand('bhash.openStandardLibrary',()=>lookup.open().catch(error=>vscode.window.showErrorMessage(String(error)))));
     const status=vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Right,110);
-    status.text='$(book) Bhash Library';status.tooltip='मानक पुस्तकालय: वर्ग और फलन खोजें';status.command='bhash.openStandardLibrary';
+    status.text='$(book) Bhash Library';status.tooltip='मानक संहिता: वर्ग और फलन खोजें';status.command='bhash.openStandardLibrary';
     const refresh=()=>vscode.window.activeTextEditor?.document.languageId==='bhash'?status.show():status.hide();
     context.subscriptions.push(status,vscode.window.onDidChangeActiveTextEditor(refresh));refresh();
 }

@@ -1,4 +1,4 @@
-# संपीड़न और प्रकारयुक्त बाहरी पुस्तकालय (Compression and typed C libraries)
+# संपीड़न और प्रकारयुक्त बाहरी संहिता (Compression and typed C libraries)
 
 संपीड़न (Compression) डेटा को कम बाइटों में रखने की प्रक्रिया है। भाष का
 `मानक.संपीड़न` एक ही zlib 1.4 प्रदाता से JVM, .NET और native पर जेडलिब तथा
@@ -116,5 +116,5 @@ heap का pointer नहीं मिलता। प्रदाता memory
 को बंद करता है; भूले संसाधनों की GC cleanup owner thread पर कतार से होती है,
 collector के भीतर vendor destructor नहीं चलता।
 
-अपना पुस्तकालय जोड़ने वाले लेखक [बाहरी binding मार्गदर्शिका](../../docs/typed-c-library-bindings.md)
+अपनी संहिता जोड़ने वाले लेखक [बाहरी binding मार्गदर्शिका](../../docs/typed-c-library-bindings.md)
 और [स्वीकृत डिज़ाइन](../../docs/typed-c-interop-design.md) पढ़ें।

@@ -18,11 +18,11 @@ Package **0.1.17** adds **⌨ शब्द/ढाँचे** to the notebook too
 
 Install the published **0.1.17** wheel using the [upgrade instructions](#install). No Node/npm is needed; restart the Jupyter server and reload the browser page after upgrading. [Hindi walkthrough](../../tutorial/jupyter-library-lookup/README.md#शब्द-और-ढाँचे-keywords-and-constructs).
 
-## Standard-library lookup / मानक पुस्तकालय खोज
+## Standard-library lookup / मानक संहिता खोज
 
-The 0.1.17 package includes a prebuilt browser extension for JupyterLab 4.2+ (4.x) and Notebook 7.2+ (7.x). In a Bhash notebook, click **📚 पुस्तकालय** or run **Bhash: Standard Library Lookup · मानक पुस्तकालय** from the Command Palette. Search Hindi/English names, inspect signatures, parameters, return types and examples, insert a call into the selected code cell, or add an example as a new cell. The first argument is selected for editing. Nothing executes automatically. Offline browsing, clipboard copy, theme colors and narrow panes are supported.
+The 0.1.18 package includes a prebuilt browser extension for JupyterLab 4.2+ (4.x) and Notebook 7.2+ (7.x). In a Bhash notebook, click **📚 संहिता** or run **Bhash: Standard Library Lookup · मानक संहिता** from the Command Palette. Search Hindi/English names, inspect signatures, parameters, return types and examples, insert a call into the selected code cell, or add an example as a new cell. The first argument is selected for editing. Nothing executes automatically. Offline browsing, clipboard copy, theme colors and narrow panes are supported.
 
-**हिन्दी:** 0.1.17 पैकेज में तैयार ब्राउज़र विस्तार है। Bhash code कक्ष में स्थान चुनकर **📚 पुस्तकालय** खोलें। हिन्दी/English खोज से वर्ग, निर्माता, फलन, तर्क, फल का प्रकार और उदाहरण पढ़ें। कॉल डालें या उदाहरण का नया कक्ष बनाएँ; कोई कक्ष अपने आप नहीं चलता। बदला हुआ, बंद या केवल पढ़ने वाला कक्ष सुरक्षित रहता है। [पूरा हिन्दी अभ्यास](../../tutorial/jupyter-library-lookup/README.md) पढ़ें।
+**हिन्दी:** 0.1.18 पैकेज में तैयार ब्राउज़र विस्तार है। Bhash code कक्ष में स्थान चुनकर **📚 संहिता** खोलें। हिन्दी/English खोज से वर्ग, निर्माता, फलन, तर्क, फल का प्रकार और उदाहरण पढ़ें। कॉल डालें या उदाहरण का नया कक्ष बनाएँ; कोई कक्ष अपने आप नहीं चलता। बदला हुआ, बंद या केवल पढ़ने वाला कक्ष सुरक्षित रहता है। [पूरा हिन्दी अभ्यास](../../tutorial/jupyter-library-lookup/README.md) पढ़ें।
 
 Install the wheel in the Python environment running the Jupyter **server**, then restart that server and reload the browser. The wheel needs no Node.js/npm or JupyterLab rebuild. Java remains required to execute Bhash cells. Classic Notebook 6/NbClassic and VS Code do not load JupyterLab extensions; use the Bhash VS Code extension's lookup in VS Code. Full documentation links require internet; the catalog and examples are bundled.
 
@@ -42,9 +42,9 @@ For strict null safety, put `// bhash:null-safety=strict` in the first cell befo
 
 ## Install
 
-For the prebuilt compiler and notebook, follow the [0.1.17 release instructions](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.17). The source build below is for development.
+For the prebuilt compiler and notebook, follow the [0.1.18 release instructions](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.18). The source build below is for development.
 
-**हिन्दी:** पहले से बना संकलक और नोटबुक स्थापित करने के लिए [Jupyter 0.1.17 के रिलीज़ निर्देश](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.17) देखें। नीचे का स्रोत निर्माण विकास के लिए है।
+**हिन्दी:** पहले से बना संकलक और नोटबुक स्थापित करने के लिए [Jupyter 0.1.18 के रिलीज़ निर्देश](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.18) देखें। नीचे का स्रोत निर्माण विकास के लिए है।
 
 For Devanagari name equivalence, joiner diagnostics, and examples, see the [Hindi identifier guide](../../tutorial/unicode-identifiers/README.md).
 
@@ -55,7 +55,7 @@ Install in the Python environment running the Jupyter server, then restart the s
 **हिन्दी:** पंजीकरण से पहले अपना पुराना compiler/Java/driver विकल्प लिख लें। नीचे `python -m bhash_jupyter.install` के साथ वही विकल्प फिर दें; इससे kernelspec बदलता है। शामिल संकलक चाहिए तो `--compiler` न दें।
 
 ```sh
-python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/bhash_jupyter-0.1.17-py3-none-any.whl"
+python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/bhash_jupyter-0.1.18-py3-none-any.whl"
 python -m bhash_jupyter.install
 python -m pip show bhash-jupyter
 ```
@@ -74,7 +74,7 @@ Python environment that runs Jupyter, build/install the wheel and register its k
 mvn package -DskipTests
 python -m pip install build "jupyterlab==4.6.6"
 python scripts/package_jupyter.py
-python -m pip install target/jupyter-dist/bhash_jupyter-0.1.17-py3-none-any.whl
+python -m pip install target/jupyter-dist/bhash_jupyter-0.1.18-py3-none-any.whl
 bhash-jupyter-install --compiler target/bhash-compiler-0.1.0-SNAPSHOT.jar
 jupyter kernelspec list
 ```

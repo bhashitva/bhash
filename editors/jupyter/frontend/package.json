@@ -1,6 +1,6 @@
 {
   "name": "@bhashitva/library-lookup",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "description": "Hindi and English Bhash standard-library lookup for JupyterLab and Notebook 7",
   "license": "Apache-2.0",
   "main": "lib/index.js",
@@ -18,6 +18,14 @@
   "devDependencies": {
     "@jupyterlab/builder": "4.5.11",
     "esbuild": "0.25.12"
+  },
+  "overrides": {
+    "@jupyterlab/apputils": {
+      "sanitize-html": "2.18.2"
+    },
+    "mermaid": {
+      "katex": "0.18.2"
+    }
   },
   "jupyterlab": {
     "extension": true,

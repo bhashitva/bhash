@@ -12,7 +12,7 @@ public final class ForeignJniGenerator {
         return "final class "+name+" implements dev.bhash.ffi.NativeModules.Binding {\n"
             +"static String identity(){return \""+module.fingerprint()+":"+sha+"\";}\n"
             +"static dev.bhash.ffi.NativeModules.Binding binding(){return dev.bhash.ffi.NativeModules.load("+name+".class,\""+name+"\",\""+resource+"\",\""+sha+"\",\""+suffix+"\");}\n"
-            +name+"(String path){try{System.load(path);}catch(LinkageError|SecurityException error){throw new dev.bhash.ffi.NativeModules.Failure(\"बाहरी पुस्तकालय लोड नहीं हुआ: \"+error.getMessage());}}\n"
+            +name+"(String path){try{System.load(path);}catch(LinkageError|SecurityException error){throw new dev.bhash.ffi.NativeModules.Failure(\"बाहरी संहिता लोड नहीं हुई: \"+error.getMessage());}}\n"
             +"public native int abi();public native String coreHash();public native long layout();public native long create();public native long bytes(long context);public native int shutdown(long context);public native int drain(long context);\n"
             +"public native int close(long context,long token);public native void queue(long record);\n"
             +"public native Object[] invoke(long context,int function,long[] scalars,byte[][] buffers);\n"

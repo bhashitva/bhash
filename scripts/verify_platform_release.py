@@ -17,7 +17,7 @@ def main():
     for row in (args.directory / "SHA256SUMS").read_text().splitlines():
         expected, name = row.split()
         assert hashlib.sha256((args.directory / name).read_bytes()).hexdigest() == expected, name
-    jar = (args.directory / "bhash-compiler-0.30.0.jar").resolve()
+    jar = (args.directory / "bhash-compiler-0.30.1.jar").resolve()
     command = ["java", "-jar", str(jar)]
     subprocess.run(command + ["ffi", "verify", "compression", "--offline"], check=True)
     sdk, archive, digest = {

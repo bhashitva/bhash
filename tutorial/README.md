@@ -3,14 +3,14 @@
 विषयों को क्रम से सीखने के लिए [भाष में प्रोग्रामिंग पुस्तक](../book/README.md) पढ़ें।
 
 किसी वर्ग, अनुबंध या अभिलेख का API ढूँढ़ने के लिए
-[मानक पुस्तकालय की पूरी प्रकार सूची](standard-library/reference/README.md) खोलें।
+[मानक संहिता की पूरी प्रकार सूची](standard-library/reference/README.md) खोलें।
 
 यह फ़ोल्डर विषयवार संदर्भ-उदाहरणों और उन्हें समझाने वाले हिन्दी विवरणों के लिए है। किसी विशेष काम के समय संबंधित पृष्ठ खोलें, उदाहरण चलाएँ और सीमाएँ समझें। यह क्रमबद्ध कक्षा-पाठ्यक्रम नहीं है; उसके लिए अलग [lessons/](../lessons/README.md) है।
 
 | ट्यूटोरियल | क्या मिलेगा |
 | --- | --- |
-| [नोटबुक में पुस्तकालय खोज (Jupyter Library Lookup)](jupyter-library-lookup/README.md) | हिन्दी/English खोज, हस्ताक्षर, उदाहरण, चुने कक्ष में कॉल और नए उदाहरण कक्ष |
-| [संपीड़न और बाहरी C पुस्तकालय (Compression and C bindings)](compression/README.md) | जेडलिब, गज़िप, सीमित memory, Result त्रुटियाँ और सुरक्षित provider वितरण |
+| [नोटबुक में संहिता खोज (Jupyter Library Lookup)](jupyter-library-lookup/README.md) | हिन्दी/English खोज, हस्ताक्षर, उदाहरण, चुने कक्ष में कॉल और नए उदाहरण कक्ष |
+| [संपीड़न और बाहरी C संहिता (Compression and C bindings)](compression/README.md) | जेडलिब, गज़िप, सीमित memory, Result त्रुटियाँ और सुरक्षित provider वितरण |
 | [सुरक्षित दैनिक प्रोग्रामिंग (Safer Everyday Programming)](safer-everyday/README.md) | निर्माता में अचल क्षेत्र, प्रकार-अनुमान, generic methods/constraints और सुरक्षित rename/references |
 | [विकल्पसमूह और परिणाम (Tagged unions and Result)](tagged-unions/README.md) | बन्द डेटा-अवस्थाएँ, nested मिलान, सम्पूर्णता, Result/Unit और async परिणाम |
 | [रिक्त-सुरक्षा (Null safety)](null-safety/README.md) | वैकल्पिक प्रकार, रिक्त-जाँच, सुरक्षित सदस्य पहुँच, विकल्प, collections और async में GC सुरक्षा |
@@ -26,7 +26,7 @@
 | [SQLite डेटाबेस (SQLite Database)](sqlite/README.md) | मापदंड, प्रकार, पंक्तियाँ, लेनदेन, सफाई और वितरण |
 | [HTTP / HTTPS नेटवर्किंग (Networking)](networking/README.md) | अनुरोध, उत्तर, शीर्ष, UTF-8 और binary सामग्री, समयसीमा, redirects और TLS |
 | [अनुप्रयोग का आधार (Application Foundations)](application-foundations/README.md) | संग्रह, प्रवाह, पथ, संसाधन-सफाई, विन्यास, लेखा और परीक्षण |
-| [मानक पुस्तकालय (Standard Library)](standard-library/README.md) | मूल फलनों के चलाने योग्य उदाहरण और अपेक्षित आउटपुट |
+| [मानक संहिता (Standard Library)](standard-library/README.md) | मूल फलनों के चलाने योग्य उदाहरण और अपेक्षित आउटपुट |
 | [पुनः उपयोग योग्य संकुल (Reusable Packages)](packages/README.md) | स्थानीय और Git निर्भरताएँ, लॉकफ़ाइल, बहाली और सत्यापन |
 
 भविष्य के विषय अपने अलग उपफ़ोल्डर में जोड़े जाएँगे। हर विषय में हिन्दी कथा, आरंभ में अंग्रेज़ी नाम, सही हस्ताक्षर, उपयोग के उदाहरण, परिणाम और व्यवहार की सीमाएँ रहेंगी। [लेखन परंपराएँ](CONTRIBUTING.md) देखें।

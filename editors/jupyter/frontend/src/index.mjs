@@ -13,7 +13,7 @@ const command='bhash:standard-library';
 const entries=new Map(libraryIndex(catalog).entries.map(entry=>[entry.id,entry]));
 class LibraryWidget extends Widget {
   constructor(actions) {
-    super();this.id='bhash-standard-library';this.title.label='भाष पुस्तकालय · Bhash Library';this.title.closable=true;
+    super();this.id='bhash-standard-library';this.title.label='भाष संहिता · Bhash Library';this.title.closable=true;
     this.node.style.height='100%';this.node.style.minWidth='300px';
     this.root=this.node.attachShadow({mode:'open'});
     const style=document.createElement('style');style.textContent=BHASH_LIBRARY_STYLE;
@@ -22,7 +22,7 @@ class LibraryWidget extends Widget {
     const shell=document.createElement('div');shell.className='reference-root';
     const navigation=document.createElement('nav');navigation.className='reference-modes';navigation.setAttribute('aria-label','भाष संदर्भ · Bhash reference');
     this.modes={};
-    for(const [id,label] of [['library','📚 पुस्तकालय · Library'],['language','⌨ शब्द और ढाँचे · Language']]){
+    for(const [id,label] of [['library','📚 संहिता · Library'],['language','⌨ शब्द और ढाँचे · Language']]){
       const button=document.createElement('button');button.type='button';button.id='reference-mode-'+id;button.textContent=label;button.addEventListener('click',()=>this.setMode(id));this.modes[id]=button;navigation.append(button);
     }
     shell.append(navigation,body);this.root.append(style,shell);this.actions=actions;this.mode='library';this.library=body;this.shell=shell;
@@ -43,7 +43,7 @@ class LibraryWidget extends Widget {
   }
   setMode(mode,focus=true){
     this.mode=mode;
-    this.title.label=mode==='language'?'भाष शब्द और ढाँचे · Bhash Language':'भाष पुस्तकालय · Bhash Library';
+    this.title.label=mode==='language'?'भाष शब्द और ढाँचे · Bhash Language':'भाष संहिता · Bhash Library';
     if(!this.language)return;
     this.library.hidden=mode!=='library';this.language.element.hidden=mode!=='language';
     for(const [id,button] of Object.entries(this.modes))button.setAttribute('aria-pressed',String(id===mode));
@@ -100,12 +100,12 @@ export default {
       // focus the visible reference so repeated toolbar clicks cannot hide it.
       if(!labShell&&widget.isVisible)widget.activate();else app.shell.activateById(widget.id);
     };
-    app.commands.addCommand(command,{label:'Bhash: Standard Library Lookup · मानक पुस्तकालय',caption:'Search Bhash classes and functions in Hindi or English',execute:()=>open()});
+    app.commands.addCommand(command,{label:'Bhash: Standard Library Lookup · मानक संहिता',caption:'Search Bhash classes and functions in Hindi or English',execute:()=>open()});
     palette.addItem({command,category:'Bhash · भाष'});
     app.commands.addCommand('bhash:language-reference',{label:'Bhash: Keywords and Constructs · शब्द और ढाँचे',caption:'Search and insert Bhash keywords and editable constructs',execute:()=>open(undefined,'language')});
     palette.addItem({command:'bhash:language-reference',category:'Bhash · भाष'});
     const attach=(_sender,panel)=>{
-      const button=new ToolbarButton({label:'📚 पुस्तकालय',tooltip:'Bhash: Standard Library Lookup · हिन्दी / English',onClick:()=>open(panel)});
+      const button=new ToolbarButton({label:'📚 संहिता',tooltip:'Bhash: Standard Library Lookup · हिन्दी / English',onClick:()=>open(panel)});
       const languageButton=new ToolbarButton({label:'⌨ शब्द/ढाँचे',tooltip:'Bhash: Keywords and Constructs · शब्द और ढाँचे',onClick:()=>open(panel,'language')});
       if(!panel.toolbar.insertAfter('cellType','bhash-language',languageButton))panel.toolbar.addItem('bhash-language',languageButton);
       if(!panel.toolbar.insertAfter('bhash-language','bhash-library',button))panel.toolbar.addItem('bhash-library',button);

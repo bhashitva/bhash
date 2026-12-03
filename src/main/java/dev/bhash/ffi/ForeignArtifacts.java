@@ -138,5 +138,5 @@ public final class ForeignArtifacts {
         if (!file.startsWith(boundary) || !file.toRealPath().startsWith(boundary)) throw failure("Binding artifact escapes its package: " + relative);
         return file;
     }
-    private static IOException failure(String detail) { return new IOException("[BH8102] बाहरी पुस्तकालय की वितरण सामग्री जाँचें। — " + detail); }
+    private static IOException failure(String detail) { return new IOException("[BH8102] बाहरी संहिता की वितरण सामग्री जाँचें। — " + detail); }
 }

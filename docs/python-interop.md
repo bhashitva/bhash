@@ -54,4 +54,5 @@ NumPy के तय संस्करण के लिए `--numpy` जोड�
 ३० सेकंड मिलते हैं। समय सीमा पार होने पर प्रक्रिया बंद हो जाती है। नया
 सत्र खोलने के लिए प्रोग्राम फिर से चलाएँ।
 
-शब्दावली के लिए [NCERT की सांख्यिकी अभ्यास सामग्री](https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/mathematics%28hindi%29/khep215.pdf) देखें।
+शब्दावली के लिए [NCERT की सांख्यिकी अभ्यास सामग्री](https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/mathematics%28hindi%29/khep215.pdf)
+और [CSTT की गणित शब्दावली](https://www.cstt.education.gov.in/sites/default/files/learners-glossary-mathematics-eng-hindi.pdf#page=84) देखें।

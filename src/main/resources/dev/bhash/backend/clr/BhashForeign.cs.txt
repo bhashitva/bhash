@@ -34,7 +34,7 @@ internal static class BhashForeign {
         internal Module(string path,string prefix){
             library=NativeLibrary.Load(path);
             layout=Symbol<Layout>("bhffi_v1_layout")();
-            if(Symbol<Abi>("bhffi_v1_abi")()!=1 || Marshal.SizeOf<Wire>()!=24 || Marshal.SizeOf<Owned>()!=16)throw new Failure("बाहरी पुस्तकालय ABI असंगत है।");
+            if(Symbol<Abi>("bhffi_v1_abi")()!=1 || Marshal.SizeOf<Wire>()!=24 || Marshal.SizeOf<Owned>()!=16)throw new Failure("बाहरी संहिता ABI असंगत है।");
             core=Marshal.PtrToStringUTF8(Symbol<Core>(prefix+"_core")());
             if(core==null || !System.Text.RegularExpressions.Regex.IsMatch(core,"^[a-f0-9]{64}$"))throw new Failure("बाहरी runtime की पहचान अमान्य है।");
             create=Symbol<Create>("bhffi_v1_context_create");bytes=Symbol<Bytes>("bhffi_v1_context_bytes");shutdown=Symbol<Control>("bhffi_v1_context_shutdown");drain=Symbol<Control>("bhffi_v1_drain");
@@ -73,9 +73,9 @@ internal static class BhashForeign {
                 if(!System.Text.RegularExpressions.Regex.IsMatch(name,@"^bhash-ffi/[a-f0-9]{64}\.(dll|so|dylib)$") || !System.Text.RegularExpressions.Regex.IsMatch(sha,"^[a-f0-9]{64}$"))throw new Failure("बाहरी वितरण की पहचान अमान्य है।");
                 string path=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,name.Replace('/',Path.DirectorySeparatorChar)));
                 var info=new FileInfo(path);if(info.LinkTarget!=null || info.Length>134217728)throw new Failure("बाहरी वितरण फ़ाइल अमान्य है।");
-                using(var input=File.OpenRead(path))if(Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant()!=sha)throw new Failure("बाहरी पुस्तकालय checksum नहीं मिलता।");
+                using(var input=File.OpenRead(path))if(Convert.ToHexString(SHA256.HashData(input)).ToLowerInvariant()!=sha)throw new Failure("बाहरी संहिता checksum नहीं मिलता।");
                 Module module=new Module(path,prefix);modules.Add(key,module);return module;
-            }catch(Failure){throw;}catch(Exception error){throw new Failure("बाहरी पुस्तकालय लोड नहीं हुआ: "+error.Message);}
+            }catch(Failure){throw;}catch(Exception error){throw new Failure("बाहरी संहिता लोड नहीं हुई: "+error.Message);}
         }
     }
     internal static Value invoke(string identity,Func<Module> factory,int function,int[] kinds,object[] arguments,int resultKind){
@@ -83,7 +83,7 @@ internal static class BhashForeign {
         if(context==null){context=new Context(module);if(context.pointer==IntPtr.Zero)return new Value{status=6};current=context;}
         lock(context){
             context.Check();context.References();if(context.module.drain(context.pointer)!=0)throw new Failure("बाहरी संसाधन की सफ़ाई विफल हुई।");
-            if(context.module.core!=module.core || context.module.layout!=module.layout)throw new Failure("बाहरी पुस्तकालयों का native runtime असंगत है।");
+            if(context.module.core!=module.core || context.module.layout!=module.layout)throw new Failure("बाहरी संहिताओं का native runtime असंगत है।");
             Value value=new Value();Owned[] copies=new Owned[arguments.Length];Wire output=default;
             IntPtr frame=IntPtr.Zero;bool transferred=false;State state=null;Resource resource=null;
             if(resultKind==3){state=new State(context);resource=new Resource(state);context.states.Add(state);}
