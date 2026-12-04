@@ -1,10 +1,20 @@
 # SPDX-License-Identifier: Apache-2.0
 import unittest
 
-from build_docs_site import Site
+from build_docs_site import Site, page_path
 
 
 class SiteLanguagesTest(unittest.TestCase):
+    def test_release_notes_survive_pages_artifact_exclusions(self):
+        source = '.github/release-notes/vscode.md'
+        counterpart = '.github/release-notes/vscode-hi.md'
+        self.assertEqual(page_path(source), 'release-notes/vscode.html')
+        site = self.site()
+        site.files = {source: b'', counterpart: b''}
+        site.pages = set(site.files)
+        site.anchors = {}
+        self.assertEqual(site.link(source, page_path(source), 'vscode-hi.md'), 'vscode-hi.html')
+
     def test_published_catalog_links_work_in_local_previews(self):
         site = self.site()
         self.assertEqual(site.link('docs/guide.en.md', 'docs/guide.en.html',

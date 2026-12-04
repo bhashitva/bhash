@@ -7,6 +7,18 @@ from unittest.mock import patch
 from check_doc_languages import check, main, REGISTRY
 
 class DocumentationLanguageTest(unittest.TestCase):
+    def test_published_release_note_urls_resolve_to_original_sources(self):
+        files = self.files()
+        data = json.loads(files[REGISTRY])
+        data['pairs'].append({'en': '.github/release-notes/release.md', 'hi': '.github/release-notes/release-hi.md'})
+        files[REGISTRY] = json.dumps(data)
+        files['.github/release-notes/release.md'] = '# Release\n\n[हिन्दी](release-hi.md)'
+        files['.github/release-notes/release-hi.md'] = '# विमोचन\n\n[English](release.md)'
+        files['README.md'] += '\n\n[Release](https://bhashitva.github.io/bhash/release-notes/release.html#release)'
+        result = check(files)
+        self.assertEqual(result['errors'], [])
+        self.assertEqual(result['link_errors'], [])
+
     def test_generated_catalog_links_validate_language_and_anchors(self):
         files = self.files()
         files['README.md'] += '\n\n[Search](https://bhashitva.github.io/bhash/catalog.en.html#search)'

@@ -10,6 +10,7 @@ from urllib.parse import quote, unquote, urlsplit
 
 from build_book import Book, HtmlLinks, ROOT, check_links, git, relative, snapshot
 from check_doc_languages import GENERATED_CATALOGS, load_registry
+from doc_paths import page_path
 
 
 ROOT_PAGES = {"README.md", "DOWNLOADS.md", "SUPPORT.md", "CONTRIBUTING.md", "LICENSING.md"}
@@ -124,10 +125,6 @@ input.addEventListener('input', () => {
   document.querySelector('#search-status').textContent = count + ' ' + input.dataset.countLabel;
 });
 """
-
-
-def page_path(source):
-    return source[:-3] + ".html"
 
 
 class Site(Book):

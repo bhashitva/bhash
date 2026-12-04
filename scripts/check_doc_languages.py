@@ -12,6 +12,7 @@ from urllib.parse import unquote, urlsplit
 
 import mistune
 from build_book import Book, HtmlLinks
+from doc_paths import markdown_path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "docs/i18n/pairs.json"
@@ -55,7 +56,7 @@ def resolve(source, url, files):
             generated = path[len("/bhash/"):]
             if generated in GENERATED_CATALOGS:
                 return generated, unquote(parsed.fragment)
-            path = path[len("/bhash/"):-5] + ".md"
+            path = markdown_path(path[len("/bhash/"):])
         else:
             return None, ""
     else:

@@ -16,6 +16,7 @@ on:
       - 'benchmarks/**'
       - 'scripts/analyze_playground_performance.py'
       - 'scripts/check_doc_layout.py'
+      - 'scripts/doc_paths.py'
       - 'scripts/sync_downloads_hi.py'
       - 'DOWNLOADS.md'
       - 'SUPPORT.md'

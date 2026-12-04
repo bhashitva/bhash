@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
+from doc_paths import page_path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,7 +58,7 @@ def main():
                                 'document_width': page.evaluate('document.documentElement.scrollWidth')})
                 for pair in registry['pairs']:
                     for language, source in pair.items():
-                        target = args.site.resolve() / (source[:-3] + '.html')
+                        target = args.site.resolve() / page_path(source)
                         page.goto(target.as_uri())
                         page.evaluate('document.fonts.ready')
                         info = page.evaluate('''() => ({
@@ -71,7 +72,7 @@ def main():
                             ,navigationTop: document.querySelector('.side-navigation').getBoundingClientRect().top
                         })''')
                         opposite = 'en' if language == 'hi' else 'hi'
-                        expected = (args.site.resolve() / (pair[opposite][:-3] + '.html')).as_uri()
+                        expected = (args.site.resolve() / page_path(pair[opposite])).as_uri()
                         assert info['language'] == language, (source, info)
                         assert info['width'] <= info['viewport'], (source, width, info)
                         assert info['alternates'] == [{'language': opposite, 'url': expected}], (source, info)
