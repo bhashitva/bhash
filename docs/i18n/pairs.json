@@ -1048,6 +1048,14 @@
     {
       "en": "docs/jupyter-notebook-design.md",
       "hi": "docs/jupyter-notebook-design-hi.md"
+    },
+    {
+      "hi": "tutorial/package-distribution/README.md",
+      "en": "tutorial/package-distribution/README.en.md"
+    },
+    {
+      "en": "docs/source-packages.md",
+      "hi": "docs/source-packages-hi.md"
     }
   ],
   "shared": [

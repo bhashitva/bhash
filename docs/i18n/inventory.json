@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 579,
+  "markdown_documents": 581,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "4bc2c159e38e521b749fbe8d0cce5e4d7651ce0c679c11d444a147646cf760bc",
-      "bytes": 51691,
+      "sha256": "c30b2740d97d9059a7dcb19dc3e06a895a8972e8482b8d4db647b53558f20819",
+      "bytes": 51694,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
@@ -625,8 +625,8 @@
     },
     {
       "path": "docs/language-spec-hi.md",
-      "sha256": "d282e79ee000bfe75b25d783ecb05c2e0f010f0a301aee08d8c5d3941a7ff8b7",
-      "bytes": 70216,
+      "sha256": "a2ea9850d346d51d5979041ba748959e7b2e03b45b6148eaed57aec6e6adf7fa",
+      "bytes": 70219,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/language-spec.md"
@@ -1121,16 +1121,16 @@
     },
     {
       "path": "docs/package-distribution.md",
-      "sha256": "504c875335c6caf4041b37fac7c4a0098c4d085f083511c58eccf7dcca5b8bda",
-      "bytes": 21221,
+      "sha256": "8387035abbfb3f2140c8df0d52403516c46603dc7bf57437fa5c5859da548226",
+      "bytes": 21224,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/package-distribution.en.md"
     },
     {
       "path": "docs/projects-packages-hi.md",
-      "sha256": "0f89d681e29ed5dda8b4d46309aede63fba6810b36b6f7dad296bc885d7a7659",
-      "bytes": 18644,
+      "sha256": "42102d197a99734c668214059e88689ebd0a8eb0e30ff615de32a4b865691aae",
+      "bytes": 18647,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/projects-packages.md"
@@ -1230,10 +1230,20 @@
       "counterpart": "docs/setup-github-hi.md"
     },
     {
+      "path": "docs/source-packages-hi.md",
+      "sha256": "69fd70205295d4a145ad0ac3c0d466227c1fab35e2672757d0f0f78ffb8e1b72",
+      "bytes": 21788,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/source-packages.md"
+    },
+    {
       "path": "docs/source-packages.md",
-      "sha256": "2ad3a7ce3e94384dbfc4a228c4f5e0cf16ca6291f54b7d7a1426d5b262dd1142",
-      "bytes": 11674,
-      "status": "pending"
+      "sha256": "98ef0026102dbee492da99dffd8cbda56b38d600768f2f2cb1e50aaee30daddf",
+      "bytes": 11219,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/source-packages-hi.md"
     },
     {
       "path": "docs/sqlite.md",
@@ -1327,8 +1337,8 @@
     },
     {
       "path": "docs/typed-c-interop-design.md",
-      "sha256": "2925952c4727fbc45c1eac4991c97d18148abfc862de948bfed8458e13973ea3",
-      "bytes": 44922,
+      "sha256": "075613f0384012b01c011c2c48897fef8bd0935beed5927415d14277d931fc99",
+      "bytes": 44925,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/typed-c-interop-design.en.md"
@@ -1423,8 +1433,8 @@
     },
     {
       "path": "editors/jupyter/README.md",
-      "sha256": "64b466b421a93cb00f46c824c836212eae1e1e05d6ecfce098908153abb03bdf",
-      "bytes": 14723,
+      "sha256": "5a341ca12a66566e8358d5856d66b44c4b516b3e3cfd4e74181836c1a00db128",
+      "bytes": 14726,
       "status": "paired",
       "language": "en",
       "counterpart": "editors/jupyter/README-hi.md"
@@ -1545,8 +1555,8 @@
     },
     {
       "path": "examples/packages/README-hi.md",
-      "sha256": "3be6c4974848af52373fd92e509b74d8689f4f4c3116ab2a1457decd2488e4e2",
-      "bytes": 2210,
+      "sha256": "0c63e261ae93ba3971d421715591f788c9202dd06f49942d1a8757cecdf74a53",
+      "bytes": 2213,
       "status": "paired",
       "language": "hi",
       "counterpart": "examples/packages/README.md"
@@ -1857,8 +1867,8 @@
     },
     {
       "path": "packages/README.md",
-      "sha256": "ecf01dcac2bf45e922b6a02bace8502776a473538d57c812b828de0bb21db0c7",
-      "bytes": 1729,
+      "sha256": "9c6966b30f427cf059f60ae84e548edb1a7651ec24aa854f6811bb48481b0140",
+      "bytes": 1732,
       "status": "paired",
       "language": "en",
       "counterpart": "packages/README-hi.md"
@@ -1873,8 +1883,8 @@
     },
     {
       "path": "packages/examples/text-utils/README.md",
-      "sha256": "4186efd87512cd79879fba7f64fe106790fb7a47128d367dcc4f0ee056f421a5",
-      "bytes": 519,
+      "sha256": "fe9c5a437f687575d50e6919dbcae29172af5dee1fbac6700a6befb4114d645d",
+      "bytes": 522,
       "status": "paired",
       "language": "en",
       "counterpart": "packages/examples/text-utils/README-hi.md"
@@ -1929,8 +1939,8 @@
     },
     {
       "path": "tutorial/README.en.md",
-      "sha256": "fae1bfb2b9d7af4b148acb72a65bc7ec0dc66037fc2f8a6a999982bf44bde43f",
-      "bytes": 4379,
+      "sha256": "46c33050d09ca9ca28ce358cc5dca453b84d21f152778119188549b7da565483",
+      "bytes": 4382,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/README.md"
@@ -2066,10 +2076,20 @@
       "status": "pending"
     },
     {
+      "path": "tutorial/package-distribution/README.en.md",
+      "sha256": "bc9fc1c418208ca5667ef5bbbb6d44af2e22ee239b6984efc07f6db864e2411d",
+      "bytes": 10327,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/package-distribution/README.md"
+    },
+    {
       "path": "tutorial/package-distribution/README.md",
-      "sha256": "a52cdb271a05200a760534963158fbed5c51511a6dd953b59d09c13e9ef21753",
-      "bytes": 15288,
-      "status": "pending"
+      "sha256": "8407a8a9e433fd3c84c1da021e6833be50c04f668fe7fc49150e84fd09d97059",
+      "bytes": 15336,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/package-distribution/README.en.md"
     },
     {
       "path": "tutorial/packages/README.en.md",
@@ -2081,8 +2101,8 @@
     },
     {
       "path": "tutorial/packages/README.md",
-      "sha256": "b21cd580582d78034f7184092bc41d0344240a146ca042d3d6bcbdaca948f190",
-      "bytes": 13952,
+      "sha256": "f32c6104b0a81143e588b636cc451743cd98700ae49628225f0573560ea56ccc",
+      "bytes": 13955,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/packages/README.en.md"
@@ -4524,8 +4544,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 262,
-  "paired_pages": 524,
+  "pairs": 264,
+  "paired_pages": 528,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4547,7 +4567,6 @@
     "docs/objects.md",
     "docs/orm.md",
     "docs/roadmap.md",
-    "docs/source-packages.md",
     "docs/sqlite.md",
     "docs/standard-library.md",
     "docs/tagged-unions-validation.md",
@@ -4577,7 +4596,6 @@
     "tutorial/networking/README.md",
     "tutorial/null-safety/README.md",
     "tutorial/orm/README.md",
-    "tutorial/package-distribution/README.md",
     "tutorial/safer-everyday/README.md",
     "tutorial/sqlite/README.md",
     "tutorial/tagged-unions/README.md",
@@ -4621,10 +4639,6 @@
     [
       "README-hi.md",
       "docs/roadmap.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/source-packages.md"
     ],
     [
       "README-hi.md",
@@ -4680,10 +4694,6 @@
     ],
     [
       "README-hi.md",
-      "tutorial/package-distribution/README.md"
-    ],
-    [
-      "README-hi.md",
       "tutorial/safer-everyday/README.md"
     ],
     [
@@ -4721,10 +4731,6 @@
     [
       "README.md",
       "docs/objects.md"
-    ],
-    [
-      "README.md",
-      "docs/source-packages.md"
     ],
     [
       "README.md",
@@ -5092,10 +5098,6 @@
     ],
     [
       "docs/language-spec-hi.md",
-      "docs/source-packages.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
       "docs/types-conversions.md"
     ],
     [
@@ -5141,10 +5143,6 @@
     [
       "docs/language-spec.md",
       "docs/objects.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "docs/source-packages.md"
     ],
     [
       "docs/language-spec.md",
@@ -5215,28 +5213,8 @@
       "docs/standard-library.md"
     ],
     [
-      "docs/package-distribution.en.md",
-      "docs/source-packages.md"
-    ],
-    [
-      "docs/package-distribution.md",
-      "docs/source-packages.md"
-    ],
-    [
-      "docs/package-distribution.md",
-      "tutorial/package-distribution/README.md"
-    ],
-    [
-      "docs/projects-packages-hi.md",
-      "docs/source-packages.md"
-    ],
-    [
       "docs/projects-packages-hi.md",
       "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "docs/projects-packages.md",
-      "docs/source-packages.md"
     ],
     [
       "docs/projects-packages.md",
@@ -5305,10 +5283,6 @@
     [
       "docs/typed-c-interop-design.en.md",
       "docs/async-io.md"
-    ],
-    [
-      "docs/typed-c-interop-design.en.md",
-      "docs/source-packages.md"
     ],
     [
       "docs/typed-c-interop-design.en.md",
@@ -5321,10 +5295,6 @@
     [
       "docs/typed-c-interop-design.md",
       "docs/async-io.md"
-    ],
-    [
-      "docs/typed-c-interop-design.md",
-      "docs/source-packages.md"
     ],
     [
       "docs/typed-c-interop-design.md",
@@ -5356,10 +5326,6 @@
     ],
     [
       "editors/jupyter/README-hi.md",
-      "tutorial/package-distribution/README.md"
-    ],
-    [
-      "editors/jupyter/README-hi.md",
       "tutorial/tagged-unions/README.md"
     ],
     [
@@ -5381,10 +5347,6 @@
     [
       "editors/jupyter/README.md",
       "tutorial/null-safety/README.md"
-    ],
-    [
-      "editors/jupyter/README.md",
-      "tutorial/package-distribution/README.md"
     ],
     [
       "editors/jupyter/README.md",
@@ -5435,14 +5397,6 @@
       "tutorial/orm/README.md"
     ],
     [
-      "examples/packages/README-hi.md",
-      "docs/source-packages.md"
-    ],
-    [
-      "examples/packages/README.md",
-      "docs/source-packages.md"
-    ],
-    [
       "examples/sqlite/README-hi.md",
       "docs/sqlite.md"
     ],
@@ -5491,22 +5445,6 @@
       "editors/vscode/README.md"
     ],
     [
-      "packages/README-hi.md",
-      "tutorial/package-distribution/README.md"
-    ],
-    [
-      "packages/README.md",
-      "tutorial/package-distribution/README.md"
-    ],
-    [
-      "packages/examples/text-utils/README-hi.md",
-      "tutorial/package-distribution/README.md"
-    ],
-    [
-      "packages/examples/text-utils/README.md",
-      "tutorial/package-distribution/README.md"
-    ],
-    [
       "tutorial/README.en.md",
       "tutorial/android/README.md"
     ],
@@ -5549,10 +5487,6 @@
     [
       "tutorial/README.en.md",
       "tutorial/orm/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
-      "tutorial/package-distribution/README.md"
     ],
     [
       "tutorial/README.en.md",
@@ -5624,10 +5558,6 @@
     ],
     [
       "tutorial/README.md",
-      "tutorial/package-distribution/README.md"
-    ],
-    [
-      "tutorial/README.md",
       "tutorial/safer-everyday/README.md"
     ],
     [
@@ -5649,14 +5579,6 @@
     [
       "tutorial/README.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "tutorial/packages/README.en.md",
-      "docs/source-packages.md"
-    ],
-    [
-      "tutorial/packages/README.md",
-      "docs/source-packages.md"
     ],
     [
       "tutorial/standard-library/08-formatting.en.md",

@@ -46,4 +46,4 @@ See the [shared database providers and migrations guide](database-providers/READ
 
 ## Package publishing and reuse
 
-The [example](package-distribution/README.md) and [guide](../docs/package-distribution.en.md) cover discovery, fixed versions, publishing, private HTTPS sources, and offline restore.
+The [example](package-distribution/README.en.md) and [guide](../docs/package-distribution.en.md) cover discovery, fixed versions, publishing, private HTTPS sources, and offline restore.

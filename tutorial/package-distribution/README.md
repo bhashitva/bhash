@@ -1,5 +1,7 @@
 # संकुल प्रकाशन, वितरण और पुनः उपयोग (Package publishing, distribution and reuse)
 
+[English edition](README.en.md)
+
 [हिन्दी मार्गदर्शिका](../../docs/package-distribution.md)
 
 संकुल (Package) संस्करण वाला Bhash स्रोत संहिता है। उसके साथ प्रकारयुक्त C
@@ -99,7 +101,7 @@ java -jar bhash-compiler.jar deps verify my-app --offline
 
 ## ४. अपनी स्रोत संहिता बनाना (Authoring and packing)
 
-[पूरी संहिता](../../packages/examples/text-utils/) और
+[पूरी संहिता](../../packages/examples/text-utils/README-hi.md) और
 [उपयोगकर्ता application](../../examples/package-reuse/) देखें। Manifest:
 
 ```properties
@@ -193,5 +195,5 @@ python scripts/test_package_distribution.py --target native
 यह परीक्षण स्थानीय Git fixture/index प्रकाशित करता, खोजता, जोड़ता, application
 चलाता, नई जगह restore करता और offline reuse जाँचता है। Native में forced GC
 है। Linux/Windows CI और मौजूदा weekly macOS workflow में यही उदाहरण चलता है।
-[पुराने dependency नियम](../../docs/source-packages.md) में graph, lock और boundaries
+[पुराने dependency नियम](../../docs/source-packages-hi.md) में graph, lock और boundaries
 का विस्तार है।

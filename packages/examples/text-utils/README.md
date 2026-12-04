@@ -7,4 +7,4 @@ Small Apache-2.0 source package demonstrating package publication and reuse.
 returns text repeated 0–1000 times; invalid counts raise `अपवाद`.
 
 [English workflow](../../../docs/package-distribution.en.md) ·
-[Tutorial](../../../tutorial/package-distribution/README.md)
+[Tutorial](../../../tutorial/package-distribution/README.en.md)

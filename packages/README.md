@@ -12,7 +12,7 @@ capabilities. The compiler's default discovery URL points to this file on main.
 
 
 [Publishing guide](../docs/package-distribution.en.md) ·
-[Distribution tutorial](../tutorial/package-distribution/README.md)
+[Distribution tutorial](../tutorial/package-distribution/README.en.md)
 
 <a id="contributions--योगदान"></a>
 

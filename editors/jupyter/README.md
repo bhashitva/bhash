@@ -8,7 +8,7 @@ The first Bhash kernel supports stateful scalar/text bindings, named functions, 
 
 ## Package distribution
 
-The bundled compiler supports package search, installation and publishing from a terminal. See the [guide](../../docs/package-distribution.en.md) and [tutorial](../../tutorial/package-distribution/README.md).
+The bundled compiler supports package search, installation and publishing from a terminal. See the [guide](../../docs/package-distribution.en.md) and [tutorial](../../tutorial/package-distribution/README.en.md).
 
 <a id="keywords-and-constructs--शब्द-और-ढाँचे"></a>
 

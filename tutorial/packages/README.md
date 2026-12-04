@@ -159,7 +159,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/packages/app
 पुनरुत्पादन का अर्थ समान सत्यापित स्रोत-समूह है; समान बाइनरी के लिए कंपाइलर,
 JDK/.NET और निर्माण विकल्प भी स्थिर रखने होंगे।
 
-विस्तृत नियम और सीमाएँ [पैकेज संदर्भ](../../docs/source-packages.md)
+विस्तृत नियम और सीमाएँ [पैकेज संदर्भ](../../docs/source-packages-hi.md)
 में हैं।
 
 बाद की [पैकेज खोज और वितरण](../../docs/package-distribution.md) अलग दर्ज हैं।

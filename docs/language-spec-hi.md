@@ -528,7 +528,7 @@ Browser असमर्थ provider capability अस्वीकार कर�
 lockfile हैं। Restore स्पष्ट चरण है; compilation/editor lookup अपने आप artifact
 download नहीं करता।
 
-बंधनों का घोषणापत्र `bhash.ffi.json` है। [प्रकारयुक्त C बंधन अनुबंध](typed-c-library-bindings.md), [संपीड़न](../tutorial/compression/README.md), [स्रोत संकुल](source-packages.md)।
+बंधनों का घोषणापत्र `bhash.ffi.json` है। [प्रकारयुक्त C बंधन अनुबंध](typed-c-library-bindings.md), [संपीड़न](../tutorial/compression/README.md), [स्रोत संकुल](source-packages-hi.md)।
 
 <a id="section-21"></a>
 

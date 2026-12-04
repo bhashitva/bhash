@@ -44,7 +44,7 @@ streaming compression, parallel execution और browser bindings बाद क�
 buffers और opaque handles का अनुभव पुनः उपयोग करें, पर अलग versioned FFI ABI
 बनाएँ। मौजूदा embedding ABI चुपचाप न बदलें।
 
-[Source packages](source-packages.md), strict null safety, प्रकारयुक्त परिणाम,
+[Source packages](source-packages-hi.md), strict null safety, प्रकारयुक्त परिणाम,
 [resource scopes](../tutorial/application-foundations/README.md) और
 [async transports का अलगाव](async-io.md) उपलब्ध हैं। सामान्य binding खोज, generated
 calls, बाहरी resources की fallback सफ़ाई और artifact चयन **नया काम** है। विशिष्ट
