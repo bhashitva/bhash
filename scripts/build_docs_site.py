@@ -14,36 +14,67 @@ from build_book import Book, HtmlLinks, ROOT, check_links, git, relative, snapsh
 ROOT_PAGES = {"README.md", "DOWNLOADS.md", "SUPPORT.md", "CONTRIBUTING.md", "LICENSING.md"}
 DOC_TREES = ("docs/", "book/", "tutorial/", "lessons/", "editors/jupyter/", "editors/vscode/")
 NAVIGATION = (
-    ("शुरू करें / Get started", "docs/cli.md"),
-    ("डाउनलोड / Downloads", "DOWNLOADS.md"),
-    ("हिन्दी पुस्तक / Hindi book", "book/README.md"),
-    ("अभ्यास / Tutorials", "tutorial/README.md"),
-    ("मानक संहिता / Library reference", "tutorial/standard-library/reference/README.md"),
-    ("भाषा / Language reference", "docs/language-spec.md"),
-    ("पाइथन / Python", "docs/python-interop.md"),
+    ("सीखें / Learn", (
+        ("अपना पहला प्रोग्राम / Your first program", "book/01-start.md"),
+        ("हिन्दी पुस्तक / Hindi book", "book/README.md"),
+        ("अभ्यास / Tutorials", "tutorial/README.md"),
+        ("कक्षा के पाठ / Classroom lessons", "lessons/README.md"),
+    )),
+    ("अपने कंप्यूटर पर / On your computer", (
+        ("डाउनलोड / Downloads", "DOWNLOADS.md"),
+        ("VS Code", "editors/vscode/README.md"),
+        ("Jupyter", "editors/jupyter/README.md"),
+    )),
+    ("संदर्भ / Reference", (
+        ("मानक संहिता / Library reference", "tutorial/standard-library/reference/README.md"),
+        ("भाषा / Language reference", "docs/language-spec.md"),
+        ("पाइथन / Python", "docs/python-interop.md"),
+    )),
 )
 CSS = """
 :root{color-scheme:light dark;font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif}
-body{margin:0;background:light-dark(#f5f7fa,#101821);color:light-dark(#182536,#e5edf7);line-height:1.65}
-a{color:light-dark(#14577a,#8dd6fb);text-underline-offset:.2em}
-header{background:#172e44;color:#f4f8fc;padding:1rem max(1rem,calc((100% - 76rem)/2))}
-header a{color:inherit}header strong{font-size:1.3rem}header nav{display:flex;gap:.4rem 1.15rem;flex-wrap:wrap}
-main,footer{margin:auto;max-width:74rem;padding:1rem}article{max-width:82ch}
-h1,h2,h3{line-height:1.25;text-wrap:balance}h1{font-size:clamp(1.85rem,4vw,3rem)}
-pre,table{display:block;overflow:auto;background:light-dark(#fff,#182738);border:1px solid #77889955}
+body{margin:0;background:light-dark(#f9f7f1,#141b18);color:light-dark(#24312a,#edf3e9);line-height:1.65}
+a{color:light-dark(#175942,#8fe1b8);text-underline-offset:.2em}
+header{border-bottom:1px solid #77889950;background:light-dark(#fffdf8,#19241e)}
+.header-inner{max-width:74rem;margin:auto;padding:.8rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap}
+.brand{font-size:1.35rem;font-weight:750;text-decoration:none;color:inherit}
+header nav{display:flex;gap:.5rem 1.3rem;flex-wrap:wrap}
+main,footer{margin:auto;max-width:74rem;padding:1.25rem}
+.article-layout{display:grid;grid-template-columns:minmax(12rem,16rem) minmax(0,1fr);grid-template-areas:"topics article";gap:clamp(1.25rem,4vw,4rem)}
+.side-navigation{grid-area:topics;border-inline-end:1px solid #77889950;padding-inline-end:1rem}
+.side-navigation h2{font-size:1rem;margin:1.3rem 0 .35rem}.side-navigation ul{padding:0;margin:0;list-style:none}
+.side-navigation li{margin:.4rem 0}.side-navigation a[aria-current=page]{font-weight:750}
+article{grid-area:article;max-width:82ch}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(1.85rem,4vw,3.3rem);margin-top:.5em}
+.welcome{background:light-dark(#e7efe3,#22362a);border-radius:1rem;padding:clamp(1.3rem,4vw,3.2rem);margin-bottom:2rem}
+.welcome p{max-width:65ch}.welcome h1{margin:0}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.15rem;align-items:center}
+.primary,.secondary{padding:.6rem 1rem;border-radius:.45rem;font-weight:700}
+.primary{background:#245943;color:#fff}.secondary{border:1px solid currentColor}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin:1rem 0 2rem}
+.paths section{border:1px solid #77889950;border-radius:.65rem;padding:1rem 1.2rem;background:light-dark(#fffdf8,#1a2821)}
+.paths h3{margin-top:.2rem}.paths p{margin:.6rem 0}
+pre,table{display:block;overflow:auto;background:light-dark(#fff,#192820);border:1px solid #77889955}
 pre{padding:1rem;border-radius:.45rem}td,th{padding:.4rem .65rem;border-bottom:1px solid #77889955}
 img{max-width:100%;height:auto}input{font:inherit;box-sizing:border-box;width:min(100%,38rem);padding:.5rem .7rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.7rem;padding:0;list-style:none}
-.cards a{display:block;padding:.65rem 1rem;border:1px solid #77889966;border-radius:.45rem;background:light-dark(#fff,#182738)}
+details{margin:1rem 0}summary{cursor:pointer;font-weight:700}
 #catalog{padding-inline-start:1.4rem}#catalog li{margin:.2rem 0}
 .skip{position:absolute;left:1rem;top:-4rem}.skip:focus{top:0;background:#fff;color:#111;padding:.5rem}
+footer{border-top:1px solid #77889950}
+@media(max-width:48rem){
+  .article-layout{display:flex;flex-direction:column}
+  .side-navigation{border:0;border-top:1px solid #77889950;padding-top:.6rem}
+}
 """
 SEARCH = """
 const input = document.querySelector('#search');
+const catalog = document.querySelector('#document-list');
 const rows = [...document.querySelectorAll('#catalog li')];
 const normalize = value => value.normalize('NFC').toLocaleLowerCase();
 input.addEventListener('input', () => {
   const terms = normalize(input.value).trim().split(/\s+/);
+  if (input.value.trim()) catalog.open = true;
   let count = 0;
   for (const row of rows) {
     const text = normalize(row.textContent + ' ' + row.dataset.path);
@@ -91,23 +122,33 @@ class Site(Book):
             return relative(output, target)
         return self.repository_url(target, "#" + quote(fragment) if fragment else "")
 
-    def navigation(self, output, css_class=None):
-        links = [f'<a href="{relative(output, page_path(path))}">{escape(label)}</a>'
-                 for label, path in NAVIGATION]
-        return (f'<ul class="{css_class}">' + "".join(f"<li>{link}</li>" for link in links) + "</ul>"
-                if css_class else "".join(links))
+    def sidebar(self, output):
+        groups = []
+        for heading, links in NAVIGATION:
+            items = []
+            for label, path in links:
+                url = relative(output, page_path(path))
+                current = ' aria-current="page"' if output == page_path(path) else ""
+                items.append(f'<li><a href="{url}"{current}>{escape(label)}</a></li>')
+            groups.append(f"<h2>{escape(heading)}</h2><ul>{''.join(items)}</ul>")
+        return ('<nav class="side-navigation" aria-label="दस्तावेज़ / Documentation">'
+                f'<details open><summary>विषय / Topics</summary>{"".join(groups)}</details></nav>')
 
     def document(self, body, output, title, source=None, language="hi"):
         home = relative(output, "index.html")
         css = relative(output, "assets/docs.css")
         source_link = f' · <a href="{self.repository_url(source)}">स्रोत / Source</a>' if source else ""
+        layout = ' class="article-layout"' if source else ""
+        sidebar = self.sidebar(output) if source else ""
         return (f'<!doctype html><html lang="{language}"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
                 f'<title>{escape(title)} · Bhash</title><link rel="stylesheet" href="{css}"></head><body>'
                 '<a class="skip" href="#content">सामग्री पर जाएँ / Skip to content</a>'
-                f'<header><strong><a href="{home}">भाष · Bhash</a></strong>'
-                f'<nav aria-label="मुख्य मार्ग / Main navigation">{self.navigation(output)}</nav></header>'
-                f'<main id="content">{body}</main><footer><a href="{home}">दस्तावेज़ / Documentation</a>'
+                f'<header><div class="header-inner"><a class="brand" href="{home}">भाष · Bhash</a>'
+                '<nav aria-label="मुख्य मार्ग / Main navigation">'
+                '<a href="https://play.bhashitva.org/">ब्राउज़र में चलाएँ / Try online</a>'
+                f'<a href="{home}#search">खोजें / Search</a></nav></div></header>'
+                f'<main id="content"{layout}>{body}{sidebar}</main><footer><a href="{home}">दस्तावेज़ / Documentation</a>'
                 f' · <a href="https://github.com/bhashitva/bhash/releases">Releases</a>{source_link}</footer></body></html>\n').encode()
 
     def build(self):
@@ -126,14 +167,28 @@ class Site(Book):
         listings = "".join(f'<li data-path="{escape(source)}"><a href="{quote(page_path(source))}">'
                            f'{escape(title)}</a></li>' for source, title in sorted(titles.items(), key=lambda pair: pair[1].casefold()))
         result["index.html"] = self.document(
-            '<h1>भाष दस्तावेज़ / Bhash Documentation</h1>'
-            '<p lang="hi">भाष प्रोग्रामिंग सीखें, उदाहरण चलाएँ और मानक संहिता खोजें।</p>'
-            '<p lang="en">Learn Bhash, run examples, and browse the language and library references.</p>'
-            + self.navigation("index.html", "cards")
-            + '<h2>सभी दस्तावेज़ / All documentation</h2>'
+            '<section class="welcome"><h1>भाष में प्रोग्रामिंग सीखें</h1>'
+            '<p lang="hi">देवनागरी में अपना पहला प्रोग्राम लिखें। सीधे ब्राउज़र में चलाएँ या हिन्दी पुस्तक के साथ कदम-दर-कदम सीखें।</p>'
+            '<p lang="en">Write your first program in Devanagari. Try Bhash in your browser or follow the Hindi book one chapter at a time.</p>'
+            '<div class="actions"><a class="primary" href="https://play.bhashitva.org/">ब्राउज़र में चलाएँ / Try online</a>'
+            '<a class="secondary" href="book/01-start.html">पहला पाठ / First lesson</a></div></section>'
+            '<h2>अपना रास्ता चुनें / Choose where to start</h2><div class="paths">'
+            '<section><h3>सीखें / Learn</h3><p lang="en">Start with a short lesson, then practice at your own pace.</p>'
+            '<p><a href="book/README.html">हिन्दी पुस्तक / Hindi book</a></p>'
+            '<p><a href="tutorial/README.html">विषयवार अभ्यास / Tutorials</a></p>'
+            '<p><a href="lessons/README.html">कक्षा के पाठ / Classroom lessons</a></p></section>'
+            '<section><h3>अपने कंप्यूटर पर / Use Bhash on your computer</h3>'
+            '<p lang="en">Download Bhash or use it in an editor you already know.</p>'
+            '<p><a href="DOWNLOADS.html">डाउनलोड / Downloads</a></p>'
+            '<p><a href="editors/vscode/README.html">VS Code</a> · <a href="editors/jupyter/README.html">Jupyter</a></p></section>'
+            '<section><h3>संदर्भ / Look something up</h3><p lang="en">Find a library call or check how the language works.</p>'
+            '<p><a href="tutorial/standard-library/reference/README.html">मानक संहिता / Library reference</a></p>'
+            '<p><a href="docs/language-spec.html">भाषा / Language reference</a> · <a href="docs/python-interop.html">पाइथन / Python</a></p>'
+            '</section></div><h2>दस्तावेज़ खोजें / Find a guide</h2>'
             '<label for="search">शीर्षक खोजें / Search by title</label><br><input id="search" type="search">'
             '<p id="search-status" role="status"></p>'
-            f'<ul id="catalog">{listings}</ul><script src="assets/search.js" defer></script>',
+            '<details id="document-list"><summary>सभी दस्तावेज़ / All documentation</summary>'
+            f'<ul id="catalog">{listings}</ul></details><script src="assets/search.js" defer></script>',
             "index.html", "Documentation")
         result.update({name: self.files[name] for name in sorted(self.media)})
         check_links(result, [name for name in result if name.endswith(".html")])
