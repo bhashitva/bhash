@@ -1028,6 +1028,14 @@
     {
       "hi": "docs/hindi-syntax.md",
       "en": "docs/hindi-syntax.en.md"
+    },
+    {
+      "hi": "tutorial/packages/README.md",
+      "en": "tutorial/packages/README.en.md"
+    },
+    {
+      "en": "docs/projects-packages.md",
+      "hi": "docs/projects-packages-hi.md"
     }
   ],
   "shared": [

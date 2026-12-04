@@ -31,4 +31,4 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar deps lock examples/packages/a
 
 Review and commit the source change together with `app/bhash.lock`.
 Read the [package guide](../../docs/source-packages.md) or
-[Hindi tutorial](../../tutorial/packages/README.md) for Git pins and other rules.
+[Hindi tutorial](../../tutorial/packages/README.en.md) for Git pins and other rules.

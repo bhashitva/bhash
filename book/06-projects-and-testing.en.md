@@ -14,7 +14,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar deps verify examples/packages
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/packages/app --target jvm
 ```
 
-Find the separate source files in the first project. In the second, the app and its two source libraries are separate packages. Verified versions, paths, and content values are recorded in `bhash.lock`. After changing a local library, review the changes first, then deliberately run `deps lock`. For an unfamiliar dependency, see the local and exact Git revision examples in the [packages tutorial](../tutorial/packages/README.md).
+Find the separate source files in the first project. In the second, the app and its two source libraries are separate packages. Verified versions, paths, and content values are recorded in `bhash.lock`. After changing a local library, review the changes first, then deliberately run `deps lock`. For an unfamiliar dependency, see the local and exact Git revision examples in the [packages tutorial](../tutorial/packages/README.en.md).
 
 <a id="जाँच-लिखें-assertions-and-test-runner"></a>
 

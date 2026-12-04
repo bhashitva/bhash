@@ -129,7 +129,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/multi-file --tar
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/multi-file --target wasm-browser -o target/multi-file-web
 ```
 
-[ब्राउज़र निर्देश](docs/wasm-browser-hi.md) के अनुसार HTTP से आउटपुट उपलब्ध कराएँ। [परियोजना और संकुल नियम](docs/projects-packages.md) देखें। संस्करणयुक्त स्रोत संहिताओं में स्थानीय निर्भरताएँ, निश्चित Git commits और सत्यापित तालाबंदी फ़ाइलें हैं। [निर्भरता प्रबंधन](docs/source-packages.md), [तीन संकुल उदाहरण](examples/packages/README-hi.md) और [अभ्यास](tutorial/packages/README.md) देखें। एकल फ़ाइल के आदेश पहले जैसे हैं। सामान्य Java/.NET संहिता अंतरसंचालन और विस्तृत बाहरी वितरण भावी सुविधाएँ हैं।
+[ब्राउज़र निर्देश](docs/wasm-browser-hi.md) के अनुसार HTTP से आउटपुट उपलब्ध कराएँ। [परियोजना और संकुल नियम](docs/projects-packages-hi.md) देखें। संस्करणयुक्त स्रोत संहिताओं में स्थानीय निर्भरताएँ, निश्चित Git commits और सत्यापित तालाबंदी फ़ाइलें हैं। [निर्भरता प्रबंधन](docs/source-packages.md), [तीन संकुल उदाहरण](examples/packages/README-hi.md) और [अभ्यास](tutorial/packages/README.md) देखें। एकल फ़ाइल के आदेश पहले जैसे हैं। सामान्य Java/.NET संहिता अंतरसंचालन और विस्तृत बाहरी वितरण भावी सुविधाएँ हैं।
 
 <a id="publishing-and-reusing-packages"></a>
 

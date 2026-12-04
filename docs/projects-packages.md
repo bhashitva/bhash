@@ -1,5 +1,7 @@
 # Multi-file projects, packages and imports (v0.5)
 
+[हिन्दी संस्करण](projects-packages-hi.md)
+
 All three implemented targets—JVM, .NET CLR and browser .NET WebAssembly—use
 one project resolver and semantic checker. They accept the same multi-file source.
 Existing single-file commands remain supported.
@@ -178,5 +180,4 @@ fetch network resources.
 
 A build lowers the resolved sources into one host program and executable artifact;
 it does not generate an independent host assembly per library or Bhash file.
-Precompiled Bhash libraries, native JAR/.NET/NuGet bindings, a public package
-registry and incremental/separate compilation remain future work.
+Precompiled Bhash libraries, native JAR/.NET/NuGet bindings, a public package registry and incremental/separate compilation were follow-up work for this initial milestone. Subsequent [package discovery and distribution](package-distribution.en.md) is documented separately.
