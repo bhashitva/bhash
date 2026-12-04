@@ -1,5 +1,7 @@
 # Native exception handling
 
+[हिन्दी संस्करण](native-exceptions-hi.md)
+
 The experimental Linux x86-64 / LLVM 18 target supports `प्रयास` (try), ordered
 `पकड़ो` (catch) handlers, `अंततः` (finally), `फेंको` (throw/rethrow), the built-in
 `अपवाद`, and custom exception subclasses. Applications still require neither JVM
@@ -43,22 +45,17 @@ output from its surrounding `लिखो` call.
 Unhandled exceptions run enclosing finally blocks, report a Hindi diagnostic with
 an originating Bhash source location, and exit 1. The runtime then reclaims managed
 allocations; `BHASH_GC_STATS=1` can report `live=0` on both normal and unhandled exits.
-A rethrow keeps the original stored location. Portable stack traces, causes,
-suppressed exceptions and foreign exception interoperation are not introduced.
+A rethrow keeps the original stored location. Causes, suppressed exceptions and foreign exception interoperation are not introduced by this milestone. A subsequent [diagnostics milestone](native-diagnostics.en.md) adds source-level exception stack traces.
 
 Fatal infrastructure failures (out-of-memory, stack exhaustion, internal runtime
 invariant failures, output I/O failures, or process termination) remain outside the
-catch/finally guarantee. Unsupported native features remain unsupported: console
-input, static members, selection, user-defined generics, other numeric widths,
-decimals, records/enums and additional standard-library operations.
+catch/finally guarantee. This milestone did not itself add console input, static members, selection, user-defined generics, other numeric widths, decimals, records/enums or additional standard-library operations. Subsequent additions are tracked in the [native profile](native-compilation-design.md).
 
 ## Hindi reference examples
 
 ### पकड़ना और सफाई (Catch and finally)
 
-`प्रयास` में विफल हो सकने वाला काम लिखें। `पकड़ो` में अपवाद का संदेश पढ़ा जा
-सकता है और प्रोग्राम आगे बढ़ सकता है। `अंततः` सफलता और विफलता, दोनों स्थितियों
-में चलता है।
+Place work that may fail in `प्रयास`. A `पकड़ो` handler can read the exception message and allow the program to continue. `अंततः` runs on both success and failure.
 
 ```bhash
 फलन मुख्य() -> शून्य {
@@ -79,9 +76,7 @@ Output:
 
 ### अपना अपवाद और पुनः फेंकना (Custom exception and rethrow)
 
-अपना अपवाद बनाने के लिए `अपवाद` का विस्तार करें। `आधार` को संदेश देने पर वही
-संदेश विरासत में मिलता है। विशेष प्रकार को उसके आधार प्रकार से पहले पकड़ें।
-`फेंको;` नई वस्तु नहीं बनाता; वही पकड़ी गई वस्तु बाहर भेजता है।
+Extend `अपवाद` to create a custom exception. Passing a message to `आधार` inherits that message. Catch a specific type before its base type. `फेंको;` does not create a new object; it propagates the same caught object.
 
 ```bhash
 वर्ग विशेष विस्तार अपवाद {
@@ -101,9 +96,7 @@ Output: `सत्य`, then `भीतर`, then `मूल सत्य` on se
 
 ### वापसी के समय सफाई (Cleanup on return)
 
-वापसी का मूल्य पहले निकाला जाता है। उसके बाद सफाई चलती है। सफाई में स्थानीय
-चर बदलने से पहले से चुना गया वापसी का मूल्य नहीं बदलता। स्मृति प्रबंधन अपने-आप
-होता है; पाठ या अपवाद को मुक्त करने के लिए अलग आदेश नहीं देना पड़ता।
+The return value is evaluated first, then cleanup runs. Changing a local during cleanup does not change the return value already selected. Memory management is automatic; text or exceptions need no separate release command.
 
 ```bhash
 फलन फल() -> पाठ {
@@ -190,4 +183,4 @@ Independent C tests check pending roots, 100-level unwinding, helper scratch cle
 nested boundaries and runtime restart at both optimization levels and under Linux
 sanitizers. CI also executes the example in a clean deployment container.
 
-[Native दशमलव support](native-decimals.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.
+[Native दशमलव support](native-decimals.en.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.

@@ -1,5 +1,7 @@
 # ३. फलन और संग्रह (Functions and collections)
 
+[English edition](03-functions-and-collections.en.md)
+
 [सुरक्षित दैनिक प्रोग्रामिंग](../tutorial/safer-everyday/README.md) में स्थानीय
 प्रकार-अनुमान, सामान्य विधियाँ और उनके constraints के चलने योग्य उदाहरण हैं।
 
@@ -35,7 +37,7 @@
 पहले खाली सूची भी जाँचें। [सरणी पाठ](../lessons/07-arrays/README.md),
 [सूची और मानचित्र पाठ](../lessons/08-collections/README.md) तथा
 [बहु-फ़ाइल संग्रह उदाहरण](../examples/collections/bhash.project) चलाएँ।
-[संग्रह संदर्भ](../docs/collections.md) में कुंजी और मान साथ पढ़ने, सीमा
+[संग्रह संदर्भ](../docs/collections-hi.md) में कुंजी और मान साथ पढ़ने, सीमा
 जाँच और बदलाव के नियम हैं।
 
 ## फलन को मान की तरह दें (Function values)

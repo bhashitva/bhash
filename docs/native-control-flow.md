@@ -1,5 +1,7 @@
 # मूल-मशीन बिट क्रियाएँ और चयन (Native Bitwise Operations and Selection)
 
+[English edition](native-control-flow.en.md)
+
 Linux x86-64 / LLVM 18 पर bitwise operators, shifts और `चयन` statements उपलब्ध हैं।
 Generated executables को JVM/.NET की आवश्यकता नहीं है। [पूरा GC उदाहरण](../examples/native/bitwise-selection.bhash),
 [bitboard उदाहरण](../examples/bitboards.bhash) और [interactive चयन](../examples/switch-console.bhash) देखें।

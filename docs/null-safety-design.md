@@ -1,5 +1,7 @@
 # रिक्त-सुरक्षा का प्रस्ताव (Null-safety design)
 
+[English edition](null-safety-design.en.md)
+
 स्थिति: **स्वीकृत डिज़ाइन; opt-in कार्यान्वयन स्रोत में उपलब्ध है।** Legacy default
 बना रहता है। प्रकाशित compiler, extension और kernel में उपलब्धता उनके अगले
 package release पर निर्भर है।
@@ -66,7 +68,7 @@ insert और update पर element nullability भी जाँची जाए
 `सूची<छात्र>` और `सूची<छात्र?>` अलग invariant प्रकार हों। Type inference nullability
 को सुरक्षित रखे; केवल `रिक्त` से स्थानीय binding या generic argument का प्रकार
 अनुमान न करे। `T: नामित` की सीमा गैर-रिक्त implementer माँगे। वैकल्पिक bound या
-अलग not-null constraint जोड़ना तभी हो जब वास्तविक library usage की आवश्यकता हो।
+अलग not-null constraint जोड़ना तभी हो जब वास्तविक संहिता usage की आवश्यकता हो।
 Overload resolution nullable/non-nullable signatures को अलग overload बनाने का
 माध्यम न बनाए; इससे JVM erasure और null literal की अस्पष्टता से बचेंगे।
 
@@ -97,8 +99,8 @@ paths पर forced-GC जाँचें। Integer bits को pointers न �
 ## संक्रमण और निदान (Migration and diagnostics)
 
 अनुशंसा: पहले project-level `nullSafety=strict` opt-in दें। पुराने projects का
-व्यवहार वही रहे। Bundled standard library के strict signatures compiler के साथ
-version हों; nullable library signatures की migration guide दें। Default बदलने का
+व्यवहार वही रहे। Bundled मानक संहिता के strict signatures compiler के साथ
+version हों; nullable संहिता signatures की migration guide दें। Default बदलने का
 release निर्णय अलग review हो। असुरक्षित dereference, invalid null assignment और
 uninitialized non-null field के अलग diagnostic codes तथा हिन्दी सुधार सुझाव हों।
 
@@ -130,7 +132,7 @@ always-yielding await तथा cancellation के नियम अपने �
 ही लागू होते हैं।
 
 इस आरम्भिक opt-in में एक compilation के source packages का profile समान होना
-आवश्यक है। Bundled library के JSON/अनुपस्थित-result signatures अलग audit से
+आवश्यक है। Bundled संहिता के JSON/अनुपस्थित-result signatures अलग audit से
 nullable होते हैं। SQL के typed getters और explicit `रिक्तहै()` policy यथावत हैं।
 मौजूदा C/JNI export ABI nullable signatures अस्वीकार करता है; कोई नया presence
 या ownership representation अनुमान से नहीं बनाया गया है। यह प्रतिबंध हिन्दी

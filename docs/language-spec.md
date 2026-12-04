@@ -56,8 +56,8 @@ async, null safety and tagged unions; it is no longer the initial Linux integer/
 literal-text subset. The compiler itself still needs Java. Native builds require
 a target toolchain; selected libraries require providers or system dependencies.
 Android libraries have a separate C/JNI boundary, not unrestricted desktop API
-availability. See [native distribution](native-releases.md), [Windows](native-windows.md),
-[macOS](native-macos.md), [Android](android-native-mobile-design.md) and
+availability. See [native distribution](native-releases.en.md), [Windows](native-windows.en.md),
+[macOS](native-macos.en.md), [Android](android-native-mobile-design.md) and
 [browser hosting](wasm-browser.md).
 
 <a id="section-1"></a>
@@ -67,7 +67,7 @@ availability. See [native distribution](native-releases.md), [Windows](native-wi
 Function declarations use `फलन`; collection iteration is
 `प्रत्येक (sourceExpression में element: Type[, value: Type])`.
 The previous `कार्य` function keyword and binding-first loop forms are no longer accepted.
-See [Hindi syntax and migration examples](hindi-syntax.md).
+See [Hindi syntax and migration examples](hindi-syntax.en.md).
 
 - UTF-8 source files; `.bhash` extension. The CLI accepts one optional leading BOM.
 
@@ -85,7 +85,7 @@ See [Hindi syntax and migration examples](hindi-syntax.md).
   retain their keyword token type and original source spelling.
   See the [identifier decisions](unicode-identifiers-decisions.md),
   [exact generated ranges](identifier-profile.json), and
-  [Hindi guide](../tutorial/unicode-identifiers/README.md).
+  [Hindi guide](../tutorial/unicode-identifiers/README.en.md).
 
 - Symbol tables must use NFC-normalized identifier keys via `Identifiers.key`.
   Canonically equivalent names refer to the same symbol and duplicate definitions
@@ -168,7 +168,7 @@ keywords. `_` is a pattern wildcard, not a declaration name.
 
 ## 3. Functions and program structure
 
-```text
+```bhash
 फलन जोड़(पहला: पूर्णांक, दूसरा: पूर्णांक) -> पूर्णांक {
     लौटाओ पहला + दूसरा;
 }
@@ -337,7 +337,7 @@ Integer arithmetic retains wrapping behavior; no arbitrary-precision integer typ
 
 General-purpose formatting uses `मानक.पाठ्य.स्वरूप` with indexed placeholders,
 alignment and numeric precision; this is a library function, not interpolation
-syntax. See the [Hindi formatting guide](../tutorial/standard-library/08-formatting.md).
+syntax. See the [Hindi formatting guide](../tutorial/standard-library/08-formatting.en.md).
 
 Strings are immutable sequences of Unicode scalars; their physical representation
 may differ by backend. Text has no indexing or character type yet. Manual memory-management syntax is not implemented. Managed targets use host GC; native
@@ -375,7 +375,7 @@ member methods support type parameters and arguments (`पात्र<पूर
 methods and constructors can overload by their parameter type lists. All targets use the
 same overload resolution, specialization and interface-validation rules.
 See [contracts/static-member rules](contracts-generics.md) for the original model
-and [current generic-method/inference rules](../tutorial/safer-everyday/README.md) for additions.
+and [current generic-method/inference rules](../tutorial/safer-everyday/README.en.md) for additions.
 
 Generic function/method calls infer type arguments from actual arguments,
 including nested generic/array structure, not the expected return type.
@@ -430,8 +430,8 @@ array dimensions, evaluation order and multi-file examples.
 not a reserved keyword. `जोड़ो`, `हटाओ` and `है` return booleans; `संघ`,
 `प्रतिच्छेद` and `अंतर` produce new sets. `प्रत्येक` accepts one typed element
 binding. Equality/hashing follow the scalar, structural record/union and ordinary
-reference-identity rules. See the [Hindi Set guide](../tutorial/standard-library/09-sets.md)
-and [complete API](../tutorial/standard-library/reference/types/समुच्चय.md).
+reference-identity rules. See the [Hindi Set guide](../tutorial/standard-library/09-sets.en.md)
+and [complete API](../tutorial/standard-library/reference/types/समुच्चय.en.md).
 
 ```bhash
 आयात मानक.समुच्चय;
@@ -524,7 +524,7 @@ mutable locals share a heap cell. Each declaration execution and foreach iterati
 has its own binding. Escaping closures retain captures; capturing a resource does
 not postpone its close. Captured `यह` retains its object; direct `आधार` in a
 lambda is rejected. See [function-value rules](function-values.md) and the
-[Hindi tutorial](../tutorial/functions/README.md).
+[Hindi tutorial](../tutorial/functions/README.en.md).
 
 ```bhash
 फलन मुख्य() -> शून्य {
@@ -567,8 +567,8 @@ Strict safe casts such as `सुरक्षितरूप<पूर्णा�
 failed checked casts to non-null types raise `अपवाद`. There is no postfix
 null-forgiving `!`; prefix `!` is boolean negation. Missing lookup/JSON/database
 values have explicit library contracts, not an automatic non-null conversion.
-See the [Hindi guide](../tutorial/null-safety/README.md) and
-[design decisions](null-safety-design.md).
+See the [Hindi guide](../tutorial/null-safety/README.en.md) and
+[design decisions](null-safety-design.en.md).
 
 ```bhash
 // bhash:null-safety=strict
@@ -588,7 +588,7 @@ An `असमकालिक फलन` returns `कार्यफल<T>` to ca
 `प्रतीक्षा` suspends only inside async bodies. An async `मुख्य` drives
 structured task completion. `असमकालिक संसाधन` awaits `बंदकरो()->कार्यफल<शून्य>`;
 both sync and async resources drain children before disposal. See the
-[Hindi tutorial](../tutorial/async/README.md) and [approved design](async-await-design.md).
+[Hindi tutorial](../tutorial/async/README.en.md) and [approved design](async-await-design.md).
 
 <a id="section-18"></a>
 
@@ -629,8 +629,8 @@ shared values. Numeric enum semantics and non-exhaustive `चयन` remain unch
 union arguments cannot be `शून्य`. Result does not implicitly unwrap, propagate
 errors or convert exceptions, task faults, cancellation, SQL NULL or not-found
 values. Direct C/JNI union/Result exports are rejected; supported wrappers can
-use them internally. See the [Hindi tutorial](../tutorial/tagged-unions/README.md)
-and [Hindi](tagged-unions-pattern-matching-design.md)/[English design](tagged-unions-pattern-matching-design.en.md).
+use them internally. See the [Hindi tutorial](../tutorial/tagged-unions/README.en.md)
+and [design](tagged-unions-pattern-matching-design.en.md).
 
 ```bhash
 // bhash:null-safety=strict
@@ -668,8 +668,8 @@ before forced termination; forced termination cannot guarantee cleanup.
 Asynchronous HTTP/database adapters are implemented; older task-core designs
 are not current availability lists. Use explicit asynchronous operations to avoid
 blocking the dispatcher. Browser networking obeys CORS/capability restrictions;
-database drivers and server APIs remain target-dependent. See [async I/O](../tutorial/async-io/README.md),
-[task semantics](task-core-implementation.md) and the [API reference](../tutorial/standard-library/reference/README.md).
+database drivers and server APIs remain target-dependent. See [async I/O](../tutorial/async-io/README.en.md),
+[task semantics](task-core-implementation.md) and the [API reference](../tutorial/standard-library/reference/README.en.md).
 
 ```bhash
 असमकालिक फलन मुख्य() -> शून्य {
@@ -696,13 +696,13 @@ destructors. Reentry, cross-runtime/thread use and busy resources are rejected.
 No raw-pointer syntax, callbacks, varargs, C++ ABI, arbitrary struct exports or
 general Java/.NET foreign-object model is provided. Direct union/Result exports
 are excluded; use supported wrappers. Browser builds reject unsupported provider
-capabilities. See [binding contracts and packaging](typed-c-library-bindings.md).
+capabilities. See [binding contracts and packaging](typed-c-library-bindings.en.md).
 
 `मानक.संपीड़न` provides bounded zlib/gzip with typed results through verified
 bundled providers on supported desktop targets. Source packages use local or
 pinned-Git dependencies, `bhash.project` declarations and `bhash.lock`. Restore
 is explicit; compilation/editor lookup does not silently download binding
-artifacts. See [compression](../tutorial/compression/README.md) and
+artifacts. See [compression](../tutorial/compression/README.en.md) and
 [package management](source-packages.md).
 
 <a id="section-21"></a>
@@ -714,8 +714,8 @@ text/formatting, math/random, JSON, dates/time, streams/files/paths,
 configuration/logging/testing, HTTP/TLS/WebSockets, authentication, database
 providers, ORM and migrations. Their APIs and installation/capability limits are
 library contracts, not new language keywords. Begin with the
-[complete Hindi API index](../tutorial/standard-library/reference/README.md),
-[Hindi book](../book/README.md) and [tutorial index](../tutorial/README.md).
+[complete Hindi API index](../tutorial/standard-library/reference/README.en.md),
+[Hindi book](../book/README.en.md) and [tutorial index](../tutorial/README.en.md).
 
 
 <a id="section-22"></a>

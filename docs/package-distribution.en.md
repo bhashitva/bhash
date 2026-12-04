@@ -1,6 +1,6 @@
 # Publishing, finding and reusing Bhash packages
 
-[हिन्दी मार्गदर्शिका](../tutorial/package-distribution/README.md)
+[हिन्दी संस्करण](package-distribution.md)
 
 A package is a versioned Bhash source library, optionally with a typed C binding.
 The compiler provides `package search`, `info`, `add`, `update`, `pack` and

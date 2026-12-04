@@ -1,5 +1,7 @@
 # Native interfaces and runtime type checks/casts
 
+[हिन्दी संस्करण](native-interfaces-hi.md)
+
 The experimental Linux x86-64 / LLVM 18 target supports Bhash interface contracts,
 interface inheritance, interface calls, and runtime tests/casts for native types.
 This extends [native inheritance](native-inheritance.md). Compiled applications
@@ -56,9 +58,7 @@ remain in force. An invalid checked cast such as integer-to-boolean reports the
 same runtime failure category as managed targets.
 
 [Universal `सर्ववस्तु` boxing/unboxing](native-boxing.md) extends these operations
-to boxed integers, booleans, text and object references. Other numeric widths,
-records/enums, user-defined generics and static members remain outside
-the native profile.
+to boxed integers, booleans, text and object references. Other numeric widths, records/enums, user-defined generics and static members were outside this initial interface milestone; subsequent support is listed in the [native profile](native-compilation-design.md).
 
 ## Hindi reference example
 
@@ -137,7 +137,6 @@ contracts. Existing native text/object/inheritance tests remain in the same corp
 
 CI also builds the ordinary stress executable, checks dependencies, and runs it in
 a clean Ubuntu container without Java/.NET/build tools or networking. Host LLVM 23
-probes at debug/optimized settings are development aids; Linux LLVM 18 acceptance
-and full managed/browser regressions remain required before merge.
+probes at debug/optimized settings are development aids; Linux LLVM 18 acceptance and full managed/browser regressions were required for the milestone. Later [Windows support](native-windows.en.md) is documented separately.
 
-[Native दशमलव support](native-decimals.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.
+[Native दशमलव support](native-decimals.en.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.

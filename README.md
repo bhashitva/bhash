@@ -1,17 +1,20 @@
-# Bhash / भाष
+# Bhash
+
+[हिन्दी संस्करण](README-hi.md) · [English documentation index](docs/index.en.md)
 
 The compiler and the VS Code and Jupyter packages support library discovery,
 exact versions, checked lockfiles, and reproducible source releases.
-[English guide](docs/package-distribution.en.md) · [हिन्दी अभ्यास](tutorial/package-distribution/README.md).
+[Package distribution guide](docs/package-distribution.en.md).
 
 [License: Apache 2.0](LICENSE) · [Support Bhash development](https://www.zeffy.com/en-US/donation-form/knowledge-without-language-barriers)
 
+For precise language rules, read the [language specification](docs/language-spec.md).
 
 A Devanagari-first programming language with a compiler written in Java.
 Bhash source (`.bhash`) compiles to a **JVM executable JAR**, a **.NET CLR managed assembly**, or a **browser WebAssembly application**.
 All three targets support the same factorial source.
 
-## Download and run Bhash / भाष डाउनलोड करें
+## Download and run Bhash
 
 [Browse all Bhash downloads by publication date](DOWNLOADS.md).
 
@@ -26,9 +29,7 @@ All three targets support the same factorial source.
 The Jupyter kernel includes **⌨ शब्द/ढाँचे** for Hindi/English keyword and construct search, previews and editable insertion.
 
 JupyterLab/Notebook users can browse the standard-library reference in Hindi or English,
-insert qualified calls, and add example cells. See the [Hindi notebook lookup guide](tutorial/jupyter-library-lookup/README.md).
-
-**हिन्दी:** JupyterLab/Notebook में मानक वर्ग और फलन खोजें, कॉल डालें और उदाहरण का नया कक्ष बनाएँ। [हिन्दी मार्गदर्शिका](tutorial/jupyter-library-lookup/README.md) देखें।
+insert qualified calls, and add example cells. See the [Hindi notebook lookup guide](tutorial/jupyter-library-lookup/README.en.md).
 
 After verifying the checksum, save the downloaded JAR as `bhash-compiler.jar`. From a UTF-8 terminal, run it with your own source file:
 
@@ -38,48 +39,40 @@ java -jar bhash-compiler.jar compile hello.bhash --target jvm -o hello.jar
 ```
 
 See the [command-line guide](docs/cli.md) for installation, checksums, and other
-targets. पहले से बने JAR से चलाने के लिए पूरा JDK 17+ चाहिए। Maven केवल
-स्रोत से संकलक बनाने के लिए चाहिए।
+targets. A full JDK 17+ is required; Maven is needed only to build the compiler from source.
 
-## Community and support / समुदाय और सहायता
+## Community and support
 
 Join the [Bhash Discord community](https://discord.gg/qC5zdJy6Qw) to learn with other Bhash users,
 share projects, collaborate, and reach Bhashitva support for questions, issues or help.
-
-भाष उपयोगकर्ताओं के साथ सीखें, अपनी रचनाएँ साझा करें और प्रश्नों या समस्याओं में
-भाषित्व की सहायता पाने के लिए हमारे [Discord समुदाय](https://discord.gg/qC5zdJy6Qw) से जुड़ें।
 
 See [SUPPORT.md](SUPPORT.md) for help and bug-report guidance.
 
 ## Learn and teach Bhash
 
-[Bhash documentation / भाष दस्तावेज़](https://bhashitva.github.io/bhash/) brings together
+[Bhash documentation](https://bhashitva.github.io/bhash/docs/index.en.html) brings together
 the getting-started guides, Hindi book, tutorials, and searchable reference index.
 
-नए [सुरक्षित दैनिक प्रोग्रामिंग ट्यूटोरियल](tutorial/safer-everyday/README.md) में
-constructor-assigned immutable fields, local/call type inference, generic methods,
-constraints और VS Code rename/find references देखें। [रिक्त-सुरक्षा ट्यूटोरियल](tutorial/null-safety/README.md)
-में opt-in `T?`, सुरक्षित `?.`/`??`, flow analysis और GC सुरक्षा है।
-[स्वीकृत डिज़ाइन](docs/null-safety-design.md) इसके निर्णय दर्ज करता है।
+The [safer everyday programming tutorial](tutorial/safer-everyday/README.en.md) covers constructor-assigned immutable fields, local/call type inference, generic methods and constraints, and VS Code rename/find references. The [null-safety tutorial](tutorial/null-safety/README.en.md) covers opt-in `T?`, safe `?.`/`??`, flow analysis and GC safety. The [approved design](docs/null-safety-design.en.md) records the decisions. These tutorials are currently in Hindi.
 
-Read [भाष में प्रोग्रामिंग (Programming with Bhash)](book/README.md), a Hindi
+Read [Programming with Bhash](book/README.en.md), a Hindi
 book that follows a task list from the first program to a tested web API.
 
 Functions now use `फलन`, and iteration uses `प्रत्येक (संग्रह में तत्व: प्रकार)`.
-See the [syntax update and source migration guide](docs/hindi-syntax.md) when
+See the [syntax update and source migration guide](docs/hindi-syntax.en.md) when
 rebuilding programs written with earlier compiler releases.
 
-The [12-lesson classroom course](lessons/README.md) includes Hindi lesson plans,
+The [12-lesson classroom course](lessons/README.en.md) includes Hindi lesson plans,
 Bhash-only examples, challenge starters and reference solutions. Teachers can use
 the [Bhash-to-English concept map](lessons/concept-map.md) to connect `यदि`/`लौटाओ`
 to `if`/`return` and prepare learners for Java/C# concepts.
 
-The separate [tutorial references](tutorial/README.md) explain individual topics in Hindi,
+The separate [tutorial references](tutorial/README.en.md) explain individual topics in Hindi,
 with familiar English names, runnable examples, expected output and API limits.
-Browse the [complete Hindi class and API reference](tutorial/standard-library/reference/README.md)
-or work through the [standard-library tutorials](tutorial/standard-library/README.md).
+Browse the [complete Hindi class and API reference](tutorial/standard-library/reference/README.en.md)
+or work through the [standard-library tutorials](tutorial/standard-library/README.en.md).
 
-See the [Hindi identifier and keyboard guide](tutorial/unicode-identifiers/README.md)
+See the [Hindi identifier and keyboard guide](tutorial/unicode-identifiers/README.en.md)
 for Unicode spellings, nukta, conjunct joiners, and editor diagnostics. The
 [design](docs/unicode-identifiers-design.md), [approved decisions](docs/unicode-identifiers-decisions.md),
 and [exact repertoire review](docs/unicode-identifiers-repertoire-review.md) are available with the user documentation.
@@ -121,9 +114,9 @@ and does not need Maven, the Bhash compiler or ANTLR to run. Building Bhash prog
 requires a full JDK because this backend lowers checked Bhash to Java source and
 uses the JDK compiler to produce JVM bytecode. It is a compiler, not a parse-tree
 interpreter. CLR and browser WebAssembly output are also implemented (see below); the experimental native target supports Linux/Windows x86-64 and macOS 14+ Apple Silicon ARM64.
-See the [native design](docs/native-compilation-design.md), [Windows setup](docs/native-windows.md), and [macOS setup](docs/native-macos.md).
+See the [native design](docs/native-compilation-design.md), [Windows setup](docs/native-windows.en.md), and [macOS setup](docs/native-macos.en.md).
 
-To create, build and run a standalone Android app with the compiler JAR, follow the [Hindi Android starter tutorial](tutorial/android/README.md).
+To create, build and run a standalone Android app with the compiler JAR, follow the [Hindi Android starter tutorial](tutorial/android/README.en.md).
 
 On Windows, if Devanagari input is garbled, run `chcp 65001` before starting Java
 and use a font with Devanagari support.
@@ -189,20 +182,18 @@ See [project commands and package rules](docs/projects-packages.md) for details.
 Versioned source libraries now support local dependencies, pinned Git commits and
 verified lockfiles. See [dependency management](docs/source-packages.md), the
 [three-package example](examples/packages/README.md), and the
-[Hindi tutorial](tutorial/packages/README.md).
+[Hindi tutorial](tutorial/packages/README.en.md).
 Existing single-file commands continue to work. External library distribution and
 Java/.NET library interoperability remain planned.
 
-### Publishing and reusing packages / संकुल प्रकाशन और पुनः उपयोग
+### Publishing and reusing packages
 
 The package workflow adds index-backed search/info, exact-version add/update,
 deterministic source archives and immutable local-index publication. See the
-[English guide](docs/package-distribution.en.md), [हिन्दी ट्यूटोरियल](tutorial/package-distribution/README.md)
-and [runnable example](examples/package-reuse/). These commands require a compiler
+[package distribution guide](docs/package-distribution.en.md) and [runnable example](examples/package-reuse/). These commands require a compiler
 containing this milestone; existing released packages are updated separately.
 
-**हिन्दी:** संकुल खोजें, निश्चित संस्करण जोड़ें/बदलें और स्रोत archive व सूची entry
-बनाएँ। निर्माण के समय index/network नहीं खुलता; manifest और lock commit करें।
+Compilation does not access the package index or network. Commit the manifest and lockfile.
 
 ## Bitwise operations and chess bitboards
 
@@ -275,30 +266,30 @@ See [exception rules and cleanup behavior](docs/exceptions.md).
 The experimental Linux native target also supports try/catch/finally, throw/rethrow,
 custom exceptions and safe GC-root unwinding. See [native exceptions](docs/native-exceptions.md).
 
-Native LLVM now supports `दशमलव` arithmetic, comparisons, checked conversions, formatting, and boxing/unboxing; see the [native decimal guide](docs/native-decimals.md) and [runnable example](examples/native/decimals.bhash).
+Native LLVM now supports `दशमलव` arithmetic, comparisons, checked conversions, formatting, and boxing/unboxing; see the [native decimal guide](docs/native-decimals.en.md) and [runnable example](examples/native/decimals.bhash).
 
-The native target also supports every `मानक.गणित` and `मानक.यादृच्छिक` function, including matching seeded streams; see the [native math/random guide](docs/native-math-random.md).
+The native target also supports every `मानक.गणित` and `मानक.यादृच्छिक` function, including matching seeded streams; see the [native math/random guide](docs/native-math-random.en.md).
 
-Native text split/join and strict JSON parsing/serialization are also available, with typed nested collections and safe partial-failure cleanup; see [native structured text](docs/native-json-text.md).
-All six UTC time-library functions are available on native Linux; see [native time](docs/native-time.md).
-Native UTF-8 console input (`पाठपढ़ो()` and `पढ़ो()`) is described in [native console input](docs/native-console.md).
-Native bitwise operators, shifts, and `चयन` statements are described in [native control flow](docs/native-control-flow.md).
-Native signed 32-bit `लघुपूर्णांक`, conversions, boxing, and collections are described in [native int32](docs/native-int32.md).
-Native static fields, methods, lazy class initialization, and persistent GC roots are described in [native static members](docs/native-static-members.md).
-Native enums, conversions, typed selection, and singleton GC roots are described in [native enums](docs/native-enums.md).
-Native immutable records, structural equality, and map-key hashing are described in [native records](docs/native-records.md).
-Native user-defined generics, concrete specialization, typed layouts and GC validation are described in [native generics](docs/native-generics.md).
-Native exception stack traces, debug symbols and GDB usage are described in [native diagnostics](docs/native-diagnostics.md).
-Native setup checks, reproducible builds and executable distribution are described in [native releases](docs/native-releases.md).
-Native builds without system LLVM/C development packages use the [managed Linux toolchain](docs/managed-native-toolchain.md).
-Native packed byte buffers, UTF-8 encoding/decoding and binary file I/O are also available; see [native bytes](docs/native-bytes.md).
-Native UTF-8 text file I/O is available through `मानक.फ़ाइल`; see [native files](docs/native-files.md).
+Native text split/join and strict JSON parsing/serialization are also available, with typed nested collections and safe partial-failure cleanup; see [native structured text](docs/native-json-text.en.md).
+All six UTC time-library functions are available on native Linux; see [native time](docs/native-time.en.md).
+Native UTF-8 console input (`पाठपढ़ो()` and `पढ़ो()`) is described in [native console input](docs/native-console.en.md).
+Native bitwise operators, shifts, and `चयन` statements are described in [native control flow](docs/native-control-flow.en.md).
+Native signed 32-bit `लघुपूर्णांक`, conversions, boxing, and collections are described in [native int32](docs/native-int32.en.md).
+Native static fields, methods, lazy class initialization, and persistent GC roots are described in [native static members](docs/native-static-members.en.md).
+Native enums, conversions, typed selection, and singleton GC roots are described in [native enums](docs/native-enums.en.md).
+Native immutable records, structural equality, and map-key hashing are described in [native records](docs/native-records.en.md).
+Native user-defined generics, concrete specialization, typed layouts and GC validation are described in [native generics](docs/native-generics.en.md).
+Native exception stack traces, debug symbols and GDB usage are described in [native diagnostics](docs/native-diagnostics.en.md).
+Native setup checks, reproducible builds and executable distribution are described in [native releases](docs/native-releases.en.md).
+Native builds without system LLVM/C development packages use the [managed Linux toolchain](docs/managed-native-toolchain.en.md).
+Native packed byte buffers, UTF-8 encoding/decoding and binary file I/O are also available; see [native bytes](docs/native-bytes.en.md).
+Native UTF-8 text file I/O is available through `मानक.फ़ाइल`; see [native files](docs/native-files.en.md).
 
-## Typed C libraries and compression / प्रकारयुक्त C संहिता और संपीड़न
+## Typed C libraries and compression
 
-Compiler/VS Code 0.28.0+ and Jupyter 0.1.14+ bundle verified C providers for Linux x64, Windows x64 and Apple Silicon. Use `मानक.संपीड़न` for bounded zlib/gzip data with typed Results. JVM/.NET applications need no C development tools; native builds use the supported native toolchain. [Hindi compression tutorial](tutorial/compression/README.md) · [Binding-author guide](docs/typed-c-library-bindings.md).
+Compiler/VS Code 0.28.0+ and Jupyter 0.1.14+ bundle verified C providers for Linux x64, Windows x64 and Apple Silicon. Use `मानक.संपीड़न` for bounded zlib/gzip data with typed Results. JVM/.NET applications need no C development tools; native builds use the supported native toolchain. [Hindi compression tutorial](tutorial/compression/README.en.md) · [Binding-author guide](docs/typed-c-library-bindings.en.md).
 
-**हिन्दी:** प्रदाता पैकेज में हैं। संकलन या संपादन के समय बाहरी code स्वतः डाउनलोड/लोड नहीं होता। ब्राउज़र और Android में C bindings असमर्थित हैं; सामान्य संहिता सुविधाएँ पहले की तरह उपलब्ध हैं।
+Providers are bundled. Compilation and editor analysis do not automatically download or load external code. Browser and Android C bindings are unsupported; ordinary library facilities remain available.
 
 ## Standard library
 
@@ -327,7 +318,7 @@ Use `मानक.एसक्यूलाइट`, `डेटाबेस`, `क
 strict value conversions, row iteration and scoped transactions on JVM, CLR and
 native Linux/Windows x64 and macOS ARM64. SQLite is included in generated database
 applications; no database server or separate SQLite installation is required.
-See the [SQLite contract](docs/sqlite.md), [Hindi reference tutorial](tutorial/sqlite/README.md)
+See the [SQLite contract](docs/sqlite.md), [Hindi reference tutorial](tutorial/sqlite/README.en.md)
 and [runnable examples](examples/sqlite). Browser database access is explicitly unavailable.
 
 ## Types, conversions and binary data
@@ -403,8 +394,8 @@ rules, visibility, reference types and current scope.
 | --- | --- |
 | `check file.bhash` | Syntax validation only |
 | `parse file.bhash` | Print the ANTLR parse tree |
-| `compile file.bhash [-o output] [--target jvm|clr|wasm-browser]` | Validate semantics and emit a JVM JAR, CLR folder or browser bundle |
-| `run file.bhash [--target jvm|clr]` | Compile temporary output, run with console I/O, then clean up |
+| `compile file.bhash [-o output] [--target jvm\|clr\|wasm-browser]` | Validate semantics and emit a JVM JAR, CLR folder or browser bundle |
+| `run file.bhash [--target jvm\|clr]` | Compile temporary output, run with console I/O, then clean up |
 | `targets` | List implemented and planned targets |
 
 Without `-o`, JVM compilation writes `<source-stem>.jar` beside the source; CLR
@@ -420,7 +411,7 @@ I/O error. `run` forwards the generated process's exit status.
 - Devanagari keywords and NFC-normalized identifiers; ASCII/Devanagari numbers.
 - Signed 64-bit integers, binary64 reals, booleans, immutable Unicode text and class references.
 - Typed functions, forward calls, recursion, mutable/immutable locals and lexical scope.
-- [Function values, typed lambdas and closures](docs/function-values.md), with shared mutable captures on JVM, CLR/WASM and native; [Hindi tutorial](tutorial/functions/README.md).
+- [Function values, typed lambdas and closures](docs/function-values.md), with shared mutable captures on JVM, CLR/WASM and native; [Hindi tutorial](tutorial/functions/README.en.md).
 - Conditions, loops, break/continue, returns, short-circuit operators and text equality.
 - Entry-point, name, type, return-path, literal-range and control-flow checks.
 - UTF-8 console input/output, a JVM backend and a .NET 10 CLR backend.
@@ -451,7 +442,7 @@ Java method/class limits; optimization and debug source maps remain future work.
 | `docs/language-spec.md` | Language contract |
 | `docs/architecture.md` | Current pipeline and future targets |
 | `docs/roadmap.md` | Next milestones |
-| [Hindi design](docs/tagged-unions-pattern-matching-design.md) / [English design](docs/tagged-unions-pattern-matching-design.en.md) | Approved tagged-union, pattern-matching and Result design; implemented with [Hindi examples](tutorial/tagged-unions/README.md) |
+| [Tagged-union design](docs/tagged-unions-pattern-matching-design.en.md) | Approved tagged-union, pattern-matching and Result design; implemented with [Hindi examples](tutorial/tagged-unions/README.en.md) |
 
 GitHub Actions installs .NET 10 and runs Maven tests plus JVM/CLR application
 checks on Windows and Linux. CLR integration tests are skipped locally if .NET 10
@@ -545,12 +536,11 @@ the packaged extension includes its compiler and does not require Maven.
 Native compilation also supports Windows 10+ x64 with an automatically managed
 LLVM 18/UCRT SDK in the VS Code extension. WSL and Visual Studio are not required.
 The compiler needs Java 17+; generated `.exe` files need neither Java nor .NET.
-See [Windows native setup and distribution](docs/native-windows.md).
+See [Windows native setup and distribution](docs/native-windows.en.md).
 
 ### macOS Apple Silicon native builds
 
-Native compilation supports macOS 14+ ARM64 using a managed LLVM 18 SDK and locally installed Apple Command Line Tools. Use ARM64 VS Code and Java 17+ to build; generated applications require neither Java nor .NET nor LLVM. See [macOS native setup, packaging and debugging](docs/native-macos.md).
-
+Native compilation supports macOS 14+ ARM64 using a managed LLVM 18 SDK and locally installed Apple Command Line Tools. Use ARM64 VS Code and Java 17+ to build; generated applications require neither Java nor .NET nor LLVM. See [macOS native setup, packaging and debugging](docs/native-macos.en.md).
 
 ### Windows native debugging
 
@@ -559,22 +549,22 @@ source breakpoints, stepping, Hindi call stacks and read-only heap inspection.
 Run **Bhash: Debug Native**; a separate verified GDB/Python package is installed
 automatically. Java 17+ and Microsoft's C/C++ extension are required on that host;
 WSL and preinstalled LLVM/C development tools are unnecessary. See the
-[Hindi native debugging guide](docs/native-vscode-debug.md).
+[Hindi native debugging guide](docs/native-vscode-debug.en.md).
 
 ### Authentication and sessions
 
 Password hashing, opaque server-side sessions, secure cookies, authorization and
 CSRF protection are available on desktop JVM, CLR and native targets. See the
-[Hindi tutorial](tutorial/authentication/README.md),
-[authenticated SQLite notes application](examples/auth-sessions/README.md), and
+[Hindi tutorial](tutorial/authentication/README.en.md),
+[authenticated SQLite notes application](examples/auth-sessions/README.en.md), and
 [security/runtime contract](docs/authentication.md). Sessions are process-local;
 public deployments require HTTPS. Native Linux password operations require the
 OpenSSL 3 `libcrypto.so.3` runtime, without development headers.
 
 ### HTTP server and web applications
 
-Build a small Bhash web application with the new server and router: [task-board example](examples/web-tasks/README.md), [Hindi walkthrough](tutorial/web-applications/README.md), and [protocol/deployment contract](docs/web-applications.md). Desktop JVM, CLR and native are supported; browser/WASM cannot listen for HTTP requests.
+Build a small Bhash web application with the new server and router: [task-board example](examples/web-tasks/README.md), [Hindi walkthrough](tutorial/web-applications/README.en.md), and [protocol/deployment contract](docs/web-applications.md). Desktop JVM, CLR and native are supported; browser/WASM cannot listen for HTTP requests.
 
-## PostgreSQL and migrations / डेटाबेस माइग्रेशन
+## PostgreSQL and migrations
 
 See the [shared database providers and migration guide](docs/database-providers.md) for SQLite/PostgreSQL, parameterized SQL, transactions, deployment requirements and Hindi examples.

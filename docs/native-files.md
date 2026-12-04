@@ -1,16 +1,19 @@
 # मूल-मशीन फ़ाइलें (Native File I/O)
 
-Linux x86-64 / LLVM 18 पर `मानक.फ़ाइल` के text operations उपलब्ध हैं। बने हुए
-executable को JVM या .NET की आवश्यकता नहीं है। [पूरा उदाहरण](../examples/native/files.bhash)
-UTF-8 JSON फ़ाइल पढ़ता/लिखता है और failures में `अंततः` चलाता है।
+[English edition](native-files.en.md)
+
+Linux x86-64 / LLVM 18 पर `मानक.फ़ाइल` की पाठ संक्रियाएँ (Text operations) उपलब्ध हैं।
+निर्मित निष्पादनयोग्य फ़ाइल को JVM या .NET नहीं चाहिए। [पूरा उदाहरण](../examples/native/files.bhash)
+UTF-8 JSON फ़ाइल पढ़ता/लिखता है और विफलता पर `अंततः` चलाता है।
 
 ## समर्थित (Is Supported), है (Is Regular File)
 
 `फ़ाइल.समर्थित() -> तार्किक` native पर सत्य लौटाता है।
-`फ़ाइल.है(पथ: पाठ) -> तार्किक` नियमित फ़ाइल के लिए सत्य, directory या missing path
-के लिए असत्य देता है। Symlinks OS के साधारण नियमों से follow होते हैं। Inaccessible
-paths भी OS के अनुसार असत्य दे सकते हैं। `है` और अगली operation के बीच फ़ाइल बदल सकती है।
-Browser में समर्थित असत्य है; बाकी फ़ाइल operations catchable unsupported error देती हैं।
+`फ़ाइल.है(पथ: पाठ) -> तार्किक` नियमित फ़ाइल के लिए सत्य, निर्देशिका या अनुपस्थित पथ
+के लिए असत्य देता है। प्रतीकात्मक लिंक (Symlinks) का अनुसरण संचालन तंत्र (OS) के सामान्य
+नियमों से होता है। पहुँच से बाहर पथ भी OS के अनुसार असत्य दे सकते हैं। `है` और अगली
+संक्रिया के बीच फ़ाइल बदल सकती है। ब्राउज़र में समर्थित असत्य है; बाकी फ़ाइल संक्रियाएँ
+पकड़ने योग्य असमर्थित-सुविधा त्रुटि देती हैं।
 
 ## पाठपढ़ो (Read Text), पाठलिखो (Write Text)
 
@@ -22,48 +25,52 @@ Browser में समर्थित असत्य है; बाकी फ
 }
 ```
 
-`पाठपढ़ो(पथ: पाठ) -> पाठ` पूरी फ़ाइल strict UTF-8 में पढ़ता है।
-`पाठलिखो(पथ: पाठ, मानक: पाठ) -> शून्य` नई फ़ाइल बनाता या पुरानी सामग्री replace करता है।
-यह append या atomic replacement नहीं है। BOM/newline अपने-आप न जुड़ते हैं न हटते हैं;
-CRLF, embedded NUL और supplementary Unicode characters सुरक्षित रहते हैं।
-Paths में Unicode मान्य है, लेकिन खाली path और embedded NUL अमान्य हैं। Relative paths
-process की working directory से resolve होते हैं। Parent directory पहले बनाएँ।
+`पाठपढ़ो(पथ: पाठ) -> पाठ` पूरी फ़ाइल सख्त UTF-8 में पढ़ता है।
+`पाठलिखो(पथ: पाठ, मानक: पाठ) -> शून्य` नई फ़ाइल बनाता या पुरानी सामग्री प्रतिस्थापित करता है।
+यह अंत में जोड़ना (Append) या अविभाज्य प्रतिस्थापन (Atomic replacement) नहीं है। BOM/नई
+पंक्ति अपने-आप न जुड़ती हैं न हटती हैं; CRLF, अंतर्निहित NUL और पूरक Unicode वर्ण
+सुरक्षित रहते हैं। पथों में Unicode मान्य है, लेकिन खाली पथ और अंतर्निहित NUL अमान्य हैं।
+सापेक्ष पथ प्रक्रिया की कार्यकारी निर्देशिका से सुलझते हैं। जनक निर्देशिका पहले बनाएँ।
 
-सीमा **16 MiB encoded bytes** है, characters नहीं; ठीक 16 MiB मान्य है। Read limit actual
-stream पर लागू है, केवल पहले मिले file size पर नहीं। Write input/path validation truncation
-से पहले होती है। OS write/close failure से partial output रह सकता है; durability/fsync की गारंटी नहीं है।
-OS permissions और symlink behavior लागू हैं; यह API filesystem sandbox नहीं है।
+सीमा **16 MiB कूटित बाइट (Encoded bytes)** है, वर्ण नहीं; ठीक 16 MiB मान्य है। पठन सीमा
+वास्तविक धारा पर लागू है, केवल पहले मिले फ़ाइल आकार पर नहीं। लेखन निवेश/पथ सत्यापन पुरानी
+सामग्री काटने से पहले होता है। OS की लेखन/बंद करने में विफलता आंशिक निर्गम छोड़ सकती है;
+स्थायित्व/fsync की गारंटी नहीं है। OS अनुमतियाँ और प्रतीकात्मक लिंक का व्यवहार लागू हैं;
+यह API प्रतिबंधित फ़ाइल-तंत्र अभ्यास परिवेश (Filesystem sandbox) नहीं है।
 
 ## त्रुटियाँ (Errors)
 
-ये catchable `अपवाद` messages JVM/CLR से मेल खाते हैं:
+ये पकड़ने योग्य `अपवाद` संदेश JVM/CLR से मेल खाते हैं:
 
 | स्थिति | संदेश |
 | --- | --- |
-| खाली/NUL path | `अमान्य फ़ाइल पथ।` |
-| missing/inaccessible/unreadable source | `फ़ाइल पढ़ी नहीं जा सकी।` |
-| invalid UTF-8 file | `अमान्य UTF-8 बाइटबफ़र।` |
-| encoded file >16 MiB | `फ़ाइल १६ MiB सीमा से बड़ी है।` |
-| destination/open/write/close failure | `फ़ाइल लिखी नहीं जा सकी।` |
+| खाली/NUL पथ | `अमान्य फ़ाइल पथ।` |
+| अनुपस्थित/पहुँच से बाहर/अपठनीय स्रोत | `फ़ाइल पढ़ी नहीं जा सकी।` |
+| अमान्य UTF-8 फ़ाइल | `अमान्य UTF-8 बाइटबफ़र।` |
+| कूटित फ़ाइल >16 MiB | `फ़ाइल १६ MiB सीमा से बड़ी है।` |
+| गंतव्य/खोलने/लिखने/बंद करने में विफलता | `फ़ाइल लिखी नहीं जा सकी।` |
 
-OS-specific permissions, special files और concurrent changes का परिणाम बदल सकता है। Error
-category/message portable हैं; host OS error strings public contract नहीं हैं।
+OS-विशिष्ट अनुमतियाँ, विशेष फ़ाइलें और समवर्ती बदलाव परिणाम बदल सकते हैं। त्रुटि श्रेणी/संदेश
+सुवाह्य हैं; होस्ट OS के त्रुटि पाठ सार्वजनिक अनुबंध का भाग नहीं हैं।
 
-## स्मृति और handles (Memory and Handles)
+<a id="स्मृति-और-handles-memory-and-handles"></a>
 
-Read buffers और path copies GC-managed हैं और precise writable roots से सुरक्षित हैं।
-Read handle exception-cleanup stack में पंजीकृत है और limit/validation failures तथा
-unwinding पर बंद होता है। Write में validation/allocation open से पहले पूरी होती है;
-write और close के बीच GC allocation नहीं होती। Success और failure दोनों पर handles बंद होते हैं।
-Handles user code तक नहीं पहुँचते; programmer को manual close/free नहीं करना पड़ता।
+## स्मृति और हैंडल (Memory and Handles)
+
+पठन बफ़र और पथ प्रतियाँ स्मृति संग्रहक (GC) से प्रबंधित और सटीक लेखनयोग्य मूलों
+(Precise writable roots) से सुरक्षित हैं। पठन हैंडल अपवाद-सफ़ाई स्टैक में पंजीकृत है
+और सीमा/सत्यापन विफलताओं तथा अनवाइंडिंग पर बंद होता है। लेखन में सत्यापन/आवंटन खोलने
+से पहले पूरा होता है; लिखने और बंद करने के बीच GC आवंटन नहीं होता। सफलता और विफलता
+दोनों पर हैंडल बंद होते हैं। हैंडल उपयोगकर्ता कोड तक नहीं पहुँचते; प्रोग्रामर को हाथ से
+बंद करने या स्मृति मुक्त करने की आवश्यकता नहीं है।
 
 `बाइटपढ़ो`, `बाइटलिखो` और `बाइटबफ़र` अब native पर भी उपलब्ध हैं;
-[बाइट और binary I/O guide](native-bytes.md) देखें। वही 16 MiB और path/error नियम लागू हैं।
+[बाइट और बाइनरी निवेश/निर्गम मार्गदर्शिका](native-bytes.md) देखें। वही 16 MiB और पथ/त्रुटि नियम लागू हैं।
 
 ## जाँच (Validation)
 
-Linux CI native/JVM/CLR output, Unicode filenames, BOM/NUL/CRLF, overwrite/empty files,
-missing paths, directories, malformed UTF-8 और exact/over-limit byte sizes की तुलना करती है।
-Runtime tests debug/optimized और ASan/UBSan में strict UTF-8 rejection, repeated oversized
-reads, `/dev/full` close failures, descriptor counts और forced-GC cleanup जाँचते हैं।
-Standalone JSON/file example clean container में JVM/.NET के बिना चलता है।
+Linux CI नेटिव/JVM/CLR निर्गम, Unicode फ़ाइलनाम, BOM/NUL/CRLF, प्रतिस्थापित/खाली फ़ाइल,
+अनुपस्थित पथ, निर्देशिका, विकृत UTF-8 और सीमा के बराबर/बड़े बाइट आकारों की तुलना करती है।
+निष्पादनकाल परीक्षण डिबग/अनुकूलित निर्माण और ASan/UBSan में सख्त UTF-8 अस्वीकृति,
+बार-बार अत्यधिक बड़े पठन, `/dev/full` की बंद करने में विफलता, विवरणक संख्या और बाध्य-GC
+सफ़ाई जाँचते हैं। स्वतंत्र JSON/फ़ाइल उदाहरण स्वच्छ कंटेनर में JVM/.NET के बिना चलता है।

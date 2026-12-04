@@ -34,6 +34,16 @@
 | संगतता | additive syntax; पुराने APIs और numeric enum अर्थ यथावत | पुराने स्रोत को बदलना अनिवार्य नहीं |
 | प्रथम सीमा | C/JNI exports में सीधे union/Result नहीं | Android/JNI के लिए स्पष्ट wrapper उपयोग करना होगा |
 
+| भाष शब्द | अर्थ |
+| --- | --- |
+| `विकल्पसमूह` / `मिलान` | विकल्पसमूह घोषणा (tagged-union declaration) / प्रतिरूप मिलान (pattern matching) |
+| `विकल्प` / `शेष` | विकल्प शाखा (case arm) / शेष सभी मान (default catch-all) |
+| `स्थिर` / `रिक्त` / `शून्य` | अचल बंधन (immutable binding) / रिक्त (null) / परिणाम का अभाव (void) |
+| `परिणाम` / `सफल` / `असफल` | परिणाम (Result) / सफल विकल्प / विफल विकल्प |
+| `इकाई` / `कार्यफल` | इकाई (Unit) / कार्यफल (task) |
+| `छात्र` / `खोजदोष` / `छात्रखोज` | छात्र / खोज त्रुटि / छात्र खोज का परिणाम |
+| `मिला` / `अनुपस्थित` | मिला / नहीं मिला |
+
 ## ३. हिन्दी घोषणा (Hindi declarations)
 
 ```text
@@ -311,7 +321,7 @@ operands precise roots में हों; allocation failure की वर्�
 
 ## १२. मानक परिणाम और इकाई (Standard Result and Unit)
 
-`मानक.परिणाम<त, द>` ऊपर घोषित दो-विकल्प वाला सामान्य standard-library type हो।
+`मानक.परिणाम<त, द>` ऊपर घोषित दो-विकल्प वाला सामान्य मानक संहिता type हो।
 `त` और `द` पर स्वतः `अपवाद` या किसी class की सीमा न हो। Error text, enum, record
 या अलग union हो सकती है। Qualified name और explicit imports वर्तमान shadowing
 नियम मानें; `परिणाम` नाम वैश्विक reserved identifier न बने।
@@ -430,7 +440,7 @@ Return/definite-assignment/null-flow analysis उसी plan का उपयो
 मूल pattern, payload field, guard और arm body तक रहें। Private generated names
 error text, stack traces और F2/Find References में सार्वजनिक names का स्थान न लें।
 
-यह scoped checked plan होगा; public IR, separately compiled union libraries या
+यह scoped checked plan होगा; public IR, separately compiled union संहिताएँ या
 पूरी typed-AST migration इस milestone की prerequisites नहीं हैं।
 
 ## १६. लक्ष्य व्यवहार (Cross-target behavior)
@@ -442,7 +452,7 @@ error text, stack traces और F2/Find References में सार्वज�
 | Browser WebAssembly | CLR वाला अनुबंध और वर्तमान isolated worker/prebuilt host; नयी HTTP/file/database capabilities नहीं |
 | Native Linux/Windows x64, macOS ARM64 | concrete case heap layouts, precise roots और मौजूदा shared checked plan |
 | Jupyter JVM | declarations/case metadata session में बने रहें; बाद के cells में values, patterns और Result उपयोग हों |
-| Android native library | internal union use सम्भव; पुराने C/JNI export signatures के माध्यम से सीधा union pass नहीं |
+| Android native संहिता | internal union use सम्भव; पुराने C/JNI export signatures के माध्यम से सीधा union pass नहीं |
 
 सभी लक्ष्यों पर same source का विकल्प चयन, side-effect क्रम, null checks,
 typed equality, visible output और diagnostic location समान हो। Object bytes,
@@ -550,7 +560,7 @@ Pointer ownership, presence flag, serialized tag या Kotlin sealed hierarchy 
 
 बन्द family में नया विकल्प जोड़ना source consumers के exhaustive matches को
 recompile करते समय त्रुटि दे सकता है। यह जानबूझकर उपयोगी compatibility signal है।
-Payload order/type/name बदलना भी API change है। Library लेखक version/release notes
+Payload order/type/name बदलना भी API change है। संहिता लेखक version/release notes
 और pinned dependency update में इसे स्पष्ट करें। `शेष` रखने से future alternatives
 स्वतः catch हो सकती हैं; ऐसा fallback जानबूझकर चुनें, ताकि नई अवस्था अनजाने न छिपे।
 
@@ -593,7 +603,7 @@ Watch grammar बाद में आ सकता है; वर्तमान
 | Types | payload arity, visibility, generics/constraints/invariance, recursive types और casts |
 | Coverage | missing/guarded/unreachable arms, null, bool, enums, nested products और complexity limits |
 | Evaluation | selector/arguments/guards एक बार; source order; skipped arms में कोई call/await नहीं |
-| Values | exact-type universal equality, nested unions/records, NaN fields, shared deep graphs, map/set keys |
+| Values | सटीक-प्रकार सर्ववस्तु समानता, अंतर्निहित विकल्पसमूह/अभिलेख, NaN क्षेत्र, साझा गहरे आलेख, मानचित्र/समुच्चय कुंजियाँ |
 | Async/cleanup | awaited guard/arm, captured bindings, cancellation, throwing cleanup और return replacement |
 | Native GC | हर allocation पर collection, partial construction, guard failure, static/collection/task roots |
 | Packaging | एक ही feature वाला CLI JAR, VSIX, kernel और regenerated browser host |
@@ -628,7 +638,7 @@ Compatibility corpus पुराने `परिगणना`, `चयन`, re
    equality/hash और सभी targets पर exact GC layouts; अभी public release नहीं।
 3. **Matching:** साझा checked plan, nested patterns, coverage, async/cleanup और
    source diagnostics; statement/expression parity तथा cross-target corpus।
-4. **Library और tools:** Result/Unit catalog, editor/Jupyter/debug inspection,
+4. **संहिता और tools:** Result/Unit catalog, editor/Jupyter/debug inspection,
    runnable Hindi examples और explicit HTTP/database adapter demo।
 5. **Release gates:** forced-GC/clean-host/browser/package tests, weekly Mac proof,
    user documentation और अलग से अधिकृत package/deployment release।
@@ -645,13 +655,13 @@ statements, structural equality, explicit Result handling और प्रति
 
 ## २३. आधार अनुबंध (Repository references)
 
-- [भाषा विनिर्देश](language-spec.md) और [प्रकार/रूपांतरण](types-conversions.md)
+- [भाषा विनिर्देश](language-spec-hi.md) और [प्रकार/रूपांतरण](types-conversions-hi.md)
 - [रिक्त-सुरक्षा का डिज़ाइन और implemented decisions](null-safety-design.md)
 - [सुरक्षित दैनिक प्रोग्रामिंग का हिन्दी ट्यूटोरियल](../tutorial/safer-everyday/README.md)
-- [सामान्य प्रकार/अनुबंध](contracts-generics.md) और [native specialization](native-generics.md)
+- [सामान्य प्रकार/अनुबंध](contracts-generics-hi.md) और [native specialization](native-generics.md)
 - [Native records और equality/GC अनुबंध](native-records.md)
-- [Native selection/control flow](native-control-flow.md) और [exception root cleanup](native-exceptions.md)
-- [Task core और suspended frames](task-core-implementation.md)
-- [Native debugger inspection](native-vscode-debug.md) और [Jupyter design](jupyter-notebook-design.md)
+- [Native selection/control flow](native-control-flow.md) और [exception root cleanup](native-exceptions-hi.md)
+- [Task core और suspended frames](task-core-implementation-hi.md)
+- [Native debugger inspection](native-vscode-debug.md) और [Jupyter design](jupyter-notebook-design-hi.md)
 - [वर्तमान native runtime header](../src/main/resources/dev/bhash/backend/native/bhash_runtime.h)
 - [वर्तमान ANTLR grammar](../src/main/antlr4/Bhash.g4)

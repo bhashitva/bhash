@@ -1,5 +1,7 @@
 # Local HTTPS fixtures
 
+[हिन्दी संस्करण](README-hi.md)
+
 These keys and certificates are **public test data**, not production credentials.
 The fixed password is `bhash-http-test`. Certificates are valid from 2020 to 2040;
 `expired.p12` deliberately expired in 2020. `wrong-host.p12` has the wrong DNS SAN.

@@ -1,0 +1,38 @@
+<a id="५-संहिता-और-सुरक्षित-संसाधन-libraries-and-resources"></a>
+
+# 5. Libraries and safe resources
+
+[हिन्दी संस्करण](05-libraries-and-resources.md)
+
+[← Previous chapter](04-modeling.en.md) · [Contents](README.en.md) · [Next chapter →](06-projects-and-testing.en.md)
+
+A task title sometimes arrives with extra whitespace. Sending a task to an external service requires JSON. Some tasks are read from files. Bhash's standard library provides tools for all three. `आयात मानक.पाठ्य;` lets you use shorter names for text methods. Put imports at the beginning of the file.
+
+To find the exact method on a class or another public type, open its page in the [API reference](../tutorial/standard-library/reference/README.en.md). It lists constructors, parameters, return values, and usage examples.
+
+| Task | Read and run |
+| --- | --- |
+| Slice, find, split, and join text; format numbers | [Text](../tutorial/standard-library/01-text.en.md) |
+| Mathematics, decimal results, and repeatable random values from a seed | [Math](../tutorial/standard-library/02-math.en.md), [Random](../tutorial/standard-library/03-random.en.md) |
+| Read and write JSON | [JSON](../tutorial/standard-library/04-json.en.md) |
+| Dates and time | [Time](../tutorial/standard-library/05-time.en.md) |
+| UTF-8 text, byte buffers, and local files | [Files](../tutorial/standard-library/06-files.en.md), [binary example](../examples/native/bytes.bhash) |
+| Streams, paths, directories, and common collection algorithms | [Application foundations](../tutorial/application-foundations/README.en.md) |
+
+When JSON arrives from an API, check its shape and types first. JSON objects become `मानचित्र<पाठ,सर्ववस्तु>` and JSON arrays become `सूची<सर्ववस्तु>`. Building JSON by concatenating text can fail for titles containing quotation marks or newlines. Construct a map or list and pass it to `जेसन.पाठबनाओ`. In the [JSON example](../tutorial/standard-library/examples/04-json.bhash), replace a title with `भारत😀`, then read it back and compare.
+
+<a id="विफलता-और-सफ़ाई-exceptions-and-resource-scopes"></a>
+
+## Failure and cleanup
+
+Malformed JSON, unavailable files, and invalid conversions are common failures. Put operations that may fail inside `प्रयास`. Handle an exception you can recover from in `पकड़ो`. You can raise your own exception with `फेंको`. `अंततः` holds work to perform when leaving the block. Study both exception and return paths in the [exception example](../examples/exceptions.bhash) and [rules](../docs/exceptions.md).
+
+Streams, database connections, and statements also hold external resources. A `संसाधन` block calls `बंदकरो()` on exit, applying the same cleanup on success, early return, and exceptions. See these paths in the [resource tests](../examples/foundations/resources.test.bhash). Memory is cleaned up automatically, but specify a resource scope to close external handles promptly.
+
+**Try it yourself.** Run the [files exercise](../tutorial/standard-library/examples/06-files.bhash) in a separate practice folder. Try an unavailable path as well as a valid file. Choose the JSON exercise in the Playground. Use desktop JVM, CLR, or native for local file operations.
+
+<a id="संपीड़न-और-बाहरी-संहिता-compression-and-external-libraries"></a>
+
+## Compression and external libraries
+
+When storing or sending byte data, read the [compression tutorial](../tutorial/compression/README.en.md) and run the [complete example](../tutorial/compression/roundtrip.bhash). Set an explicit output limit when decompressing input and handle errors through a typed Result. For external C libraries, the [binding guide](../docs/typed-c-library-bindings.en.md) explains the contract for ownership, GC, and platform distribution.

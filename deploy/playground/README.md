@@ -1,5 +1,7 @@
 # Self-hosted Bhash playground — Hostinger VPS pilot
 
+[हिन्दी संस्करण](README-hi.md)
+
 Deployment target: **unused Ubuntu 24.04 / AMD64 VPS, 2 vCPUs, 8 GB RAM,
 100 GB NVMe**. The existing site and DNS are separate from this new application.
 This package is ready for a first deployment; repository preparation does not
@@ -14,42 +16,25 @@ for incoming HTTP or WebSocket connections.
 
 ## Components
 
-### कीवर्ड चुनकर लिखें (Keyword picker)
+<a id="कीवर्ड-चुनकर-लिखें-keyword-picker"></a>
 
-संपादक के ऊपर **शब्द चुनें · Keywords** खोलने पर अक्सर उपयोग होने वाले शब्दों
-के बटन दिखाई देते हैं। **समूह · Category** से सभी शब्द या कोई विषय चुनें। हिन्दी
-या अंग्रेज़ी में खोजें, जैसे `यदि`, `if` या `function`। बटन पर शब्द का अंग्रेज़ी
-अर्थ दिखता है; focus या pointer रखने पर नीचे उसका छोटा हिन्दी विवरण आता है।
-बटन दबाने पर शब्द कर्सर पर जुड़ता है, या चुने हुए पाठ की जगह आता है। फिर
-संपादक में बाकी व्यंजक, कोष्ठक और खंड लिखें। Undo से डालने का काम वापस लें।
-चुनने के बाद सूची समेट जाती है और कर्सर संपादक में लौटता है। कीवर्ड चुनना
-अपने आप क्रमानुदेश नहीं चलाता। शीर्षक या Escape से भी सूची समेट सकते हैं।
+### Keyword picker
+
+Open **शब्द चुनें · Keywords** above the editor to display frequently used keyword buttons. Use **समूह · Category** for all words or one topic. Search in Hindi or English, such as `यदि`, `if` or `function`. Buttons show the English meaning; focus or hover displays a short Hindi description below. Clicking inserts the keyword at the cursor or replaces selected text. Complete the expression, parentheses and block in the editor. Undo reverses insertion. Selection collapses the list and returns the cursor to the editor. Picking a keyword does not execute the program. The heading or Escape also collapses the list.
 
 The picker uses the same grammar-generated keyword list as highlighting and
 completion, including contextual `विकल्पसमूह` and `मिलान`. Its controls work
 with mouse, touch, or keyboard, and remain available while editing offline.
 
-### मानक संहिता खोजें (Library lookup)
+<a id="मानक-संहिता-खोजें-library-lookup"></a>
 
-संपादक के ऊपर **संहिता · Library** खोलें। हिन्दी नाम या अंग्रेज़ी अर्थ से
-खोजें, जैसे `पाठ्य`, `split`, `math` या `database`। बाईं सूची से प्रकार या
-सदस्य चुनें। दाईं ओर निर्माता, फलन, ओवरलोड, मापदंड, फल का प्रकार, हिन्दी
-विवरण और संबंधित कोड अंश मिलते हैं। छोटे फ़ोन पर चयन का विवरण अलग दृश्य
-में खुलता है; **खोज के नतीजे** से सूची में लौटें।
+### Library lookup
 
-**कॉल / नाम डालें** से चुना API कर्सर पर आता है। तर्क और generic प्रकार
-स्थानचिह्न हैं; उन्हें बदलें और Tab से अगले पर जाएँ। सदस्य विधि में `वस्तु`
-को अपनी variable से बदलें। साझा कॉल में `मानक` का पूरा नाम आता है, इसलिए
-अलग आयात जोड़ना आवश्यक नहीं है। चयन करने से क्रमानुदेश नहीं चलता। Undo,
-Escape और स्पष्ट बंद करने का बटन उपलब्ध हैं।
+Open **संहिता · Library** above the editor. Search by Hindi name or English meaning, such as `पाठ्य`, `split`, `math` or `database`. Select a type/member on the left. The right shows constructors, functions, overloads, parameters, result type, Hindi descriptions and related code excerpts. Small phones open details in a separate view; **खोज के नतीजे** returns to results.
 
-खोज पूरे मानक संहिता की है। फ़ाइल, डेटाबेस, सर्वर और संपीड़न की होस्ट
-सुविधाएँ Playground में पूरी तरह उपलब्ध नहीं हैं; विवरण में लक्ष्य की
-सीमाएँ पढ़ें। हस्ताक्षर default legacy profile के हैं; strict रिक्त-सुरक्षा
-की भिन्नताएँ प्रकार की टिप्पणियों में हैं। संदर्भ और कोड अंश editor के साथ
-cache होते हैं। पहले editor खोलने पर cache तैयार होने दें, फिर पृष्ठ को
-दोबारा लोड करें; उसके बाद offline खोज भी उपलब्ध है।
-बाहरी पूर्ण मार्गदर्शिका के लिंक के लिए इंटरनेट चाहिए।
+**कॉल / नाम डालें** inserts the selected API at the cursor. Arguments and generic types are placeholders; replace them and use Tab to advance. Replace `वस्तु` in instance methods with your variable. Static calls use the full `मानक` name, so no separate import is necessary. Selection does not execute the program. Undo, Escape and an explicit close button are available.
+
+Search covers the entire standard library. File, database, server and compression host facilities are not fully available in Playground; read target limits in the descriptions. Signatures use the default legacy profile; type notes describe strict null-safety differences. Reference data and code excerpts are cached with the editor. Let the cache finish on first opening, then reload; offline search is available afterward. External full-guide links need internet access.
 
 The offline catalog is generated from the compiler's public declarations and
 the existing Hindi reference data/pages, including inherited members and public
@@ -230,4 +215,3 @@ the new image, frontend or routing rules are active.
 
 The [live before/after comparison](../../benchmarks/playground-profiling/after-prebuilt/report.md)
 records both the changed-source improvement and the cached-run/startup tradeoff.
-

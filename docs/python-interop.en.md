@@ -26,6 +26,44 @@ Provide the positional arguments as a JSON array in a string. The return value
 is a JSON string. For example, `पाइथन.आह्वान("math", "sqrt", "[9]")` returns
 the text `3.0`.
 
+Run the examples with `bhash run उदाहरण.bhash --target jvm`. This first program computes the mean and median of a sample:
+
+```bhash
+आयात मानक.सांख्यिकी;
+फलन मुख्य() -> शून्य {
+    स्थिर नमूना: सूची<दशमलव> = नया सूची<दशमलव>{१.०, २.०, ६.०};
+    लिखो(सांख्यिकी.माध्य(नमूना));
+    लिखो(सांख्यिकी.माध्यिका(नमूना));
+}
+```
+
+Use `सांख्यिकी.मानकविचलन` for sample standard deviation. These functions compute the arithmetic mean and population variance using NumPy:
+
+```bhash
+आयात मानक.सांख्यिकी;
+फलन मुख्य() -> शून्य {
+    स्थिर नमूना: सूची<दशमलव> = नया सूची<दशमलव>{१.०, २.०, ६.०};
+    लिखो(सांख्यिकी.अंकगणितीयमाध्य(नमूना));
+    लिखो(सांख्यिकी.प्रसरण(नमूना));
+}
+```
+
+Calls by the original Python module and function names pass and return JSON text:
+
+```bhash
+आयात मानक.पाइथन;
+फलन मुख्य() -> शून्य {
+    लिखो(पाइथन.आह्वान("math", "sqrt", "[9]"));
+}
+```
+
+```bhash
+आयात मानक.पाइथन;
+फलन मुख्य() -> शून्य {
+    लिखो(पाइथन.आह्वान("statistics", "median", "[[1, 2, 6]]"));
+}
+```
+
 ## Execution model
 
 The worker uses isolated Python startup and a versioned, one-megabyte UTF-8
@@ -42,7 +80,7 @@ be closed explicitly. The Bhash JSON call exposes values representable in JSON.
 
 ## Source integration
 
-The [Hindi data science glossary](python-interop.md#data-science-terminology)
+The [data science terminology](#data-science-terminology)
 records the names for future statistics and machine learning bindings.
 
 The standard-library catalog supplies signatures and types through the existing
@@ -68,3 +106,18 @@ browser environments need separate implementations.
 Run the optional integration tests with `BHASH_TEST_PYTHON` set to the
 interpreter path and `mvn -Dtest=PythonSessionTest test`. Set
 `BHASH_TEST_NUMPY=1` to include the NumPy tests.
+
+<a id="data-science-terminology"></a>
+
+## Data science terminology
+
+The Hindi API identifiers below follow the project terminology for future statistics and machine learning libraries.
+
+| English | Hindi identifier |
+| --- | --- |
+| Regression | समाश्रयण |
+| Model | निदर्श |
+| Prediction | प्रागुक्ति |
+| Clustering | गुच्छन |
+
+Terminology references: [NCERT statistics exercises](https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/mathematics%28hindi%29/khep215.pdf) and [CSTT mathematics glossary](https://www.cstt.education.gov.in/sites/default/files/learners-glossary-mathematics-eng-hindi.pdf#page=84).

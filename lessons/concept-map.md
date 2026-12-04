@@ -1,5 +1,7 @@
 # Concept bridge: भाष → familiar programming concepts
 
+[हिन्दी संस्करण](concept-map-hi.md)
+
 For teachers: teach the algorithm in the learner's strongest language first,
 then introduce the English spelling for the same concept. These are conceptual
 mappings, not a promise that replacing keywords produces valid Java or C#.

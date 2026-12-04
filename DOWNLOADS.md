@@ -1,14 +1,16 @@
-# Bhash downloads / भाष डाउनलोड
+# Bhash downloads
+
+[हिन्दी संस्करण](DOWNLOADS-hi.md)
 
 Each section lists published releases newest first by publication time (UTC).
 
 [Standalone compiler](#standalone-compiler) · [VS Code extension](#vs-code-extension) · [Jupyter kernel](#jupyter-kernel) · [Hindi programming book](#hindi-programming-book) · [C-library providers](#c-library-providers)
 
-<!-- For new releases, use published_at from the GitHub Releases API and add the row to its section in descending order. -->
+<!-- For new releases, use published_at from the GitHub Releases API and add the row to its section in descending order. Then run python scripts/sync_downloads_hi.py and commit both files. -->
 
 ## Standalone compiler
 
-Run the compiler JAR with a full JDK 17 or newer. See the [command-line guide](docs/cli.md) and [Android starter tutorial](tutorial/android/README.md).
+Run the compiler JAR with a full JDK 17 or newer. See the [command-line guide](docs/cli.md) and [Android starter tutorial](tutorial/android/README.en.md).
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
@@ -70,7 +72,7 @@ Install or update from the [Visual Studio Marketplace](https://marketplace.visua
 
 ## Jupyter kernel
 
-Install the wheel in the Python environment running the Jupyter server, then restart the server and reload the page. Open the Hindi starter notebook and use **⌨ शब्द/ढाँचे** for keyword/construct lookup or **📚 संहिता** for standard-library API lookup. Both support Hindi/English search and code insertion. See the [kernel installation guide](editors/jupyter/README.md) and [Hindi lookup tutorial](tutorial/jupyter-library-lookup/README.md).
+Install the wheel in the Python environment running the Jupyter server, then restart the server and reload the page. Open the Hindi starter notebook and use **⌨ शब्द/ढाँचे** for keyword/construct lookup or **📚 संहिता** for standard-library API lookup. Both support Hindi/English search and code insertion. See the [kernel installation guide](editors/jupyter/README.md) and [Hindi lookup tutorial](tutorial/jupyter-library-lookup/README.en.md).
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
@@ -96,7 +98,7 @@ Install the wheel in the Python environment running the Jupyter server, then res
 
 ## Hindi programming book
 
-Read the [online edition](book/README.md), download the PDF, or get the companion ZIP for offline use.
+Read the [online edition](book/README.en.md), download the PDF, or get the companion ZIP for offline use.
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
@@ -115,7 +117,7 @@ Read the [online edition](book/README.md), download the PDF, or get the companio
 
 ## C-library providers
 
-Compiler 0.28.0+, VS Code 0.28.0+ and Jupyter 0.1.14+ bundle these verified compression providers. Use this separate archive when preparing an offline provider catalog or rebuilding packages. It includes static and shared providers for Linux x64 (glibc 2.35+), Windows x64 (UCRT), and macOS Apple Silicon (macOS 14+), with redistribution notices. Browser and Android C-library calls are not supported. See the [Hindi compression tutorial](tutorial/compression/README.md) and [typed binding design](docs/typed-c-interop-design.en.md).
+Compiler 0.28.0+, VS Code 0.28.0+ and Jupyter 0.1.14+ bundle these verified compression providers. Use this separate archive when preparing an offline provider catalog or rebuilding packages. It includes static and shared providers for Linux x64 (glibc 2.35+), Windows x64 (UCRT), and macOS Apple Silicon (macOS 14+), with redistribution notices. Browser and Android C-library calls are not supported. See the [Hindi compression tutorial](tutorial/compression/README.en.md) and [typed binding design](docs/typed-c-interop-design.en.md).
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |

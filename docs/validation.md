@@ -1,5 +1,7 @@
 # Managed compiler validation
 
+[हिन्दी संस्करण](validation-hi.md)
+
 The JVM implementation is tested by compiling Bhash source to standalone JVM JARs and CLR assemblies
 and executing them in separate Java/.NET processes (with bytecode verification enabled on the JVM).
 There is no compiler/ANTLR classpath when running the generated programs.
@@ -83,4 +85,4 @@ exception replacement and uncaught exception reporting. The factorial example ch
 valid input, domain errors and handled malformed input.
 The type corpus executes the multi-file example plus an independent browser fixture
 covering every new type feature and sixteen uncaught conversion/cast/buffer failures.
-Standalone WASI and native targets remain unimplemented.
+Standalone WASI remains unimplemented. Native compilation was added subsequently; see the [native profile](native-compilation-design.md).

@@ -1,5 +1,7 @@
 # GitHub repository
 
+[हिन्दी संस्करण](setup-github-hi.md)
+
 The project is hosted in the public repository `bhashitva/bhash`.
 
 ```bash

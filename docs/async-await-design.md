@@ -1,18 +1,20 @@
 # Async/await, tasks and asynchronous HTTP/database operations
 
+[हिन्दी संस्करण](async-await-design-hi.md)
+
 **Status: approved design.**
 
 The task-core implementation and its current boundaries are recorded in
 [task-core-implementation.md](task-core-implementation.md). The proposals below
 also cover later HTTP/database milestones; they are retained as the approved design.
 
-Date: 3 November 2026. Baseline: function values and closures from PR #63, distributed in VS Code 0.16.0 (PR #64). Prepared against the local release source snapshot. The user approved this design before implementation. The syntax and APIs below describe the intended contract, not features available in the current release. The task-core milestone comes first; asynchronous HTTP and database adapters follow separately.
+Date: 3 November 2026. Baseline: function values and closures from PR #63, distributed in VS Code 0.16.0 (PR #64). Prepared against the local release source snapshot. The user approved this design before implementation. The syntax and APIs below describe the intended contract at that design date, before implementation; consult the linked implementation guides for current availability. The task-core milestone comes first; asynchronous HTTP and database adapters follow separately.
 
 ## 1. Decisions for review
 
-असमकालिक निष्पादन (Asynchronous execution) में नेटवर्क या डेटाबेस के उत्तर की प्रतीक्षा करते समय दूसरे काम आगे बढ़ सकते हैं। प्रारम्भ में Bhash का अपना कोड एक निष्पादन थ्रेड पर चलेगा; बाहरी I/O और सीमित सहायक थ्रेड प्रतीक्षा वाला काम करेंगे।
+Asynchronous execution lets other work advance while waiting for network or database responses. Initially Bhash code runs on one execution thread; external I/O and bounded helper threads perform waiting work.
 
-कार्यफल (Task) भविष्य में मिलने वाला परिणाम, विफलता या निरस्तीकरण दर्शाएगा। प्रतीक्षा (Await) वर्तमान फलन को निलम्बित करके दूसरे तैयार काम को अवसर देगी। निरस्तीकरण (Cancellation) रुकने का अनुरोध है; पहले हो चुका HTTP अनुरोध या डेटाबेस परिवर्तन अपने आप वापस नहीं होता।
+A task represents a future result, failure or cancellation. Await suspends the current function to let other ready work run. Cancellation requests stopping; it does not automatically undo an HTTP request or database change that already occurred.
 
 | Decision | Recommendation | Implication |
 | --- | --- | --- |

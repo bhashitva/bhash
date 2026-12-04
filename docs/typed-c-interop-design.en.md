@@ -45,7 +45,7 @@ its fixed-width values, owned-buffer discipline and opaque-handle experience,
 but use a separate versioned FFI ABI; do not silently change the embedding ABI.
 
 Reuse [source packages](source-packages.md), strict null checking, typed Result,
-[resource scopes](../tutorial/application-foundations/README.md), and the
+[resource scopes](../tutorial/application-foundations/README.en.md), and the
 [async transport separation](async-io.md). General binding discovery, generated
 calls, external-resource fallback cleanup and artifact selection are **new work**.
 Database-specific adapters do not already constitute a general FFI.

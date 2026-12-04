@@ -1,5 +1,7 @@
 # Live playground comparison — 1 November 2026
 
+[हिन्दी संस्करण](report-hi.md)
+
 The prebuilt browser host is deployed. Changed Hello programs now reach visible
 output in a median **4.070 seconds**, compared with **31.850 seconds** before:
 **87.2% less waiting**, or about 7.8 times faster. Cached Hello reruns regress
@@ -162,7 +164,7 @@ removed the dominant publishing work without changing browser execution target.
 
 ## Evidence and reproduction
 
-The original [baseline report](../report.md), probe and evidence are unchanged.
+The measurement contents of the original [baseline report](../report.md), probe and evidence are unchanged.
 This folder contains follow-up `timings.json`, sanitized `network.har`, combined
 `analysis.json`, and the follow-up probe. The HAR retains relevant public
 playground/runtime requests and timing/size/cache fields; it excludes analytics,
@@ -176,4 +178,4 @@ python benchmarks/playground-profiling/compare_prebuilt.py --after-probe benchma
 ```
 
 `SHA256SUMS` covers the follow-up evidence, report, probe and comparison script.
-The original baseline checksum file remains separate and unchanged.
+The original baseline checksum file remains separate. Documentation checksums are updated for the language editions; measurement evidence is unchanged.

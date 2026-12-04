@@ -5,6 +5,7 @@ on:
       - 'src/main/**'
       - 'src/test/resources/mysql/**'
       - '.github/workflows/mysql.yml'
+      - '!**/*.md'
   workflow_dispatch:
 
 permissions:

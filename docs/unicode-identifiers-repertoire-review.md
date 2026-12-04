@@ -1,5 +1,7 @@
 # Identifier repertoire changes for review
 
+[हिन्दी संस्करण](unicode-identifiers-repertoire-review-hi.md)
+
 Status — historical formula comparison. The [approved decisions](unicode-identifiers-decisions.md) retain both removed accents as explicit exceptions.
 
 Date — 5 November 2026.

@@ -51,6 +51,13 @@ p, li, td { overflow-wrap: anywhere; }
 .reference.listing > h2 { margin-top: .65em; font-size: 1.15em; }
 .reference-nav { break-after: avoid; }
 
+@media screen and (max-width: 48rem) {
+  main { min-width: 0; padding: 1rem; }
+  h1 { overflow-wrap: anywhere; }
+  table { display: block; max-width: 100%; overflow-x: auto; }
+  .reference-index { columns: 1; }
+}
+
 @page {
   size: A4;
   margin: 17mm 18mm 18mm;

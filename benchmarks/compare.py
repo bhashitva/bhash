@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import statistics
 
+from report_languages import localize_compare, write_editions
+
 
 def median(entry, key):
     value = entry["summary"].get(key)
@@ -106,7 +108,8 @@ def main():
     parser.add_argument('--run-url')
     args = parser.parse_args()
     data = json.loads(args.results.read_text(encoding='utf-8'))
-    args.output.write_text(render(data,args.run_url), encoding='utf-8')
+    english = render(data, args.run_url)
+    write_editions(args.output, english, localize_compare(english))
     write_csv(data,args.output.with_suffix('.csv'))
 
 

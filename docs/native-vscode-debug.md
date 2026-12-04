@@ -1,5 +1,7 @@
 # VS Code में मूल-मशीन डिबगिंग (Native Debugging)
 
+[English edition](native-vscode-debug.en.md)
+
 Windows x64, Linux x86-64 और WSL में Bhash programs पर source breakpoints लगाएँ, functions में
 प्रवेश करें (Step Into), अगली पंक्ति पर जाएँ (Step Over), caller में लौटें (Step Out),
 और Hindi call stacks तथा variables देखें। Generated application को JVM या .NET

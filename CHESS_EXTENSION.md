@@ -1,5 +1,7 @@
 # Bhash text extension
 
+[हिन्दी संस्करण](CHESS_EXTENSION-hi.md)
+
 This checkout accompanies the native Bhash port of `bhashitva/js-chess-engine`.
 Baseline: `2029642dae140e9fe488798f8f81962ef0019624`.
 

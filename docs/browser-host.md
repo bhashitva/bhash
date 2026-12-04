@@ -1,5 +1,7 @@
 # Prebuilt browser host for the playground
 
+[हिन्दी संस्करण](browser-host-hi.md)
+
 The service prepares `BhashBrowserHost` once when building its container image.
 New submissions still pass through the Bhash frontend in a private Java child
 process, but Roslyn compiles only the generated `Program.cs`. There is no

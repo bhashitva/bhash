@@ -1,5 +1,7 @@
 # Microsoft SQL Server से जुड़ें
 
+[English edition](sqlserver.en.md)
+
 संबंध खोलने के लिए `डेटा.एसक्यूएलसर्वर(संबंधपाठ)` या
 `असमडेटा.एसक्यूएलसर्वर(संबंधपाठ)` को चुने हुए लक्ष्य का पूरा संबंधपाठ
 दें। अनुप्रयोग यह पाठ बना सकता है, किसी फलन से प्राप्त कर सकता है या
@@ -115,7 +117,7 @@ java -jar bhash-compiler.jar compile example.bhash --target native -o example
 
 चालक का पंजीकृत नाम ऊपर वाले ODBC संबंधपाठ में उपयोग करें।
 सामान्य Apple Silicon Homebrew स्थापना में `BHASH_UNIXODBC` देना वैकल्पिक
-है। दूसरे स्थान की unixODBC लाइब्रेरी का पूरा पथ इस चर में दें।
+है। दूसरे स्थान की unixODBC संहिता का पूरा पथ इस चर में दें।
 [Microsoft के macOS स्थापना निर्देश](https://learn.microsoft.com/sql/connect/odbc/linux-mac/install-microsoft-odbc-driver-sql-server-macos)
 
 साप्ताहिक macOS CI पूरे एकीकरण परीक्षण के लिए एक समर्पित SQL Server 2022

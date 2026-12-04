@@ -1,5 +1,7 @@
 # मूल-मशीन निदान और स्रोत डिबगिंग (Native Diagnostics and Source Debugging)
 
+[English edition](native-diagnostics.en.md)
+
 Linux x86-64 / LLVM 18 executables अब uncaught Bhash exceptions के लिए function names
 और original `.bhash` file/line/column वाला stack trace लिखते हैं। इसके लिए JVM/.NET,
 debugger अथवा debug symbols आवश्यक नहीं हैं। Caught exceptions अपना existing व्यवहार

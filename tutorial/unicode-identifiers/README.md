@@ -1,5 +1,7 @@
 # पहचानकर्ता और हिन्दी टंकण (Identifiers and Hindi input)
 
+[English edition](README.en.md)
+
 पहचानकर्ता (Identifier) किसी चर, फलन, वर्ग, सदस्य या संकुल का नाम है। भाष में अलग-अलग कीबोर्ड से लिखे गए नामों की तुलना करने के लिए `bhash-devanagari-1` नियमावली है। यह नियमावली Unicode 18.0.0 पर आधारित है।
 
 [पूरा चलाने योग्य उदाहरण](identifiers.bhash) में वर्ग, अभिलेख, संवृति, नुक़्ता, जोड़-चिह्न और विस्तारित अक्षर हैं। इसे JVM, CLR और native लक्ष्य पर चला सकते हैं।
@@ -17,7 +19,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run tutorial/unicode-identifi
 लिखो(कुल_अंक२);
 ```
 
-इस नियमावली में १०२ आरंभिक अक्षर और २०५ सामान्य अनुवर्ती अक्षर हैं। दो अदृश्य जोड़-चिह्न विशेष संदर्भ में स्वीकार्य हैं। सटीक सूची और निर्णय [पहचानकर्ता निर्णय](../../docs/unicode-identifiers-decisions.md) तथा [सभी परिवर्तित अक्षरों की सूची](../../docs/unicode-identifiers-repertoire-review.md) में हैं।
+इस नियमावली में १०२ आरंभिक अक्षर और २०५ सामान्य अनुवर्ती अक्षर हैं। दो अदृश्य जोड़-चिह्न विशेष संदर्भ में स्वीकार्य हैं। सटीक सूची और निर्णय [पहचानकर्ता निर्णय](../../docs/unicode-identifiers-decisions-hi.md) तथा [सभी परिवर्तित अक्षरों की सूची](../../docs/unicode-identifiers-repertoire-review-hi.md) में हैं।
 
 ## नुक़्ते की समतुल्य वर्तनी (Canonical equivalence)
 
@@ -77,7 +79,7 @@ Unicode सामान्यीकरण (NFC normalization) केवल उ�
 
 VS Code में त्रुटि का मूल स्थान रेखांकित होता है। उपलब्ध होने पर अमान्य जोड़-चिह्न हटाने का सुधार दिखता है। किसी समान नाम की घोषणा से टकराव दिखे तो पहले नामों की समीक्षा करें। Completion पूरे मूल नाम की सीमा का उपयोग करता है, जिसमें जोड़-चिह्न और supplementary Unicode अक्षर भी शामिल हैं। Watch में भी समतुल्य नामों से मान देख सकते हैं।
 
-Jupyter में एक कक्ष में घोषित scalar नाम अगले कक्षों में समतुल्य वर्तनी से उपलब्ध है। नाम का रूप बदलने से `स्थिर` बंधन को नया मान देने की अनुमति नहीं मिलती। कक्षों के अन्य कार्यक्षेत्र नियम [Jupyter मार्गदर्शिका](../../editors/jupyter/README.md) में हैं।
+Jupyter में एक कक्ष में घोषित scalar नाम अगले कक्षों में समतुल्य वर्तनी से उपलब्ध है। नाम का रूप बदलने से `स्थिर` बंधन को नया मान देने की अनुमति नहीं मिलती। कक्षों के अन्य कार्यक्षेत्र नियम [Jupyter मार्गदर्शिका](../../editors/jupyter/README-hi.md) में हैं।
 
 ## फ़ाइलों के नाम (Source filenames)
 
@@ -85,4 +87,4 @@ Jupyter में एक कक्ष में घोषित scalar नाम
 
 U+0953 DEVANAGARI GRAVE ACCENT और U+0954 DEVANAGARI ACUTE ACCENT को पहले से स्वीकार्य अनुवर्ती चिह्नों के रूप में बनाए रखा गया है। U+02BC MODIFIER LETTER APOSTROPHE एक स्वीकृत साझा अक्षर है। U+20F0 COMBINING ASTERISK ABOVE केवल नाम के भीतर स्वीकार्य साझा मात्रा-चिह्न है। ये क्रमशः ASCII `'` और `*` से अलग code points हैं।
 
-निर्माण संबंधी विवरण [स्वीकृत डिज़ाइन](../../docs/unicode-identifiers-design.md), [अंतिम निर्णय](../../docs/unicode-identifiers-decisions.md), और [प्रोफ़ाइल manifest](../../docs/identifier-profile.json) में हैं। Unicode के मूल संदर्भ [UAX #31](https://www.unicode.org/reports/tr31/tr31-45.html), [UAX #15](https://www.unicode.org/reports/tr15/tr15-58.html), और [UTS #39](https://www.unicode.org/reports/tr39/tr39-34.html) हैं।
+निर्माण संबंधी विवरण [स्वीकृत डिज़ाइन](../../docs/unicode-identifiers-design-hi.md), [अंतिम निर्णय](../../docs/unicode-identifiers-decisions-hi.md), और [प्रोफ़ाइल manifest](../../docs/identifier-profile.json) में हैं। Unicode के मूल संदर्भ [UAX #31](https://www.unicode.org/reports/tr31/tr31-45.html), [UAX #15](https://www.unicode.org/reports/tr15/tr15-58.html), और [UTS #39](https://www.unicode.org/reports/tr39/tr39-34.html) हैं।

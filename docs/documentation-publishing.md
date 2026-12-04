@@ -1,9 +1,11 @@
 # Publishing the Bhash documentation
 
+[हिन्दी संस्करण](documentation-publishing-hi.md)
+
 The [Bhash documentation site](https://bhashitva.github.io/bhash/) is generated
 from the Markdown in this repository. Update the relevant guide, tutorial,
 book chapter, reference, or `DOWNLOADS.md` in the same pull request as the
-change it describes.
+change it describes. Follow the [language policy](i18n-policy.md) and update both registered editions.
 
 GitHub Actions checks the documentation build in pull requests that change
 those sources and publishes the current `main` documentation after updates
@@ -12,7 +14,7 @@ to `main`. GitHub release publication events also request a refresh of
 environment continues to accept deployments only from `main`, and publishing
 an older tag does not roll the site back.
 
-Add new published packages to the top of their sections in `DOWNLOADS.md`.
+Add new published packages to the top of their sections in `DOWNLOADS.md`, run `python scripts/sync_downloads_hi.py`, and commit both download catalogs.
 Link setup guides to those sections and use a version-independent local JAR
 name in command examples. Keep fixed version numbers for historical notes
 and commands that intentionally install a specific release.

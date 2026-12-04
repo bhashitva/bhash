@@ -1,5 +1,7 @@
 # विद्यालय का प्रकारयुक्त डेटाबेस (Typed database example)
 
+[English edition](README.en.md)
+
 [पूरा हिन्दी ट्यूटोरियल](../../tutorial/orm/README.md) पढ़कर विद्यार्थी और
 कक्षास्तर का संबंध समझें। [mapping.json](mapping.json) से immutable
 अभिलेख और async संग्रह बनते हैं। [माइग्रेशन](models/src/schema.bhash)

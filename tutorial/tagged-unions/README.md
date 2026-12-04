@@ -1,5 +1,7 @@
 # विकल्पसमूह, मिलान और परिणाम (Tagged unions, pattern matching and Result)
 
+[English edition](README.en.md)
+
 ## विकल्पसमूह (Tagged union)
 
 जब किसी मान की कई निश्चित अवस्थाएँ हों और हर अवस्था के साथ अलग जानकारी जुड़ी हो, तब `विकल्पसमूह` चुनें। उदाहरण के लिए छात्र की खोज में छात्र मिल सकता है, अनुपस्थित हो सकता है या खोज असफल हो सकती है। केवल एक `तार्किक` मान इन तीनों स्थितियों और उनके विवरण को सुरक्षित ढंग से नहीं दिखा पाता।
@@ -96,6 +98,6 @@ java -jar bhash-compiler.jar compile tutorial/tagged-unions/results.bhash --targ
 java -jar bhash-compiler.jar compile tutorial/tagged-unions/results.bhash --target native -o out/results
 ```
 
-.NET output में `BhashProgram.dll` को `dotnet` से चलाएँ। Windows native output के लिए `.exe` नाम दें। वही दोनों फ़ाइलें VS Code के Build/Run और Playground के **Full Program** mode में भी चलती हैं। Jupyter में पहले विकल्पसमूह/अभिलेख/फलन घोषणाएँ चलाएँ, फिर उदाहरण के `मुख्य` के कथन अलग cell में चलाएँ; scalar बन्धन अगले cells में उपलब्ध रहते हैं। मौजूदा Jupyter kernel में object बन्धन cell-local हैं; विकल्प का मान और उसका मिलान एक ही cell में रखें, अथवा घोषणा वाले cell में फलन बनाएँ और अगले cell में उस फलन के लौटाए मान पर मिलान करें। आवश्यक host/toolchain setup के लिए [build निर्देश](../../README.md) देखें।
+.NET output में `BhashProgram.dll` को `dotnet` से चलाएँ। Windows native output के लिए `.exe` नाम दें। वही दोनों फ़ाइलें VS Code के Build/Run और Playground के **Full Program** mode में भी चलती हैं। Jupyter में पहले विकल्पसमूह/अभिलेख/फलन घोषणाएँ चलाएँ, फिर उदाहरण के `मुख्य` के कथन अलग cell में चलाएँ; scalar बन्धन अगले cells में उपलब्ध रहते हैं। मौजूदा Jupyter kernel में object बन्धन cell-local हैं; विकल्प का मान और उसका मिलान एक ही cell में रखें, अथवा घोषणा वाले cell में फलन बनाएँ और अगले cell में उस फलन के लौटाए मान पर मिलान करें। आवश्यक host/toolchain setup के लिए [build निर्देश](../../README-hi.md) देखें।
 
-पूर्ण निर्णय और सीमाएँ: [हिन्दी डिज़ाइन](../../docs/tagged-unions-pattern-matching-design.md), [English design](../../docs/tagged-unions-pattern-matching-design.en.md)।
+पूर्ण निर्णय और सीमाएँ [अभिकल्प](../../docs/tagged-unions-pattern-matching-design.md) में हैं; दूसरे संस्करण के लिए उसका भाषा चयन उपयोग करें।

@@ -3,7 +3,21 @@ name: Documentation on GitHub Pages
 on:
   pull_request:
     paths:
+      - '**/*.md'
       - 'README.md'
+      - '*-hi.md'
+      - 'scripts/check_doc_languages.py'
+      - 'scripts/test_doc_languages.py'
+      - 'scripts/test_book_languages.py'
+      - 'scripts/test_library_reference_languages.py'
+      - 'scripts/test_*languages.py'
+      - 'scripts/unicode_review_languages.py'
+      - 'scripts/audit_unicode_identifiers.py'
+      - 'benchmarks/**'
+      - 'scripts/analyze_playground_performance.py'
+      - 'scripts/check_doc_layout.py'
+      - 'scripts/doc_paths.py'
+      - 'scripts/sync_downloads_hi.py'
       - 'DOWNLOADS.md'
       - 'SUPPORT.md'
       - 'CONTRIBUTING.md'
@@ -54,8 +68,27 @@ jobs:
           python-version: '3.12'
       - name: Install the project's pinned Markdown renderer
         run: python -m pip install "$(sed -n '/^mistune==/p' book/requirements.txt)"
+      - name: Check documentation language pairs and release catalog
+        run: |
+          python -m unittest discover -s scripts -p "test_*languages.py"
+          python scripts/sync_downloads_hi.py --check
+          python scripts/check_doc_languages.py --require-complete --report target/documentation-language-report.json
       - name: Build and check documentation
         run: python scripts/build_docs_site.py
+      - name: Install the pinned layout checker and browser
+        run: |
+          python -m pip install "$(sed -n '/^playwright==/p' book/requirements.txt)"
+          python -m playwright install --only-shell chromium
+      - name: Check every edition on phones, tablets and desktops
+        run: python scripts/check_doc_layout.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation-layout-report
+          path: target/documentation-layout-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation-language-report
+          path: target/documentation-language-report.json
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

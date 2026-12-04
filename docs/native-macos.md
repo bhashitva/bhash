@@ -1,4 +1,8 @@
-# macOS Apple Silicon native compilation
+<a id="macos-apple-silicon-native-compilation"></a>
+
+[English edition](native-macos.en.md)
+
+# macOS Apple Silicon मूल-मशीन संकलन (Native Compilation)
 
 ## लक्ष्य और आवश्यकताएँ (Target and prerequisites)
 
@@ -18,7 +22,7 @@ xcrun --sdk macosx --show-sdk-path
 Apple के installation और license prompts स्वयं पूरे करें। Full Xcode भी उपयुक्त SDK
 दे सकता है। Bhash Apple SDK, system headers या Apple linker को अपने download में
 redistribute नहीं करता। Managed setup केवल official LLVM 18.1.8 के ARM64 tools,
-resource headers/libraries, licenses और provenance देता है।
+resource headers/संहिताएँ, licenses और provenance देता है।
 
 ## VS Code और CLI (Build and run)
 
@@ -73,7 +77,7 @@ shasum -a 256 -c SHA256SUMS
 Archive में executable, manifest, source/runtime fingerprints, notices, host check और
 checksums हैं। Static Mach-O inspection target, deployment minimum, runtime ABI और
 केवल `/usr/lib/libSystem.B.dylib` dependency स्वीकार करता है। Sanitized binaries,
-embedded library search paths और incompatible targets release distribution में अस्वीकार होते हैं।
+embedded संहिता search paths और incompatible targets release distribution में अस्वीकार होते हैं।
 `--max-glibc` केवल Linux का विकल्प है। Reproducibility समान compiler, LLVM और Apple
 SDK/linker inputs पर लागू होती है; अलग Apple SDK versions के बीच समान bytes का दावा नहीं है।
 
@@ -104,7 +108,9 @@ Minimum macOS 14 पर native/JVM/CLR conformance, forced GC और release/deb
 पर चलता है। SDK और linker स्थानीय Apple installation से आते हैं; अलग SDK versions
 के बीच byte-for-byte समान executable का दावा नहीं है।
 
-### macOS 26 sanitizer validation
+<a id="macos-26-sanitizer-validation"></a>
+
+### macOS 26 sanitizer सत्यापन
 
 LLVM 18 का AddressSanitizer runtime macOS 26.4+ पर `main()` से पहले
 [deadlock कर सकता है](https://github.com/llvm/llvm-project/issues/200447)।

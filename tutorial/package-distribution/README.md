@@ -1,6 +1,8 @@
 # संकुल प्रकाशन, वितरण और पुनः उपयोग (Package publishing, distribution and reuse)
 
-[English guide](../../docs/package-distribution.en.md)
+[English edition](README.en.md)
+
+[हिन्दी मार्गदर्शिका](../../docs/package-distribution.md)
 
 संकुल (Package) संस्करण वाला Bhash स्रोत संहिता है। उसके साथ प्रकारयुक्त C
 binding भी हो सकती है। नई `package` commands नाम खोजना, विवरण देखना, जोड़ना,
@@ -99,7 +101,7 @@ java -jar bhash-compiler.jar deps verify my-app --offline
 
 ## ४. अपनी स्रोत संहिता बनाना (Authoring and packing)
 
-[पूरी संहिता](../../packages/examples/text-utils/) और
+[पूरी संहिता](../../packages/examples/text-utils/README-hi.md) और
 [उपयोगकर्ता application](../../examples/package-reuse/) देखें। Manifest:
 
 ```properties
@@ -112,7 +114,7 @@ nullSafety=strict
 
 वितरण का नाम lowercase ASCII में अधिकतम ६४ वर्ण का हो; hyphen और dot मान्य हैं।
 स्रोत में संकुल/आयात नाम देवनागरी में रहते हैं। `LICENSE` आवश्यक और `README.md`
-वांछनीय है। बाहर दिखने वाली घोषणा `सार्वजनिक` रखें। Consumer और library के
+वांछनीय है। बाहर दिखने वाली घोषणा `सार्वजनिक` रखें। Consumer और संहिता के
 null-safety profiles संगत हों।
 
 ```sh
@@ -128,8 +130,8 @@ ZIP बनती है। पुराना output directory overwrite नह�
 फ़ाइल, प्रति फ़ाइल १६ MiB और कुल ६४ MiB पाठ है।
 
 ZIP पढ़ने, डाउनलोड और manual vendoring के लिए है। Resolver **pinned Git स्रोत**
-स्थापित करता है, ZIP या पहले से compiled Bhash library नहीं। Archive को vendor
-करना हो तो checksum जाँचकर local library directory में खोलें और path dependency
+स्थापित करता है, ZIP या पहले से compiled Bhash संहिता नहीं। Archive को vendor
+करना हो तो checksum जाँचकर local संहिता directory में खोलें और path dependency
 दें। Checksum bytes की पहचान है, publisher की विश्वसनीयता या code सुरक्षा का
 प्रमाण नहीं।
 
@@ -193,5 +195,5 @@ python scripts/test_package_distribution.py --target native
 यह परीक्षण स्थानीय Git fixture/index प्रकाशित करता, खोजता, जोड़ता, application
 चलाता, नई जगह restore करता और offline reuse जाँचता है। Native में forced GC
 है। Linux/Windows CI और मौजूदा weekly macOS workflow में यही उदाहरण चलता है।
-[पुराने dependency नियम](../../docs/source-packages.md) में graph, lock और boundaries
+[पुराने dependency नियम](../../docs/source-packages-hi.md) में graph, lock और boundaries
 का विस्तार है।

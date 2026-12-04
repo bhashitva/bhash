@@ -24,6 +24,18 @@ The [runnable example](../src/test/resources/python/excel-chart.bhash) reads
 both DataFrame handles in `अंततः`. The renderer clears its figure on success
 or failure.
 
+For a direct export call, supply the summary, destination, title, and font path:
+
+```bhash
+चित्रण.स्तंभपीएनजी(सारांश, "sales.png", "क्षेत्रवार बिक्री", अक्षरपथ);
+```
+
+You can change the destination name and title:
+
+```bhash
+चित्रण.स्तंभपीएनजी(सारांश, "regional-totals.png", "क्षेत्र का कुल योग", अक्षरपथ);
+```
+
 ```sh
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/excel-chart.bhash --target jvm -o target/excel-chart.jar
 java -jar target/excel-chart.jar input.xlsx sales.png /path/to/NotoSansDevanagari.ttf

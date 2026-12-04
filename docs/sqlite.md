@@ -1,9 +1,11 @@
 # SQLite database access
 
+[हिन्दी संस्करण](sqlite-hi.md)
+
 `मानक.एसक्यूलाइट`, `डेटाबेस`, `कथन` and `लेनदेन` provide synchronous,
 parameterized SQLite access on JVM, CLR and native Linux x64, Windows x64 and
 macOS ARM64. All use **SQLite 3.54.1**. No ORM, connection pool or database server
-is introduced. [Hindi reference and complete examples](../tutorial/sqlite/README.md).
+is introduced. [Hindi reference and complete examples](../tutorial/sqlite/README.en.md).
 
 ## Connections and statements
 

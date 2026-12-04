@@ -1,5 +1,7 @@
 # Bhash licensing
 
+[हिन्दी संस्करण](LICENSING-hi.md)
+
 Unless a file states otherwise, Bhash project materials in this repository, including
 the compiler, ANTLR grammar, runtime helpers, examples, scripts and documentation,
 are licensed under the **Apache License, Version 2.0** (`Apache-2.0`). The authoritative
@@ -48,7 +50,7 @@ Fundraising is voluntary and does not add conditions to the software license.
 
 ## Optional managed native toolchain
 
-Managed toolchain archives separately redistribute LLVM/Clang/LLD and selected Linux system development/runtime components under their respective licenses. Their per-package notices are retained in `licenses/`, versions in `packages.json`, and matching corresponding sources in the companion `-sources.zip` identified by `sources.json`. Redistributors must make that companion archive and notices available alongside the binary toolchain. See [managed toolchains](docs/managed-native-toolchain.md); the Bhash Apache license does not replace those component licenses.
+Managed toolchain archives separately redistribute LLVM/Clang/LLD and selected Linux system development/runtime components under their respective licenses. Their per-package notices are retained in `licenses/`, versions in `packages.json`, and matching corresponding sources in the companion `-sources.zip` identified by `sources.json`. Redistributors must make that companion archive and notices available alongside the binary toolchain. See [managed toolchains](docs/managed-native-toolchain.en.md); the Bhash Apache license does not replace those component licenses.
 
 ## SQLite applications
 

@@ -23,7 +23,6 @@ on:
       - 'scripts/test_native_release.py'
       - 'scripts/test_sqlite_distribution.py'
       - '!**/*.md'
-      - 'LICENSING.md'
       - 'THIRD_PARTY_NOTICES.md'
   push:
     branches: [main]

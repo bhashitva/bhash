@@ -1,5 +1,7 @@
 # Bhash in Jupyter
 
+[हिन्दी संस्करण](jupyter-notebook-design-hi.md)
+
 Design proposal for review. The first milestone is a local Bhash kernel for JupyterLab, Jupyter Notebook and Jupyter Console. VS Code should use the same installed kernel through its Jupyter extension. Users should be able to enter a Bhash expression, see its value, define functions and variables, and use them in later cells without declaring a `मुख्य` function. Notebook files use the ordinary `.ipynb` format.
 
 ## What using it would look like

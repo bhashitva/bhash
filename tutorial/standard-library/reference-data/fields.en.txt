@@ -1,0 +1,83 @@
+# API field identifier | English meaning
+विधि|HTTP method, such as GET or POST.
+पता|Address of the request or service.
+शीर्ष|Ordered pairs of header names and values.
+सामग्री|Bytes of the message or HTTP body.
+समयसीमा|Operation timeout in milliseconds.
+अनुसरणसीमा|Maximum HTTP redirect count.
+पहचान|Low-level resource or operation handle.
+मेज़बान|PostgreSQL server hostname or address.
+पोर्ट|TCP port for the connection.
+डेटाबेस|Name of the PostgreSQL database to connect to.
+उपयोगकर्ता|Provider login name.
+गुप्तशब्द|Secret password supplied to the provider.
+सुरक्षा|TLS policy for the PostgreSQL connection.
+माईएसक्यूएलविन्यास.मेज़बान|MySQL server hostname or address.
+माईएसक्यूएलविन्यास.डेटाबेस|Name of the MySQL database to connect to.
+माईएसक्यूएलविन्यास.सुरक्षा|TLS policy for the MySQL connection.
+प्रमाणपत्र|Certificate path for TLS certificate validation.
+संबंधसमय|Timeout for establishing a database connection.
+कथनसमय|Timeout for running a database statement.
+संस्करण|Value of the referenced version.
+नाम|Entry or migration name.
+कथन|SQL statements executed in order by the migration.
+चेकसम|Checksum identifying the migration's contents.
+लागू|Whether the migration is recorded in database history.
+स्थिति|HTTP status code.
+शीर्षनाम|Optional header name to add to an error response.
+शीर्षमूल्य|Optional header value to add to an error response.
+पथ|URL path without the query.
+लक्ष्य|HTTP request path and optional query.
+पथमान|Values of named path segments supplied by the router.
+प्रश्न|URL query name/value pairs.
+खंड|Path segments of the route pattern.
+चालक|Handler for this route or operation.
+आकार|Body length in bytes derived from HTTP headers.
+सत्रमान|Session stored in this entry.
+जन्म|Entry creation time in milliseconds.
+स्पर्श|Session's last-use time in milliseconds.
+गिनती|Number of attempts recorded within the period.
+आंतरिकपहचान|Identifies cancellation issued by the runtime.
+आंतरिकप्रवेश|Internal permission associated with task admission.
+आंतरिकसीमा|Current structured task scope.
+आंतरिकआवरण|Internal protection against cancellation during cleanup.
+आंतरिकस्थिति|Scheduler task state.
+आंतरिकगलती|Exception representing task failure.
+आंतरिकदेखा|Indicates that a task result or error has been observed.
+आंतरिककतार|Whether the task is currently in the scheduler queue.
+आंतरिकआरम्भ|Whether the task has started in the scheduler.
+आंतरिकगिना|Whether the task is included in the active task count.
+आंतरिकसमापन|Whether the task has begun completion.
+आंतरिकशरीरस्थिति|Completion state of the main task body.
+आंतरिकमालिक|Task that owns this task.
+आंतरिकपर्यवेक्षक|Task observing this task's result.
+आंतरिकनिर्भरता|Task whose progress this task depends on.
+आंतरिकबच्चे|Dependent tasks within this task scope.
+आंतरिकप्रतीक्षक|Tasks to wake when this task completes.
+आंतरिकचिह्न|Task's cancellation source.
+आंतरिकमूल्य|Completed typed task result.
+प्रतिबद्ध|Whether the operation belongs to transaction commit.
+पहलेनिरस्त|Whether cancellation was already requested when the operation started.
+आंतरिकपोस्टग्रेस|Whether the internal connection uses the PostgreSQL provider.
+आंतरिकव्यस्त|Whether another operation is currently active on the connection.
+आंतरिकपट्टा|Ownership of the asynchronous connection's current transaction scope.
+आंतरिकवापस|Internal rollback state for the connection.
+अनुरोध|Web request read from the stream.
+बचाखंड|Bytes already read from the same stream after the request.
+कोड|Numeric WebSocket protocol code.
+अंतिम|Whether this is the message's final WebSocket frame.
+प्रकार|Kind of received message.
+पाठ्यांश|Text of a text message.
+बाइटें|Byte buffer of a binary message.
+उपप्रोटोकॉल|WebSocket subprotocol selected for the connection.
+प्रबंधक|Manager performing the route's session checks.
+भूमिका|Session role required to enter the route.
+संदेश|Readable exception message.
+वेबअनुरोध.संस्करण|Request's HTTP protocol version.
+वेबशीर्षभाग.संस्करण|Protocol version read from the HTTP request line.
+वेबसॉकेटफ़्रेम.कोड|Frame's RFC 6455 opcode.
+वेबसॉकेटसंदेश.कोड|Closing message's RFC 6455 close code.
+वेबसॉकेटत्रुटि.कोड|Protocol error's RFC 6455 close code.
+आंतरिकएसक्यूएलसर्वर|Whether the internal connection uses the SQL Server provider.
+संपीड़नदोष.कोड|Stable code: अवैधतर्क, आगतसीमा, निर्गतसीमा, दूषितडेटा, शब्दकोशअसमर्थित or संसाधनसीमा.
+संपीड़नदोष.संदेश|Hindi error description; use the code for decisions.

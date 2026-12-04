@@ -1,5 +1,7 @@
 # Native heap-backed text
 
+[हिन्दी संस्करण](native-text-hi.md)
+
 The native Linux x86-64 target supports immutable, garbage-collected text values.
 Programmers use ordinary Bhash text expressions and standard-library functions;
 there is no manual allocation, release, ownership annotation or GC API in Bhash.
@@ -27,10 +29,9 @@ import aliases and qualified standard-library calls use the existing compiler's
 resolution and signature checking. Unsupported library functions still fail clearly;
 this is not complete native standard-library support.
 
-Subsequent milestones add [decimal formatting](native-decimals.md),
-[collections](native-collections.md), [split/join and JSON](native-json-text.md),
-and [ordinary classes](native-objects.md). Input and byte buffers remain outside
-the current native profile. No grammar or public function signatures change.
+Subsequent milestones add [decimal formatting](native-decimals.en.md),
+[collections](native-collections.md), [split/join and JSON](native-json-text.en.md),
+and [ordinary classes](native-objects.md). Later milestones add [console input](native-console.en.md) and [byte buffers](native-bytes.en.md); they were outside this initial heap-text milestone. No grammar or public function signatures change.
 
 The repeat limit intentionally matches existing JVM/CLR behavior, including two
 UTF-16 units per supplementary scalar. Public positions and lengths remain scalar
@@ -99,9 +100,9 @@ collector remains precise, single-threaded, stop-the-world and nonmoving today.
 
 Bounds errors, invalid integer text, invalid repeat counts and empty replacement
 patterns produce Hindi diagnostics at the original Bhash operation. Catchable
-exceptions remain deferred on native. Malformed UTF-8 input is not a new concern in
-this profile: all text originates from checked literals and operations preserving
-valid UTF-8; text input/foreign text decoding are not yet exposed.
+exceptions were deferred in this initial milestone and were added subsequently; see the [native profile](native-compilation-design.md). Malformed UTF-8 input was not a new concern in
+this initial profile: all text originated from checked literals and operations preserving
+valid UTF-8; text input/foreign text decoding were not yet exposed. Later [byte-buffer decoding](native-bytes.en.md) validates UTF-8 strictly.
 
 Two optional runtime diagnostics support testing and troubleshooting:
 

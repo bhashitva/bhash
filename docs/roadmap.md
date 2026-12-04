@@ -1,41 +1,40 @@
 # Implementation roadmap
 
+[हिन्दी संस्करण](roadmap-hi.md)
+
 ## Package publishing, distribution and reuse
 
 Implemented in source: index-backed discovery, exact-version add/update,
 immutable local-index publication, deterministic source ZIPs and host-scoped
-private HTTPS credentials. [English guide](package-distribution.en.md) ·
-[हिन्दी उदाहरण](../tutorial/package-distribution/README.md). Builds remain offline
+private HTTPS credentials. [Guide](package-distribution.en.md) ·
+[Tutorial](../tutorial/package-distribution/README.en.md). Builds remain offline
 and source-based; a central registry service, signatures, version ranges and
 separately compiled libraries remain future work. Public package releases follow
 separately after validation/merge.
 
 ## Typed external-library interoperability and compression
 
-The approved design ([Hindi](typed-c-interop-design.md), [English](typed-c-interop-design.en.md)) is implemented in compiler/VS Code 0.28.0 and Jupyter 0.1.14. Verified provider distribution covers Linux x64, Windows x64 and Apple Silicon. See the [Hindi compression tutorial](../tutorial/compression/README.md), [binding guide](typed-c-library-bindings.md) and [validation record](typed-c-interop-validation.md). Browser/Android C bindings remain unsupported.
+The [approved design](typed-c-interop-design.en.md) is implemented in compiler/VS Code 0.28.0 and Jupyter 0.1.14. Verified provider distribution covers Linux x64, Windows x64 and Apple Silicon. See the [compression tutorial](../tutorial/compression/README.en.md), [binding guide](typed-c-library-bindings.en.md) and [validation record](typed-c-interop-validation.md). Typed C bindings preserve GC-safe ownership and resource cleanup with bounded zlib/gzip compression. Providers ship in public packages; analysis and compilation never automatically download code. Browser/Android C bindings remain unsupported.
 
-**हिन्दी:** प्रकारयुक्त C bindings, GC-सुरक्षित ownership, संसाधन सफ़ाई और सीमित जेडलिब/गज़िप संपीड़न उपलब्ध हैं। प्रदाता सार्वजनिक पैकेजों में शामिल हैं; विश्लेषण और संकलन अपने-आप code डाउनलोड नहीं करते।
+
 
 ## Tagged unions, pattern matching and typed results
 
-The approved design ([Hindi](tagged-unions-pattern-matching-design.md),
-[English](tagged-unions-pattern-matching-design.en.md)) is implemented and released
+The [approved design](tagged-unions-pattern-matching-design.en.md) is implemented and released
 in compiler/VS Code 0.27.0 and Jupyter 0.1.13.
-See the [Hindi tutorial](../tutorial/tagged-unions/README.md) and
-[validation record](tagged-unions-validation.md) for the shared lowering, GC and host checks.
-The public packages and Playground include this milestone.
+See the [tutorial](../tutorial/tagged-unions/README.en.md) and
+[validation record](tagged-unions-validation.en.md) for the shared lowering, GC and host checks.
+The public packages and Playground include this milestone. Matching must handle every possibility; native runtime ABI is 18.
 
-**हिन्दी:** विकल्पसमूह, सम्पूर्ण मिलान और प्रकारयुक्त परिणाम का कार्यान्वयन उपलब्ध है।
-[हिन्दी उदाहरण](../tutorial/tagged-unions/README.md) पढ़ें और चलाएँ।
-मिलान के लिए सभी सम्भावनाएँ सम्भालें; native runtime ABI 18 उपयोग होता है।
+
 
 ## Asynchronous task core
 
-The [approved design](async-await-design.md) is saved for future work. The
+The [approved design](async-await-design.md) records the implemented task-core decisions. The
 [implementation contract](task-core-implementation.md) describes checked async
 lowering, timers, cancellation, structured resource cleanup and browser driving.
-See the [Hindi tutorial](../tutorial/async/README.md) for examples. Asynchronous
-HTTP/database transports remain the next separate milestone.
+See the [tutorial](../tutorial/async/README.en.md) for examples. Asynchronous
+HTTP/database transports are documented as a separate subsequent milestone in [async I/O](async-io.md).
 
 ## Completed: syntax, JVM, CLR and browser WebAssembly backends
 
@@ -78,7 +77,7 @@ HTTP/database transports remain the next separate milestone.
 
 - Completed versioned Bhash source packages with local paths, exact Git revisions,
   deterministic integrity lockfiles, explicit restore/verify commands and editor integration.
-  See [source packages](source-packages.md) and the [Hindi tutorial](../tutorial/packages/README.md).
+  See [source packages](source-packages.md) and the [tutorial](../tutorial/packages/README.en.md).
 - Index discovery/publication and authenticated private HTTPS Git are implemented; central registry accounts/signatures and version-range resolution remain follow-ups.
 - Incremental compilation, stable exported signatures and separately compiled libraries.
 - Explicit target-specific Java JAR and .NET assembly/NuGet interoperability.
@@ -95,11 +94,10 @@ An experimental direct-LLVM implementation and approved automatic-memory-managem
 design are under development. See [native compilation](native-compilation-design.md)
 for the Linux x86-64 scope and required validation gates. Native now supports the current
 scalar, text, object, collection, exception, standard-library, enum and record milestones,
-including [user-defined generics](native-generics.md). Native exception traces and initial [DWARF/source debugging](native-diagnostics.md) are
-implemented. Windows x64 and Linux/WSL [VS Code native debugging](native-vscode-debug.md) adds GDB
+including [user-defined generics](native-generics.en.md). Native exception traces and initial [DWARF/source debugging](native-diagnostics.en.md) are
+implemented. Windows x64 and Linux/WSL [VS Code native debugging](native-vscode-debug.en.md) adds GDB
 breakpoints, stepping, Hindi stacks and read-only scalar/text/object/collection inspection.
-macOS editor debugging, Bhash expression evaluation, additional platforms and
-deployment/toolchain improvements remain follow-ups.
+Bounded Bhash Watch expressions are implemented in [native VS Code debugging](native-vscode-debug.en.md). macOS editor debugging, additional platforms and further deployment/toolchain improvements remain follow-ups.
 
 - Prototype LLVM IR emission from Java and pin an external LLVM toolchain.
 - x86-64 Linux assembly/object/executable pipeline, then AArch64 cross-build.
@@ -116,8 +114,8 @@ deployment/toolchain improvements remain follow-ups.
 ## Later language growth
 
 Generic member methods, constraints, local/call inference, constructor-assigned immutable fields,
-and project-scoped rename/references are implemented; see [the Hindi tutorial](../tutorial/safer-everyday/README.md).
-[Null safety](null-safety-design.md) is implemented and released in compiler/VS Code
+and project-scoped rename/references are implemented; see [the tutorial](../tutorial/safer-everyday/README.en.md).
+[Null safety](null-safety-design.en.md) is implemented and released in compiler/VS Code
 0.26.0 and Jupyter 0.1.12; strict mode remains opt-in.
 Abstract/final members, record bodies and richer patterns, collection slices/copy constructors/custom iterators, arbitrary-precision arithmetic, broader standard
 library coverage, debugger support, editor tooling, dependency package management and FFI. Changes require a spec update,
@@ -125,4 +123,4 @@ examples and tests. Generated code, JVM JARs, CLR deployment folders and browser
 
 ## Native deployment milestone
 
-Linux x86-64 release tooling now includes LLVM setup checks, source-root mapping, embedded ABI/runtime provenance, static ELF/glibc inspection and deterministic distribution archives. See [native releases](native-releases.md). Remaining deployment work includes signed/public releases, fully pinned builder images, additional architectures and platforms.
+Linux x86-64 release tooling now includes LLVM setup checks, source-root mapping, embedded ABI/runtime provenance, static ELF/glibc inspection and deterministic distribution archives. See [native releases](native-releases.en.md). Remaining deployment work includes signed/public releases, fully pinned builder images, additional architectures and platforms.

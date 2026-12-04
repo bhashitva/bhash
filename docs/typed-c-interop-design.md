@@ -39,14 +39,14 @@ streaming compression, parallel execution और browser bindings बाद क�
 
 ## ३. वर्तमान आधार और नया काम (Existing Foundations)
 
-[Android C/JNI सीमा](android-native-mobile-design.md) मुख्यतः दूसरे host को भाष
+[Android C/JNI सीमा](android-native-mobile-design-hi.md) मुख्यतः दूसरे host को भाष
 में प्रवेश देती है। यहाँ भाष से बाहर कॉल जोड़ना है। निश्चित संख्याएँ, owned
 buffers और opaque handles का अनुभव पुनः उपयोग करें, पर अलग versioned FFI ABI
 बनाएँ। मौजूदा embedding ABI चुपचाप न बदलें।
 
-[Source packages](source-packages.md), strict null safety, प्रकारयुक्त परिणाम,
+[Source packages](source-packages-hi.md), strict null safety, प्रकारयुक्त परिणाम,
 [resource scopes](../tutorial/application-foundations/README.md) और
-[async transports का अलगाव](async-io.md) उपलब्ध हैं। सामान्य binding खोज, generated
+[async transports का अलगाव](async-io-hi.md) उपलब्ध हैं। सामान्य binding खोज, generated
 calls, बाहरी resources की fallback सफ़ाई और artifact चयन **नया काम** है। विशिष्ट
 database adapters को पहले से उपलब्ध सामान्य FFI न माना जाए।
 
@@ -222,10 +222,10 @@ Compression CPU का synchronous काम होगा। Async फलन स
 parameter, worker dispatch या C कॉल को बीच में रोकना शामिल नहीं है। Buffer की सीमा
 को निश्चित wall-clock deadline की गारंटी न कहा जाए।
 
-आगे detached-worker profile [async I/O](async-io.md) के नियम ले सकती है: argument
+आगे detached-worker profile [async I/O](async-io-hi.md) के नियम ले सकती है: argument
 प्रतियाँ, native-only worker state, owner-thread result निर्माण, सीमित queue और
 सुरक्षित drain/discard। चलते काम के buffers निरस्तीकरण पर तुरंत न छूटें। उस चरण
-को अलग स्वीकृति चाहिए। Manifest का flag किसी arbitrary blocking library को अपने
+को अलग स्वीकृति चाहिए। Manifest का flag किसी arbitrary blocking संहिता को अपने
 आप cooperative execution के लिए सुरक्षित नहीं बनाता।
 
 ## ९. प्रस्तावित संपीड़न API (Compression API)
@@ -311,7 +311,7 @@ zlib और gzip के DEFLATE के चारों ओर अलग wrappers
 
 Wire status ० सफलता है। अज्ञात/internal status structured interop exception बने,
 भ्रामक दूषित-डेटा परिणाम नहीं। Mapping contract fingerprint में freeze हो और हर
-category तीनों targets पर जाँची जाए। Library load, ABI या platform दोष setup diagnostic या C कॉल से
+category तीनों targets पर जाँची जाए। संहिता load, ABI या platform दोष setup diagnostic या C कॉल से
 पहले structured भाष interop exception हों। Managed heap खत्म होने का मौजूदा host
 व्यवहार रहे; हर OOM को Result में बदलने का वादा न करें। Vendor status/errno उसी
 calling thread पर किसी अगली native कॉल से पहले capture करें।
@@ -329,7 +329,7 @@ calling thread पर किसी अगली native कॉल से पह�
 Allocation से पहले checked arithmetic, सीमित growth और budget-aware zlib allocator
 रखें। बीच में allocation विफल हो तो अधूरी codec state भी छोड़ें। External budget
 में bridge buffers और codec workspace हैं; managed copies, host runtimes, static
-code और दूसरे libraries अतिरिक्त स्मृति लेते हैं। यह process RSS की गारंटी नहीं।
+code और दूसरी संहिताएँ अतिरिक्त स्मृति लेते हैं। यह process RSS की गारंटी नहीं।
 सीमा चुपचाप बढ़ाने के स्थान पर दोष लौटाएँ। ZIP extraction, archive paths, raw
 DEFLATE, अपने आप HTTP decoding और सार्वजनिक streaming अलग milestones हैं।
 
@@ -344,7 +344,7 @@ DEFLATE, अपने आप HTTP decoding और सार्वजनिक st
 | उन्हीं तीन host tuples पर desktop .NET | स्पष्ट P/Invoke marshaling और prebuilt shared bridge; default bool/string रूपांतरण पर निर्भरता नहीं। |
 | Jupyter | Installed wheel का JVM bridge; kernelspec के driver/compiler विकल्प सुरक्षित रहें। |
 | Browser WebAssembly / Playground | Reachable कॉल पर publish/run से पहले capability diagnostic; native download/loading नहीं। |
-| Android / अन्य desktop architectures | स्पष्ट असमर्थ binding diagnostic; आगे NDK artifacts दें, host library गलती से link न हो। |
+| Android / अन्य desktop architectures | स्पष्ट असमर्थ binding diagnostic; आगे NDK artifacts दें, host संहिता गलती से link न हो। |
 
 JVM, CLR और native में वही pinned codec/error mapping हो। इस चरण में host की
 `java.util.zip` या .NET compression classes को विकल्प न बनाएँ। Binding उपयोग करने
@@ -372,7 +372,7 @@ compilers नया format अस्वीकार करें, binary entries
 dependency के निजी lockfile पर भरोसा न किया जाए।
 
 Binding producer C adapter बनाए। पूरा bundle लेने वाले को zlib development package
-न देना पड़े। Native build के वर्तमान toolchain की जरूरत बनी रहे। Custom library का
+न देना पड़े। Native build के वर्तमान toolchain की जरूरत बनी रहे। Custom संहिता का
 prebuilt tuple न हो तो स्पष्ट producer build चाहिए; editor analysis या restore के
 समय package scripts न चलें।
 
@@ -383,9 +383,9 @@ Native package linked provider/notices दर्ज करे। JVM/CLR मे�
 मौजूदा OS और provider dependencies अपने वर्तमान नियम रखें।
 
 JVM के लिए private content-addressed cache में extraction, load से पहले hash,
-atomic install और lock हो। CLR package-local absolute library path ले। Working
-directory, PATH या user-controlled bare नाम से library न खोजें। प्रवेश से पहले
-architecture, ABI/contract और tampering जाँचें। Loaded library को उसी स्थान पर न
+atomic install और lock हो। CLR package-local absolute संहिता path ले। Working
+directory, PATH या user-controlled bare नाम से संहिता न खोजें। प्रवेश से पहले
+architecture, ABI/contract और tampering जाँचें। Loaded संहिता को उसी स्थान पर न
 बदलें; upgrade नई identity/process ले।
 
 Checksum trusted lock/catalog के सापेक्ष integrity देता है, अविश्वसनीय publisher को
@@ -441,7 +441,7 @@ native prototype को portable interoperability न कहा जाए। Run
 - हर native allocation और managed result-copy सीमा पर failure inject करें। जहाँ
   host recover कर सकता है वहाँ अगली कॉल सफल हो; fatal OOM नियम न बदलें।
 - Fallback cleanup, shutdown और गलत thread/reentry का stress करें। Sanitizer से
-  buffers/control blocks जाँचें; इसे किसी arbitrary C library की सुरक्षा का प्रमाण न कहें।
+  buffers/control blocks जाँचें; इसे किसी arbitrary C संहिता की सुरक्षा का प्रमाण न कहें।
 - Clean Windows/Linux पर zlib development packages के बिना उपयोग जाँचें। Apple
   Silicon को मौजूदा weekly workflow में रखें और पहली रिलीज़ से पहले manual run करें।
   Standalone JAR, VSIX और installed wheel में वही जाँचे artifacts हों।
@@ -457,4 +457,4 @@ output सीमा, (६) memory/resource limits, (७) native static और ma
 वितरण, (८) browser/Android बाद में, (९) चरणबद्ध काम पर पूरा desktop release gate।
 
 **समीक्षा विराम:** यहाँ रुकें। इस प्रस्ताव के साथ compiler/runtime परिवर्तन,
-native dependency installation, library build, deployment या package publication न करें।
+native dependency installation, संहिता build, deployment या package publication न करें।

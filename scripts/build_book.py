@@ -1,4 +1,4 @@
-"""Export the Hindi book and its offline companion from a committed revision."""
+"""Export a language-specific book and its offline companion from a committed revision."""
 
 import argparse
 import base64
@@ -58,21 +58,29 @@ def slug(text):
 
 
 class Book:
-    def __init__(self, files, revision, version):
+    def __init__(self, files, revision, version, language="hi"):
         self.files = files
         self.revision = revision
         self.version = version
+        if language not in {"hi", "en"}:
+            raise ValueError("Unsupported book language")
+        self.language = language
+        self.contents = CONTENTS if language == "hi" else "book/README.en.md"
+        registry = json.loads(files.get("docs/i18n/pairs.json", b'{"pairs": []}'))
+        self.language_pairs = {pair[lang]: (lang, pair["en" if lang == "hi" else "hi"])
+                               for pair in registry["pairs"] for lang in ("hi", "en")}
         self.chapters = re.findall(
-            r"^\| \[[^\]\n]+\]\((\d\d-[a-z-]+\.md)\) \|",
-            files[CONTENTS].decode(), re.M,
+            r"^\| \[[^\]\n]+\]\((\d\d-[a-z-]+(?:\.en)?\.md)\) \|",
+            files[self.contents].decode(), re.M,
         )
         if not self.chapters or len(self.chapters) != len(set(self.chapters)):
             raise ValueError("Expected unique chapter entries in the contents table")
-        self.sections = {CONTENTS: "contents"}
+        self.sections = {self.contents: "contents"}
         self.sections.update({f"book/{name}": PurePosixPath(name).stem
                               for name in self.chapters})
         self.directories = {str(parent) for name in files for parent in PurePosixPath(name).parents}
         self.companion_paths = {name for name in files if name in FILES
+                                or name in self.language_pairs
                                 or name.startswith(tuple(tree + "/" for tree in TREES))}
         self.references = {}
 
@@ -118,6 +126,8 @@ class Book:
         if pdf:
             if target not in self.files and target not in self.directories:
                 raise ValueError(f"{source}: missing PDF reference {url}")
+            if target in self.language_pairs and self.language_pairs[target][0] != self.language:
+                return self.repository_url(target, fragment)
             return "#" + self.destination(target) + ("--" + fragment[1:] if fragment else "")
         if target in self.companion_paths:
             if target.endswith(".md"):
@@ -164,7 +174,7 @@ class Book:
             def link(self, text, url, title=None):
                 href = book.link(source, output, url, pdf)
                 if pdf and href.startswith(("https:", "http:")):
-                    text += ' <span class="online">(ऑनलाइन)</span>'
+                    text += ' <span class="online">' + ('(ऑनलाइन)' if book.language == "hi" else '(online)') + '</span>'
                 return super().link(text, href, title)
 
             def image(self, text, url, title=None):
@@ -177,8 +187,8 @@ class Book:
         markdown = mistune.create_markdown(renderer=Renderer(), plugins=["table", "strikethrough"])
         if text is None:
             text = self.files[source].decode("utf-8-sig").replace("\r\n", "\n")
-        if pdf and source == CONTENTS:
-            text = re.sub(r"^## ऑफ़लाइन संस्करण\n.*?(?=^## )", "", text, flags=re.M | re.S)
+        if pdf and source == self.contents:
+            text = re.sub(r"^## (?:ऑफ़लाइन संस्करण|Offline edition)\n.*?(?=^## )", "", text, flags=re.M | re.S)
         return markdown(text)
 
     def reference_body(self, source):
@@ -219,7 +229,9 @@ class Book:
 
     def document(self, body, output, title):
         css = relative(output, "assets/book.css")
-        return (f'<!doctype html><html lang="hi"><meta charset="utf-8">'
+        source = output[:-5] + ".md" if output.endswith(".html") else None
+        language = self.language_pairs.get(source, (self.language, None))[0]
+        return (f'<!doctype html><html lang="{language}"><meta charset="utf-8">'
                 f'<meta name="viewport" content="width=device-width, initial-scale=1">'
                 f'<title>{escape(title)}</title><link rel="stylesheet" href="{css}">'
                 f'<main>{body}</main></html>\n').encode()
@@ -232,23 +244,38 @@ class Book:
                 '<p class="edition-note">अध्याय, संदर्भ और उदाहरण इसी PDF में खुलते हैं। '
                 '<a href="#reference-index">परिशिष्ट की सूची</a> से सीधे किसी फ़ाइल पर जाएँ। '
                 'केवल बाहरी वेबसाइट और सेवाएँ ऑनलाइन चिह्नित हैं।</p>')
-        for source in (CONTENTS, *(f"book/{name}" for name in self.chapters)):
+        if self.language == "en":
+            body = (f'<header class="cover"><p>English edition · {self.version}</p>'
+                    '<h1>Programming with Bhash</h1><p>From your first program to a complete web service</p>'
+                    f'<p class="revision">Source revision <code>{self.revision}</code></p></header>'
+                    '<p class="edition-note">Chapters, references, and examples open in this PDF. '
+                    '<a href="#reference-index">Appendix contents</a> leads directly to a file. '
+                    'Other language editions and external websites and services are marked online.</p>')
+        for source in (self.contents, *(f"book/{name}" for name in self.chapters)):
             body += (f'<section class="chapter" id="{self.sections[source]}">'
                      f'{self.render(source, "print.html", pdf=True)}</section>')
         for name in sorted(self.files):
             if name.startswith(EXAMPLE_TREES) and posixpath.basename(name) not in EXAMPLE_METADATA:
+                if name in self.language_pairs and self.language_pairs[name][0] != self.language:
+                    continue
+                if self.language == "hi" and name.endswith(".en.txt"):
+                    continue
+                if self.language == "en" and name.endswith(".txt") and name[:-4] + ".en.txt" in self.files:
+                    continue
                 self.destination(name)
         rendered = {}
         while pending := sorted(self.references.keys() - rendered.keys()):
             for name in pending:
                 rendered[name] = self.reference_body(name)
         groups = (
-            ("संदर्भ और ट्यूटोरियल", sorted(name for name in rendered if name.endswith((".md", ".ipynb")))),
-            ("स्रोत कोड, प्रोजेक्ट फ़ाइलें और अपेक्षित परिणाम",
+            ("संदर्भ और ट्यूटोरियल" if self.language == "hi" else "References and tutorials", sorted(name for name in rendered if name.endswith((".md", ".ipynb")))),
+            ("स्रोत कोड, प्रोजेक्ट फ़ाइलें और अपेक्षित परिणाम" if self.language == "hi" else "Source code, project files, and expected output",
              sorted(name for name in rendered if not name.endswith((".md", ".ipynb")))),
         )
-        body += ('<section class="chapter" id="reference-index"><h1>परिशिष्ट की सूची</h1>'
-                 '<p><a href="#contents">पुस्तक की विषय सूची</a></p>')
+        appendix_label = "परिशिष्ट की सूची" if self.language == "hi" else "Appendix contents"
+        contents_label = "पुस्तक की विषय सूची" if self.language == "hi" else "Book contents"
+        body += (f'<section class="chapter" id="reference-index"><h1>{appendix_label}</h1>'
+                 f'<p><a href="#contents">{contents_label}</a></p>')
         for label, names in groups:
             body += f'<h2>{label}</h2><ul class="reference-index">'
             body += "".join(f'<li><a href="#{self.references[name]}">{escape(name)}</a></li>'
@@ -261,12 +288,12 @@ class Book:
                 kind = "reading" if name.endswith((".md", ".ipynb")) else "listing"
                 body += (f'<section class="reference {kind}" id="{self.references[name]}">'
                          f'<h2>{escape(name)}</h2>'
-                         '<p class="reference-nav"><a href="#reference-index">परिशिष्ट की सूची</a>'
-                         ' · <a href="#contents">पुस्तक की विषय सूची</a></p>'
+                         f'<p class="reference-nav"><a href="#reference-index">{appendix_label}</a>'
+                         f' · <a href="#contents">{contents_label}</a></p>'
                          f'{rendered[name]}</section>')
             body += "</section>"
         print(f"PDF appendix: {len(groups[0][1])} reading references and {len(groups[1][1])} source/support files")
-        return self.document(body, "print.html", "भाष में प्रोग्रामिंग")
+        return self.document(body, "print.html", "भाष में प्रोग्रामिंग" if self.language == "hi" else "Programming with Bhash")
 
     def companion(self):
         result = {name: self.files[name] for name in self.companion_paths}
@@ -282,7 +309,14 @@ class Book:
                 'लक्ष्य का रनटाइम अलग से स्थापित करें। नेटवर्क सेवा वाले अभ्यासों '
                 'के लिए नेटवर्क या स्थानीय सेवा आवश्यक हो सकती है।</p>'
                 f'<p>स्रोत संशोधन <code>{self.revision}</code></p>')
-        result["index.html"] = self.document(body, "index.html", "भाष · ऑफ़लाइन पुस्तक")
+        if self.language == "en":
+            body = (f'<h1>Programming with Bhash</h1><p>Offline companion · version {self.version}</p>'
+                    '<p><a href="book/README.en.html">Open the contents</a></p>'
+                    '<p>Extract all ZIP files into one folder first. Tutorial and example links open locally. '
+                    'Install Bhash and the selected target runtime separately to run examples. '
+                    'Network exercises may require a network connection or local service.</p>'
+                    f'<p>Source revision <code>{self.revision}</code></p>')
+        result["index.html"] = self.document(body, "index.html", "भाष · ऑफ़लाइन पुस्तक" if self.language == "hi" else "Bhash · Offline book")
         return result
 
 
@@ -325,7 +359,7 @@ def assets(font_package, css):
     return files
 
 
-def print_pdf(files, path):
+def print_pdf(files, path, edition_links=()):
     from playwright.sync_api import sync_playwright
     from pypdf import PdfReader
 
@@ -382,7 +416,8 @@ def print_pdf(files, path):
     if not reader.outline or not jumps or not web or any(
             not url.startswith(("https://", "http://", "mailto:")) or
             (urlsplit(url).netloc.lower() == "github.com"
-             and REPO_FILE.fullmatch(unquote(urlsplit(url).path)))
+             and REPO_FILE.fullmatch(unquote(urlsplit(url).path))
+             and urlsplit(url)._replace(fragment="").geturl() not in edition_links)
             for url in web):
         raise ValueError("PDF bookmarks, page jumps, or web link annotations are missing or invalid")
     print(f"PDF: {len(reader.pages)} pages, {len(jumps)} local jumps, {len(web)} web links, "
@@ -392,6 +427,7 @@ def print_pdf(files, path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True, help="Book edition, e.g. 1.0.0")
+    parser.add_argument("--language", choices=("hi", "en"), default="hi")
     parser.add_argument("--revision", default="HEAD")
     parser.add_argument("--font-package", required=True, type=Path)
     parser.add_argument("--output", default=ROOT / "target/book", type=Path)
@@ -399,7 +435,7 @@ def main():
     if not re.fullmatch(r"\d+\.\d+\.\d+", args.version):
         parser.error("--version must use MAJOR.MINOR.PATCH")
     revision = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
-    book = Book(snapshot(revision), revision, args.version)
+    book = Book(snapshot(revision), revision, args.version, args.language)
     font_files = assets(args.font_package, book.files["book/print.css"])
     companion = book.companion() | font_files
     pages = ["index.html", *(name[:-3] + ".html" for name in book.companion_paths if name.endswith(".md"))]
@@ -407,10 +443,12 @@ def main():
     print_files = {"print.html": book.print_document()} | font_files
     check_links(print_files, ["print.html"])
     args.output.mkdir(parents=True, exist_ok=True)
-    stem = f"bhash-book-{args.version}-hi"
+    stem = f"bhash-book-{args.version}-{args.language}"
     pdf = args.output / f"{stem}.pdf"
     offline = args.output / f"{stem}-offline.zip"
-    print_pdf(print_files, pdf)
+    edition_links = {book.repository_url(path) for path, (language, _) in book.language_pairs.items()
+                     if language != book.language}
+    print_pdf(print_files, pdf, edition_links)
     with ZipFile(offline, "w") as archive:
         for name, data in sorted(companion.items()):
             info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))

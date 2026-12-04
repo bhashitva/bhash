@@ -1,5 +1,7 @@
 # ८. पूरी वेब सेवा और वितरण (Build and ship an application)
 
+[English edition](08-build-an-application.en.md)
+
 [← पिछला अध्याय](07-io-and-async.md) · [विषय सूची](README.md)
 
 अब तक आपके पास काम का अभिलेख, सत्यापन नियम, संग्रह, डेटाबेस और परीक्षण
@@ -133,8 +135,8 @@ CLR आउटपुट के लिए उपयुक्त .NET रनटा�
 
 डेटाबेस पथ, credentials और TLS प्रमाणपत्र का विन्यास तैनाती के
 परिवेश में रखें। सार्वजनिक HTTP सेवा के लिए reverse proxy, HTTPS,
-प्रवेश नियंत्रण और सीमाएँ [सर्वर अनुबंध](../docs/web-applications.md)
-और [नमूना तैनाती](../examples/web-tasks/README.md) के साथ जाँचें।
+प्रवेश नियंत्रण और सीमाएँ [सर्वर अनुबंध](../docs/web-applications-hi.md)
+और [नमूना तैनाती](../examples/web-tasks/README-hi.md) के साथ जाँचें।
 पुरानी तालिका का बैकअप लें, फिर माइग्रेशन पहले एक परीक्षण प्रति पर
 चलाएँ।
 

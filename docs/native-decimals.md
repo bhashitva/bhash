@@ -1,5 +1,7 @@
 # मूल-मशीन दशमलव (Native binary64)
 
+[English edition](native-decimals.en.md)
+
 प्रायोगिक Linux x86-64 / LLVM 18 लक्ष्य अब `दशमलव` को सीधे मशीन के IEEE 754
 binary64 मान के रूप में संकलित करता है। अनुप्रयोग को JVM या .NET की आवश्यकता नहीं
 है। Java और LLVM केवल compiler/build के लिए आवश्यक हैं।
@@ -136,10 +138,10 @@ NaN/zero hashing और scalar pointer-bit GC precision की जाँच debu
 Linux sanitizer builds में करते हैं। CI executable को JVM/.NET/build tools के बिना
 एक साफ Linux container में चलाता है।
 
-अन्य numeric widths, exact decimal arithmetic और अभी unsupported standard-library
-time/file APIs इस milestone में नहीं जुड़ते। आगे की native scope के लिए
-[native profile](native-compilation-design.md) देखें।
+अन्य संख्यात्मक चौड़ाइयाँ, सटीक दशमलव अंकगणित और उस समय असमर्थित मानक संहिता के
+समय/फ़ाइल API इस चरण में नहीं जुड़े। आगे के मूल-मशीन कार्यक्षेत्र के लिए
+[native profile](native-compilation-design-hi.md) देखें।
 
-[Native math and seeded randomness](native-math-random.md) now support all existing functions in those two modules.
+[मूल-मशीन गणित और बीजित यादृच्छिकता](native-math-random.md) ने बाद में इन दोनों अनुखंडों के सभी मौजूदा फलन जोड़े।
 
 [Native JSON](native-json-text.md) अब boxed numeric values और nested collections पढ़/लिख सकता है।

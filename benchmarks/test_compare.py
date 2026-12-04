@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import unittest
 from compare import fmt, render
+from report_languages import localize_compare
 
 
 class ComparisonTest(unittest.TestCase):
@@ -14,6 +15,10 @@ class ComparisonTest(unittest.TestCase):
         self.assertIn("Conformance/short run only",report)
         self.assertIn("Validated cases: 3; runtime trials: 3; compile trials: 3",report)
         self.assertEqual(fmt(None),'—')
+        hindi = localize_compare(report)
+        self.assertIn('केवल अनुरूपता/छोटा रन', hindi)
+        self.assertIn('सत्यापित मामले: 3; निष्पादन रन: 3; संकलन रन: 3', hindi)
+        self.assertNotIn('Conformance/short run only', hindi)
 
 
 if __name__ == '__main__': unittest.main()

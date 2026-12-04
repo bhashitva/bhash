@@ -17,7 +17,6 @@ on:
       - 'playground/public/style.css'
       - 'scripts/native-vscode-clean.Dockerfile'
       - '!**/*.md'
-      - 'LICENSING.md'
       - 'THIRD_PARTY_NOTICES.md'
   push:
     branches: [main]

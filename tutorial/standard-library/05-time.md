@@ -1,5 +1,7 @@
 # समय और दिनांक (UTC Date and Time)
 
+[English edition](05-time.en.md)
+
 सभी समय मान Unix epoch, यानी 1970-01-01T00:00:00.000Z, से milliseconds की signed 64-bit गिनती हैं। सभी calendar operations Gregorian UTC में हैं; स्थानीय timezone या daylight saving conversion यहाँ नहीं है। निश्चित उदाहरणों में 2000 का leap day लिया गया है।
 
 [मानक संहिता का सूचकांक](README.md) · [पूरा चलाने योग्य उदाहरण](examples/05-time.bhash) · [पूरे उदाहरण का अपेक्षित आउटपुट](examples/05-time.expected.txt)

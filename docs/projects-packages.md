@@ -1,5 +1,7 @@
 # Multi-file projects, packages and imports (v0.5)
 
+[हिन्दी संस्करण](projects-packages-hi.md)
+
 All three implemented targets—JVM, .NET CLR and browser .NET WebAssembly—use
 one project resolver and semantic checker. They accept the same multi-file source.
 Existing single-file commands remain supported.
@@ -138,7 +140,7 @@ The second line assumes a public class `उपयोगिता` with a static 
 the third assumes a public generic top-level function `प्रतिलिपि`.
 Qualified generic type receivers, such as `संस्था.संग्रह.पात्र<पूर्णांक>.गिनती`,
 are supported. Generic member methods, constraints and call inference follow the
-[safer everyday rules](../tutorial/safer-everyday/README.md).
+[safer everyday rules](../tutorial/safer-everyday/README.en.md).
 Names and every package segment use the existing Devanagari identifier profile;
 NFC-equivalent spellings identify the same package/type/function. Keywords cannot
 be package segments. Strings and filesystem names are not rewritten or normalized.
@@ -178,5 +180,4 @@ fetch network resources.
 
 A build lowers the resolved sources into one host program and executable artifact;
 it does not generate an independent host assembly per library or Bhash file.
-Precompiled Bhash libraries, native JAR/.NET/NuGet bindings, a public package
-registry and incremental/separate compilation remain future work.
+Precompiled Bhash libraries, native JAR/.NET/NuGet bindings, a public package registry and incremental/separate compilation were follow-up work for this initial milestone. Subsequent [package discovery and distribution](package-distribution.en.md) is documented separately.

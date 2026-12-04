@@ -1,5 +1,7 @@
 # पाइथन और सांख्यिकी (Python and Statistics)
 
+[English edition](10-python.en.md)
+
 [स्थानीय JVM के लिए पाइथन सेटअप](../../docs/python-interop.md) पूरा करें और
 NumPy का विकल्प चुनें। [पूरा क्रमानुदेश](examples/jvm/python.bhash) नमूने में
 १.०, २.० और ३.० रखता है। उदाहरण को JVM लक्ष्य पर चलाएँ।

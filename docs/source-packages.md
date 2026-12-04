@@ -1,5 +1,7 @@
 # Reusable Bhash source packages
 
+[हिन्दी संस्करण](source-packages-hi.md)
+
 A source package is a versioned directory containing `bhash.project` and Bhash
 sources. Applications declare exact dependencies, commit `bhash.lock`, and build
 with the same verified source graph on JVM, CLR, or browser WebAssembly.
@@ -8,16 +10,14 @@ identify distributions; imports identify public source declarations.
 
 ## Package publishing and discovery
 
-Use the [English package workflow](package-distribution.en.md) or
-[हिन्दी प्रकाशन मार्गदर्शिका](../tutorial/package-distribution/README.md) for
+Use the [package workflow](package-distribution.en.md) or
+[publishing tutorial](../tutorial/package-distribution/README.en.md) for
 `package search/info/add/update/pack/publish`. An index resolves an exact name
 and version into the pinned Git properties below; compile/run/editor analysis
 still use only the verified manifest and lock. Source archives and private
 provider assets have separate distribution contracts.
 
-**हिन्दी:** नई package commands खोज, प्रकाशन और निश्चित संस्करण जोड़ने/बदलने
-के लिए हैं। उसके बाद वही Git declaration और lock काम करते हैं; build के समय
-सूची नहीं खुलती। ऊपर दोनों भाषाओं में पूरा उदाहरण है।
+
 
 ## Local libraries
 
@@ -199,7 +199,7 @@ Errors include Hindi guidance and English detail. Missing filesystem paths may
 also retain the operating system's detailed error.
 
 Try the checked-in [three-package example](../examples/packages/README.md) and the
-[Hindi reference tutorial](../tutorial/packages/README.md).
+[reference tutorial](../tutorial/packages/README.en.md).
 
 ## Deferred work
 

@@ -1,5 +1,7 @@
 # विद्यार्थी और कक्षास्तर (ORM and relationships)
 
+[English edition](README.en.md)
+
 वस्तु-संबंध मानचित्रण (Object-relational mapping) में डेटाबेस की पंक्ति
 को Bhash अभिलेख के रूप में पढ़ते हैं। मान लें `student.gradelevel_id`
 में `gradelevel.id` की पहचान रखी है। विद्यार्थी के पास कक्षास्तर का

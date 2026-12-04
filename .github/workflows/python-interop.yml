@@ -2,8 +2,28 @@ name: Python interoperability
 
 on:
   pull_request:
+    paths: &python-paths
+      - 'src/main/**'
+      - 'src/test/**'
+      - 'pom.xml'
+      - 'docs/identifier-profile.json'
+      - 'docs/identifier-profile-baseline.g4'
+      - 'scripts/setup_python_interop.py'
+      - 'scripts/*interop*.py'
+      - 'scripts/*python*.py'
+      - 'scripts/*excel*.py'
+      - 'scripts/*plot*.py'
+      - 'editors/jupyter/**'
+      - '.github/actions/**'
+      - 'LICENSE'
+      - 'NOTICE'
+      - 'THIRD_PARTY_NOTICES.md'
+      - '!**/*.md'
+      - 'THIRD_PARTY_NOTICES.md'
   push:
     branches: [main]
+    paths: *python-paths
+  workflow_dispatch:
 
 permissions:
   contents: read

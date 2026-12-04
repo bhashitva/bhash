@@ -11,11 +11,22 @@ const catalog=read(path.join(root,'src/main/resources/dev/bhash/stdlib/api.txt')
 const coverage=JSON.parse(read(path.join(directory,'coverage.json')));
 assert.deepEqual(coverage.flatMap(item=>item.signatures).sort(),[...catalog].sort(),'Update the tutorial when a library signature changes.');
 const names=new Set();
+const pairs=JSON.parse(read(path.join(root,'docs/i18n/pairs.json'))).pairs;
+const editionsFor=document=>{
+ const pair=pairs.find(pair=>pair.hi==='tutorial/standard-library/'+document);
+ return pair?[document,path.relative(directory,path.join(root,pair.en))]:[document];
+};
 for(const item of coverage){
  const key=item.owner+'.'+item.name;
  assert.ok(!names.has(key),'Duplicate reference: '+key); names.add(key);
- const document=read(path.join(directory,item.document));
- const section=document.split(`<a id="${item.anchor}"></a>`)[1]?.split('<a id=')[0];
+ for(const edition of editionsFor(item.document)){
+ const document=read(path.join(directory,edition));
+ const marker=`<a id="${item.anchor}"></a>`;
+ const start=document.indexOf(marker);
+ const next=coverage.filter(candidate=>candidate.document===item.document)
+  .map(candidate=>document.indexOf(`<a id="${candidate.anchor}"></a>`,start+marker.length))
+  .filter(position=>position>=0);
+ const section=start<0?undefined:document.slice(start+marker.length,next.length?Math.min(...next):undefined);
  assert.ok(section,'Missing section: '+key);
  assert.ok(section.includes(`## ${item.name} (`),'Put the English name at the beginning: '+key);
  const code=section.match(/```bhash\n([\s\S]*?)\n```/)?.[1];
@@ -25,6 +36,7 @@ for(const item of coverage){
  for(const signature of item.signatures){
   const [owner,name,,result,parameters]=signature.split('|');
   assert.ok(section.includes(`${owner}.${name}(${parameters}) → ${result}`),'Missing signature: '+signature);
+ }
  }
 }
 for(const folder of [path.join(root,'tutorial'),directory]){

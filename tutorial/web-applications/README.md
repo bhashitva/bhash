@@ -1,11 +1,13 @@
 # वेब सर्वर और कार्य-सूची अनुप्रयोग (Web Server and Task Board)
 
+[English edition](README.en.md)
+
 इस अभ्यास में हम भाष में पूरा छोटा अनुप्रयोग बनाएँगे। ब्राउज़र पृष्ठ दिखाएगा,
 भाष का HTTP सर्वर अनुरोध सँभालेगा और SQLite कार्यों को फ़ाइल में सहेजेगा।
 अनुप्रयोग बंद करके फिर चलाने पर भी कार्य बचे रहेंगे।
 
-[पूरा स्रोत और चलाने के निर्देश](../../examples/web-tasks/README.md) ·
-[सर्वर का व्यवहार और सीमाएँ](../../docs/web-applications.md)
+[पूरा स्रोत और चलाने के निर्देश](../../examples/web-tasks/README-hi.md) ·
+[सर्वर का व्यवहार और सीमाएँ](../../docs/web-applications-hi.md)
 
 ## १. व्यवस्था समझें (Architecture)
 
@@ -254,7 +256,7 @@ client timeout के बाद बंद होता है। Deadline सम
 हर उत्तर के बाद connection बंद होता है। Chunked request body, WebSocket,
 HTTP/2, streaming और TLS सीधे भाष सर्वर में इस चरण में नहीं हैं। Proxy को
 request body buffer करके Content-Length के साथ भेजना चाहिए। Browser WASM
-में listener नहीं चलता। Authentication/session library अगला अलग विषय हो सकता है।
+में listener नहीं चलता। प्रमाणीकरण/सत्र संहिता बाद में अलग विषय के रूप में जोड़ी गई; [प्रमाणीकरण पाठ](../authentication/README.md) देखें।
 
 अब आपके पास विकास, प्रत्यक्ष routing परीक्षण, HTTP integration, स्थायी डेटा और
 native वितरण को जोड़ने वाला एक चलाने योग्य आधार है। पूरा स्रोत पढ़ते समय पहले

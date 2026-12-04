@@ -1,5 +1,7 @@
 # Diagnostics and editor assistance (extension 0.2.0)
 
+[हिन्दी संस्करण](developer-experience-hi.md)
+
 This release changes compiler feedback and editor assistance; the Bhash language
 syntax and the JVM/CLR/browser target contract remain unchanged.
 
@@ -81,7 +83,7 @@ Toolchain/environment failures retain their own messages.
   packages, execute code or cross independent workspace project boundaries.
 - Hover/F12 can follow resolved members; overload navigation lists declarations.
 
-Project-scoped rename/references are now available; see [the Hindi guide](../tutorial/safer-everyday/README.md).
+Project-scoped rename/references are now available; see [the Hindi guide](../tutorial/safer-everyday/README.en.md).
 Full receiver inference, incremental semantic compilation and a separate compiler-wide typed AST remain future work.
 
 ## Playground

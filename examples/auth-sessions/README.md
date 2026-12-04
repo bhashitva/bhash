@@ -1,9 +1,11 @@
 # सुरक्षित टिप्पणियाँ (Authenticated notes)
 
+[English edition](README.en.md)
+
 यह चलने योग्य उदाहरण कूटशब्द हैश, सुरक्षित सत्र, CSRF, भूमिका-आधारित अनुमति,
 और SQLite में प्रत्येक खाते की निजी टिप्पणियाँ साथ दिखाता है। पूरा
 [हिन्दी मार्गदर्शन](../../tutorial/authentication/README.md) और
-[सुरक्षा अनुबंध](../../docs/authentication.md) भी पढ़ें।
+[सुरक्षा अनुबंध](../../docs/authentication-hi.md) भी पढ़ें।
 
 ## बनाना (Build)
 
@@ -57,7 +59,7 @@ java -jar build/auth.jar --local=true --port=8080 --db=accounts.db
 इस स्पष्ट स्थानीय मोड में कुकी `bhash-local-session` है और Secure छोड़ता है;
 इसे सार्वजनिक इंटरनेट के लिए प्रयोग न करें। listener को loopback पर ही रहने दें।
 
-VS Code में यह फ़ोल्डर खोलकर compiler से build करें, फिर integrated terminal में ऊपर का executable command चलाएँ। इस फ़ोल्डर का working directory रखें ताकि तीन स्थिर assets मिलें। कमांड लाइन से सीधे संकलन और निष्पादन के लिए `run bhash.project -- --local=true --port=8080 --db=accounts.db` भी चला सकते हैं। [कमांड लाइन तर्क](../../docs/cli.md#command-line-arguments) देखें।
+VS Code में यह फ़ोल्डर खोलकर compiler से build करें, फिर integrated terminal में ऊपर का executable command चलाएँ। इस फ़ोल्डर का working directory रखें ताकि तीन स्थिर assets मिलें। कमांड लाइन से सीधे संकलन और निष्पादन के लिए `run bhash.project -- --local=true --port=8080 --db=accounts.db` भी चला सकते हैं। [कमांड लाइन तर्क](../../docs/cli-hi.md#command-line-arguments) देखें।
 
 ## HTTPS पर चलाना (Deployment)
 

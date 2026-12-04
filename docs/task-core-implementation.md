@@ -1,5 +1,7 @@
 # Asynchronous task core
 
+[हिन्दी संस्करण](task-core-implementation-hi.md)
+
 The [approved design](async-await-design.md) is saved for future reference.
 This milestone implements language integration, scheduling and hosting.
 HTTP/database transports remain synchronous; async adapters follow separately.
@@ -85,4 +87,4 @@ deadlines, wait cancellation, resource order and suspending cleanup on JVM, CLR
 and native. Forced-GC tests check zero terminal live objects and bounded growth
 for repeated cyclic allocations. `TaskCoreFixtures` independently checks protocol
 invariants. Browser smoke tests exercise standalone/prebuilt hosts, cleanup,
-restart and isolation. See the [Hindi tutorial](../tutorial/async/README.md).
+restart and isolation. See the [Hindi tutorial](../tutorial/async/README.en.md).

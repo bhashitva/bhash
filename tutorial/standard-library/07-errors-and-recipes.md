@@ -1,5 +1,7 @@
 # त्रुटियाँ और संयुक्त उपयोग (Errors and Recipes)
 
+[English edition](07-errors-and-recipes.en.md)
+
 [मानक संहिता का सूचकांक](README.md) · [त्रुटियों का पूरा उदाहरण](examples/07-errors.bhash) · [अपेक्षित आउटपुट](examples/07-errors.expected.txt)
 
 ## अपवाद सँभालना (Exception Handling)
@@ -19,7 +21,7 @@
 
 इसका आउटपुट `वर्गमूल के लिए गैर-ऋणात्मक मान दें।` है। पूरा errors उदाहरण गलत slice, खाली separator, ऋणात्मक repetition, formatting की सीमा, integer overflow, math domain, random bounds, duplicate JSON keys, JSON में गलत अंक, cyclic collections, गलत दिनांक और अमान्य UTF-8 की जाँच करता है।
 
-हर गलती runtime exception नहीं है। `गणित.वर्गमूल(८१)` में गलत **पूर्णांक** argument देने पर compilation रुकती है; `प्रयास` उसे नहीं पकड़ सकता। सही decimal call `गणित.वर्गमूल(८१.०)` है। fatal host allocation/process failures को recoverable library errors न मानें।
+हर गलती runtime exception नहीं है। `गणित.वर्गमूल(८१)` में गलत **पूर्णांक** argument देने पर compilation रुकती है; `प्रयास` उसे नहीं पकड़ सकता। सही decimal call `गणित.वर्गमूल(८१.०)` है। fatal host allocation/process failures को recoverable संहिता errors न मानें।
 
 ## JSON से माप लेकर परिणाम दिखाना (Parse, Calculate and Format)
 
@@ -100,4 +102,7 @@ JSON से मिले दशमलव मापों पर गणना क
 | dates | वर्ष 0001–9999; ठीक तीन milliseconds digits और UTC Z |
 | files | पढ़ने/लिखने की सीमा १६ MiB; parent directory पहले चाहिए |
 
-इन APIs में networking, streaming, async I/O, local timezone conversion, Unicode case folding, exact decimal arithmetic या browser file-picker नहीं है। वे अलग सुविधाएँ होंगी। अभी उपलब्ध फ़ंक्शन के अर्थ को उस संभावित भविष्य के व्यवहार से न मिलाएँ।
+इन API में नेटवर्किंग, प्रवाही पठन/लेखन, असमकालिक निवेश/निर्गम, स्थानीय समयक्षेत्र
+रूपांतरण, Unicode अक्षर-साम्य रूपांतरण, सटीक दशमलव अंकगणित या ब्राउज़र फ़ाइल चयनक
+शामिल नहीं हैं। वे अलग सुविधाएँ या विषय हैं। अभी उपलब्ध फलनों के अर्थ को संभावित
+भविष्य के व्यवहार से न मिलाएँ।

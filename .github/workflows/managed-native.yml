@@ -19,7 +19,6 @@ on:
       - 'examples/factorial.bhash'
       - 'examples/native/hello.bhash'
       - '!**/*.md'
-      - 'LICENSING.md'
       - 'THIRD_PARTY_NOTICES.md'
   push:
     branches: [main]

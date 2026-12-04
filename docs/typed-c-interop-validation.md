@@ -1,7 +1,8 @@
 # Typed C interoperability: implementation and validation record
 
-The approved design is preserved in [English](typed-c-interop-design.en.md) and
-[Hindi](typed-c-interop-design.md). This record distinguishes local evidence from
+[हिन्दी संस्करण](typed-c-interop-validation-hi.md)
+
+The approved design has independent editions; read the [English design](typed-c-interop-design.en.md) and use its language switch for Hindi. This record distinguishes local evidence from
 the release gates. No new public provider/compiler release is claimed here.
 
 ## Implemented contracts

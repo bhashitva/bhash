@@ -1,5 +1,7 @@
 # भाष ट्यूटोरियल (Bhash Tutorials)
 
+[English edition](README.en.md)
+
 विषयों को क्रम से सीखने के लिए [भाष में प्रोग्रामिंग पुस्तक](../book/README.md) पढ़ें।
 
 किसी वर्ग, अनुबंध या अभिलेख का API ढूँढ़ने के लिए
@@ -29,16 +31,18 @@
 | [मानक संहिता (Standard Library)](standard-library/README.md) | मूल फलनों के चलाने योग्य उदाहरण और अपेक्षित आउटपुट |
 | [पुनः उपयोग योग्य संकुल (Reusable Packages)](packages/README.md) | स्थानीय और Git निर्भरताएँ, लॉकफ़ाइल, बहाली और सत्यापन |
 
-भविष्य के विषय अपने अलग उपफ़ोल्डर में जोड़े जाएँगे। हर विषय में हिन्दी कथा, आरंभ में अंग्रेज़ी नाम, सही हस्ताक्षर, उपयोग के उदाहरण, परिणाम और व्यवहार की सीमाएँ रहेंगी। [लेखन परंपराएँ](CONTRIBUTING.md) देखें।
+भविष्य के विषय अपने अलग उपफ़ोल्डर में जोड़े जाएँगे। हर विषय में स्वतंत्र हिन्दी और अंग्रेज़ी विवरण, हिन्दी में प्रथम प्रयोग पर परिचित अंग्रेज़ी शब्द, सही हस्ताक्षर, उपयोग के उदाहरण, परिणाम और व्यवहार की सीमाएँ रहेंगी। [लेखन परंपराएँ](CONTRIBUTING.md) देखें।
 
-## PostgreSQL and migrations / डेटाबेस माइग्रेशन
+<a id="postgresql-and-migrations--डेटाबेस-माइग्रेशन"></a>
 
-See the [shared database providers and migration guide](database-providers/README.md) for SQLite/PostgreSQL, parameterized SQL, transactions, deployment requirements and Hindi examples.
+## PostgreSQL और डेटाबेस माइग्रेशन
 
-**हिन्दी:** SQLite/PostgreSQL, मापदंडयुक्त SQL, लेनदेन, तैनाती और हिन्दी उदाहरणों के लिए [साझा डेटाबेस प्रदाता और माइग्रेशन](database-providers/README.md) देखें।
+SQLite/PostgreSQL, मापदंडयुक्त SQL, लेनदेन, तैनाती और हिन्दी स्रोत उदाहरणों के लिए [साझा डेटाबेस प्रदाता और माइग्रेशन](database-providers/README.md) देखें।
 
 - [असमकालिक HTTP और डेटाबेस (Async I/O)](async-io/README.md): नेटवर्क अनुरोध, मापदंडयुक्त SQL, लेनदेन और निरस्तीकरण।
 
-## Package publishing and reuse / संकुल प्रकाशन और पुनः उपयोग
+<a id="package-publishing-and-reuse--संकुल-प्रकाशन-और-पुनः-उपयोग"></a>
 
-[हिन्दी उदाहरण](package-distribution/README.md) · [English guide](../docs/package-distribution.en.md): खोज, निश्चित संस्करण, प्रकाशन, निजी HTTPS स्रोत और offline restore।
+## संकुल प्रकाशन और पुनः उपयोग
+
+[हिन्दी उदाहरण](package-distribution/README.md) · [हिन्दी मार्गदर्शिका](../docs/package-distribution.md): खोज, निश्चित संस्करण, प्रकाशन, निजी HTTPS स्रोत और offline restore।

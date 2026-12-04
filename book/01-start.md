@@ -1,5 +1,7 @@
 # १. अपना पहला क्रमानुदेश (Getting started)
 
+[English edition](01-start.en.md)
+
 [विषय सूची](README.md) · [अगला अध्याय →](02-values-and-flow.md)
 
 मान लीजिए आप घर या कक्षा के कामों की सूची बना रहे हैं। सबसे पहले कंप्यूटर
@@ -20,8 +22,8 @@
 ## कहाँ चलाएँ (Choose an environment)
 
 - [Playground](https://play.bhashitva.org/) में पूरा उदाहरण चिपकाएँ। **पूरा क्रमानुदेश (Full program)** चुनें और **चलाएँ** दबाएँ। **सरल (Statements)** मोड में केवल `लिखो("मेरी कार्यसूची");` दें।
-- [VS Code](../editors/vscode/README.md) में Bhash एक्सटेंशन और पूरा JDK 17+ स्थापित करें। फ़ाइल UTF-8 में `.bhash` विस्तार से सहेजें। **Bhash: Run Project or File** से पहले JVM चुनें।
-- [Jupyter](../editors/jupyter/README.md) में भाष कर्नेल स्थापित करें और **Bhash (भाष)** चुनें। ऊपर का पूरा क्रमानुदेश एक कक्ष में चलाएँ। फिर अलग नोटबुक में [हिन्दी आरंभिक नोटबुक](../editors/jupyter/पहली-नोटबुक.ipynb) के कक्ष क्रम से चलाकर देखें कि घोषणाएँ उसी कर्नेल सत्र में कैसे बनी रहती हैं।
+- [VS Code](../editors/vscode/README-hi.md) में Bhash एक्सटेंशन और पूरा JDK 17+ स्थापित करें। फ़ाइल UTF-8 में `.bhash` विस्तार से सहेजें। **Bhash: Run Project or File** से पहले JVM चुनें।
+- [Jupyter](../editors/jupyter/README-hi.md) में भाष कर्नेल स्थापित करें और **Bhash (भाष)** चुनें। ऊपर का पूरा क्रमानुदेश एक कक्ष में चलाएँ। फिर अलग नोटबुक में [हिन्दी आरंभिक नोटबुक](../editors/jupyter/पहली-नोटबुक.ipynb) के कक्ष क्रम से चलाकर देखें कि घोषणाएँ उसी कर्नेल सत्र में कैसे बनी रहती हैं।
 
 स्थानीय कमांड लाइन के लिए पूरा JDK 17+ और [पहले से बना भाष संकलक](https://github.com/bhashitva/bhash/releases/tag/bhash-0.22.0)
 डाउनलोड करें। ऊपर का उदाहरण `hello.bhash` नाम से UTF-8 में सहेजें और उसी
@@ -33,7 +35,7 @@ java -jar bhash-compiler-0.22.0.jar run hello.bhash --target jvm
 
 जब क्रमानुदेश को चलाते समय फ़ाइल का नाम या दूसरा तर्क देना हो, तो
 `फलन मुख्य(तर्क: पाठ[]) -> शून्य` लिखें। तर्क सरणी में उसी क्रम से मिलते हैं
-जिस क्रम में आप उन्हें देते हैं। [कमांड लाइन तर्क का उदाहरण](../docs/cli.md#command-line-arguments)
+जिस क्रम में आप उन्हें देते हैं। [कमांड लाइन तर्क का उदाहरण](../docs/cli-hi.md#command-line-arguments)
 में पूरा क्रमानुदेश और चलाने के आदेश हैं।
 
 ## लक्ष्य का चुनाव (Compilation targets)
@@ -41,9 +43,9 @@ java -jar bhash-compiler-0.22.0.jar run hello.bhash --target jvm
 | लक्ष्य | कब चुनें |
 | --- | --- |
 | JVM | शुरू करने और कंसोल क्रमानुदेश चलाने के लिए। निर्माण हेतु पूरा JDK और बने JAR के लिए Java चाहिए। |
-| .NET CLR | .NET वातावरण में चलाने के लिए। [स्थापना और लक्ष्य](../docs/clr-target.md) देखें। |
+| .NET CLR | .NET वातावरण में चलाने के लिए। [स्थापना और लक्ष्य](../docs/clr-target-hi.md) देखें। |
 | Native | Linux x64, Windows x64 या Apple Silicon macOS के लिए मशीन कोड बनाने हेतु। [SDK निर्देश](../docs/managed-native-toolchain.md) देखें। |
-| Browser WebAssembly | ब्राउज़र में चलने वाले उदाहरणों के लिए। [ब्राउज़र निर्माण](../docs/wasm-browser.md) देखें। स्थानीय फ़ाइल और डेटाबेस वाले उदाहरणों के लिए desktop लक्ष्य चुनें। |
+| Browser WebAssembly | ब्राउज़र में चलने वाले उदाहरणों के लिए। [ब्राउज़र निर्माण](../docs/wasm-browser-hi.md) देखें। स्थानीय फ़ाइल और डेटाबेस वाले उदाहरणों के लिए desktop लक्ष्य चुनें। |
 
 ## पहली त्रुटि पढ़ें (Diagnostics)
 

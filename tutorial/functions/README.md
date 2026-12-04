@@ -1,5 +1,7 @@
 # फलन मान, लैम्ब्डा और संवृतियाँ (Function values, lambdas and closures)
 
+[English edition](README.en.md)
+
 अब किसी फलन को चर में रख सकते हैं, दूसरे फलन को तर्क के रूप में दे सकते हैं और परिणाम के रूप में लौटा सकते हैं। इससे हर छोटे callback के लिए अलग अनुबंध और वर्ग लिखना आवश्यक नहीं रहता। यह सुविधा JVM, .NET और native targets के साझा प्रकार-जाँच और lowering से लागू होती है। यह अपने आप asynchronous execution या नया thread शुरू नहीं करती।
 
 ## फलन का प्रकार (Function type)

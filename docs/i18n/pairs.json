@@ -1,0 +1,1273 @@
+{
+  "version": 1,
+  "pairs": [
+    {
+      "en": "README.md",
+      "hi": "README-hi.md"
+    },
+    {
+      "en": "DOWNLOADS.md",
+      "hi": "DOWNLOADS-hi.md"
+    },
+    {
+      "en": "SUPPORT.md",
+      "hi": "SUPPORT-hi.md"
+    },
+    {
+      "en": "CONTRIBUTING.md",
+      "hi": "CONTRIBUTING-hi.md"
+    },
+    {
+      "en": "LICENSING.md",
+      "hi": "LICENSING-hi.md"
+    },
+    {
+      "en": "docs/language-spec.md",
+      "hi": "docs/language-spec-hi.md"
+    },
+    {
+      "en": "docs/cli.md",
+      "hi": "docs/cli-hi.md"
+    },
+    {
+      "en": "docs/switch.md",
+      "hi": "docs/switch-hi.md"
+    },
+    {
+      "en": "docs/bitwise.md",
+      "hi": "docs/bitwise-hi.md"
+    },
+    {
+      "en": "docs/clr-target.md",
+      "hi": "docs/clr-target-hi.md"
+    },
+    {
+      "en": "docs/wasm-browser.md",
+      "hi": "docs/wasm-browser-hi.md"
+    },
+    {
+      "en": "docs/building-examples.md",
+      "hi": "docs/building-examples-hi.md"
+    },
+    {
+      "en": "docs/documentation-publishing.md",
+      "hi": "docs/documentation-publishing-hi.md"
+    },
+    {
+      "en": "docs/i18n-policy.md",
+      "hi": "docs/i18n-policy-hi.md"
+    },
+    {
+      "en": "docs/package-distribution.en.md",
+      "hi": "docs/package-distribution.md"
+    },
+    {
+      "en": "docs/python-interop.en.md",
+      "hi": "docs/python-interop.md"
+    },
+    {
+      "en": "docs/python-bindings.en.md",
+      "hi": "docs/python-bindings.md"
+    },
+    {
+      "en": "docs/python-excel.en.md",
+      "hi": "docs/python-excel.md"
+    },
+    {
+      "en": "docs/python-plot.en.md",
+      "hi": "docs/python-plot.md"
+    },
+    {
+      "en": "docs/typed-c-interop-design.en.md",
+      "hi": "docs/typed-c-interop-design.md"
+    },
+    {
+      "en": "docs/typed-c-library-bindings.en.md",
+      "hi": "docs/typed-c-library-bindings.md"
+    },
+    {
+      "en": "docs/tagged-unions-pattern-matching-design.en.md",
+      "hi": "docs/tagged-unions-pattern-matching-design.md"
+    },
+    {
+      "en": "docs/index.en.md",
+      "hi": "docs/index.hi.md"
+    },
+    {
+      "en": "book/01-start.en.md",
+      "hi": "book/01-start.md"
+    },
+    {
+      "en": "book/02-values-and-flow.en.md",
+      "hi": "book/02-values-and-flow.md"
+    },
+    {
+      "en": "book/03-functions-and-collections.en.md",
+      "hi": "book/03-functions-and-collections.md"
+    },
+    {
+      "en": "book/04-modeling.en.md",
+      "hi": "book/04-modeling.md"
+    },
+    {
+      "en": "book/05-libraries-and-resources.en.md",
+      "hi": "book/05-libraries-and-resources.md"
+    },
+    {
+      "en": "book/06-projects-and-testing.en.md",
+      "hi": "book/06-projects-and-testing.md"
+    },
+    {
+      "en": "book/07-io-and-async.en.md",
+      "hi": "book/07-io-and-async.md"
+    },
+    {
+      "en": "book/08-build-an-application.en.md",
+      "hi": "book/08-build-an-application.md"
+    },
+    {
+      "en": "book/MAINTAINING.en.md",
+      "hi": "book/MAINTAINING.md"
+    },
+    {
+      "en": "book/README.en.md",
+      "hi": "book/README.md"
+    },
+    {
+      "hi": "lessons/01-output/README.md",
+      "en": "lessons/01-output/README.en.md"
+    },
+    {
+      "hi": "lessons/02-values/README.md",
+      "en": "lessons/02-values/README.en.md"
+    },
+    {
+      "hi": "lessons/03-decisions/README.md",
+      "en": "lessons/03-decisions/README.en.md"
+    },
+    {
+      "hi": "lessons/04-loops/README.md",
+      "en": "lessons/04-loops/README.en.md"
+    },
+    {
+      "hi": "lessons/05-functions/README.md",
+      "en": "lessons/05-functions/README.en.md"
+    },
+    {
+      "hi": "lessons/06-recursion/README.md",
+      "en": "lessons/06-recursion/README.en.md"
+    },
+    {
+      "hi": "lessons/07-arrays/README.md",
+      "en": "lessons/07-arrays/README.en.md"
+    },
+    {
+      "hi": "lessons/08-collections/README.md",
+      "en": "lessons/08-collections/README.en.md"
+    },
+    {
+      "hi": "lessons/09-selection/README.md",
+      "en": "lessons/09-selection/README.en.md"
+    },
+    {
+      "hi": "lessons/10-objects/README.md",
+      "en": "lessons/10-objects/README.en.md"
+    },
+    {
+      "hi": "lessons/11-exceptions/README.md",
+      "en": "lessons/11-exceptions/README.en.md"
+    },
+    {
+      "hi": "lessons/12-packages/README.md",
+      "en": "lessons/12-packages/README.en.md"
+    },
+    {
+      "hi": "lessons/README.md",
+      "en": "lessons/README.en.md"
+    },
+    {
+      "hi": "lessons/teacher-guide.md",
+      "en": "lessons/teacher-guide.en.md"
+    },
+    {
+      "en": "lessons/concept-map.md",
+      "hi": "lessons/concept-map-hi.md"
+    },
+    {
+      "en": "CHESS_EXTENSION.md",
+      "hi": "CHESS_EXTENSION-hi.md"
+    },
+    {
+      "en": "docs/setup-github.md",
+      "hi": "docs/setup-github-hi.md"
+    },
+    {
+      "en": "docs/function-values.md",
+      "hi": "docs/function-values-hi.md"
+    },
+    {
+      "en": "docs/native-array-access.md",
+      "hi": "docs/native-array-access-hi.md"
+    },
+    {
+      "en": "docs/text-operations.md",
+      "hi": "docs/text-operations-hi.md"
+    },
+    {
+      "en": "docs/task-core-implementation.md",
+      "hi": "docs/task-core-implementation-hi.md"
+    },
+    {
+      "hi": "tutorial/README.md",
+      "en": "tutorial/README.en.md"
+    },
+    {
+      "hi": "tutorial/CONTRIBUTING.md",
+      "en": "tutorial/CONTRIBUTING.en.md"
+    },
+    {
+      "hi": "tutorial/standard-library/reference-data/README.md",
+      "en": "tutorial/standard-library/reference-data/README.en.md"
+    },
+    {
+      "hi": "tutorial/standard-library/examples/README.md",
+      "en": "tutorial/standard-library/examples/README.en.md"
+    },
+    {
+      "hi": "examples/http-sqlite/README.md",
+      "en": "examples/http-sqlite/README.en.md"
+    },
+    {
+      "en": "examples/sqlite/README.md",
+      "hi": "examples/sqlite/README-hi.md"
+    },
+    {
+      "en": "packages/examples/text-utils/README.md",
+      "hi": "packages/examples/text-utils/README-hi.md"
+    },
+    {
+      "en": "examples/packages/README.md",
+      "hi": "examples/packages/README-hi.md"
+    },
+    {
+      "en": "editors/jupyter/RELEASE.md",
+      "hi": "editors/jupyter/RELEASE-hi.md"
+    },
+    {
+      "en": "docs/architecture.md",
+      "hi": "docs/architecture-hi.md"
+    },
+    {
+      "en": "docs/browser-host.md",
+      "hi": "docs/browser-host-hi.md"
+    },
+    {
+      "en": "docs/developer-experience.md",
+      "hi": "docs/developer-experience-hi.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/README.en.md",
+      "hi": "tutorial/standard-library/reference/README.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/अधिकृतचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/अधिकृतचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमकालिकबंदनीय.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमकालिकबंदनीय.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमजाल.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमजाल.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमजालप्रवाह.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमजालप्रवाह.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमजालप्रवेश.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमजालप्रवेश.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडाटातंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडाटातंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटा.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटाकथन.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटाकथन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटाक्रिया.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटाक्रिया.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटाप्रवेश.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटाप्रवेश.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटालेनदेन.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटालेनदेन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटासंबंध.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटासंबंध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबआगमन.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबआगमन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबउन्नयन.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबउन्नयन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबधारा.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबधारा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबमार्ग.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबमार्ग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमसुरक्षितवेब.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमसुरक्षितवेब.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमसॉकेटधारा.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमसॉकेटधारा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/इकाई.en.md",
+      "hi": "tutorial/standard-library/reference/types/इकाई.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एक्सेल.en.md",
+      "hi": "tutorial/standard-library/reference/types/एक्सेल.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एचटीटीपी.en.md",
+      "hi": "tutorial/standard-library/reference/types/एचटीटीपी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.en.md",
+      "hi": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.en.md",
+      "hi": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.en.md",
+      "hi": "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एसक्यूएलनियम.en.md",
+      "hi": "tutorial/standard-library/reference/types/एसक्यूएलनियम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एसक्यूलाइट.en.md",
+      "hi": "tutorial/standard-library/reference/types/एसक्यूलाइट.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कथन.en.md",
+      "hi": "tutorial/standard-library/reference/types/कथन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यआधार.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यआधार.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यघड़ी.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यघड़ी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यतंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यतंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यफल.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यफल.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यशून्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यशून्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यसमूह.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यसमूह.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यसीमा.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यसीमा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कुकी.en.md",
+      "hi": "tutorial/standard-library/reference/types/कुकी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कूटशब्द.en.md",
+      "hi": "tutorial/standard-library/reference/types/कूटशब्द.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/गणित.en.md",
+      "hi": "tutorial/standard-library/reference/types/गणित.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/चयनक.en.md",
+      "hi": "tutorial/standard-library/reference/types/चयनक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/चित्रण.en.md",
+      "hi": "tutorial/standard-library/reference/types/चित्रण.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.en.md",
+      "hi": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/जालतंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/जालतंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/जालनियम.en.md",
+      "hi": "tutorial/standard-library/reference/types/जालनियम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/जेसन.en.md",
+      "hi": "tutorial/standard-library/reference/types/जेसन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डाटातंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/डाटातंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटा.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटाअवस्था.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटाअवस्था.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटाकथन.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटाकथन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटाचेकसम.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटाचेकसम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटानियम.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटानियम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटाबेस.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटाबेस.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटालेनदेन.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटालेनदेन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटासंबंध.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटासंबंध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/तंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/तंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/तुलनाकार.en.md",
+      "hi": "tutorial/standard-library/reference/types/तुलनाकार.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/द्विदिशधारा.en.md",
+      "hi": "tutorial/standard-library/reference/types/द्विदिशधारा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/निरस्तअपवाद.en.md",
+      "hi": "tutorial/standard-library/reference/types/निरस्तअपवाद.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.en.md",
+      "hi": "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.en.md",
+      "hi": "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/निर्देशिका.en.md",
+      "hi": "tutorial/standard-library/reference/types/निर्देशिका.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पथ.en.md",
+      "hi": "tutorial/standard-library/reference/types/पथ.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/परिणाम.en.md",
+      "hi": "tutorial/standard-library/reference/types/परिणाम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/परीक्षण.en.md",
+      "hi": "tutorial/standard-library/reference/types/परीक्षण.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पाइथन.en.md",
+      "hi": "tutorial/standard-library/reference/types/पाइथन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md",
+      "hi": "tutorial/standard-library/reference/types/पाइथनबंधन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पाइथनवस्तु.en.md",
+      "hi": "tutorial/standard-library/reference/types/पाइथनवस्तु.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पाठस्वरूप.en.md",
+      "hi": "tutorial/standard-library/reference/types/पाठस्वरूप.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पाठ्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/पाठ्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पूर्णांकक्रम.en.md",
+      "hi": "tutorial/standard-library/reference/types/पूर्णांकक्रम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.en.md",
+      "hi": "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पोस्टतंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/पोस्टतंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/प्रवाह.en.md",
+      "hi": "tutorial/standard-library/reference/types/प्रवाह.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.en.md",
+      "hi": "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/प्रवेशरक्षक.en.md",
+      "hi": "tutorial/standard-library/reference/types/प्रवेशरक्षक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/फ़ाइल.en.md",
+      "hi": "tutorial/standard-library/reference/types/फ़ाइल.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/बंदनीय.en.md",
+      "hi": "tutorial/standard-library/reference/types/बंदनीय.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/माइग्रेशन.en.md",
+      "hi": "tutorial/standard-library/reference/types/माइग्रेशन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/माइग्रेशनयोजना.en.md",
+      "hi": "tutorial/standard-library/reference/types/माइग्रेशनयोजना.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.en.md",
+      "hi": "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.en.md",
+      "hi": "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/यादृच्छिक.en.md",
+      "hi": "tutorial/standard-library/reference/types/यादृच्छिक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/रूपांतरक.en.md",
+      "hi": "tutorial/standard-library/reference/types/रूपांतरक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/रूपांतरण.en.md",
+      "hi": "tutorial/standard-library/reference/types/रूपांतरण.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/लेखा.en.md",
+      "hi": "tutorial/standard-library/reference/types/लेखा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/लेनदेन.en.md",
+      "hi": "tutorial/standard-library/reference/types/लेनदेन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.en.md",
+      "hi": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.en.md",
+      "hi": "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/विन्यास.en.md",
+      "hi": "tutorial/standard-library/reference/types/विन्यास.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/विलंबकार्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/विलंबकार्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेब.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेब.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबअनुप्रयोग.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबअनुप्रयोग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबअनुरोध.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबअनुरोध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबउत्तर.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबउत्तर.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबत्रुटि.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबत्रुटि.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबमार्ग.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबमार्ग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबशीर्षभाग.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबशीर्षभाग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसंबंध.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसंबंध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/संग्रह.en.md",
+      "hi": "tutorial/standard-library/reference/types/संग्रह.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/संचायक.en.md",
+      "hi": "tutorial/standard-library/reference/types/संचायक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/संपीड़न.en.md",
+      "hi": "tutorial/standard-library/reference/types/संपीड़न.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/संपीड़नदोष.en.md",
+      "hi": "tutorial/standard-library/reference/types/संपीड़नदोष.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/सत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सत्रघड़ी.en.md",
+      "hi": "tutorial/standard-library/reference/types/सत्रघड़ी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सत्रप्रबंधक.en.md",
+      "hi": "tutorial/standard-library/reference/types/सत्रप्रबंधक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सत्रप्रविष्टि.en.md",
+      "hi": "tutorial/standard-library/reference/types/सत्रप्रविष्टि.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समय.en.md",
+      "hi": "tutorial/standard-library/reference/types/समय.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समयसीमाअपवाद.en.md",
+      "hi": "tutorial/standard-library/reference/types/समयसीमाअपवाद.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समवेबचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/समवेबचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समुच्चय.en.md",
+      "hi": "tutorial/standard-library/reference/types/समुच्चय.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समूहकार्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/समूहकार्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समूहन.en.md",
+      "hi": "tutorial/standard-library/reference/types/समूहन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सर्वरतंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/सर्वरतंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सांख्यिकी.en.md",
+      "hi": "tutorial/standard-library/reference/types/सांख्यिकी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सुरक्षा.en.md",
+      "hi": "tutorial/standard-library/reference/types/सुरक्षा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सुरक्षाघड़ी.en.md",
+      "hi": "tutorial/standard-library/reference/types/सुरक्षाघड़ी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सुरक्षितवेब.en.md",
+      "hi": "tutorial/standard-library/reference/types/सुरक्षितवेब.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference-data/runtime-uses.en.md",
+      "hi": "tutorial/standard-library/reference-data/runtime-uses.md"
+    },
+    {
+      "en": "docs/native-console.en.md",
+      "hi": "docs/native-console.md"
+    },
+    {
+      "en": "docs/native-files.en.md",
+      "hi": "docs/native-files.md"
+    },
+    {
+      "en": "docs/native-generics.en.md",
+      "hi": "docs/native-generics.md"
+    },
+    {
+      "en": "docs/native-time.en.md",
+      "hi": "docs/native-time.md"
+    },
+    {
+      "en": "tutorial/standard-library/03-random.en.md",
+      "hi": "tutorial/standard-library/03-random.md"
+    },
+    {
+      "en": "tutorial/standard-library/04-json.en.md",
+      "hi": "tutorial/standard-library/04-json.md"
+    },
+    {
+      "en": "tutorial/standard-library/05-time.en.md",
+      "hi": "tutorial/standard-library/05-time.md"
+    },
+    {
+      "en": "tutorial/standard-library/10-python.en.md",
+      "hi": "tutorial/standard-library/10-python.md"
+    },
+    {
+      "en": "tutorial/standard-library/README.en.md",
+      "hi": "tutorial/standard-library/README.md"
+    },
+    {
+      "en": "tutorial/standard-library/07-errors-and-recipes.en.md",
+      "hi": "tutorial/standard-library/07-errors-and-recipes.md"
+    },
+    {
+      "en": "tutorial/standard-library/08-formatting.en.md",
+      "hi": "tutorial/standard-library/08-formatting.md"
+    },
+    {
+      "en": "tutorial/standard-library/09-sets.en.md",
+      "hi": "tutorial/standard-library/09-sets.md"
+    },
+    {
+      "en": "tutorial/standard-library/01-text.en.md",
+      "hi": "tutorial/standard-library/01-text.md"
+    },
+    {
+      "en": "tutorial/standard-library/02-math.en.md",
+      "hi": "tutorial/standard-library/02-math.md"
+    },
+    {
+      "en": "tutorial/standard-library/06-files.en.md",
+      "hi": "tutorial/standard-library/06-files.md"
+    },
+    {
+      "en": "docs/native-int32.en.md",
+      "hi": "docs/native-int32.md"
+    },
+    {
+      "en": "docs/native-enums.en.md",
+      "hi": "docs/native-enums.md"
+    },
+    {
+      "en": "docs/native-records.en.md",
+      "hi": "docs/native-records.md"
+    },
+    {
+      "en": "docs/native-static-members.en.md",
+      "hi": "docs/native-static-members.md"
+    },
+    {
+      "en": "docs/native-bytes.en.md",
+      "hi": "docs/native-bytes.md"
+    },
+    {
+      "en": "docs/native-decimals.en.md",
+      "hi": "docs/native-decimals.md"
+    },
+    {
+      "en": "docs/native-math-random.en.md",
+      "hi": "docs/native-math-random.md"
+    },
+    {
+      "en": "docs/native-text.md",
+      "hi": "docs/native-text-hi.md"
+    },
+    {
+      "en": "docs/native-boxing.md",
+      "hi": "docs/native-boxing-hi.md"
+    },
+    {
+      "en": "docs/native-collections.md",
+      "hi": "docs/native-collections-hi.md"
+    },
+    {
+      "hi": "docs/native-control-flow.md",
+      "en": "docs/native-control-flow.en.md"
+    },
+    {
+      "hi": "docs/native-diagnostics.md",
+      "en": "docs/native-diagnostics.en.md"
+    },
+    {
+      "en": "docs/native-exceptions.md",
+      "hi": "docs/native-exceptions-hi.md"
+    },
+    {
+      "en": "docs/native-objects.md",
+      "hi": "docs/native-objects-hi.md"
+    },
+    {
+      "en": "docs/native-inheritance.md",
+      "hi": "docs/native-inheritance-hi.md"
+    },
+    {
+      "en": "docs/native-interfaces.md",
+      "hi": "docs/native-interfaces-hi.md"
+    },
+    {
+      "hi": "docs/native-json-text.md",
+      "en": "docs/native-json-text.en.md"
+    },
+    {
+      "hi": "docs/native-releases.md",
+      "en": "docs/native-releases.en.md"
+    },
+    {
+      "hi": "docs/native-macos.md",
+      "en": "docs/native-macos.en.md"
+    },
+    {
+      "hi": "docs/native-windows.md",
+      "en": "docs/native-windows.en.md"
+    },
+    {
+      "hi": "docs/managed-native-toolchain.md",
+      "en": "docs/managed-native-toolchain.en.md"
+    },
+    {
+      "en": "docs/native-compilation-design.md",
+      "hi": "docs/native-compilation-design-hi.md"
+    },
+    {
+      "hi": "docs/native-vscode-debug.md",
+      "en": "docs/native-vscode-debug.en.md"
+    },
+    {
+      "en": "docs/collections.md",
+      "hi": "docs/collections-hi.md"
+    },
+    {
+      "en": "docs/exceptions.md",
+      "hi": "docs/exceptions-hi.md"
+    },
+    {
+      "en": "packages/README.md",
+      "hi": "packages/README-hi.md"
+    },
+    {
+      "en": "src/main/resources/dev/bhash/sqlite/README.md",
+      "hi": "src/main/resources/dev/bhash/sqlite/README-hi.md"
+    },
+    {
+      "en": "src/test/resources/network/README.md",
+      "hi": "src/test/resources/network/README-hi.md"
+    },
+    {
+      "hi": "examples/orm/README.md",
+      "en": "examples/orm/README.en.md"
+    },
+    {
+      "hi": "examples/typed-api/README.md",
+      "en": "examples/typed-api/README.en.md"
+    },
+    {
+      "en": "examples/web-tasks/README.md",
+      "hi": "examples/web-tasks/README-hi.md"
+    },
+    {
+      "hi": "examples/auth-sessions/README.md",
+      "en": "examples/auth-sessions/README.en.md"
+    },
+    {
+      "hi": "examples/live-task-board/README.md",
+      "en": "examples/live-task-board/README.en.md"
+    },
+    {
+      "hi": "examples/live-task-board/deployment-hi.md",
+      "en": "examples/live-task-board/deployment.en.md"
+    },
+    {
+      "hi": "deploy/http2-websocket/README.md",
+      "en": "deploy/http2-websocket/README.en.md"
+    },
+    {
+      "en": "deploy/analytics/README.md",
+      "hi": "deploy/analytics/README-hi.md"
+    },
+    {
+      "en": "deploy/playground/README.md",
+      "hi": "deploy/playground/README-hi.md"
+    },
+    {
+      "hi": "tutorial/functions/README.md",
+      "en": "tutorial/functions/README.en.md"
+    },
+    {
+      "hi": "docs/hindi-syntax.md",
+      "en": "docs/hindi-syntax.en.md"
+    },
+    {
+      "hi": "tutorial/packages/README.md",
+      "en": "tutorial/packages/README.en.md"
+    },
+    {
+      "en": "docs/projects-packages.md",
+      "hi": "docs/projects-packages-hi.md"
+    },
+    {
+      "hi": "tutorial/jupyter-library-lookup/README.md",
+      "en": "tutorial/jupyter-library-lookup/README.en.md"
+    },
+    {
+      "en": "editors/jupyter/README.md",
+      "hi": "editors/jupyter/README-hi.md"
+    },
+    {
+      "en": "docs/jupyter-notebook-design.md",
+      "hi": "docs/jupyter-notebook-design-hi.md"
+    },
+    {
+      "hi": "tutorial/package-distribution/README.md",
+      "en": "tutorial/package-distribution/README.en.md"
+    },
+    {
+      "en": "docs/source-packages.md",
+      "hi": "docs/source-packages-hi.md"
+    },
+    {
+      "en": ".github/release-notes/vscode-0.29.0.md",
+      "hi": ".github/release-notes/vscode-0.29.0-hi.md"
+    },
+    {
+      "hi": "docs/tagged-unions-validation.md",
+      "en": "docs/tagged-unions-validation.en.md"
+    },
+    {
+      "en": "docs/typed-c-interop-validation.md",
+      "hi": "docs/typed-c-interop-validation-hi.md"
+    },
+    {
+      "hi": "docs/async-http-server.md",
+      "en": "docs/async-http-server.en.md"
+    },
+    {
+      "hi": "tutorial/async-io/README.md",
+      "en": "tutorial/async-io/README.en.md"
+    },
+    {
+      "hi": "tutorial/database-providers/mysql.md",
+      "en": "tutorial/database-providers/mysql.en.md"
+    },
+    {
+      "en": "docs/database-providers.md",
+      "hi": "docs/database-providers-hi.md"
+    },
+    {
+      "hi": "tutorial/database-providers/README.md",
+      "en": "tutorial/database-providers/README.en.md"
+    },
+    {
+      "hi": "tutorial/database-providers/sqlserver.md",
+      "en": "tutorial/database-providers/sqlserver.en.md"
+    },
+    {
+      "en": "docs/unicode-identifiers-decisions.md",
+      "hi": "docs/unicode-identifiers-decisions-hi.md"
+    },
+    {
+      "en": "docs/validation.md",
+      "hi": "docs/validation-hi.md"
+    },
+    {
+      "hi": "docs/websocket.md",
+      "en": "docs/websocket.en.md"
+    },
+    {
+      "hi": "tutorial/networking/README.md",
+      "en": "tutorial/networking/README.en.md"
+    },
+    {
+      "hi": "tutorial/safer-everyday/README.md",
+      "en": "tutorial/safer-everyday/README.en.md"
+    },
+    {
+      "hi": "tutorial/compression/README.md",
+      "en": "tutorial/compression/README.en.md"
+    },
+    {
+      "hi": "tutorial/null-safety/README.md",
+      "en": "tutorial/null-safety/README.en.md"
+    },
+    {
+      "hi": "tutorial/tagged-unions/README.md",
+      "en": "tutorial/tagged-unions/README.en.md"
+    },
+    {
+      "hi": "docs/null-safety-design.md",
+      "en": "docs/null-safety-design.en.md"
+    },
+    {
+      "hi": "tutorial/orm/README.md",
+      "en": "tutorial/orm/README.en.md"
+    },
+    {
+      "hi": "docs/orm.md",
+      "en": "docs/orm.en.md"
+    },
+    {
+      "hi": "tutorial/android/README.md",
+      "en": "tutorial/android/README.en.md"
+    },
+    {
+      "hi": "tutorial/android/release.md",
+      "en": "tutorial/android/release.en.md"
+    },
+    {
+      "hi": "tutorial/android/task-list.md",
+      "en": "tutorial/android/task-list.en.md"
+    },
+    {
+      "hi": "examples/android-offline-task-list/README.md",
+      "en": "examples/android-offline-task-list/README.en.md"
+    },
+    {
+      "en": "docs/android-native-mobile-design.md",
+      "hi": "docs/android-native-mobile-design-hi.md"
+    },
+    {
+      "en": "docs/networking.md",
+      "hi": "docs/networking-hi.md"
+    },
+    {
+      "en": "docs/async-io.md",
+      "hi": "docs/async-io-hi.md"
+    },
+    {
+      "hi": "tutorial/async/README.md",
+      "en": "tutorial/async/README.en.md"
+    },
+    {
+      "hi": "tutorial/unicode-identifiers/README.md",
+      "en": "tutorial/unicode-identifiers/README.en.md"
+    },
+    {
+      "en": "docs/authentication.md",
+      "hi": "docs/authentication-hi.md"
+    },
+    {
+      "en": "docs/roadmap.md",
+      "hi": "docs/roadmap-hi.md"
+    },
+    {
+      "hi": "tutorial/typed-api/README.md",
+      "en": "tutorial/typed-api/README.en.md"
+    },
+    {
+      "hi": "tutorial/http-sqlite/README.md",
+      "en": "tutorial/http-sqlite/README.en.md"
+    },
+    {
+      "hi": "tutorial/sqlite/README.md",
+      "en": "tutorial/sqlite/README.en.md"
+    },
+    {
+      "en": "docs/sqlite.md",
+      "hi": "docs/sqlite-hi.md"
+    },
+    {
+      "hi": "tutorial/application-foundations/README.md",
+      "en": "tutorial/application-foundations/README.en.md"
+    },
+    {
+      "en": "docs/application-foundations.md",
+      "hi": "docs/application-foundations-hi.md"
+    },
+    {
+      "en": "docs/contracts-generics.md",
+      "hi": "docs/contracts-generics-hi.md"
+    },
+    {
+      "en": "docs/types-conversions.md",
+      "hi": "docs/types-conversions-hi.md"
+    },
+    {
+      "en": "docs/objects.md",
+      "hi": "docs/objects-hi.md"
+    },
+    {
+      "hi": "tutorial/authentication/README.md",
+      "en": "tutorial/authentication/README.en.md"
+    },
+    {
+      "en": "docs/standard-library.md",
+      "hi": "docs/standard-library-hi.md"
+    },
+    {
+      "hi": "tutorial/web-applications/README.md",
+      "en": "tutorial/web-applications/README.en.md"
+    },
+    {
+      "en": "docs/web-applications.md",
+      "hi": "docs/web-applications-hi.md"
+    },
+    {
+      "en": "docs/unicode-identifiers-repertoire-review.md",
+      "hi": "docs/unicode-identifiers-repertoire-review-hi.md"
+    },
+    {
+      "en": "docs/unicode-identifiers-design.md",
+      "hi": "docs/unicode-identifiers-design-hi.md"
+    },
+    {
+      "en": "docs/async-await-design.md",
+      "hi": "docs/async-await-design-hi.md"
+    },
+    {
+      "en": "benchmarks/README.md",
+      "hi": "benchmarks/README-hi.md"
+    },
+    {
+      "en": "benchmarks/playground-profiling/report.md",
+      "hi": "benchmarks/playground-profiling/report-hi.md"
+    },
+    {
+      "en": "benchmarks/playground-profiling/after-prebuilt/report.md",
+      "hi": "benchmarks/playground-profiling/after-prebuilt/report-hi.md"
+    },
+    {
+      "en": "editors/vscode/README.md",
+      "hi": "editors/vscode/README-hi.md"
+    },
+    {
+      "en": "editors/vscode/CHANGELOG.md",
+      "hi": "editors/vscode/CHANGELOG-hi.md"
+    }
+  ],
+  "shared": [
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scope_note": "The registry is incremental. Unregistered Markdown documents remain migration work; do not claim coverage is complete until the report and editorial review are complete."
+}

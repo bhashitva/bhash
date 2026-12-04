@@ -1,5 +1,7 @@
 # फलन और संग्रह-प्रथम पुनरावृत्ति (Functions and Collection-first Iteration)
 
+[English edition](hindi-syntax.en.md)
+
 भाष में फलन घोषित करने का कीवर्ड अब **`फलन` (Function)** है। संग्रह पर
 पुनरावृत्ति में पहले संग्रह और फिर उसका तत्व आता है, जिससे कथन हिन्दी के
 शब्दक्रम के अनुसार पढ़ा जा सके: “संख्याएँ में प्रत्येक अंक”।
@@ -52,10 +54,4 @@ Compiler को `mvn clean verify` से फिर बनाएँ। VS Code �
 को फिर चलाने के लिए स्रोत बदलना आवश्यक नहीं है; अगला संकलन नया रूप माँगेगा।
 Playground में सहेजे गए पुराने drafts और साझा source links का पाठ भी बदलें।
 
-The shared parser accepts only `फलन` declarations and
-`प्रत्येक (collectionExpression में binding: Type[, value: Type])`.
-All backends receive the same checked loop representation; this change introduces
-no new runtime ABI or execution semantics. Rebuild the compiler, bundled library,
-editor tooling and browser host together when deploying the new syntax.
-
-**हिन्दी:** साझा parser केवल `फलन` और `प्रत्येक (संग्रह में बंधन: प्रकार[, मान: प्रकार])` स्वीकार करता है। सभी backend को एक ही जाँचा हुआ चक्र मिलता है। runtime ABI और निष्पादन नियम वही हैं। नई वाक्यरचना तैनात करते समय संकलक, bundled संहिता, संपादक और ब्राउज़र होस्ट साथ बनाएँ।
+साझा विश्लेषक केवल `फलन` घोषणाएँ और `प्रत्येक (collectionExpression में binding: Type[, value: Type])` स्वीकार करता है। सभी पश्चभाग एक ही जाँचा चक्र निरूपण पाते हैं; इस बदलाव से नया निष्पादन ABI या निष्पादन अर्थ नहीं जुड़ता। नई वाक्यरचना परिनियोजित करते समय संकलक, बंडल की संहिता, संपादक औज़ार और ब्राउज़र होस्ट साथ फिर बनाएँ।

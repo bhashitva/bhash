@@ -1,5 +1,7 @@
 # संपीड़न और प्रकारयुक्त बाहरी संहिता (Compression and typed C libraries)
 
+[English edition](README.en.md)
+
 संपीड़न (Compression) डेटा को कम बाइटों में रखने की प्रक्रिया है। भाष का
 `मानक.संपीड़न` एक ही zlib 1.4 प्रदाता से JVM, .NET और native पर जेडलिब तथा
 गज़िप डेटा बनाता और खोलता है। यह केवल byte buffers पर काम करता है; फ़ाइल,

@@ -1,5 +1,7 @@
 # Authentication and sessions
 
+[हिन्दी संस्करण](authentication-hi.md)
+
 The desktop JVM, CLR and native targets share the policy implementation in
 `authentication.bhash`. Only the password KDF, secure random source, constant-time
 comparison and monotonic clock are platform bindings. Server authentication is

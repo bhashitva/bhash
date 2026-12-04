@@ -1,6 +1,8 @@
 # विकल्पसमूह का सत्यापन (Tagged-union validation)
 
-यह १९ नवम्बर २०२६ का स्थानीय परीक्षण अभिलेख है। यह GitHub Actions के सफल होने का दावा नहीं है। स्वीकृत अनुबंध [हिन्दी](tagged-unions-pattern-matching-design.md) और [English](tagged-unions-pattern-matching-design.en.md) में तथा चलने योग्य उदाहरण [ट्यूटोरियल](../tutorial/tagged-unions/README.md) में हैं।
+[English edition](tagged-unions-validation.en.md)
+
+यह १९ नवम्बर २०२६ का स्थानीय परीक्षण अभिलेख है। यह GitHub Actions के सफल होने का दावा नहीं है। स्वीकृत अनुबंध के स्वतंत्र भाषा संस्करण हैं; [अनुबंध](tagged-unions-pattern-matching-design.md) के भाषा चयन से दूसरा संस्करण खोलें। चलने योग्य उदाहरण [ट्यूटोरियल](../tutorial/tagged-unions/README.md) में हैं।
 
 ## कार्यान्वयन (Implementation)
 

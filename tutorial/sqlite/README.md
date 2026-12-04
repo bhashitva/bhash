@@ -1,5 +1,7 @@
 # SQLite डेटाबेस (SQLite Database)
 
+[English edition](README.en.md)
+
 (SQLite) छोटी अनुप्रयोग-फ़ाइल, स्थानीय सूची, विद्यालय का अभिलेख या डेस्कटॉप उपकरण
 बनाते समय डेटा को तालिकाओं में रखना उपयोगी है। यह संहिता SQL को तैयार करती है,
 मान अलग बाँधता है और पंक्तियाँ पढ़ता है। अलग डेटाबेस सर्वर स्थापित नहीं करना पड़ता।
@@ -169,9 +171,9 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/sqlite/values.bh
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar test examples/sqlite --target native
 ```
 
-(Distribution) JVM JAR में JDBC driver और उसकी platform libraries रहती हैं; Java 17+ और
+(Distribution) JVM JAR में JDBC driver और उसकी platform संहिताएँ रहती हैं; Java 17+ और
 लिखने योग्य temporary directory चाहिए। CLR का पूरा output फ़ोल्डर भेजें; उसके साथ verified
-SQLite libraries और .NET 10 runtime चाहिए। Native executable में SQLite जुड़ा रहता है;
+SQLite संहिताएँ और .NET 10 runtime चाहिए। Native executable में SQLite जुड़ा रहता है;
 अलग SQLite, JVM या .NET की जरूरत नहीं। compilation के समय सामान्य target toolchain चाहिए।
 ब्राउज़र API खोलने पर `ब्राउज़र लक्ष्य पर SQLite उपलब्ध नहीं है।` मिलता है।
 
@@ -187,7 +189,7 @@ limit भी लागू है। व्यस्त डेटाबेस प
 `ग.संदेश` पढ़ें। पूरी engine-specific अंग्रेज़ी error string पर निर्भर न रहें।
 [offline.test.bhash](../../examples/sqlite/offline.test.bhash) parameter injection से बचाव
 का चलने योग्य परीक्षण है। पूर्ण contract, वितरण checksums और cleanup विवरण
-[SQLite संदर्भ](../../docs/sqlite.md) में हैं। `डेटानियम`, `डेटाअवस्था` और `डाटातंत्र`
+[SQLite संदर्भ](../../docs/sqlite-hi.md) में हैं। `डेटानियम`, `डेटाअवस्था` और `डाटातंत्र`
 आंतरिक implementation हैं; अनुप्रयोग को ऊपर दिए चार सार्वजनिक प्रकारों का उपयोग करना चाहिए।
 
 (Rollback Only) लेनदेन के भीतर SQL चलाने में engine त्रुटि आए तो scope केवल rollback योग्य हो जाता है। उसके बाद SQL या commit से पहले `वापसलो`/`बंदकरो` करें। SQLite अपने-आप rollback करे तब अगला SQL चुपचाप autocommit में नहीं चलेगा; केवल कथन रीसेट करना पर्याप्त नहीं है।
