@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 572,
+  "markdown_documents": 574,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -81,8 +81,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "0bc7a31c5927e3a6309539d6e206b4804b09666bcb7b75e953309eeeb847d0be",
-      "bytes": 32809,
+      "sha256": "22268f1d966f8eeab47ecc40c9be9f9fda2a8f4b299426bf23d5d592dbd59d80",
+      "bytes": 32815,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -129,8 +129,8 @@
     },
     {
       "path": "book/01-start.en.md",
-      "sha256": "d424d466af9140edd6fe2b1e2b4c1962d6c61301cbaf6218a5962a0abbe1c8ca",
-      "bytes": 3922,
+      "sha256": "405b5ca3ddc93b26a75de91ff6c644cdc40230d0462b1e0698635939351793e1",
+      "bytes": 3925,
       "status": "paired",
       "language": "en",
       "counterpart": "book/01-start.md"
@@ -161,8 +161,8 @@
     },
     {
       "path": "book/03-functions-and-collections.en.md",
-      "sha256": "25061d20b22938cd4a30bacd28416e3ce346f38c34c76f275a37efa7c76d7d94",
-      "bytes": 3240,
+      "sha256": "e6bd587c6a245a3fc137d40d1596a2fc7194b9b822e88a3a399f8cbf30d77acf",
+      "bytes": 3243,
       "status": "paired",
       "language": "en",
       "counterpart": "book/03-functions-and-collections.md"
@@ -560,10 +560,20 @@
       "counterpart": "docs/function-values-hi.md"
     },
     {
+      "path": "docs/hindi-syntax.en.md",
+      "sha256": "d31784e10fffa1c648f9b85fea6d8236ff2745162b4765d8ba1d6926419bb688",
+      "bytes": 4044,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/hindi-syntax.md"
+    },
+    {
       "path": "docs/hindi-syntax.md",
-      "sha256": "26a766903540435913bb119b6e10cf10a9ed7403672e02a8f84236a7e5e56964",
-      "bytes": 6927,
-      "status": "pending"
+      "sha256": "9da7089e6bba4365d7b1e2bd0a6f6f107d50def4d5e83abe7e77e94bf8b499a7",
+      "bytes": 6696,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/hindi-syntax.en.md"
     },
     {
       "path": "docs/i18n-policy-hi.md",
@@ -613,8 +623,8 @@
     },
     {
       "path": "docs/language-spec.md",
-      "sha256": "e9f0df8ba460b62714da6404fe99834ea9b80faadaf3c8a9eb363514fe4549a7",
-      "bytes": 46999,
+      "sha256": "0898903b6ad103d7a7d804b3e8058d07a38cb12b0053dd796949c371e20aafaf",
+      "bytes": 47005,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/language-spec-hi.md"
@@ -1889,8 +1899,8 @@
     },
     {
       "path": "tutorial/README.en.md",
-      "sha256": "f9397bda5dadcf448e4d8b09408a017f6ec84ddd582c43f356980ebe7a05700f",
-      "bytes": 4370,
+      "sha256": "f10f38f533ffc37138e48880ba64b42d218daf6b42c552422f70fc2140c02295",
+      "bytes": 4373,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/README.md"
@@ -1970,10 +1980,20 @@
       "status": "pending"
     },
     {
+      "path": "tutorial/functions/README.en.md",
+      "sha256": "600e8b57f0eac0fa841048c04c46fe64c1e49575cda980177781b98215982357",
+      "bytes": 6800,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/functions/README.md"
+    },
+    {
       "path": "tutorial/functions/README.md",
-      "sha256": "010e4f0ec8d11e4c3a79b06399d817626d404aa27fc9d11197976ad6af7ca5ee",
-      "bytes": 10390,
-      "status": "pending"
+      "sha256": "9ed673a54b541584066655d7d525008650209d8c9270d79e147fb20344603c73",
+      "bytes": 10423,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/functions/README.en.md"
     },
     {
       "path": "tutorial/http-sqlite/README.md",
@@ -4454,8 +4474,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 255,
-  "paired_pages": 510,
+  "pairs": 257,
+  "paired_pages": 514,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4472,7 +4492,6 @@
     "docs/authentication.md",
     "docs/contracts-generics.md",
     "docs/database-providers.md",
-    "docs/hindi-syntax.md",
     "docs/jupyter-notebook-design.md",
     "docs/networking.md",
     "docs/null-safety-design.md",
@@ -4507,7 +4526,6 @@
     "tutorial/database-providers/README.md",
     "tutorial/database-providers/mysql.md",
     "tutorial/database-providers/sqlserver.md",
-    "tutorial/functions/README.md",
     "tutorial/http-sqlite/README.md",
     "tutorial/jupyter-library-lookup/README.md",
     "tutorial/networking/README.md",
@@ -4562,10 +4580,6 @@
     [
       "README-hi.md",
       "docs/contracts-generics.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/hindi-syntax.md"
     ],
     [
       "README-hi.md",
@@ -4637,10 +4651,6 @@
     ],
     [
       "README-hi.md",
-      "tutorial/functions/README.md"
-    ],
-    [
-      "README-hi.md",
       "tutorial/jupyter-library-lookup/README.md"
     ],
     [
@@ -4686,10 +4696,6 @@
     [
       "README.md",
       "docs/database-providers.md"
-    ],
-    [
-      "README.md",
-      "docs/hindi-syntax.md"
     ],
     [
       "README.md",
@@ -4753,10 +4759,6 @@
     ],
     [
       "README.md",
-      "tutorial/functions/README.md"
-    ],
-    [
-      "README.md",
       "tutorial/jupyter-library-lookup/README.md"
     ],
     [
@@ -4789,10 +4791,6 @@
     ],
     [
       "book/01-start.en.md",
-      "docs/hindi-syntax.md"
-    ],
-    [
-      "book/01-start.en.md",
       "editors/jupyter/README.md"
     ],
     [
@@ -4802,10 +4800,6 @@
     [
       "book/01-start.en.md",
       "tutorial/unicode-identifiers/README.md"
-    ],
-    [
-      "book/01-start.md",
-      "docs/hindi-syntax.md"
     ],
     [
       "book/01-start.md",
@@ -4829,15 +4823,7 @@
     ],
     [
       "book/03-functions-and-collections.en.md",
-      "tutorial/functions/README.md"
-    ],
-    [
-      "book/03-functions-and-collections.en.md",
       "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "book/03-functions-and-collections.md",
-      "tutorial/functions/README.md"
     ],
     [
       "book/03-functions-and-collections.md",
@@ -5117,10 +5103,6 @@
     ],
     [
       "docs/language-spec-hi.md",
-      "docs/hindi-syntax.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
       "docs/null-safety-design.md"
     ],
     [
@@ -5181,10 +5163,6 @@
     ],
     [
       "docs/language-spec.md",
-      "docs/hindi-syntax.md"
-    ],
-    [
-      "docs/language-spec.md",
       "docs/null-safety-design.md"
     ],
     [
@@ -5222,10 +5200,6 @@
     [
       "docs/language-spec.md",
       "tutorial/compression/README.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "tutorial/functions/README.md"
     ],
     [
       "docs/language-spec.md",
@@ -5549,10 +5523,6 @@
     ],
     [
       "tutorial/README.en.md",
-      "tutorial/functions/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
       "tutorial/http-sqlite/README.md"
     ],
     [
@@ -5630,10 +5600,6 @@
     [
       "tutorial/README.md",
       "tutorial/database-providers/README.md"
-    ],
-    [
-      "tutorial/README.md",
-      "tutorial/functions/README.md"
     ],
     [
       "tutorial/README.md",

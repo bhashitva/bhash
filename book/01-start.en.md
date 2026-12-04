@@ -49,4 +49,4 @@ To pass a filename or another argument when running the program, write `फल�
 
 Remove the semicolon and run again. Look for the filename, line, column, and `BH…` code in the diagnostic. An error may appear at the next token; looking one line before the reported location can help. Restore the semicolon and put your name in the message.
 
-Different Hindi keyboards can enter the nukta and conjunct characters differently. The [Unicode identifier guide](../tutorial/unicode-identifiers/README.md) shows equivalent spellings and permitted join controls. For `कार्य` or the older `प्रत्येक` order in old source files, see the [syntax changes](../docs/hindi-syntax.md).
+Different Hindi keyboards can enter the nukta and conjunct characters differently. The [Unicode identifier guide](../tutorial/unicode-identifiers/README.md) shows equivalent spellings and permitted join controls. For `कार्य` or the older `प्रत्येक` order in old source files, see the [syntax changes](../docs/hindi-syntax.en.md).

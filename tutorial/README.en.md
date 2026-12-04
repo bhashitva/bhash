@@ -20,7 +20,7 @@ This folder contains topic reference examples and explanations. Open the relevan
 | [Your first Android app](android/README.md) | Creating a project, checking the SDK, building an APK, and running on a phone or emulator |
 | [Async tasks](async/README.md) | Awaiting, delay, cancellation, deadlines, resource cleanup, and browser behavior |
 | [Unicode identifiers and Hindi typing](unicode-identifiers/README.md) | Nukta, conjuncts, invisible join controls, equivalent names, and editor support |
-| [Function values and closures](functions/README.md) | Typed callbacks, lambdas, shared captures, collections, and GC lifetime |
+| [Function values and closures](functions/README.en.md) | Typed callbacks, lambdas, shared captures, collections, and GC lifetime |
 | [Authentication and sessions](authentication/README.md) | Password hashes, secure cookies, sessions, CSRF, permissions, and login examples |
 | [Web applications](web-applications/README.md) | HTTP servers, routing, JSON, a SQLite task list, testing, and deployment |
 | [Typed web API](typed-api/README.md) | Records, JSON validation, OpenAPI, SQLite/PostgreSQL, and integration testing |

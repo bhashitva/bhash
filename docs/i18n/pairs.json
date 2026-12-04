@@ -1020,6 +1020,14 @@
     {
       "en": "deploy/playground/README.md",
       "hi": "deploy/playground/README-hi.md"
+    },
+    {
+      "hi": "tutorial/functions/README.md",
+      "en": "tutorial/functions/README.en.md"
+    },
+    {
+      "hi": "docs/hindi-syntax.md",
+      "en": "docs/hindi-syntax.en.md"
     }
   ],
   "shared": [

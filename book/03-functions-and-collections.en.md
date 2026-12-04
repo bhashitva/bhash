@@ -35,6 +35,6 @@ The first position is `०`. To read in order, write `प्रत्येक (
 
 ## Pass a function as a value
 
-If each screen needs a different task filter, pass the filtering rule as a function value. A lambda need not have its own name. A closure can capture names from outside it. A captured mutable binding is shared, so the closure can see a new value after that binding changes. In the [lambda and closure tutorial](../tutorial/functions/README.md) and [complete callback example](../tutorial/functions/callbacks.bhash), predict the result first, then change the captured binding and run again.
+If each screen needs a different task filter, pass the filtering rule as a function value. A lambda need not have its own name. A closure can capture names from outside it. A captured mutable binding is shared, so the closure can see a new value after that binding changes. In the [lambda and closure tutorial](../tutorial/functions/README.en.md) and [complete callback example](../tutorial/functions/callbacks.bhash), predict the result first, then change the captured binding and run again.
 
 **Try it yourself.** Read a task identifier from the list instead of its name, then find it in the map. Next, see the [recursion lesson](../lessons/06-recursion/README.en.md). Write the stopping condition first in a function that calls itself. For large counts, also try a loop and decide which form is easier to read.

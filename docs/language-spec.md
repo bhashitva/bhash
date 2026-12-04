@@ -67,7 +67,7 @@ availability. See [native distribution](native-releases.en.md), [Windows](native
 Function declarations use `फलन`; collection iteration is
 `प्रत्येक (sourceExpression में element: Type[, value: Type])`.
 The previous `कार्य` function keyword and binding-first loop forms are no longer accepted.
-See [Hindi syntax and migration examples](hindi-syntax.md).
+See [Hindi syntax and migration examples](hindi-syntax.en.md).
 
 - UTF-8 source files; `.bhash` extension. The CLI accepts one optional leading BOM.
 
@@ -524,7 +524,7 @@ mutable locals share a heap cell. Each declaration execution and foreach iterati
 has its own binding. Escaping closures retain captures; capturing a resource does
 not postpone its close. Captured `यह` retains its object; direct `आधार` in a
 lambda is rejected. See [function-value rules](function-values.md) and the
-[Hindi tutorial](../tutorial/functions/README.md).
+[Hindi tutorial](../tutorial/functions/README.en.md).
 
 ```bhash
 फलन मुख्य() -> शून्य {
