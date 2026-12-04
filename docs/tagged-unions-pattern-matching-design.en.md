@@ -703,7 +703,7 @@ Compiler, runtime and editor implementation starts only after approval.
 - [Language specification](language-spec.md) and [types/conversions](types-conversions.md)
 - [Null-safety design and implemented decisions](null-safety-design.md)
 - [Safer everyday programming Hindi tutorial](../tutorial/safer-everyday/README.md)
-- [Generics/contracts](contracts-generics.md) and [native specialization](native-generics.md)
+- [Generics/contracts](contracts-generics.md) and [native specialization](native-generics.en.md)
 - [Native records and equality/GC contracts](native-records.md)
 - [Native selection/control flow](native-control-flow.md) and [exception root cleanup](native-exceptions.md)
 - [Task core and suspended frames](task-core-implementation.md)

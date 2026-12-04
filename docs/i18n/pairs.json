@@ -812,6 +812,22 @@
     {
       "en": "tutorial/standard-library/reference-data/runtime-uses.en.md",
       "hi": "tutorial/standard-library/reference-data/runtime-uses.md"
+    },
+    {
+      "en": "docs/native-console.en.md",
+      "hi": "docs/native-console.md"
+    },
+    {
+      "en": "docs/native-files.en.md",
+      "hi": "docs/native-files.md"
+    },
+    {
+      "en": "docs/native-generics.en.md",
+      "hi": "docs/native-generics.md"
+    },
+    {
+      "en": "docs/native-time.en.md",
+      "hi": "docs/native-time.md"
     }
   ],
   "shared": [

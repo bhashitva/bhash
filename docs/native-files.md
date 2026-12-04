@@ -1,5 +1,7 @@
 # मूल-मशीन फ़ाइलें (Native File I/O)
 
+[English edition](native-files.en.md)
+
 Linux x86-64 / LLVM 18 पर `मानक.फ़ाइल` के text operations उपलब्ध हैं। बने हुए
 executable को JVM या .NET की आवश्यकता नहीं है। [पूरा उदाहरण](../examples/native/files.bhash)
 UTF-8 JSON फ़ाइल पढ़ता/लिखता है और failures में `अंततः` चलाता है।

@@ -1,46 +1,49 @@
 # मूल-मशीन कंसोल इनपुट (Native Console Input)
 
-Linux x86-64 / LLVM 18 पर मौजूदा global functions `पाठपढ़ो()` और `पढ़ो()` उपलब्ध हैं।
-Applications को JVM/.NET की आवश्यकता नहीं है। [पूरा उदाहरण](../examples/native/console.bhash)
-और [interactive factorial](../examples/factorial-console.bhash) native executable बन सकते हैं।
+[English edition](native-console.en.md)
+
+Linux x86-64 / LLVM 18 पर मौजूदा वैश्विक फलन (Global functions) `पाठपढ़ो()` और `पढ़ो()` उपलब्ध हैं।
+अनुप्रयोगों को JVM/.NET की आवश्यकता नहीं है। [पूरा उदाहरण](../examples/native/console.bhash)
+और [संवादात्मक गुणनफल](../examples/factorial-console.bhash) नेटिव निष्पादनयोग्य फ़ाइल बन सकते हैं।
 
 ## पाठपढ़ो (Read Text Line)
 
-`पाठपढ़ो() -> पाठ` standard input की अगली UTF-8 पंक्ति देता है। Spaces, tabs, emoji,
-combining characters, embedded NUL और शुरुआत का BOM सुरक्षित रहते हैं। LF, CRLF और CR
-line endings हटाए जाते हैं; खाली पंक्ति का परिणाम खाली पाठ है। अंतिम पंक्ति बिना line
-ending के भी लौटती है। उसके बाद हर call पर catchable `इनपुट समाप्त: पाठ अपेक्षित था।`
-मिलता है। Input पढ़ने से पहले output flush होता है, ताकि prompts दिखाई दें। CR पर
-call तुरंत लौटता है; अगले byte की प्रतीक्षा करके CRLF पहचानने की आवश्यकता नहीं है।
+`पाठपढ़ो() -> पाठ` मानक निवेश (Standard input) की अगली UTF-8 पंक्ति देता है। रिक्त स्थान,
+टैब, इमोजी, संयोजक वर्ण, अंतर्निहित NUL और शुरुआत का BOM सुरक्षित रहते हैं। LF, CRLF और
+CR पंक्ति समाप्तियाँ हटती हैं; खाली पंक्ति का परिणाम खाली पाठ है। अंतिम पंक्ति समाप्ति
+चिह्न के बिना भी लौटती है। उसके बाद हर आह्वान पर पकड़ने योग्य
+`इनपुट समाप्त: पाठ अपेक्षित था।` मिलता है। निवेश पढ़ने से पहले निर्गम बाहर भेजा जाता है
+(Flush), ताकि संकेत दिखाई दें। CR पर आह्वान तुरंत लौटता है; CRLF पहचानने के लिए अगले
+बाइट की प्रतीक्षा आवश्यक नहीं है।
 
-Malformed UTF-8 या I/O failure पर `UTF-8 पाठ पढ़ा नहीं जा सका।` मिलता है।
-UTF-8 decoding केवल पूरी पढ़ी हुई पंक्ति पर होती है। Malformed पंक्ति consume होती है;
-अगला call अगली पंक्ति पढ़ सकता है। JVM/CLR में भी यही line-local decoding लागू है:
-पहले buffered decoders बाद की malformed पंक्ति के कारण पहले valid read को fail कर सकते थे।
-Browser CLR input अभी भी host से दिए गए decoded text को पढ़ता है।
+विकृत UTF-8 या निवेश/निर्गम विफलता पर `UTF-8 पाठ पढ़ा नहीं जा सका।` मिलता है। UTF-8
+विकूटन (Decoding) केवल पूरी पढ़ी पंक्ति पर होता है। विकृत पंक्ति पढ़कर पार कर दी जाती
+है; अगला आह्वान अगली पंक्ति पढ़ सकता है। JVM/CLR में भी यही पंक्ति-स्थानीय विकूटन है:
+पहले बफ़र वाले विकूटक बाद की विकृत पंक्ति के कारण पहले का मान्य पठन विफल कर सकते थे।
+ब्राउज़र CLR निवेश अब भी होस्ट से मिला विकूटित पाठ पढ़ता है।
 
 ## पढ़ो (Read Integer Line)
 
-`पढ़ो() -> पूर्णांक` एक पूरी पंक्ति से signed 64-bit integer पढ़ता है। ASCII `+`/`-`
-optional हैं। Digits या तो सभी ASCII (`0–9`) या सभी Devanagari (`०–९`) हों:
-`+42`, `-१२३`, `०` मान्य हैं; `1२`, `१2`, `1.5`, `0x10`, underscores और Arabic-Indic
-अंक मान्य नहीं हैं। Range `-9223372036854775808` से `9223372036854775807` inclusive है।
-Leading zeros स्वीकार हैं। सीधे `लिखो` करने पर सामान्य Devanagari numeric display मिलता है।
+`पढ़ो() -> पूर्णांक` एक पूरी पंक्ति से चिह्नित 64-बिट पूर्णांक (Signed 64-bit integer) पढ़ता है।
+ASCII `+`/`-` वैकल्पिक हैं। अंक या तो सभी ASCII (`0–9`) या सभी देवनागरी (`०–९`) हों:
+`+42`, `-१२३`, `०` मान्य हैं; `1२`, `१2`, `1.5`, `0x10`, अधोरेखाएँ (Underscores) और अरबी-भारतीय (Arabic-Indic)
+अंक मान्य नहीं हैं। सीमा `-9223372036854775808` से `9223372036854775807` तक दोनों छोर सहित है।
+आरंभिक शून्य स्वीकार हैं। सीधे `लिखो` करने पर सामान्य देवनागरी संख्यात्मक प्रदर्शन मिलता है।
 
-दोनों सिरों पर Java `Character.isWhitespace` के अनुरूप whitespace हटता है। NBSP
-(U+00A0), figure space (U+2007), narrow NBSP (U+202F) और BOM whitespace नहीं माने जाते।
-बीच का whitespace स्वीकार नहीं है। यह console का मौजूदा JVM/CLR contract है;
-standard-library text trimming के Unicode White_Space contract से अलग है।
+दोनों सिरों पर Java `Character.isWhitespace` के अनुरूप श्वेत स्थान (Whitespace) हटता है।
+NBSP (U+00A0), figure space (U+2007), narrow NBSP (U+202F) और BOM श्वेत स्थान नहीं हैं।
+बीच का श्वेत स्थान स्वीकार नहीं है। यह कंसोल का मौजूदा JVM/CLR अनुबंध है; मानक संहिता
+की पाठ छँटाई के Unicode White_Space अनुबंध से अलग है।
 
-| परिस्थिति | Catchable Hindi error |
+| परिस्थिति | पकड़ने योग्य हिन्दी त्रुटि |
 |---|---|
-| खाली पंक्ति, गलत syntax या mixed digit scripts | `अमान्य इनपुट: एक पंक्ति में एक पूर्णांक लिखें (0-9 या ०-९)।` |
-| मान signed 64-bit range से बाहर | `पूर्णांक 64-बिट सीमा से बाहर है।` |
+| खाली पंक्ति, गलत वाक्यरचना या मिश्रित अंक लिपियाँ | `अमान्य इनपुट: एक पंक्ति में एक पूर्णांक लिखें (0-9 या ०-९)।` |
+| मान चिह्नित 64-बिट सीमा से बाहर | `पूर्णांक 64-बिट सीमा से बाहर है।` |
 | EOF, कोई अगली पंक्ति नहीं | `इनपुट समाप्त: एक पूर्णांक अपेक्षित था।` |
-| Malformed UTF-8 या input I/O failure | `कंसोल से UTF-8 इनपुट पढ़ा नहीं जा सका।` |
+| विकृत UTF-8 या निवेश पढ़ने में विफलता | `कंसोल से UTF-8 इनपुट पढ़ा नहीं जा सका।` |
 
-पहले syntax जाँचा जाता है, फिर range: बहुत बड़े digits के बाद गलत character होने पर
-syntax error मिलता है। Failed numeric read भी पूरी पंक्ति consume करता है।
+पहले वाक्यरचना जाँची जाती है, फिर सीमा: बहुत बड़े अंकों के बाद गलत वर्ण होने पर
+वाक्यरचना त्रुटि मिलती है। विफल संख्यात्मक पठन भी पूरी पंक्ति पढ़कर पार करता है।
 
 ```bhash
 फलन मुख्य() -> शून्य {
@@ -62,15 +65,15 @@ printf 'भारत😀\n+४२\n' | ./target/console
 
 ## स्मृति और जाँच (Memory and Validation)
 
-Native reader का growable UTF-8 buffer precise GC roots में रहता है। Buffer growth,
-returned text, nested calls और allocating `अंततः` में live text सुरक्षित है। Exceptions
-पर temporary roots unwind होते हैं; raw malloc scratch या borrowed interior pointers
-allocation के पार नहीं रहते। stdin application का है; runtime उसे बंद नहीं करता। कोई
-नई arbitrary line-length limit नहीं जोड़ी गई; उपलब्ध memory और existing text limits लागू हैं।
+नेटिव पाठक का बढ़ने योग्य UTF-8 बफ़र स्मृति संग्रहक (GC) के सटीक मूलों में रहता है।
+बफ़र बढ़ने, लौटे पाठ, अंतर्निहित आह्वान और आवंटन करने वाले `अंततः` में जीवित पाठ सुरक्षित
+है। अपवाद पर अस्थायी मूल अनवाइंड होते हैं; कच्चा malloc अस्थायी भंडारण या उधार लिए
+आंतरिक सूचक आवंटन के पार नहीं रहते। stdin अनुप्रयोग का है; निष्पादनकाल उसे बंद नहीं
+करता। नई मनमानी पंक्ति-लंबाई सीमा नहीं जुड़ी; उपलब्ध स्मृति और मौजूदा पाठ सीमाएँ लागू हैं।
 
-Shared exact-output fixtures JVM/CLR/native पर line endings, EOF, malformed UTF-8,
-error recovery, digit scripts, whitespace और integer boundaries जाँचते हैं। 100,000-code-point
-line तथा 1,000 successful/failed reads forced GC के साथ चलते हैं। अलग pipe test CR के
-बाद अगला byte भेजे बिना output की प्रतीक्षा करता है, ताकि interactive blocking का पता चले।
-C runtime tests debug/optimized और Linux ASan/UBSan में closed-stdin failures तथा root
-cleanup जाँचते हैं। Clean deployment container में redirected input JVM/.NET के बिना चलता है।
+साझा सटीक-निर्गम नमूने JVM/CLR/native पर पंक्ति समाप्ति, EOF, विकृत UTF-8, त्रुटि से
+पुनर्प्राप्ति, अंक लिपि, श्वेत स्थान और पूर्णांक सीमाएँ जाँचते हैं। 100,000 कोड-बिंदुओं वाली
+पंक्ति और 1,000 सफल/विफल पठन बाध्य GC के साथ चलते हैं। अलग पाइप परीक्षण CR के बाद
+अगला बाइट भेजे बिना निर्गम की प्रतीक्षा करता है, ताकि संवादात्मक अवरोध पता चले। C
+निष्पादनकाल परीक्षण डिबग/अनुकूलित निर्माण और Linux ASan/UBSan में बंद stdin की विफलताएँ
+और मूल सफ़ाई जाँचते हैं। स्वच्छ तैनाती कंटेनर में पुनर्निर्देशित निवेश JVM/.NET के बिना चलता है।

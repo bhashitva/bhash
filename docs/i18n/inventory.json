@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 520,
+  "markdown_documents": 524,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -81,8 +81,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "25f858e18dcb942287dd24b9881a5ba790fdfea69a93e234e564070a08e36696",
-      "bytes": 32740,
+      "sha256": "802e7711b2efaadcf9ac080cde0f948fbb3a9a231a3a1806bdf2181b286b2fce",
+      "bytes": 32752,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -616,10 +616,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-console.en.md",
+      "sha256": "ed941babe4df522539710e03b9ad9ef7d8d0c734e95790bbb00a012b4cdfec05",
+      "bytes": 5013,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-console.md"
+    },
+    {
       "path": "docs/native-console.md",
-      "sha256": "0e33c6d9b39b3468473036ebc4b5236b393ccc03bfa8e8e091bb1bc06409eb00",
-      "bytes": 6690,
-      "status": "pending"
+      "sha256": "c2d51ea5f5de51b90cbc86ee2497baa4ea4103654c8ccba5504277c4c255fe4f",
+      "bytes": 9004,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-console.en.md"
     },
     {
       "path": "docs/native-control-flow.md",
@@ -652,16 +662,36 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-files.en.md",
+      "sha256": "2992c402d92086cf74cf55193b305996ebca26e477b8d278a0cd210bc6c05050",
+      "bytes": 4321,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-files.md"
+    },
+    {
       "path": "docs/native-files.md",
-      "sha256": "c9d712c33c48fde998cf3059f67024f7b7c8a87e0da11f661cfbd848d7678e90",
-      "bytes": 5668,
-      "status": "pending"
+      "sha256": "a97054a33fa855e424def0c6cb86e0633f4cef1dd8f52a1ee4d1d4c60c98e38c",
+      "bytes": 5707,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-files.en.md"
+    },
+    {
+      "path": "docs/native-generics.en.md",
+      "sha256": "7dbbb9b2054b4fb8ff1c1f6586842c51a82ab59699bcf0808d7451807d34e680",
+      "bytes": 5307,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-generics.md"
     },
     {
       "path": "docs/native-generics.md",
-      "sha256": "8c83c0aec52fb60a0e22b1058749b43829d9527f66c867915dbf423ec0dc464d",
-      "bytes": 6166,
-      "status": "pending"
+      "sha256": "5f18a18507d95ded869d110443186f2bb56f613230283d36e95a246f654ed245",
+      "bytes": 10349,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-generics.en.md"
     },
     {
       "path": "docs/native-inheritance.md",
@@ -730,10 +760,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-time.en.md",
+      "sha256": "46cdf1a5ff75755ed713b3d82a857fe7ce95bd597447706fca5ca66b8ba3adf4",
+      "bytes": 4937,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-time.md"
+    },
+    {
       "path": "docs/native-time.md",
-      "sha256": "0d0cf4a76387cc17b59da0e8c602cc9dede88472effcb51b0e37779d3ec24a21",
-      "bytes": 6228,
-      "status": "pending"
+      "sha256": "809f435bd62ef16039efc157f781140c26be29ed10743d114ca651cf634bcc31",
+      "bytes": 6266,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-time.en.md"
     },
     {
       "path": "docs/native-vscode-debug.md",
@@ -915,8 +955,8 @@
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.en.md",
-      "sha256": "491d4188b7b2558ae7420d513f17cb6fe22b9c1b5e3997a71361d8c667f79c0f",
-      "bytes": 43291,
+      "sha256": "332a3ac822ed0e3137dd7d98358c6ec2ae548060f31590ceaad3ff89a50d3bf6",
+      "bytes": 43294,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/tagged-unions-pattern-matching-design.md"
@@ -3934,8 +3974,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 203,
-  "paired_pages": 406,
+  "pairs": 207,
+  "paired_pages": 414,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -3964,14 +4004,11 @@
     "docs/native-bytes.md",
     "docs/native-collections.md",
     "docs/native-compilation-design.md",
-    "docs/native-console.md",
     "docs/native-control-flow.md",
     "docs/native-decimals.md",
     "docs/native-diagnostics.md",
     "docs/native-enums.md",
     "docs/native-exceptions.md",
-    "docs/native-files.md",
-    "docs/native-generics.md",
     "docs/native-inheritance.md",
     "docs/native-int32.md",
     "docs/native-interfaces.md",
@@ -3983,7 +4020,6 @@
     "docs/native-releases.md",
     "docs/native-static-members.md",
     "docs/native-text.md",
-    "docs/native-time.md",
     "docs/native-vscode-debug.md",
     "docs/native-windows.md",
     "docs/networking.md",
@@ -4137,10 +4173,6 @@
     ],
     [
       "README-hi.md",
-      "docs/native-console.md"
-    ],
-    [
-      "README-hi.md",
       "docs/native-control-flow.md"
     ],
     [
@@ -4158,14 +4190,6 @@
     [
       "README-hi.md",
       "docs/native-exceptions.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-files.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-generics.md"
     ],
     [
       "README-hi.md",
@@ -4194,10 +4218,6 @@
     [
       "README-hi.md",
       "docs/native-static-members.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-time.md"
     ],
     [
       "README-hi.md",
@@ -4373,10 +4393,6 @@
     ],
     [
       "README.md",
-      "docs/native-console.md"
-    ],
-    [
-      "README.md",
       "docs/native-control-flow.md"
     ],
     [
@@ -4394,14 +4410,6 @@
     [
       "README.md",
       "docs/native-exceptions.md"
-    ],
-    [
-      "README.md",
-      "docs/native-files.md"
-    ],
-    [
-      "README.md",
-      "docs/native-generics.md"
     ],
     [
       "README.md",
@@ -4430,10 +4438,6 @@
     [
       "README.md",
       "docs/native-static-members.md"
-    ],
-    [
-      "README.md",
-      "docs/native-time.md"
     ],
     [
       "README.md",
@@ -5260,6 +5264,38 @@
       "tutorial/unicode-identifiers/README.md"
     ],
     [
+      "docs/native-files.en.md",
+      "docs/native-bytes.md"
+    ],
+    [
+      "docs/native-files.md",
+      "docs/native-bytes.md"
+    ],
+    [
+      "docs/native-generics.en.md",
+      "docs/native-records.md"
+    ],
+    [
+      "docs/native-generics.en.md",
+      "tutorial/safer-everyday/README.md"
+    ],
+    [
+      "docs/native-generics.md",
+      "docs/native-records.md"
+    ],
+    [
+      "docs/native-generics.md",
+      "tutorial/safer-everyday/README.md"
+    ],
+    [
+      "docs/native-time.en.md",
+      "tutorial/standard-library/05-time.md"
+    ],
+    [
+      "docs/native-time.md",
+      "tutorial/standard-library/05-time.md"
+    ],
+    [
       "docs/package-distribution.en.md",
       "docs/source-packages.md"
     ],
@@ -5286,10 +5322,6 @@
     [
       "docs/tagged-unions-pattern-matching-design.en.md",
       "docs/native-exceptions.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.en.md",
-      "docs/native-generics.md"
     ],
     [
       "docs/tagged-unions-pattern-matching-design.en.md",
@@ -5330,10 +5362,6 @@
     [
       "docs/tagged-unions-pattern-matching-design.md",
       "docs/native-exceptions.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.md",
-      "docs/native-generics.md"
     ],
     [
       "docs/tagged-unions-pattern-matching-design.md",

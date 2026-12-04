@@ -1,8 +1,13 @@
-# मूल-मशीन उपयोगकर्ता जेनेरिक (Native User-defined Generics)
+<a id="मूल-मशीन-उपयोगकर्ता-जेनेरिक-native-user-defined-generics"></a>
 
-Linux x86-64 / LLVM 18 लक्ष्य अब generic global functions, classes, interfaces और
-`अभिलेख` को explicit type arguments के साथ compile करता है। Generated executable
-को JVM/.NET नहीं चाहिए; compiler और build toolchain की आवश्यकताएँ पहले जैसी हैं।
+# मूल-मशीन उपयोगकर्ता-परिभाषित सामान्य प्रकार (Native User-defined Generics)
+
+[English edition](native-generics.en.md)
+
+Linux x86-64 / LLVM 18 लक्ष्य सामान्य वैश्विक फलन (Generic global functions), वर्ग,
+अनुबंध और `अभिलेख` स्पष्ट प्रकार तर्कों (Explicit type arguments) के साथ संकलित करता
+है। निर्मित निष्पादनयोग्य फ़ाइल को JVM/.NET नहीं चाहिए; संकलक और निर्माण उपकरण-समूह
+की आवश्यकताएँ पहले जैसी हैं।
 
 ## ठोस रूपांतरण (Specialization)
 
@@ -16,53 +21,61 @@ Linux x86-64 / LLVM 18 लक्ष्य अब generic global functions, class
 }
 ```
 
-Output: `७ भारत😀`। Shared generic expander हर उपयोग किए गए closed type/function
-का concrete definition बनाता है, फिर shared checker और native lowering चलते हैं।
-एक ही closed specialization दोबारा उपयोग होती है; nested arguments और recursive
-closed types भी यही नियम रखते हैं। यह runtime type erasure अथवा hidden boxing नहीं है।
-Existing `सर्ववस्तु` conversions की जरूरत हो तो सामान्य boxing rules लागू हैं।
+निर्गम: `७ भारत😀`। साझा सामान्य-प्रकार विस्तारक हर उपयोग हुए पूर्ण प्रकार/फलन
+(Closed type/function) की ठोस परिभाषा बनाता है; फिर साझा जाँचकर्ता और नेटिव
+निम्नस्तरीय रूपांतरण चलते हैं। एक ही पूर्ण विशिष्टीकरण फिर उपयोग होता है;
+अंतर्निहित तर्क और पुनरावर्ती पूर्ण प्रकार भी यही नियम रखते हैं। यह निष्पादनकाल
+प्रकार विलोपन (Type erasure) या छिपी बॉक्सिंग (Boxing) नहीं है। मौजूदा `सर्ववस्तु`
+रूपांतरण चाहिए हों तो सामान्य बॉक्सिंग नियम लागू हैं।
 
 ## प्रकार और अनुबंध (Types and Contracts)
 
-- Explicit arguments हर उपयोग पर दें। Inference, raw generics और variance नहीं हैं।
-- Primitive types, text, enums, objects/interfaces, records, arrays, buffers और builtin
-  collections arguments हो सकते हैं; `शून्य` और `रिक्त` type arguments नहीं हैं।
-- Generic types invariant हैं: `पात्र<पाठ>` और `पात्र<सर्ववस्तु>` अलग nominal types हैं।
-  Casts, type tests, safe casts और collection element type checks यह अंतर रखते हैं।
-- Generic base classes, interface inheritance/implementation, overloads और virtual
-  overrides existing managed rules रखते हैं। Generic member methods अब साझा specialization और constraints के नियम उपयोग करती हैं।
-- Record equality/hash उसी closed record type के fields पर structural हैं। अलग closed
-  arguments वाले records समान नहीं होते, भले field values समान दिखें। Shallow
-  immutability का [existing contract](native-records.md) लागू रहता है।
-- Packages, qualified names और file-local import aliases specialization से पहले resolve
-  होते हैं। Diagnostics और runtime failure locations original source file/line रखते हैं।
+- मूल नेटिव चरण में हर उपयोग पर स्पष्ट प्रकार तर्क आवश्यक थे। वर्तमान सामान्य
+  वर्गों के प्रकार तर्क अब भी स्पष्ट हैं; सामान्य फलन/विधि के तर्क-आधारित प्रकार-अनुमान
+  (Call inference) के लिए नीचे जुड़े सुरक्षित दैनिक प्रोग्रामिंग नियम लागू हैं।
+  बिना प्रकार तर्क के सामान्य प्रकार (Raw generics) और प्रकार प्रसरण (Variance) नहीं हैं।
+- मूल प्रकार, पाठ, परिगणना, वस्तु/अनुबंध, अभिलेख, सरणी, बफ़र और अंतर्निर्मित संग्रह
+  तर्क हो सकते हैं; `शून्य` और `रिक्त` प्रकार तर्क नहीं हैं।
+- सामान्य प्रकार अपरिवर्ती (Invariant) हैं: `पात्र<पाठ>` और `पात्र<सर्ववस्तु>` अलग
+  नाममात्र प्रकार (Nominal types) हैं। रूपांतरण, प्रकार परीक्षण, सुरक्षित रूपांतरण
+  और संग्रह तत्व-प्रकार जाँच यह भेद रखती हैं।
+- सामान्य आधार वर्ग, अनुबंध विरासत/कार्यान्वयन, अधिभार और आभासी अधिलेखन मौजूदा
+  प्रबंधित नियम रखते हैं। सामान्य सदस्य विधियाँ साझा विशिष्टीकरण और प्रतिबंध नियम लेती हैं।
+- अभिलेख समानता/हैश उसी पूर्ण अभिलेख प्रकार के क्षेत्रों पर संरचनात्मक हैं। अलग पूर्ण
+  तर्कों वाले अभिलेख समान नहीं होते, भले क्षेत्र मान समान दिखें। उथले अचलपन
+  (Shallow immutability) का [मौजूदा अनुबंध](native-records.md) लागू है।
+- संकुल, अर्हित नाम और फ़ाइल-स्थानीय आयात उपनाम विशिष्टीकरण से पहले सुलझते हैं।
+  निदान और निष्पादनकाल विफलता स्थान मूल स्रोत फ़ाइल/पंक्ति रखते हैं।
 
-## स्मृति और स्थिर क्षेत्र (Memory and Static Fields)
+<a id="स्मृति-और-स्थिर-क्षेत्र-memory-and-static-fields"></a>
 
-हर specialization के field layouts, GC descriptors, nominal metadata और dispatch tables
-उसके concrete types से बनते हैं। `पात्र<पूर्णांक>` के scalar fields trace नहीं होते;
-`पात्र<पाठ>` के reference fields precise writable roots/store barriers के साथ सुरक्षित हैं।
-Type-parameter storage के लिए conservative scanning या नया collector आवश्यक नहीं है।
+## स्मृति और साझा क्षेत्र (Memory and Static Fields)
 
-हर closed generic class के static fields और class initialization state अलग हैं। Static
-reference fields existing persistent root table में आती हैं; scalar fields नहीं आतीं।
-Exceptions और allocating `अंततः` में specialized values existing root-unwinding contract
-रखती हैं। Internal runtime ABI v13 पर्याप्त है; इस milestone में नया ABI नहीं जुड़ता।
+हर विशिष्टीकरण के क्षेत्र विन्यास, स्मृति संग्रहक (GC) विवरणक, नाममात्र मेटाडेटा और
+प्रेषण तालिकाएँ उसके ठोस प्रकारों से बनते हैं। `पात्र<पूर्णांक>` के अदिश क्षेत्र अनुरेखित
+नहीं होते; `पात्र<पाठ>` के संदर्भ क्षेत्र सटीक लेखनयोग्य मूल/भंडारण अवरोध से सुरक्षित
+हैं। प्रकार-प्राचल भंडारण को रूढ़िवादी स्कैनिंग या नया संग्रहक नहीं चाहिए।
+
+हर पूर्ण सामान्य वर्ग के साझा क्षेत्र और वर्ग आरंभीकरण अवस्था अलग हैं। साझा संदर्भ
+क्षेत्र मौजूदा स्थायी मूल तालिका में आते हैं; अदिश क्षेत्र नहीं। अपवाद और आवंटन करने
+वाले `अंततः` में विशिष्ट मान मौजूदा मूल अनवाइंडिंग अनुबंध रखते हैं। आंतरिक निष्पादनकाल
+ABI v13 पर्याप्त है; इस चरण में नया ABI नहीं जुड़ता।
 
 ## सीमाएँ और जाँच (Limits and Validation)
 
-Unused template bodies parse होते हैं, लेकिन managed targets की तरह instantiate होने तक
-उनका semantic checking नहीं होता। हर instantiated body actual types के लिए check होती है।
-Expanding recursive definitions के लिए shared limit **256 distinct specializations** है;
-यह functions और types का combined limit है, प्रत्येक प्रकार के लिए अलग नहीं।
+अनुपयोगी साँचे के शरीर विश्लेषित होते हैं, लेकिन प्रबंधित लक्ष्यों की तरह उनका उदाहरणीकरण
+होने तक अर्थगत जाँच नहीं होती। हर उदाहरणित शरीर वास्तविक प्रकारों के लिए जाँचा जाता
+है। विस्तार करने वाली पुनरावर्ती परिभाषाओं की साझा सीमा **256 अलग विशिष्टीकरण** है;
+यह फलनों और प्रकारों की संयुक्त सीमा है, प्रत्येक प्रकार की अलग नहीं।
 
-Specialization generated code का आकार बढ़ा सकती है। Runtime generic reflection, dynamic
-instantiation और separate generic library compilation अभी उपलब्ध नहीं हैं। Constraints,
-generic member methods और call inference अब [सुरक्षित दैनिक प्रोग्रामिंग](../tutorial/safer-everyday/README.md)
-के साझा नियम उपयोग करते हैं। Existing source packages build के समय expand होते हैं।
+विशिष्टीकरण निर्मित कोड का आकार बढ़ा सकता है। निष्पादनकाल सामान्य-प्रकार आत्मनिरीक्षण
+(Reflection), गतिशील उदाहरणीकरण और सामान्य संहिता का अलग संकलन अभी उपलब्ध नहीं हैं।
+प्रतिबंध, सामान्य सदस्य विधियाँ और आह्वान प्रकार-अनुमान
+[सुरक्षित दैनिक प्रोग्रामिंग](../tutorial/safer-everyday/README.md) के साझा नियम लेते हैं।
+मौजूदा स्रोत संकुल निर्माण के समय विस्तृत होते हैं।
 
-[पूरा उदाहरण](../examples/native/generics.bhash) generic records, functions और अलग closed
-static storage को failures तथा allocating finally blocks के साथ चलाता है। Shared JVM/CLR/
-native fixtures scalar/reference layouts, recursive types, dispatch, casts, structural keys
-और forced collection जाँचती हैं। Native CI debug/optimized execution, LLVM verification,
-sanitizers और JVM/.NET-विहीन deployment container में example output जाँचता है।
+[पूरा उदाहरण](../examples/native/generics.bhash) सामान्य अभिलेख, फलन और अलग पूर्ण-प्रकार
+साझा भंडारण को विफलताओं तथा आवंटन करने वाले अंततः ब्लॉक के साथ चलाता है। साझा JVM/CLR/
+native नमूने अदिश/संदर्भ विन्यास, पुनरावर्ती प्रकार, प्रेषण, रूपांतरण, संरचनात्मक कुंजी और
+बाध्य संग्रहण जाँचते हैं। नेटिव CI डिबग/अनुकूलित निष्पादन, LLVM सत्यापन, सैनिटाइज़र और
+JVM/.NET-विहीन तैनाती कंटेनर में उदाहरण का निर्गम जाँचता है।

@@ -271,19 +271,19 @@ Native LLVM now supports `दशमलव` arithmetic, comparisons, checked conv
 The native target also supports every `मानक.गणित` and `मानक.यादृच्छिक` function, including matching seeded streams; see the [native math/random guide](docs/native-math-random.md).
 
 Native text split/join and strict JSON parsing/serialization are also available, with typed nested collections and safe partial-failure cleanup; see [native structured text](docs/native-json-text.md).
-All six UTC time-library functions are available on native Linux; see [native time](docs/native-time.md).
-Native UTF-8 console input (`पाठपढ़ो()` and `पढ़ो()`) is described in [native console input](docs/native-console.md).
+All six UTC time-library functions are available on native Linux; see [native time](docs/native-time.en.md).
+Native UTF-8 console input (`पाठपढ़ो()` and `पढ़ो()`) is described in [native console input](docs/native-console.en.md).
 Native bitwise operators, shifts, and `चयन` statements are described in [native control flow](docs/native-control-flow.md).
 Native signed 32-bit `लघुपूर्णांक`, conversions, boxing, and collections are described in [native int32](docs/native-int32.md).
 Native static fields, methods, lazy class initialization, and persistent GC roots are described in [native static members](docs/native-static-members.md).
 Native enums, conversions, typed selection, and singleton GC roots are described in [native enums](docs/native-enums.md).
 Native immutable records, structural equality, and map-key hashing are described in [native records](docs/native-records.md).
-Native user-defined generics, concrete specialization, typed layouts and GC validation are described in [native generics](docs/native-generics.md).
+Native user-defined generics, concrete specialization, typed layouts and GC validation are described in [native generics](docs/native-generics.en.md).
 Native exception stack traces, debug symbols and GDB usage are described in [native diagnostics](docs/native-diagnostics.md).
 Native setup checks, reproducible builds and executable distribution are described in [native releases](docs/native-releases.md).
 Native builds without system LLVM/C development packages use the [managed Linux toolchain](docs/managed-native-toolchain.md).
 Native packed byte buffers, UTF-8 encoding/decoding and binary file I/O are also available; see [native bytes](docs/native-bytes.md).
-Native UTF-8 text file I/O is available through `मानक.फ़ाइल`; see [native files](docs/native-files.md).
+Native UTF-8 text file I/O is available through `मानक.फ़ाइल`; see [native files](docs/native-files.en.md).
 
 ## Typed C libraries and compression
 

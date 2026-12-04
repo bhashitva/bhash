@@ -1,5 +1,7 @@
 # मूल-मशीन समय और दिनांक (Native UTC Date and Time)
 
+[English edition](native-time.en.md)
+
 Linux x86-64 / LLVM 18 पर `मानक.समय` के सभी छह functions उपलब्ध हैं। Unix epoch
 `1970-01-01T00:00:00.000Z` से signed 64-bit **milliseconds** समय का मान हैं। Calendar
 operations proleptic Gregorian UTC में हैं। Local timezone, locale, daylight saving और
