@@ -1,5 +1,7 @@
 # Compiler architecture
 
+[हिन्दी संस्करण](architecture-hi.md)
+
 ## Implemented JVM pipeline
 
 1. Discover project sources with `ProjectLoader` (or accept one file), decode UTF-8,
@@ -127,9 +129,8 @@ even without call sites. Instantiated method names share virtual slots across ea
 Constructor definite-assignment uses resolved field identities, including abrupt completion
 and finally paths; managed and native backends consume the same checked result.
 
-**हिन्दी:** नया pass स्थानीय/कॉल प्रकार-अनुमान और generic method specialization करता है।
-अनुबंध, override और constraints की जाँच सभी targets में साझा है। Constructors में अचल
-क्षेत्रों की initialization और reference edits के लिए वास्तविक binding identities उपयोग होती हैं।
+Reference edits also use resolved binding identities; interface, override and constraint
+checking is shared across targets.
 
 `GenericExpander` specializes used generic classes, interfaces and global functions before
 semantic checking, preserving original token locations for diagnostics. Repeated closed types

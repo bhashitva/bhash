@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 380,
+  "markdown_documents": 381,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "c2d017f8c5621e7d6a35dce02ceee46aad060d44f02f27bb39d1f45b80314796",
-      "bytes": 51661,
+      "sha256": "b161235960b13ed6ce905847e1694dbe1ac6a43e4cd67aa4352462d49c7b364c",
+      "bytes": 51664,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
@@ -318,10 +318,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/architecture-hi.md",
+      "sha256": "b51b732bf56a8860e8e8b934e09be40304473100bcdc3ae6380ec8ea2b67496c",
+      "bytes": 46013,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/architecture.md"
+    },
+    {
       "path": "docs/architecture.md",
-      "sha256": "e6ce4387e8df179f54ddbbee908968797e0970d3d3f6aaf066d9eae138d2a021",
-      "bytes": 18882,
-      "status": "pending"
+      "sha256": "75a233f2a8e24f9f33f6e834b435955ba70fdf54ee53ecd1025e7044db12da4d",
+      "bytes": 18573,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/architecture-hi.md"
     },
     {
       "path": "docs/async-await-design.md",
@@ -503,16 +513,16 @@
     },
     {
       "path": "docs/index.en.md",
-      "sha256": "86f3ea19e06e8b34e193a8bf5d5f3947338b5d27afba275935ded9dca1b113f8",
-      "bytes": 2347,
+      "sha256": "0614d8b1efd19242fbdc08a25c968fb21cbaeb67dc89d6e98d1b4baea339cadc",
+      "bytes": 2391,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/index.hi.md"
     },
     {
       "path": "docs/index.hi.md",
-      "sha256": "14df186e02f15fb9bf4d127f052877ed64e23c24b1062e52abeada2872ad12da",
-      "bytes": 3866,
+      "sha256": "b3c187aadd404c3e9c0105cadcb0b38ed52d676d806f0533b22f26028a559812",
+      "bytes": 3932,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/index.en.md"
@@ -2534,8 +2544,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 63,
-  "paired_pages": 126,
+  "pairs": 64,
+  "paired_pages": 128,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -2549,7 +2559,6 @@
     "deploy/playground/README.md",
     "docs/android-native-mobile-design.md",
     "docs/application-foundations.md",
-    "docs/architecture.md",
     "docs/async-await-design.md",
     "docs/async-http-server.md",
     "docs/async-io.md",
@@ -2838,10 +2847,6 @@
     [
       "README-hi.md",
       "deploy/playground/README.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/architecture.md"
     ],
     [
       "README-hi.md",
@@ -3718,6 +3723,110 @@
     [
       "book/README.md",
       "tutorial/standard-library/reference/README.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/collections.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/contracts-generics.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/native-boxing.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/native-collections.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/native-exceptions.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/native-inheritance.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/native-interfaces.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/native-objects.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/native-text.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/objects.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "docs/projects-packages.md"
+    ],
+    [
+      "docs/architecture-hi.md",
+      "tutorial/safer-everyday/README.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/collections.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/contracts-generics.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/native-boxing.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/native-collections.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/native-exceptions.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/native-inheritance.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/native-interfaces.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/native-objects.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/native-text.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/objects.md"
+    ],
+    [
+      "docs/architecture.md",
+      "docs/projects-packages.md"
+    ],
+    [
+      "docs/architecture.md",
+      "tutorial/safer-everyday/README.md"
     ],
     [
       "docs/cli-hi.md",

@@ -252,6 +252,10 @@
     {
       "en": "editors/jupyter/RELEASE.md",
       "hi": "editors/jupyter/RELEASE-hi.md"
+    },
+    {
+      "en": "docs/architecture.md",
+      "hi": "docs/architecture-hi.md"
     }
   ],
   "shared": [

@@ -349,7 +349,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/factorial-object
 | `scripts/build_examples.py` | JVM, .NET, नेटिव उदाहरण निर्माण |
 | `scripts/smoke_test.py` | संकुल संकलक CI परीक्षण |
 | [भाषा विनिर्देश](docs/language-spec-hi.md) | भाषा अनुबंध |
-| [वास्तुकला](docs/architecture.md) | वर्तमान निर्माण क्रम और भविष्य के लक्ष्य |
+| [वास्तुकला](docs/architecture-hi.md) | वर्तमान निर्माण क्रम और भविष्य के लक्ष्य |
 | [कार्ययोजना](docs/roadmap.md) | अगले चरण |
 | [विकल्पसमूह डिज़ाइन](docs/tagged-unions-pattern-matching-design.md) | स्वीकृत विकल्पसमूह, प्रतिरूप मिलान और परिणाम; [अभ्यास](tutorial/tagged-unions/README.md) |
 
