@@ -11,7 +11,7 @@ from test_excel_interop import EXAMPLES, ROOT, make_input, run
 
 
 def verify_filter():
-    from pandas import DataFrame
+    from pandas import DataFrame, to_datetime, to_timedelta
     from pandas.testing import assert_frame_equal
 
     helpers = {}
@@ -48,6 +48,16 @@ def verify_filter():
             pass
         else:
             raise AssertionError("Expected an invalid table/column to fail")
+    for values in (to_datetime(["2024-01-01", None]),
+                   to_datetime(["2024-01-01", None], utc=True),
+                   to_timedelta(["1 day", None])):
+        for minimum in (7.0, -1e19):
+            try:
+                select(DataFrame({"amount": values}), "amount", minimum)
+            except ValueError as error:
+                assert "Expected a numeric column" in str(error)
+            else:
+                raise AssertionError("Temporal values or NaT were treated as numbers")
 
 
 def verify_summary(path):
@@ -64,6 +74,8 @@ def verify_summary(path):
 
 
 def main():
+    from datetime import datetime
+    from openpyxl import Workbook
     from PIL import Image
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -85,6 +97,27 @@ def main():
             str(chart), str(args.font.resolve()), env=env)
         verify_summary(summary)
         assert source.read_bytes() == original
+        dates = temp / "dates.xlsx"
+        workbook = Workbook()
+        try:
+            worksheet = workbook.active
+            worksheet.title = "बिक्री"
+            for row in [("क्षेत्र", "राशि"), ("उत्तर", datetime(2024, 1, 1)),
+                        ("उत्तर", None), ("दक्षिण", datetime(2024, 1, 2))]:
+                worksheet.append(row)
+            workbook.save(dates)
+        finally:
+            workbook.close()
+        try:
+            run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(jar), str(dates),
+                str(temp / "invalid.xlsx"), str(temp / "invalid.png"),
+                str(args.font.resolve()), env=env)
+        except RuntimeError as error:
+            assert "Expected a numeric column" in str(error), str(error)
+        else:
+            raise AssertionError("The packaged worker accepted a date column")
+        assert not (temp / "invalid.xlsx").exists()
+        assert not (temp / "invalid.png").exists()
         with Image.open(chart) as image:
             assert image.format == "PNG" and image.size == (1152, 648)
             colors = {color: count for count, color in image.convert("RGB").getcolors(1152 * 648)}

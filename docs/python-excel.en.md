@@ -59,7 +59,8 @@ The new filter signature is
 The filter includes values equal to the minimum and excludes blank numeric cells.
 Numeric text is accepted for comparison. Invalid numeric text, infinite values,
 a non-finite minimum, a missing column or a handle that is not a DataFrame raises
-a Bhash exception. Filtering returns an independent copy with the original column
+a Bhash exception. Date and duration columns are rejected, including their blank
+cells. Filtering returns an independent copy with the original column
 values and row order; it does not change the input table. Release all three table
 handles in `अंततः`, as the complete program demonstrates.
 

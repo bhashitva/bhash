@@ -81,4 +81,5 @@ file export, use `चित्रण.स्तंभपीएनजी`.
 The filter keeps sales of at least `७.०` before grouping. See the
 [complete workflow](python-excel.en.md#filter-group-and-plot) for filter rules and
 an executable program with `अंततः` cleanup. In a notebook, run the cleanup cell
-even after an error, or restart the kernel to release the session's handles.
+only when every handle it names exists. After an earlier error, restart the kernel
+to release the session's handles.
