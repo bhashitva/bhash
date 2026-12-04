@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 628,
+  "markdown_documents": 633,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0-hi.md",
@@ -83,8 +83,8 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "563cea2056a286e3a5fe327ab6782dabb3d6cb748a443ba1aafe5e1ea8ee3628",
-      "bytes": 51727,
+      "sha256": "719d3a62d6d6badc5fa3bb51e7c9496c3e467abf682c11f8b3b8b2e33952a764",
+      "bytes": 51730,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
@@ -120,22 +120,52 @@
       "status": "shared"
     },
     {
+      "path": "benchmarks/README-hi.md",
+      "sha256": "a52686416fbbcb3dad1d4550402eeffb3dd6fc0b51c88afd50f517ffd4e40023",
+      "bytes": 15854,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "benchmarks/README.md"
+    },
+    {
       "path": "benchmarks/README.md",
-      "sha256": "3ef373c4ac7a366b15c1cf2baa7a9b4f03110e1652d5ceb24fcfb38a3be5c951",
-      "bytes": 7884,
-      "status": "pending"
+      "sha256": "f57c5386593a343f55d747a6400d3d75530bde51f87f283af11de4872560e39f",
+      "bytes": 7942,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "benchmarks/README-hi.md"
+    },
+    {
+      "path": "benchmarks/playground-profiling/after-prebuilt/report-hi.md",
+      "sha256": "231b68ac4cf073cc7151dce677ce806a836c55871a951c5bc7a77a1d153f1576",
+      "bytes": 19273,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "benchmarks/playground-profiling/after-prebuilt/report.md"
     },
     {
       "path": "benchmarks/playground-profiling/after-prebuilt/report.md",
-      "sha256": "1f89269010c8c13013ce0d52f6bc065a9280a8a959ce6b47b78ca7a91009963f",
-      "bytes": 10454,
-      "status": "pending"
+      "sha256": "a5ca604176167f84e426f1e66e81d52dd929b3a87fde72ea545367bd80bb3f31",
+      "bytes": 10624,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "benchmarks/playground-profiling/after-prebuilt/report-hi.md"
+    },
+    {
+      "path": "benchmarks/playground-profiling/report-hi.md",
+      "sha256": "73e795da02b448d723f38a75a549066f3604cafa1c9c0c33de941bf4a3aaa2c3",
+      "bytes": 26332,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "benchmarks/playground-profiling/report.md"
     },
     {
       "path": "benchmarks/playground-profiling/report.md",
-      "sha256": "2b351d07aebee7b684cfd73276d0bdcad89be3ea616126051ecf744871115a39",
-      "bytes": 14220,
-      "status": "pending"
+      "sha256": "bf37250fa85a4105e4c15beff7509849d2fb24ef7b045dec0c2f71a13b0228bf",
+      "bytes": 14278,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "benchmarks/playground-profiling/report-hi.md"
     },
     {
       "path": "book/01-start.en.md",
@@ -147,8 +177,8 @@
     },
     {
       "path": "book/01-start.md",
-      "sha256": "cd5cd5b419df4e263724431d9a7031199d8688f2c448c2a5d9b520bbeffeefa7",
-      "bytes": 6618,
+      "sha256": "f815354078239ba81b4a25491cc5f5db2cccacac11b4dc19fe2fd7ad7b5f1314",
+      "bytes": 6621,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/01-start.en.md"
@@ -227,8 +257,8 @@
     },
     {
       "path": "book/06-projects-and-testing.md",
-      "sha256": "fc00e2ef26dbd5fe8f71a1bc62087a171e3ae9b22ab1e57b875f0f3e36d3dd87",
-      "bytes": 5261,
+      "sha256": "d4bea1a14304c23bf32c28f3eb17e062f516d5b2efae11504b310bb8398f6c2a",
+      "bytes": 5264,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/06-projects-and-testing.en.md"
@@ -331,8 +361,8 @@
     },
     {
       "path": "deploy/playground/README-hi.md",
-      "sha256": "46f4948f6c2253f2370405056b1da20133ab254c4b8d8ad6b95f237cad232089",
-      "bytes": 24947,
+      "sha256": "5212bd86f02eca4cf3a8353fea0fbab7142aff38db2102567e42f355112f8ab3",
+      "bytes": 24950,
       "status": "paired",
       "language": "hi",
       "counterpart": "deploy/playground/README.md"
@@ -739,8 +769,8 @@
     },
     {
       "path": "docs/managed-native-toolchain.md",
-      "sha256": "d7c08a36d1eccb02888291d728deb40867a833f04ca8423e8d4930c12a059cd0",
-      "bytes": 18429,
+      "sha256": "1d16ef90b602d2d7835875293c7ade81ad0b6624e78f87e841977e9a1997d18b",
+      "bytes": 18432,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/managed-native-toolchain.en.md"
@@ -811,8 +841,8 @@
     },
     {
       "path": "docs/native-compilation-design-hi.md",
-      "sha256": "2abd6fc17221b84920829d6730c3f1c3cd1374338219955b76b3bd8f9d238a1d",
-      "bytes": 37255,
+      "sha256": "3c6d7a8a4f665664c318db18e155fc56c300f2e24feb40ab62bd8916169d35f9",
+      "bytes": 37258,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-compilation-design.md"
@@ -1443,8 +1473,8 @@
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.md",
-      "sha256": "947a815df6daac0197cbe851f14a5244cc23d97e65fdc12c0666016510f538d6",
-      "bytes": 62171,
+      "sha256": "eb4fe9b7e71223a32b18ca3be1622a5a1815721445d73c97979dcf10c1447401",
+      "bytes": 62373,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/tagged-unions-pattern-matching-design.en.md"
@@ -1706,16 +1736,36 @@
       "counterpart": "editors/jupyter/RELEASE-hi.md"
     },
     {
+      "path": "editors/vscode/CHANGELOG-hi.md",
+      "sha256": "94aaf82a90ec40a307547af1c90d9d7b0ceb9743e571f5b61a551b59e95ed9bf",
+      "bytes": 34893,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "editors/vscode/CHANGELOG.md"
+    },
+    {
       "path": "editors/vscode/CHANGELOG.md",
-      "sha256": "8e3f8f0ba6f96264fbcba3afc5e3a826080dfe16bc4d27d7090d966039462bcb",
-      "bytes": 19801,
-      "status": "pending"
+      "sha256": "36da0ba21ea474fa6f21387dcd8e0ea311320e5464263824160ae3f75f5ed05c",
+      "bytes": 19874,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "editors/vscode/CHANGELOG-hi.md"
+    },
+    {
+      "path": "editors/vscode/README-hi.md",
+      "sha256": "fa96acc91de142fb26dadb38cb247fc29c81f218a485ad349eda0f416bb6a1a4",
+      "bytes": 62638,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "editors/vscode/README.md"
     },
     {
       "path": "editors/vscode/README.md",
-      "sha256": "82dd3561e173ec7c66f7a6d1ed2b14ab1443cbbc6a68de6e3b8b6dfffed9f6e2",
-      "bytes": 74159,
-      "status": "pending"
+      "sha256": "46558e332427b65f36c94099efd9c995b41587bec1d4d2c820833cacbf6b7c03",
+      "bytes": 32368,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "editors/vscode/README-hi.md"
     },
     {
       "path": "examples/android-offline-task-list/README.en.md",
@@ -1727,8 +1777,8 @@
     },
     {
       "path": "examples/android-offline-task-list/README.md",
-      "sha256": "ba0720c5e2525ed672cc0cd1a1a0bfa232db2787ed5eaa11f42e76024ec6ad93",
-      "bytes": 8959,
+      "sha256": "7ec6a48eff780ebe49a24378db6ca9d0f97c66d502c4f919d406a7f6baa60e5f",
+      "bytes": 9034,
       "status": "paired",
       "language": "hi",
       "counterpart": "examples/android-offline-task-list/README.en.md"
@@ -1775,8 +1825,8 @@
     },
     {
       "path": "examples/live-task-board/README.md",
-      "sha256": "4494cfb86740252be5995d74629e6ff8301e3d8872fc1dbdbddc722e504bada5",
-      "bytes": 10619,
+      "sha256": "568c69a8d5e387ca78d73133765be57e3adbc603d4226efae66146c1aadc42ab",
+      "bytes": 10610,
       "status": "paired",
       "language": "hi",
       "counterpart": "examples/live-task-board/README.en.md"
@@ -2079,8 +2129,8 @@
     },
     {
       "path": "lessons/README.md",
-      "sha256": "a4150e24e1abffb4afc94647570f380eba2c975cf13fa415f5abf8510020d3be",
-      "bytes": 9076,
+      "sha256": "b1fda7f2062a0b6cca76622af0117cf77655e00fe4bdebeb783c9e4206955973",
+      "bytes": 9079,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/README.en.md"
@@ -2111,8 +2161,8 @@
     },
     {
       "path": "lessons/teacher-guide.md",
-      "sha256": "b96758a659b01e77d2ddf88c22bfc451c664ef3386f7485c79e520c1e5411220",
-      "bytes": 8194,
+      "sha256": "ea5381ac1c37291e168042b1f00bbbd9fd9ea9ef7866ac4be87478a781ea6245",
+      "bytes": 8185,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/teacher-guide.en.md"
@@ -2223,8 +2273,8 @@
     },
     {
       "path": "tutorial/android/README.md",
-      "sha256": "fb4ac49bfa20d1dfceb1f6a22a2fe1eac136c4ee51d135e12fc38cb3ca968544",
-      "bytes": 9287,
+      "sha256": "cb8f764f98e02ba9ef1e075d37cd8b20c370f503acc88b316a64aa472b2fde16",
+      "bytes": 9269,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/android/README.en.md"
@@ -2383,8 +2433,8 @@
     },
     {
       "path": "tutorial/database-providers/sqlserver.md",
-      "sha256": "dc4c4f29d975a0979b824371d0b54d81d089dfa0289cebab60d53a7e4ef298d5",
-      "bytes": 12108,
+      "sha256": "907fe7d41585efb1366316880b799684ef4b2c7af190ce53914c7e1636776634",
+      "bytes": 12099,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/database-providers/sqlserver.en.md"
@@ -4975,8 +5025,8 @@
     },
     {
       "path": "tutorial/typed-api/README.md",
-      "sha256": "641c0ecb0d308799403b2a6a74dd5eff886d8dfc220204abb0e5bf12dcab296d",
-      "bytes": 15529,
+      "sha256": "f5cfcf217fed2e7f300a0818fb1d185bbe8ae115d21bbef5c9696db1317efbaa",
+      "bytes": 15520,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/typed-api/README.en.md"
@@ -5014,76 +5064,13 @@
       "counterpart": "tutorial/web-applications/README.en.md"
     }
   ],
-  "pairs": 311,
-  "paired_pages": 622,
+  "pairs": 316,
+  "paired_pages": 632,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
-  "unpaired": [
-    "benchmarks/README.md",
-    "benchmarks/playground-profiling/after-prebuilt/report.md",
-    "benchmarks/playground-profiling/report.md",
-    "editors/vscode/CHANGELOG.md",
-    "editors/vscode/README.md"
-  ],
-  "pending_edges": [
-    [
-      "README-hi.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "README.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "book/01-start.en.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "book/01-start.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "book/06-projects-and-testing.en.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "book/06-projects-and-testing.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "deploy/playground/README-hi.md",
-      "benchmarks/playground-profiling/after-prebuilt/report.md"
-    ],
-    [
-      "deploy/playground/README.md",
-      "benchmarks/playground-profiling/after-prebuilt/report.md"
-    ],
-    [
-      "docs/managed-native-toolchain.en.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "docs/managed-native-toolchain.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "docs/native-compilation-design-hi.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "docs/native-compilation-design.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "lessons/README.en.md",
-      "editors/vscode/README.md"
-    ],
-    [
-      "lessons/README.md",
-      "editors/vscode/README.md"
-    ]
-  ],
+  "unpaired": [],
+  "pending_edges": [],
   "errors": [],
   "link_errors": [],
   "code_errors": []

@@ -1,5 +1,7 @@
 # Performance baseline
 
+[हिन्दी संस्करण](README-hi.md)
+
 This suite measures the **same generated Bhash sources** on JVM, .NET and native,
 before changing compiler or runtime performance. Measurement currently runs on
 Linux/WSL. This keeps process accounting consistent across the three targets;

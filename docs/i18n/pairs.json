@@ -1244,6 +1244,26 @@
     {
       "en": "docs/async-await-design.md",
       "hi": "docs/async-await-design-hi.md"
+    },
+    {
+      "en": "benchmarks/README.md",
+      "hi": "benchmarks/README-hi.md"
+    },
+    {
+      "en": "benchmarks/playground-profiling/report.md",
+      "hi": "benchmarks/playground-profiling/report-hi.md"
+    },
+    {
+      "en": "benchmarks/playground-profiling/after-prebuilt/report.md",
+      "hi": "benchmarks/playground-profiling/after-prebuilt/report-hi.md"
+    },
+    {
+      "en": "editors/vscode/README.md",
+      "hi": "editors/vscode/README-hi.md"
+    },
+    {
+      "en": "editors/vscode/CHANGELOG.md",
+      "hi": "editors/vscode/CHANGELOG-hi.md"
     }
   ],
   "shared": [

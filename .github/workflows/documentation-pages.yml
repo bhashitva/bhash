@@ -10,6 +10,10 @@ on:
       - 'scripts/test_doc_languages.py'
       - 'scripts/test_book_languages.py'
       - 'scripts/test_library_reference_languages.py'
+      - 'scripts/test_*languages.py'
+      - 'scripts/unicode_review_languages.py'
+      - 'scripts/audit_unicode_identifiers.py'
+      - 'benchmarks/**'
       - 'scripts/check_doc_layout.py'
       - 'scripts/sync_downloads_hi.py'
       - 'DOWNLOADS.md'
@@ -66,7 +70,7 @@ jobs:
         run: |
           python -m unittest discover -s scripts -p "test_*languages.py"
           python scripts/sync_downloads_hi.py --check
-          python scripts/check_doc_languages.py --report target/documentation-language-report.json
+          python scripts/check_doc_languages.py --require-complete --report target/documentation-language-report.json
       - name: Build and check documentation
         run: python scripts/build_docs_site.py
       - name: Install the pinned layout checker and browser

@@ -593,7 +593,7 @@ Watch grammar बाद में आ सकता है; वर्तमान
 | Types | payload arity, visibility, generics/constraints/invariance, recursive types और casts |
 | Coverage | missing/guarded/unreachable arms, null, bool, enums, nested products और complexity limits |
 | Evaluation | selector/arguments/guards एक बार; source order; skipped arms में कोई call/await नहीं |
-| Values | exact-type universal equality, nested unions/records, NaN fields, shared deep graphs, map/set keys |
+| Values | सटीक-प्रकार सर्ववस्तु समानता, अंतर्निहित विकल्पसमूह/अभिलेख, NaN क्षेत्र, साझा गहरे आलेख, मानचित्र/समुच्चय कुंजियाँ |
 | Async/cleanup | awaited guard/arm, captured bindings, cancellation, throwing cleanup और return replacement |
 | Native GC | हर allocation पर collection, partial construction, guard failure, static/collection/task roots |
 | Packaging | एक ही feature वाला CLI JAR, VSIX, kernel और regenerated browser host |

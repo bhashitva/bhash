@@ -1,5 +1,7 @@
 # Changelog
 
+[हिन्दी संस्करण](CHANGELOG-hi.md)
+
 ## 0.30.2
 
 - Bundle `minimatch` 11.0.10 to address the reported pattern-matching security issues.
@@ -122,14 +124,14 @@
 ## 0.20.0
 
 - Bundle configurable async HTTP and WebSocket capacity from [PR #88](https://github.com/bhashitva/bhash/pull/88).
-- Keep the existing connection defaults. See the [configuration guide](https://github.com/bhashitva/bhash/blob/main/docs/websocket.md).
+- Keep the existing connection defaults. See the [configuration guide](https://github.com/bhashitva/bhash/blob/main/docs/websocket.en.md).
 - Refresh the Marketplace overview and link to the standalone command-line compiler.
 
 ## 0.19.0
 
 - Bundle the compiler with the asynchronous HTTP server and RFC 6455 WebSocket server library for JVM, .NET, and native applications.
 - Use the new server declarations through compiler-backed editor assistance. HTTP/2 Extended CONNECT is available through the separately deployed TLS gateway.
-- Try the [WebSocket examples](https://github.com/bhashitva/bhash/blob/main/docs/websocket.md) and the [Hindi ORM tutorial](https://github.com/bhashitva/bhash/blob/main/tutorial/orm/README.md) from the repository.
+- Try the [WebSocket examples](https://github.com/bhashitva/bhash/blob/main/docs/websocket.en.md) and the [Hindi ORM tutorial](https://github.com/bhashitva/bhash/blob/main/tutorial/orm/README.en.md) from the repository.
 
 ## 0.18.0
 
@@ -164,7 +166,7 @@
 - Replace the function declaration keyword with `फलन` and use collection-first iteration: `प्रत्येक (संग्रह में तत्व: प्रकार)`; old declaration/loop forms are no longer accepted.
 - Update snippets, syntax highlighting, project templates, compiler diagnostics, playground snippets and all bundled standard-library declarations.
 - Bundle the compiler from merged PR #59, with matching completion, navigation, build/run and native debugging support.
-- See [syntax migration](../../docs/hindi-syntax.md) before rebuilding existing source projects.
+- See [syntax migration](../../docs/hindi-syntax.en.md) before rebuilding existing source projects.
 
 ## 0.13.0
 

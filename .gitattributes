@@ -3,3 +3,6 @@ src/main/resources/dev/bhash/sqlite/** linguist-vendored
 *.dll binary
 *.so binary
 *.dylib binary
+/benchmarks/playground-profiling/** text eol=lf
+/benchmarks/playground-profiling/**/*.json -text
+/benchmarks/playground-profiling/**/*.har -text

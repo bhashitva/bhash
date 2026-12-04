@@ -420,7 +420,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/contracts-generi
 
 ## Visual Studio Code
 
-[भाष VS Code विस्तार](editors/vscode/README.md) वाक्यरचना रंगांकन, देवनागरी/अंग्रेज़ी कोड अंश, संकलक-आधारित बहु-फ़ाइल निदान, पूर्ति, रूपरेखा, प्रकारयुक्त सदस्य पूर्ति, हस्ताक्षर सहायता, स्वतः आयात, घोषणा तक नेविगेशन और JVM/CLR/ब्राउज़र निर्माण देता है। [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash) या सफल विस्तार निर्माण के VSIX से स्थापित करें। Java 17+ चाहिए; संकलक शामिल है, Maven नहीं चाहिए।
+[भाष VS Code विस्तार](editors/vscode/README-hi.md) वाक्यरचना रंगांकन, देवनागरी/अंग्रेज़ी कोड अंश, संकलक-आधारित बहु-फ़ाइल निदान, पूर्ति, रूपरेखा, प्रकारयुक्त सदस्य पूर्ति, हस्ताक्षर सहायता, स्वतः आयात, घोषणा तक नेविगेशन और JVM/CLR/ब्राउज़र निर्माण देता है। [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash) या सफल विस्तार निर्माण के VSIX से स्थापित करें। Java 17+ चाहिए; संकलक शामिल है, Maven नहीं चाहिए।
 
 <a id="windows-native-builds"></a>
 

@@ -48,7 +48,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar test examples/foundations --t
 समर्थित होस्ट पर **Bhash: Debug Native** चुनें। स्टेप करते समय किसी
 फलन के प्रवेश, बदले मान और लौटने की पंक्ति देखें। Watch में चलती
 अभिव्यक्ति को पढ़कर अपना अनुमान मिलाएँ।
-[VS Code सेटअप](../editors/vscode/README.md) और
+[VS Code सेटअप](../editors/vscode/README-hi.md) और
 [हिन्दी डिबगिंग निर्देश](../docs/native-vscode-debug.md) में होस्ट,
 डिबगर और Watch की सीमाएँ हैं।
 

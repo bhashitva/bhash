@@ -1,5 +1,7 @@
 # Playground performance baseline — 31 October 2026
 
+[हिन्दी संस्करण](report-hi.md)
+
 ## Finding and recommended next step
 
 **The build pipeline is the main delay for changed source.** Three uncached

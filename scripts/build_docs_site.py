@@ -100,7 +100,7 @@ footer{border-top:1px solid #77889950}
   .side-navigation{border:0;border-top:1px solid #77889950;padding-top:.6rem}
 }
 """
-SEARCH = """
+SEARCH = r"""
 const input = document.querySelector('#search');
 const catalog = document.querySelector('#document-list');
 const rows = [...document.querySelectorAll('#catalog li')];
