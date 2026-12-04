@@ -26,7 +26,6 @@ on:
       - 'scripts/test_windows_native_batches*.py'
       - 'scripts/windows_network_tests.cmd'
       - '!**/*.md'
-      - 'LICENSING.md'
       - 'THIRD_PARTY_NOTICES.md'
   push:
     branches: [main, feature/windows-native]

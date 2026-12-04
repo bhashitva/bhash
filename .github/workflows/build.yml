@@ -18,7 +18,6 @@ on:
       - 'scripts/smoke_test.py'
       - '.gitattributes'
       - '!**/*.md'
-      - 'LICENSING.md'
       - 'THIRD_PARTY_NOTICES.md'
   push:
     branches: [main]

@@ -10,6 +10,7 @@ on:
       - 'src/main/java/dev/bhash/stdlib/StandardLibrary.java'
       - 'examples/websocket/**'
       - '.github/workflows/websocket.yml'
+      - '!**/*.md'
   push:
     branches: [main]
     paths: *websocket-paths
