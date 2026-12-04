@@ -13,9 +13,9 @@ To find the exact method on a class or another public type, open its page in the
 | Task | Read and run |
 | --- | --- |
 | Slice, find, split, and join text; format numbers | [Text](../tutorial/standard-library/01-text.md) |
-| Mathematics, decimal results, and repeatable random values from a seed | [Math](../tutorial/standard-library/02-math.md), [Random](../tutorial/standard-library/03-random.md) |
-| Read and write JSON | [JSON](../tutorial/standard-library/04-json.md) |
-| Dates and time | [Time](../tutorial/standard-library/05-time.md) |
+| Mathematics, decimal results, and repeatable random values from a seed | [Math](../tutorial/standard-library/02-math.md), [Random](../tutorial/standard-library/03-random.en.md) |
+| Read and write JSON | [JSON](../tutorial/standard-library/04-json.en.md) |
+| Dates and time | [Time](../tutorial/standard-library/05-time.en.md) |
 | UTF-8 text, byte buffers, and local files | [Files](../tutorial/standard-library/06-files.md), [binary example](../examples/native/bytes.bhash) |
 | Streams, paths, directories, and common collection algorithms | [Application foundations](../tutorial/application-foundations/README.md) |
 

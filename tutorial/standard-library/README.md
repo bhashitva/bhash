@@ -1,5 +1,7 @@
 # मानक संहिता (Standard Library)
 
+[English edition](README.en.md)
+
 [मानक के सभी प्रकार और उनके API (Complete Class Reference)](reference/README.md)
 में प्रत्येक वर्ग, अनुबंध और अभिलेख की अलग संदर्भ शीट है। नीचे के अध्याय
 मूल फलनों को चलाने और उनका व्यवहार समझने में मदद करते हैं।
@@ -148,4 +150,5 @@ Compiler का default पथ target/bhash-compiler-0.1.0-SNAPSHOT.jar है�
 | मानक.फ़ाइल | [बाइटपढ़ो (Read Bytes)](06-files.md#बाइटपढ़ो-read-bytes) |
 | मानक.फ़ाइल | [बाइटलिखो (Write Bytes)](06-files.md#बाइटलिखो-write-bytes) |
 
-विस्तृत machine-level अनुबंध और मूल catalog के लिए [तकनीकी reference](../../docs/standard-library.md) देखें। ये ट्यूटोरियल उस reference की हिन्दी, उदाहरण-आधारित साथी सामग्री हैं।
+विस्तृत मशीन-स्तरीय अनुबंध और मूल सूची के लिए [तकनीकी संदर्भ](../../docs/standard-library.md)
+देखें। ये ट्यूटोरियल उस संदर्भ की भाषा-विशिष्ट, उदाहरण-आधारित साथी सामग्री हैं।

@@ -46,7 +46,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Basic functions and runtime bindings
 
-[Topic guide](../README.md)
+[Topic guide](../README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |

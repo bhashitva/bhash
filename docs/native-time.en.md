@@ -6,7 +6,7 @@
 
 All six `मानक.समय` functions are available on Linux x86-64 / LLVM 18. Values are signed 64-bit **milliseconds** since the Unix epoch `1970-01-01T00:00:00.000Z`. Calendar operations use proleptic Gregorian UTC. Local timezone, locale, daylight saving and host calendar APIs do not change their results. Applications require neither JVM nor .NET.
 
-See the [complete runnable example](../examples/native/time.bhash) and [standard-library tutorial](../tutorial/standard-library/05-time.md).
+See the [complete runnable example](../examples/native/time.bhash) and [standard-library tutorial](../tutorial/standard-library/05-time.en.md).
 
 ## अभी (Current time / Now)
 

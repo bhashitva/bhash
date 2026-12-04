@@ -828,6 +828,26 @@
     {
       "en": "docs/native-time.en.md",
       "hi": "docs/native-time.md"
+    },
+    {
+      "en": "tutorial/standard-library/03-random.en.md",
+      "hi": "tutorial/standard-library/03-random.md"
+    },
+    {
+      "en": "tutorial/standard-library/04-json.en.md",
+      "hi": "tutorial/standard-library/04-json.md"
+    },
+    {
+      "en": "tutorial/standard-library/05-time.en.md",
+      "hi": "tutorial/standard-library/05-time.md"
+    },
+    {
+      "en": "tutorial/standard-library/10-python.en.md",
+      "hi": "tutorial/standard-library/10-python.md"
+    },
+    {
+      "en": "tutorial/standard-library/README.en.md",
+      "hi": "tutorial/standard-library/README.md"
     }
   ],
   "shared": [

@@ -29,7 +29,7 @@ This folder contains topic reference examples and explanations. Open the relevan
 | [SQLite databases](sqlite/README.md) | Parameters, types, rows, transactions, cleanup, and distribution |
 | [HTTP / HTTPS networking](networking/README.md) | Requests, responses, headers, UTF-8 and binary bodies, timeouts, redirects, and TLS |
 | [Application foundations](application-foundations/README.md) | Collections, streams, paths, resource cleanup, configuration, logging, and tests |
-| [Standard library](standard-library/README.md) | Runnable examples of basic functions and expected output |
+| [Standard library](standard-library/README.en.md) | Runnable examples of basic functions and expected output |
 | [Reusable packages](packages/README.md) | Local and Git dependencies, lockfiles, restore, and verification |
 
 Future topics will receive their own subfolders. Each topic should have independent Hindi and English explanations, familiar English terms at first use in Hindi, correct signatures, usage examples, results, and behavioral limitations. See the [authoring conventions](CONTRIBUTING.en.md).
