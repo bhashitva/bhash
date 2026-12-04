@@ -1,0 +1,41 @@
+<a id="भाष-में-प्रोग्रामिंग-programming-with-bhash"></a>
+
+# Programming with Bhash
+
+[हिन्दी संस्करण](README.md)
+
+This book follows one journey, from writing your first program in Devanagari to running a tested web service. We start with a small task list: calculations and decisions first, then lists and records, then JSON data, and finally an HTTP service backed by a database.
+
+If you are programming for the first time, read the chapters in order. In each chapter, predict a result, run the example, and make a small change. If you know another language, the English names in parentheses in the Hindi edition help identify familiar concepts. Write two tests of your own before looking at exercise answers.
+
+<a id="ऑफ़लाइन-संस्करण"></a>
+
+## Offline edition
+
+- [Download the Hindi book (PDF)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi.pdf)
+- [Download the Hindi tutorials, examples, and notebooks (ZIP)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi-offline.zip)
+
+These published downloads are the Hindi edition. The PDF contains chapters and their references, the Hindi API reference, tutorials, and complete code examples. Chapter links lead directly to the correct appendix section or file. For original runnable files, extract the ZIP and open `index.html` in a browser.
+
+<a id="विषय-सूची"></a>
+
+## Contents
+
+| Chapter | What you will build or understand |
+| --- | --- |
+| [1. Your first program](01-start.en.md) | First results in Playground, VS Code, CLI, and Jupyter |
+| [2. Values, calculations, and decisions](02-values-and-flow.en.md) | Types, input, conditions, loops, and selection |
+| [3. Functions and collections](03-functions-and-collections.en.md) | Dividing work, recursion, lists, maps, lambdas, and closures |
+| [4. Modeling data and objects](04-modeling.en.md) | Records, enums, classes, interfaces, generics, conversions, and null safety |
+| [5. Libraries and safe resources](05-libraries-and-resources.en.md) | Text, math, time, JSON, bytes, files, exceptions, and cleanup |
+| [6. Projects, testing, and debugging](06-projects-and-testing.en.md) | Packages, lockfiles, configuration, automated tests, and the VS Code debugger |
+| [7. Networking, databases, and asynchronous work](07-io-and-async.en.md) | HTTP, SQL, migrations, awaiting, timeouts, and cancellation |
+| [8. A complete web service and distribution](08-build-an-application.en.md) | Typed APIs, ORM, OpenAPI, authentication, testing, and publishing |
+
+To find a type's constructors, methods, parameters, and return values, open the [standard-library API reference](../tutorial/standard-library/reference/README.md). Choose a topic, open the type's page, and inspect its examples. For step-by-step learning, read the [topic tutorials](../tutorial/README.md). More introductory exercises are in the [classroom lessons](../lessons/README.md). Precise language rules are in the [language specification](../docs/language-spec.md).
+
+Practice mean, median, and variance on decimal lists with [Python on a local JVM](../docs/python-interop.en.md).
+
+This is a living book. Review the effects of new public features, changed syntax, and new targets in the order described in the [book maintenance instructions](MAINTAINING.en.md).
+
+[Start the first chapter →](01-start.en.md)

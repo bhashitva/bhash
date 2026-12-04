@@ -37,6 +37,7 @@ NAVIGATION = (
 LANGUAGE_NAVIGATION = {
     "en": (
         ("Start", (("Documentation index", "docs/index.en.md"),
+                   ("Programming book", "book/README.en.md"),
                    ("Introduction", "README.md"), ("Downloads", "DOWNLOADS.md"),
                    ("Command-line compiler", "docs/cli.md"), ("Support", "SUPPORT.md"))),
         ("Reference", (("Language specification", "docs/language-spec.md"),
@@ -46,6 +47,7 @@ LANGUAGE_NAVIGATION = {
     ),
     "hi": (
         ("आरंभ", (("दस्तावेज़ सूची", "docs/index.hi.md"),
+                    ("प्रोग्रामिंग पुस्तक", "book/README.md"),
                     ("परिचय", "README-hi.md"), ("डाउनलोड", "DOWNLOADS-hi.md"),
                     ("कमांड लाइन संकलक", "docs/cli-hi.md"), ("सहायता", "SUPPORT-hi.md"))),
         ("संदर्भ", (("भाषा विनिर्देश", "docs/language-spec-hi.md"),

@@ -1,5 +1,7 @@
 # ३. फलन और संग्रह (Functions and collections)
 
+[English edition](03-functions-and-collections.en.md)
+
 [सुरक्षित दैनिक प्रोग्रामिंग](../tutorial/safer-everyday/README.md) में स्थानीय
 प्रकार-अनुमान, सामान्य विधियाँ और उनके constraints के चलने योग्य उदाहरण हैं।
 

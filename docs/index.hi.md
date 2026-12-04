@@ -13,6 +13,8 @@
 
 ## भाषा और निष्पादन
 
+- [भाष में प्रोग्रामिंग: सभी आठ अध्याय](../book/README.md)
+
 - [भाषा विनिर्देश](language-spec-hi.md)
 - [चयन कथन](switch-hi.md)
 - [बिट-स्तरीय संक्रियाएँ](bitwise-hi.md)
@@ -37,5 +39,6 @@
 - [अनुज्ञप्ति](../LICENSING-hi.md)
 - [दस्तावेज़ प्रकाशन](documentation-publishing-hi.md)
 - [दस्तावेज़ भाषा-नीति](i18n-policy-hi.md)
+- [प्रोग्रामिंग पुस्तक का रखरखाव](../book/MAINTAINING.md)
 
 [पूरी पुरानी सूची (दोनों भाषाएँ)](https://bhashitva.github.io/bhash/#search) · [रिपॉज़िटरी दस्तावेज़ वृक्ष](https://github.com/bhashitva/bhash/tree/main/docs)

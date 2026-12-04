@@ -13,6 +13,8 @@ This index lists English editions with a registered Hindi counterpart. During th
 
 ## Language and execution
 
+- [Programming with Bhash: all eight chapters](../book/README.en.md)
+
 - [Language specification](language-spec.md)
 - [Selection statements](switch.md)
 - [Bitwise operators](bitwise.md)
@@ -37,5 +39,6 @@ This index lists English editions with a registered Hindi counterpart. During th
 - [Licensing](../LICENSING.md)
 - [Documentation publication](documentation-publishing.md)
 - [Documentation language policy](i18n-policy.md)
+- [Maintaining the programming book](../book/MAINTAINING.en.md)
 
 [Legacy full catalog (both languages)](https://bhashitva.github.io/bhash/#search) · [Repository documentation tree](https://github.com/bhashitva/bhash/tree/main/docs)

@@ -43,6 +43,18 @@ class DocumentationLanguageTest(unittest.TestCase):
         files["README-hi.md"] = "# हिन्दी\n\n[मार्गदर्शिका](docs/guide.md)"
         self.assertTrue(any("missing reciprocal" in error for error in check(files)["errors"]))
 
+    def test_inventory_tracks_every_document_and_content_revision(self):
+        files = self.files()
+        report = check(files)
+        self.assertEqual(report["markdown_documents"], 6)
+        entries = {entry["path"]: entry for entry in report["inventory"]}
+        self.assertEqual(entries["README.md"]["counterpart"], "README-hi.md")
+        self.assertEqual(entries["NOTICE.md"]["status"], "shared")
+        self.assertEqual(entries["docs/legacy.md"]["status"], "pending")
+        files["README.md"] += "\nNew material"
+        updated = {entry["path"]: entry for entry in check(files)["inventory"]}
+        self.assertNotEqual(entries["README.md"]["sha256"], updated["README.md"]["sha256"])
+
     def test_absolute_published_link_and_fragment(self):
         files = self.files()
         files["README-hi.md"] += "\n\n[गलत](https://bhashitva.github.io/bhash/docs/guide.en.html#part)"

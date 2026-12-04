@@ -1,5 +1,7 @@
 # ४. डेटा और वस्तु का रूप (Data modeling)
 
+[English edition](04-modeling.en.md)
+
 [← पिछला अध्याय](03-functions-and-collections.md) · [विषय सूची](README.md) · [अगला अध्याय →](05-libraries-and-resources.md)
 
 अब हर काम में नाम के साथ पहचान, प्राथमिकता और पूर्ण होने की स्थिति चाहिए।

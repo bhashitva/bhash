@@ -98,7 +98,7 @@ Install the wheel in the Python environment running the Jupyter server, then res
 
 ## Hindi programming book
 
-Read the [online edition](book/README.md), download the PDF, or get the companion ZIP for offline use.
+Read the [online edition](book/README.en.md), download the PDF, or get the companion ZIP for offline use.
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |

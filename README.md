@@ -55,7 +55,7 @@ the getting-started guides, Hindi book, tutorials, and searchable reference inde
 
 The [safer everyday programming tutorial](tutorial/safer-everyday/README.md) covers constructor-assigned immutable fields, local/call type inference, generic methods and constraints, and VS Code rename/find references. The [null-safety tutorial](tutorial/null-safety/README.md) covers opt-in `T?`, safe `?.`/`??`, flow analysis and GC safety. The [approved design](docs/null-safety-design.md) records the decisions. These tutorials are currently in Hindi.
 
-Read [Programming with Bhash](book/README.md), a Hindi
+Read [Programming with Bhash](book/README.en.md), a Hindi
 book that follows a task list from the first program to a tested web API.
 
 Functions now use `फलन`, and iteration uses `प्रत्येक (संग्रह में तत्व: प्रकार)`.

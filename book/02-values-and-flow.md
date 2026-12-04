@@ -1,5 +1,7 @@
 # २. मान, गणना और निर्णय (Values and control flow)
 
+[English edition](02-values-and-flow.en.md)
+
 [← पिछला अध्याय](01-start.md) · [विषय सूची](README.md) · [अगला अध्याय →](03-functions-and-collections.md)
 
 कार्यसूची में छह काम हैं और चार पूरे हैं। शेष कामों की गणना करने के लिए

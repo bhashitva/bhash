@@ -3,6 +3,7 @@
 """Validate explicit Hindi/English documentation pairs and report migration coverage."""
 import argparse
 import json
+import hashlib
 from pathlib import Path
 import posixpath
 import subprocess
@@ -90,7 +91,18 @@ def check(files):
         if not has_switch:
             errors.append(f"{source}: missing reciprocal language switch to {counterpart}")
     unpaired = sorted(p for p in files if p.endswith(".md") and p not in index and p not in shared)
-    return {"pairs": len(index) // 2, "paired_pages": len(index), "shared": sorted(shared),
+    inventory = []
+    for path in sorted(p for p in files if p.endswith('.md')):
+        raw = files[path]
+        raw = raw.encode('utf-8') if isinstance(raw, str) else raw
+        entry = {"path": path, "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
+        if path in index:
+            entry.update(status="paired", language=index[path][0], counterpart=index[path][1])
+        else:
+            entry["status"] = "shared" if path in shared else "pending"
+        inventory.append(entry)
+    return {"markdown_documents": len(inventory), "inventory": inventory,
+            "pairs": len(index) // 2, "paired_pages": len(index), "shared": sorted(shared),
             "unpaired": unpaired, "pending_edges": sorted(pending_edges), "errors": errors}
 
 def main():

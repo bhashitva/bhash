@@ -1,5 +1,7 @@
 # ८. पूरी वेब सेवा और वितरण (Build and ship an application)
 
+[English edition](08-build-an-application.en.md)
+
 [← पिछला अध्याय](07-io-and-async.md) · [विषय सूची](README.md)
 
 अब तक आपके पास काम का अभिलेख, सत्यापन नियम, संग्रह, डेटाबेस और परीक्षण

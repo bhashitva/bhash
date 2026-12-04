@@ -1,5 +1,7 @@
 # ५. संहिता और सुरक्षित संसाधन (Libraries and resources)
 
+[English edition](05-libraries-and-resources.en.md)
+
 [← पिछला अध्याय](04-modeling.md) · [विषय सूची](README.md) · [अगला अध्याय →](06-projects-and-testing.md)
 
 कार्य का शीर्षक कभी खाली जगहों के साथ आता है। बाहर की सेवा को काम

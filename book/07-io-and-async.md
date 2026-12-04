@@ -1,5 +1,7 @@
 # ७. नेटवर्क, डेटाबेस और असमकालिक काम (I/O and async)
 
+[English edition](07-io-and-async.en.md)
+
 [← पिछला अध्याय](06-projects-and-testing.md) · [विषय सूची](README.md) · [अगला अध्याय →](08-build-an-application.md)
 
 मान लें कार्यसूची किसी दूसरी सेवा से आती है और अगली बार इंटरनेट के

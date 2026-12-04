@@ -92,6 +92,46 @@
     {
       "en": "docs/index.en.md",
       "hi": "docs/index.hi.md"
+    },
+    {
+      "en": "book/01-start.en.md",
+      "hi": "book/01-start.md"
+    },
+    {
+      "en": "book/02-values-and-flow.en.md",
+      "hi": "book/02-values-and-flow.md"
+    },
+    {
+      "en": "book/03-functions-and-collections.en.md",
+      "hi": "book/03-functions-and-collections.md"
+    },
+    {
+      "en": "book/04-modeling.en.md",
+      "hi": "book/04-modeling.md"
+    },
+    {
+      "en": "book/05-libraries-and-resources.en.md",
+      "hi": "book/05-libraries-and-resources.md"
+    },
+    {
+      "en": "book/06-projects-and-testing.en.md",
+      "hi": "book/06-projects-and-testing.md"
+    },
+    {
+      "en": "book/07-io-and-async.en.md",
+      "hi": "book/07-io-and-async.md"
+    },
+    {
+      "en": "book/08-build-an-application.en.md",
+      "hi": "book/08-build-an-application.md"
+    },
+    {
+      "en": "book/MAINTAINING.en.md",
+      "hi": "book/MAINTAINING.md"
+    },
+    {
+      "en": "book/README.en.md",
+      "hi": "book/README.md"
     }
   ],
   "shared": [
