@@ -32,7 +32,7 @@
 
 ## भाषा में पहले से मिले प्रकार (Built-in Types)
 
-[सरणी, सूची, मानचित्र और बाइटबफ़र](../../../docs/collections.md) · [अपवाद](../../../docs/exceptions.md)
+[सरणी, सूची, मानचित्र और बाइटबफ़र](../../../docs/collections-hi.md) · [अपवाद](../../../docs/exceptions-hi.md)
 
 <a id="विषय-1"></a>
 

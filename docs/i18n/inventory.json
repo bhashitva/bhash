@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 558,
+  "markdown_documents": 560,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "8af0cd3f9403c77b50822504d20043fd8138a41321fd038738b65ee3029ba22f",
-      "bytes": 51676,
+      "sha256": "cf44f76a5887df9dc2e484806d9c68f9ea523e4874c5278b4f1a1439ce80be28",
+      "bytes": 51682,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
@@ -169,8 +169,8 @@
     },
     {
       "path": "book/03-functions-and-collections.md",
-      "sha256": "2a08067f4697445649b58147bb7e8776a83ac36944a1cb45790816345e8a43bf",
-      "bytes": 5474,
+      "sha256": "96213b78bd2e7affef2c38a27e1e4327ef9978d1bdcfe4f1977f2309068618ea",
+      "bytes": 5477,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/03-functions-and-collections.en.md"
@@ -201,8 +201,8 @@
     },
     {
       "path": "book/05-libraries-and-resources.md",
-      "sha256": "4f540215578cf2740c052fe4fd750df5ff8eeffde4abbdd43798e62bfeebf08c",
-      "bytes": 6821,
+      "sha256": "982c40ba348eb34f203eaf8acc843ba1548e2b24ec38aa833b96d8a47a1333ec",
+      "bytes": 6824,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/05-libraries-and-resources.en.md"
@@ -319,8 +319,8 @@
     },
     {
       "path": "docs/architecture-hi.md",
-      "sha256": "46f5481c3567bccf8f64e328bd1684ab58f9d9457e1e19507c3cf5c949286001",
-      "bytes": 46037,
+      "sha256": "522ee2c20eb2852545567169e535d4a781b84529334ee33464d3e7c57fb5d686",
+      "bytes": 46040,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/architecture.md"
@@ -438,10 +438,20 @@
       "counterpart": "docs/clr-target-hi.md"
     },
     {
+      "path": "docs/collections-hi.md",
+      "sha256": "0b9fd9402d05ac5eb987c9ce87a8ac48f711d7fc4a36bfdbc88a75948707d91f",
+      "bytes": 23740,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/collections.md"
+    },
+    {
       "path": "docs/collections.md",
-      "sha256": "b5fb4bea80009156d39dcf8bcdafeea3fcb09c10355e6204ef155ad01a7b1a52",
-      "bytes": 24872,
-      "status": "pending"
+      "sha256": "b118053638aa307aa33ae73e034b8507051825d5632721b1f3a3f3f35016cc61",
+      "bytes": 12310,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/collections-hi.md"
     },
     {
       "path": "docs/contracts-generics.md",
@@ -488,10 +498,20 @@
       "counterpart": "docs/documentation-publishing-hi.md"
     },
     {
+      "path": "docs/exceptions-hi.md",
+      "sha256": "47f410304fb0c0da61ca5a03a53d16552f1fed82d9224e87350134e9fd3f0e10",
+      "bytes": 11166,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/exceptions.md"
+    },
+    {
       "path": "docs/exceptions.md",
-      "sha256": "90d13c7fc62a128f6a7674ee8c93b46a84f2851e030a04439a6b3ff90261a8b9",
-      "bytes": 13253,
-      "status": "pending"
+      "sha256": "31ea3be74fd7547f00374b4f14fc52fdea40687b218ae19044ca8c1f1c0a2f10",
+      "bytes": 5804,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/exceptions-hi.md"
     },
     {
       "path": "docs/function-values-hi.md",
@@ -555,8 +575,8 @@
     },
     {
       "path": "docs/language-spec-hi.md",
-      "sha256": "88996fb343d3518f21b9617d922618468a3ecd6ff03ca891153452ef571f89f6",
-      "bytes": 70204,
+      "sha256": "3c82ee1674a95cb957928eba6dcb1d3df1d335ee0b48b3bad83e349990b56745",
+      "bytes": 70210,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/language-spec.md"
@@ -635,8 +655,8 @@
     },
     {
       "path": "docs/native-collections-hi.md",
-      "sha256": "590685eec6c53fb2e7fe1457cb93a4c459680d826ff936a353d4be2ab5e2f24e",
-      "bytes": 24665,
+      "sha256": "95293615020c89b94ce8ff71437aaaf5044084fbd03cb0e6a5d6cdfbb2a2e1ed",
+      "bytes": 24668,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-collections.md"
@@ -747,8 +767,8 @@
     },
     {
       "path": "docs/native-exceptions-hi.md",
-      "sha256": "ca828137d52504158bb4705e677009a846174f003a848f9f0de81aae3946a668",
-      "bytes": 22785,
+      "sha256": "8fad1a3fcbe32dcfd5e9ac715874940d8b720ce43f29340577e2701341fcbc99",
+      "bytes": 22788,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-exceptions.md"
@@ -2027,8 +2047,8 @@
     },
     {
       "path": "tutorial/standard-library/09-sets.md",
-      "sha256": "aa9ee0d82adea7bb728675140737854c52d4381f2d8fd41ddd6edae250293275",
-      "bytes": 7047,
+      "sha256": "110bf5799bbaebe6d8cc44ec5d404caebaf0dcab2fa92f7d3cafe9ecfa0d32fd",
+      "bytes": 7050,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/09-sets.en.md"
@@ -2123,8 +2143,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/README.md",
-      "sha256": "1336817dd59dff6ce772927e2fdd42e6274485e8789bbfbc9c5ff10684e4a47a",
-      "bytes": 46116,
+      "sha256": "c1d479a21d824231802f8362813eb813d4f5064b5b28169abf6e3375cf5f2edc",
+      "bytes": 46122,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/README.en.md"
@@ -3115,8 +3135,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/निरस्तअपवाद.md",
-      "sha256": "bf9eb876ec969570e19a976b1808e670a4d67cd96084640a1b1107233bc271ee",
-      "bytes": 2847,
+      "sha256": "b85725b67d05cdc1cc9170ffa8602045901ad491fdcd3242a69e4435de659d0f",
+      "bytes": 2853,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/निरस्तअपवाद.en.md"
@@ -3595,8 +3615,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md",
-      "sha256": "0292f6ce869532676f40d0878730aa6503f58e4ebd56aa9739eb6fb2cf64f579",
-      "bytes": 3092,
+      "sha256": "efee2087fa8f2f7e332804b86a61244a01d136d09b3b99e6faf4d248c8e3951e",
+      "bytes": 3098,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.en.md"
@@ -3739,8 +3759,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबत्रुटि.md",
-      "sha256": "bd12e1ea46a70def05374277f254af682b7b446e85caabe6d13d84efa566e797",
-      "bytes": 3863,
+      "sha256": "159056713f492e12df9239a8860549be663e42f8641409bb50de2dd139c97867",
+      "bytes": 3869,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/वेबत्रुटि.en.md"
@@ -3851,8 +3871,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md",
-      "sha256": "e8d1b32762c1bcd012a53905c84550660b6a156ad4aa09dc08584fa9f57f47be",
-      "bytes": 3024,
+      "sha256": "c13f49d26aab5ebc5fbe42072c28fc5941ebd1a534605b18d877b105f243f523",
+      "bytes": 3030,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md"
@@ -4139,8 +4159,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/समयसीमाअपवाद.md",
-      "sha256": "22fc8052afb3a90237361c3b8e7832af3fedfdae407d1ce2981e54a91bb2b4fd",
-      "bytes": 3036,
+      "sha256": "b43f6d3b69381638113ff128759ffb0af166e4f3e545b14843986550712ac2d5",
+      "bytes": 3042,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/समयसीमाअपवाद.en.md"
@@ -4314,8 +4334,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 241,
-  "paired_pages": 482,
+  "pairs": 243,
+  "paired_pages": 486,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4333,10 +4353,8 @@
     "docs/async-http-server.md",
     "docs/async-io.md",
     "docs/authentication.md",
-    "docs/collections.md",
     "docs/contracts-generics.md",
     "docs/database-providers.md",
-    "docs/exceptions.md",
     "docs/hindi-syntax.md",
     "docs/jupyter-notebook-design.md",
     "docs/networking.md",
@@ -4439,15 +4457,7 @@
     ],
     [
       "README-hi.md",
-      "docs/collections.md"
-    ],
-    [
-      "README-hi.md",
       "docs/contracts-generics.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/exceptions.md"
     ],
     [
       "README-hi.md",
@@ -4579,19 +4589,11 @@
     ],
     [
       "README.md",
-      "docs/collections.md"
-    ],
-    [
-      "README.md",
       "docs/contracts-generics.md"
     ],
     [
       "README.md",
       "docs/database-providers.md"
-    ],
-    [
-      "README.md",
-      "docs/exceptions.md"
     ],
     [
       "README.md",
@@ -4743,19 +4745,11 @@
     ],
     [
       "book/03-functions-and-collections.en.md",
-      "docs/collections.md"
-    ],
-    [
-      "book/03-functions-and-collections.en.md",
       "tutorial/functions/README.md"
     ],
     [
       "book/03-functions-and-collections.en.md",
       "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "book/03-functions-and-collections.md",
-      "docs/collections.md"
     ],
     [
       "book/03-functions-and-collections.md",
@@ -4804,10 +4798,6 @@
     [
       "book/04-modeling.md",
       "tutorial/tagged-unions/README.md"
-    ],
-    [
-      "book/05-libraries-and-resources.en.md",
-      "docs/exceptions.md"
     ],
     [
       "book/05-libraries-and-resources.en.md",
@@ -4816,10 +4806,6 @@
     [
       "book/05-libraries-and-resources.en.md",
       "tutorial/compression/README.md"
-    ],
-    [
-      "book/05-libraries-and-resources.md",
-      "docs/exceptions.md"
     ],
     [
       "book/05-libraries-and-resources.md",
@@ -4999,10 +4985,6 @@
     ],
     [
       "docs/architecture-hi.md",
-      "docs/collections.md"
-    ],
-    [
-      "docs/architecture-hi.md",
       "docs/contracts-generics.md"
     ],
     [
@@ -5019,10 +5001,6 @@
     ],
     [
       "docs/architecture.md",
-      "docs/collections.md"
-    ],
-    [
-      "docs/architecture.md",
       "docs/contracts-generics.md"
     ],
     [
@@ -5036,6 +5014,14 @@
     [
       "docs/architecture.md",
       "tutorial/safer-everyday/README.md"
+    ],
+    [
+      "docs/collections-hi.md",
+      "docs/types-conversions.md"
+    ],
+    [
+      "docs/collections.md",
+      "docs/types-conversions.md"
     ],
     [
       "docs/developer-experience-hi.md",
@@ -5059,15 +5045,7 @@
     ],
     [
       "docs/language-spec-hi.md",
-      "docs/collections.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
       "docs/contracts-generics.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "docs/exceptions.md"
     ],
     [
       "docs/language-spec-hi.md",
@@ -5131,15 +5109,7 @@
     ],
     [
       "docs/language-spec.md",
-      "docs/collections.md"
-    ],
-    [
-      "docs/language-spec.md",
       "docs/contracts-generics.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "docs/exceptions.md"
     ],
     [
       "docs/language-spec.md",
@@ -5214,28 +5184,12 @@
       "editors/vscode/README.md"
     ],
     [
-      "docs/native-collections-hi.md",
-      "docs/collections.md"
-    ],
-    [
-      "docs/native-collections.md",
-      "docs/collections.md"
-    ],
-    [
       "docs/native-compilation-design-hi.md",
       "editors/vscode/README.md"
     ],
     [
       "docs/native-compilation-design.md",
       "editors/vscode/README.md"
-    ],
-    [
-      "docs/native-exceptions-hi.md",
-      "docs/exceptions.md"
-    ],
-    [
-      "docs/native-exceptions.md",
-      "docs/exceptions.md"
     ],
     [
       "docs/native-generics.en.md",
@@ -5618,14 +5572,6 @@
       "docs/standard-library.md"
     ],
     [
-      "tutorial/standard-library/09-sets.en.md",
-      "docs/collections.md"
-    ],
-    [
-      "tutorial/standard-library/09-sets.md",
-      "docs/collections.md"
-    ],
-    [
       "tutorial/standard-library/README.en.md",
       "docs/standard-library.md"
     ],
@@ -5644,14 +5590,6 @@
     [
       "tutorial/standard-library/reference/README.en.md",
       "docs/async-http-server.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.en.md",
-      "docs/collections.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.en.md",
-      "docs/exceptions.md"
     ],
     [
       "tutorial/standard-library/reference/README.en.md",
@@ -5704,14 +5642,6 @@
     [
       "tutorial/standard-library/reference/README.md",
       "docs/async-http-server.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.md",
-      "docs/collections.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.md",
-      "docs/exceptions.md"
     ],
     [
       "tutorial/standard-library/reference/README.md",
@@ -6251,15 +6181,7 @@
     ],
     [
       "tutorial/standard-library/reference/types/निरस्तअपवाद.en.md",
-      "docs/exceptions.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/निरस्तअपवाद.en.md",
       "tutorial/async/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/निरस्तअपवाद.md",
-      "docs/exceptions.md"
     ],
     [
       "tutorial/standard-library/reference/types/निरस्तअपवाद.md",
@@ -6443,15 +6365,7 @@
     ],
     [
       "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.en.md",
-      "docs/exceptions.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.en.md",
       "tutorial/async-io/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md",
-      "docs/exceptions.md"
     ],
     [
       "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md",
@@ -6531,15 +6445,7 @@
     ],
     [
       "tutorial/standard-library/reference/types/वेबत्रुटि.en.md",
-      "docs/exceptions.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबत्रुटि.en.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबत्रुटि.md",
-      "docs/exceptions.md"
     ],
     [
       "tutorial/standard-library/reference/types/वेबत्रुटि.md",
@@ -6595,15 +6501,7 @@
     ],
     [
       "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md",
-      "docs/exceptions.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md",
       "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md",
-      "docs/exceptions.md"
     ],
     [
       "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md",
@@ -6739,15 +6637,7 @@
     ],
     [
       "tutorial/standard-library/reference/types/समयसीमाअपवाद.en.md",
-      "docs/exceptions.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/समयसीमाअपवाद.en.md",
       "tutorial/async/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/समयसीमाअपवाद.md",
-      "docs/exceptions.md"
     ],
     [
       "tutorial/standard-library/reference/types/समयसीमाअपवाद.md",

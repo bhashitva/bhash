@@ -964,6 +964,14 @@
     {
       "hi": "docs/native-vscode-debug.md",
       "en": "docs/native-vscode-debug.en.md"
+    },
+    {
+      "en": "docs/collections.md",
+      "hi": "docs/collections-hi.md"
+    },
+    {
+      "en": "docs/exceptions.md",
+      "hi": "docs/exceptions-hi.md"
     }
   ],
   "shared": [

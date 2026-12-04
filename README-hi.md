@@ -173,7 +173,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/collections --ta
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/collections --target wasm-browser -o target/collections-web
 ```
 
-[संग्रह नियम](docs/collections.md) देखें। प्रायोगिक Linux x86-64 नेटिव लक्ष्य में पूर्णांक, तार्किक, पाठ, वस्तु/अनुबंध संदर्भ और `सर्ववस्तु` के संग्रह तथा पुनरावृत्ति उपलब्ध हैं। [नेटिव संग्रह और GC](docs/native-collections-hi.md) देखें।
+[संग्रह नियम](docs/collections-hi.md) देखें। प्रायोगिक Linux x86-64 नेटिव लक्ष्य में पूर्णांक, तार्किक, पाठ, वस्तु/अनुबंध संदर्भ और `सर्ववस्तु` के संग्रह तथा पुनरावृत्ति उपलब्ध हैं। [नेटिव संग्रह और GC](docs/native-collections-hi.md) देखें।
 
 <a id="exception-handling"></a>
 
@@ -197,7 +197,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/exceptions.bhash
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/exceptions.bhash --target wasm-browser -o target/exceptions-web
 ```
 
-[अपवाद और सफ़ाई नियम](docs/exceptions.md) तथा [नेटिव अपवाद](docs/native-exceptions-hi.md) देखें; नेटिव पर भी प्रयास/पकड़/अंतिम सफ़ाई, अपवाद प्रेषण और सुरक्षित GC मूलों का समापन है।
+[अपवाद और सफ़ाई नियम](docs/exceptions-hi.md) तथा [नेटिव अपवाद](docs/native-exceptions-hi.md) देखें; नेटिव पर भी प्रयास/पकड़/अंतिम सफ़ाई, अपवाद प्रेषण और सुरक्षित GC मूलों का समापन है।
 
 नेटिव लक्ष्य की विस्तृत सुविधाएँ:
 
