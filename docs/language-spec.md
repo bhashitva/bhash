@@ -630,7 +630,7 @@ union arguments cannot be `शून्य`. Result does not implicitly unwrap, 
 errors or convert exceptions, task faults, cancellation, SQL NULL or not-found
 values. Direct C/JNI union/Result exports are rejected; supported wrappers can
 use them internally. See the [Hindi tutorial](../tutorial/tagged-unions/README.md)
-and [Hindi](tagged-unions-pattern-matching-design.md)/[English design](tagged-unions-pattern-matching-design.en.md).
+and [design](tagged-unions-pattern-matching-design.en.md).
 
 ```bhash
 // bhash:null-safety=strict
@@ -696,7 +696,7 @@ destructors. Reentry, cross-runtime/thread use and busy resources are rejected.
 No raw-pointer syntax, callbacks, varargs, C++ ABI, arbitrary struct exports or
 general Java/.NET foreign-object model is provided. Direct union/Result exports
 are excluded; use supported wrappers. Browser builds reject unsupported provider
-capabilities. See [binding contracts and packaging](typed-c-library-bindings.md).
+capabilities. See [binding contracts and packaging](typed-c-library-bindings.en.md).
 
 `मानक.संपीड़न` provides bounded zlib/gzip with typed results through verified
 bundled providers on supported desktop targets. Source packages use local or

@@ -645,7 +645,7 @@ statements, structural equality, explicit Result handling और प्रति
 
 ## २३. आधार अनुबंध (Repository references)
 
-- [भाषा विनिर्देश](language-spec.md) और [प्रकार/रूपांतरण](types-conversions.md)
+- [भाषा विनिर्देश](language-spec-hi.md) और [प्रकार/रूपांतरण](types-conversions.md)
 - [रिक्त-सुरक्षा का डिज़ाइन और implemented decisions](null-safety-design.md)
 - [सुरक्षित दैनिक प्रोग्रामिंग का हिन्दी ट्यूटोरियल](../tutorial/safer-everyday/README.md)
 - [सामान्य प्रकार/अनुबंध](contracts-generics.md) और [native specialization](native-generics.md)

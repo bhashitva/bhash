@@ -42,7 +42,7 @@ be closed explicitly. The Bhash JSON call exposes values representable in JSON.
 
 ## Source integration
 
-The [Hindi data science glossary](python-interop.md#data-science-terminology)
+The [data science terminology](#data-science-terminology)
 records the names for future statistics and machine learning bindings.
 
 The standard-library catalog supplies signatures and types through the existing
@@ -68,3 +68,18 @@ browser environments need separate implementations.
 Run the optional integration tests with `BHASH_TEST_PYTHON` set to the
 interpreter path and `mvn -Dtest=PythonSessionTest test`. Set
 `BHASH_TEST_NUMPY=1` to include the NumPy tests.
+
+<a id="data-science-terminology"></a>
+
+## Data science terminology
+
+The Hindi API identifiers below follow the project terminology for future statistics and machine learning libraries.
+
+| English | Hindi identifier |
+| --- | --- |
+| Regression | समाश्रयण |
+| Model | निदर्श |
+| Prediction | प्रागुक्ति |
+| Clustering | गुच्छन |
+
+Terminology references: [NCERT statistics exercises](https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/mathematics%28hindi%29/khep215.pdf) and [CSTT mathematics glossary](https://www.cstt.education.gov.in/sites/default/files/learners-glossary-mathematics-eng-hindi.pdf#page=84).

@@ -2,7 +2,7 @@
 
 [English](README.md) · [हिन्दी दस्तावेज़ सूची](docs/index.hi.md)
 
-संकलक (compiler), VS Code और Jupyter संकुल (packages) संहिता की खोज, निश्चित संस्करण, जाँची हुई तालाबंदी फ़ाइल (lockfile) तथा पुनरुत्पाद्य स्रोत प्रकाशन प्रदान करते हैं। [संकुल वितरण अभ्यास](tutorial/package-distribution/README.md) देखें।
+संकलक (compiler), VS Code और Jupyter संकुल (packages) संहिता की खोज, निश्चित संस्करण, जाँची हुई तालाबंदी फ़ाइल (lockfile) तथा पुनरुत्पाद्य स्रोत प्रकाशन प्रदान करते हैं। [संकुल वितरण मार्गदर्शिका](docs/package-distribution.md) देखें।
 
 [अनुज्ञप्ति: Apache 2.0](LICENSE) · [भाष के विकास में सहयोग](https://www.zeffy.com/en-US/donation-form/knowledge-without-language-barriers)
 
@@ -12,15 +12,15 @@
 
 ## भाष डाउनलोड करें और चलाएँ
 
-[प्रकाशन तिथि के अनुसार डाउनलोड](DOWNLOADS.md) देखें।
+[प्रकाशन तिथि के अनुसार डाउनलोड](DOWNLOADS-hi.md) देखें।
 
 | परिवेश | आरंभ |
 | --- | --- |
-| कमांड लाइन | [संकलक और चेकसम](DOWNLOADS.md#standalone-compiler); पूरा JDK 17+ चाहिए। |
-| VS Code | [VSIX](DOWNLOADS.md#vs-code-extension) या [Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash)। |
-| Jupyter | [कर्नेल और हिन्दी आरंभिक नोटबुक](DOWNLOADS.md#jupyter-kernel)। |
-| हिन्दी पुस्तक | [PDF अथवा ऑफ़लाइन ZIP](DOWNLOADS.md#hindi-programming-book)। |
-| ब्राउज़र | [Playground खोलें](https://play.bhashitva.org/) अथवा [कंटेनर डाउनलोड](DOWNLOADS.md#playground-container)। |
+| कमांड लाइन | [संकलक और चेकसम](DOWNLOADS-hi.md#standalone-compiler); पूरा JDK 17+ चाहिए। |
+| VS Code | [VSIX](DOWNLOADS-hi.md#vs-code-extension) या [Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash)। |
+| Jupyter | [कर्नेल और हिन्दी आरंभिक नोटबुक](DOWNLOADS-hi.md#jupyter-kernel)। |
+| हिन्दी पुस्तक | [PDF अथवा ऑफ़लाइन ZIP](DOWNLOADS-hi.md#hindi-programming-book)। |
+| ब्राउज़र | [Playground खोलें](https://play.bhashitva.org/) अथवा [कंटेनर डाउनलोड](DOWNLOADS-hi.md#playground-container)। |
 
 Jupyter कर्नेल में **⌨ शब्द/ढाँचे** से हिन्दी या अंग्रेज़ी में आरक्षित शब्द और संरचनाएँ खोजकर उनका पूर्वावलोकन और संपादन योग्य समावेश कर सकते हैं। JupyterLab/Notebook में मानक संहिता के वर्ग और फलन खोजें, पूर्ण नाम से आह्वान डालें और उदाहरण के नए कक्ष बनाएँ। [नोटबुक संहिता खोज](tutorial/jupyter-library-lookup/README.md) देखें।
 
@@ -37,7 +37,7 @@ java -jar bhash-compiler.jar compile hello.bhash --target jvm -o hello.jar
 
 ## समुदाय और सहायता
 
-अन्य उपयोगकर्ताओं के साथ सीखने, रचनाएँ साझा करने, सहयोग करने और सहायता पाने के लिए [भाष Discord समुदाय](https://discord.gg/qC5zdJy6Qw) से जुड़ें। सहायता और दोष रिपोर्ट के लिए [सहायता निर्देश](SUPPORT.md) देखें।
+अन्य उपयोगकर्ताओं के साथ सीखने, रचनाएँ साझा करने, सहयोग करने और सहायता पाने के लिए [भाष Discord समुदाय](https://discord.gg/qC5zdJy6Qw) से जुड़ें। सहायता और दोष रिपोर्ट के लिए [सहायता निर्देश](SUPPORT-hi.md) देखें।
 
 <a id="learn-and-teach-bhash"></a>
 
@@ -66,7 +66,7 @@ mvn clean verify
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/factorial-console.bhash
 ```
 
-समर्थित JVM, .NET और नेटिव उदाहरणों के लिए संकलक बनाने के बाद `python scripts/build_examples.py` चलाएँ। परिणाम `target/examples/jvm`, `target/examples/dotnet` और `target/examples/native` में होंगे। [उदाहरण निर्माण](docs/building-examples.md) में आवश्यकताएँ और रिपोर्ट हैं। संकेत पर `5` या `५` देकर Enter दबाएँ:
+समर्थित JVM, .NET और नेटिव उदाहरणों के लिए संकलक बनाने के बाद `python scripts/build_examples.py` चलाएँ। परिणाम `target/examples/jvm`, `target/examples/dotnet` और `target/examples/native` में होंगे। [उदाहरण निर्माण](docs/building-examples-hi.md) में आवश्यकताएँ और रिपोर्ट हैं। संकेत पर `5` या `५` देकर Enter दबाएँ:
 
 ```text
 ० से २० तक एक पूर्णांक लिखें:
@@ -129,13 +129,13 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/multi-file --tar
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/multi-file --target wasm-browser -o target/multi-file-web
 ```
 
-[ब्राउज़र निर्देश](docs/wasm-browser.md) के अनुसार HTTP से आउटपुट उपलब्ध कराएँ। [परियोजना और संकुल नियम](docs/projects-packages.md) देखें। संस्करणयुक्त स्रोत संहिताओं में स्थानीय निर्भरताएँ, निश्चित Git commits और सत्यापित तालाबंदी फ़ाइलें हैं। [निर्भरता प्रबंधन](docs/source-packages.md), [तीन संकुल उदाहरण](examples/packages/README.md) और [अभ्यास](tutorial/packages/README.md) देखें। एकल फ़ाइल के आदेश पहले जैसे हैं। सामान्य Java/.NET संहिता अंतरसंचालन और विस्तृत बाहरी वितरण भावी सुविधाएँ हैं।
+[ब्राउज़र निर्देश](docs/wasm-browser-hi.md) के अनुसार HTTP से आउटपुट उपलब्ध कराएँ। [परियोजना और संकुल नियम](docs/projects-packages.md) देखें। संस्करणयुक्त स्रोत संहिताओं में स्थानीय निर्भरताएँ, निश्चित Git commits और सत्यापित तालाबंदी फ़ाइलें हैं। [निर्भरता प्रबंधन](docs/source-packages.md), [तीन संकुल उदाहरण](examples/packages/README.md) और [अभ्यास](tutorial/packages/README.md) देखें। एकल फ़ाइल के आदेश पहले जैसे हैं। सामान्य Java/.NET संहिता अंतरसंचालन और विस्तृत बाहरी वितरण भावी सुविधाएँ हैं।
 
 <a id="publishing-and-reusing-packages"></a>
 
 ### संकुल प्रकाशन और पुनः उपयोग
 
-सूची पर खोज/जानकारी, निश्चित संस्करण जोड़ना/अद्यतन, नियतात्मक स्रोत संग्रह और अपरिवर्तनीय स्थानीय सूची प्रकाशन उपलब्ध हैं। [हिन्दी अभ्यास](tutorial/package-distribution/README.md) और [चलने वाला उदाहरण](examples/package-reuse/) देखें। सुविधा युक्त संकलक आवश्यक है; प्रकाशित संकुल अलग से अद्यतन होते हैं। निर्माण के समय सूची या नेटवर्क नहीं खुलता; घोषणापत्र और तालाबंदी फ़ाइल commit करें।
+सूची पर खोज/जानकारी, निश्चित संस्करण जोड़ना/अद्यतन, नियतात्मक स्रोत संग्रह और अपरिवर्तनीय स्थानीय सूची प्रकाशन उपलब्ध हैं। [संकुल वितरण मार्गदर्शिका](docs/package-distribution.md), [हिन्दी अभ्यास](tutorial/package-distribution/README.md) और [चलने वाला उदाहरण](examples/package-reuse/) देखें। सुविधा युक्त संकलक आवश्यक है; प्रकाशित संकुल अलग से अद्यतन होते हैं। निर्माण के समय सूची या नेटवर्क नहीं खुलता; घोषणापत्र और तालाबंदी फ़ाइल commit करें।
 
 <a id="bitwise-operations-and-chess-bitboards"></a>
 
@@ -353,7 +353,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/factorial-object
 | [कार्ययोजना](docs/roadmap.md) | अगले चरण |
 | [विकल्पसमूह डिज़ाइन](docs/tagged-unions-pattern-matching-design.md) | स्वीकृत विकल्पसमूह, प्रतिरूप मिलान और परिणाम; [अभ्यास](tutorial/tagged-unions/README.md) |
 
-GitHub Actions Windows और Linux पर .NET 10, Maven परीक्षण और JVM/CLR अनुप्रयोग जाँच चलाता है। .NET 10 न हो तो स्थानीय CLR परीक्षण छूटते हैं; `BHASH_REQUIRE_CLR=true` से अनुपलब्ध SDK परीक्षण विफलता बनता है। CI में यह आवश्यक है। बने स्रोत, वर्ग, JAR और CLR निर्देशिकाएँ `target/` में हैं। [CLR विवरण](docs/clr-target.md) देखें।
+GitHub Actions Windows और Linux पर .NET 10, Maven परीक्षण और JVM/CLR अनुप्रयोग जाँच चलाता है। .NET 10 न हो तो स्थानीय CLR परीक्षण छूटते हैं; `BHASH_REQUIRE_CLR=true` से अनुपलब्ध SDK परीक्षण विफलता बनता है। CI में यह आवश्यक है। बने स्रोत, वर्ग, JAR और CLR निर्देशिकाएँ `target/` में हैं। [CLR विवरण](docs/clr-target-hi.md) देखें।
 
 <a id="browser-webassembly"></a>
 
@@ -367,7 +367,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/factorial-ob
 python -m http.server 8000 --directory target/factorial-web
 ```
 
-<http://localhost:8000> खोलें, `५` दें और **चलाएँ** पर `गुणनफल: १२०` देखें। वर्ग और वंशानुक्रम समर्थित हैं। निवेश पहले दें; निष्पादन रोककर दोहरा सकते हैं। [ब्राउज़र लक्ष्य](docs/wasm-browser.md) में आवश्यकताएँ, वितरण और परीक्षण हैं।
+<http://localhost:8000> खोलें, `५` दें और **चलाएँ** पर `गुणनफल: १२०` देखें। वर्ग और वंशानुक्रम समर्थित हैं। निवेश पहले दें; निष्पादन रोककर दोहरा सकते हैं। [ब्राउज़र लक्ष्य](docs/wasm-browser-hi.md) में आवश्यकताएँ, वितरण और परीक्षण हैं।
 
 <a id="interfaces-generics-overloads-and-static-members"></a>
 
@@ -402,13 +402,13 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/contracts-generi
 
 ## अनुज्ञप्ति
 
-भाष **[Apache License, Version 2.0](LICENSE)** के अधीन है। संकलक, व्याकरण, निष्पादनकाल सहायक और उदाहरण शामिल हैं। अपने अनुप्रयोग की अनुज्ञप्ति आप चुनें; समाहित भाष निष्पादनकाल/सहायक कोड पर Apache अनुज्ञप्ति और सूचनाएँ बनी रहती हैं। [विवरण](LICENSING.md), [श्रेय](NOTICE), [तृतीय-पक्ष सूचनाएँ](THIRD_PARTY_NOTICES.md) और [योगदान](CONTRIBUTING.md) देखें।
+भाष **[Apache License, Version 2.0](LICENSE)** के अधीन है। संकलक, व्याकरण, निष्पादनकाल सहायक और उदाहरण शामिल हैं। अपने अनुप्रयोग की अनुज्ञप्ति आप चुनें; समाहित भाष निष्पादनकाल/सहायक कोड पर Apache अनुज्ञप्ति और सूचनाएँ बनी रहती हैं। [विवरण](LICENSING-hi.md), [श्रेय](NOTICE), [तृतीय-पक्ष सूचनाएँ](THIRD_PARTY_NOTICES.md) और [योगदान](CONTRIBUTING-hi.md) देखें।
 
 <a id="support-bhash"></a>
 
 ## भाष का सहयोग करें
 
-भाष **[निज भाषा संस्थान, Inc.](https://bhashitva.org/)** की परियोजना है। संस्था भारतीय भाषाओं में ज्ञान और उपकरण सुलभ बनाती है। मुक्त स्रोत संकलक के लिए **Knowledge Without Language Barriers** अभियान में सहयोग करें: [Zeffy से दान](https://www.zeffy.com/en-US/donation-form/knowledge-without-language-barriers)। दान स्वैच्छिक है; भाष सभी के लिए Apache 2.0 के अधीन उपलब्ध है।
+भाष **[Nij Bhasha Sanstha, Inc.](https://bhashitva.org/)** की परियोजना है। संस्था भारतीय भाषाओं में ज्ञान और उपकरण सुलभ बनाती है। मुक्त स्रोत संकलक के लिए **Knowledge Without Language Barriers** अभियान में सहयोग करें: [Zeffy से दान](https://www.zeffy.com/en-US/donation-form/knowledge-without-language-barriers)। दान स्वैच्छिक है; भाष सभी के लिए Apache 2.0 के अधीन उपलब्ध है।
 
 <a id="self-hosted-browser-playground"></a>
 

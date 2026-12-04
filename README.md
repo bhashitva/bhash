@@ -8,6 +8,8 @@ exact versions, checked lockfiles, and reproducible source releases.
 
 [License: Apache 2.0](LICENSE) · [Support Bhash development](https://www.zeffy.com/en-US/donation-form/knowledge-without-language-barriers)
 
+For precise language rules, read the [language specification](docs/language-spec.md).
+
 A Devanagari-first programming language with a compiler written in Java.
 Bhash source (`.bhash`) compiles to a **JVM executable JAR**, a **.NET CLR managed assembly**, or a **browser WebAssembly application**.
 All three targets support the same factorial source.

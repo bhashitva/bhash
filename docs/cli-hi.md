@@ -2,7 +2,7 @@
 
 [English](cli.md)
 
-[स्वतंत्र संकलक डाउनलोड](../DOWNLOADS.md#standalone-compiler) की पहली प्रविष्टि से संकलक (compiler) की JAR फ़ाइल और SHA-256 चेकसम लें। पूरा JDK 17 या नया संस्करण स्थापित करें। `java -version` से जाँचें। JAR में संकलक, मानक संहिता (standard library) और निर्भरताएँ (dependencies) हैं। Maven केवल स्रोत से संकलक बनाने के लिए आवश्यक है।
+[स्वतंत्र संकलक डाउनलोड](../DOWNLOADS-hi.md#standalone-compiler) की पहली प्रविष्टि से संकलक (compiler) की JAR फ़ाइल और SHA-256 चेकसम लें। पूरा JDK 17 या नया संस्करण स्थापित करें। `java -version` से जाँचें। JAR में संकलक, मानक संहिता (standard library) और निर्भरताएँ (dependencies) हैं। Maven केवल स्रोत से संकलक बनाने के लिए आवश्यक है।
 
 मूल फ़ाइल नामों से चेकसम जाँचें। `VERSION` के स्थान पर डाउनलोड किया हुआ संस्करण दें।
 
@@ -26,7 +26,7 @@ java -jar bhash-compiler.jar compile hello.bhash --target jvm -o hello.jar
 java -jar hello.jar
 ```
 
-वाक्यरचना (syntax) की त्रुटियाँ जाँचने के लिए `check hello.bhash` और लक्ष्य सूची के लिए `targets` दें। स्रोत फ़ाइल के बजाय परियोजना निर्देशिका या `bhash.project` भी दे सकते हैं। संबंधित उपकरण-श्रृंखला (toolchain) के साथ अन्य लक्ष्य भी उपलब्ध हैं: [.NET](clr-target.md), [नेटिव](managed-native-toolchain.md), [ब्राउज़र WebAssembly](wasm-browser.md)।
+वाक्यरचना (syntax) की त्रुटियाँ जाँचने के लिए `check hello.bhash` और लक्ष्य सूची के लिए `targets` दें। स्रोत फ़ाइल के बजाय परियोजना निर्देशिका या `bhash.project` भी दे सकते हैं। संबंधित उपकरण-श्रृंखला (toolchain) के साथ अन्य लक्ष्य भी उपलब्ध हैं: [.NET](clr-target-hi.md), [नेटिव](managed-native-toolchain.md), [ब्राउज़र WebAssembly](wasm-browser-hi.md)।
 
 <a id="command-line-arguments"></a>
 
@@ -56,4 +56,4 @@ java -jar args.jar input.txt 'two words'
 
 ## संकुल कार्यप्रवाह
 
-वर्तमान संकलक में `package search/info/add/update/pack/publish` उपलब्ध हैं। [संकुल वितरण अभ्यास](../tutorial/package-distribution/README.md) देखें। प्रकाशन स्थानीय सूची और वितरण फ़ाइलें बनाता है; उन्हें सार्वजनिक होस्ट पर चढ़ाना अलग चरण है।
+वर्तमान संकलक में `package search/info/add/update/pack/publish` उपलब्ध हैं। [संकुल वितरण मार्गदर्शिका](package-distribution.md) देखें। प्रकाशन स्थानीय सूची और वितरण फ़ाइलें बनाता है; उन्हें सार्वजनिक होस्ट पर चढ़ाना अलग चरण है।

@@ -2,8 +2,7 @@
 
 [English version](typed-c-library-bindings.en.md)
 
-यह मार्गदर्शिका binding लेखकों के लिए है। [स्वीकृत हिन्दी डिज़ाइन](typed-c-interop-design.md)
-और [English design](typed-c-interop-design.en.md) भाषा तथा runtime का अनुबंध हैं।
+यह मार्गदर्शिका binding लेखकों के लिए है। [स्वीकृत डिज़ाइन](typed-c-interop-design.md) भाषा तथा निष्पादनकाल (runtime) का अनुबंध है।
 सामान्य उपयोगकर्ता [संपीड़न ट्यूटोरियल](../tutorial/compression/README.md) से शुरू करें।
 
 ## घोषणा और परियोजना (Contract and project)
