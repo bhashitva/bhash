@@ -70,7 +70,7 @@ Types marked **runtime** serve compiler or library internals.
 | [`असमडाटातंत्र` (Async Database Bindings)](types/असमडाटातंत्र.en.md) | class · runtime | Raw handles, results, cancellation and cleanup for background database operations. |
 | [`पाइथनबंधन` (Python Binding)](types/पाइथनबंधन.en.md) | class | Define Python function argument and result contracts through a JSON declaration. |
 | [`पाइथनवस्तु` (Python Object)](types/पाइथनवस्तु.en.md) | class | A handle to an object in the local Python session. |
-| [`एक्सेल` (Excel)](types/एक्सेल.en.md) | class | Read Excel worksheets, calculate grouped totals and create new workbooks from the local JVM. |
+| [`एक्सेल` (Excel)](types/एक्सेल.en.md) | class | Read Excel worksheets, filter numeric rows, calculate grouped totals and create new workbooks from the local JVM. |
 | [`चित्रण` (Plotting)](types/चित्रण.en.md) | class | Export a summary table's bar chart as a PNG from the local JVM. |
 
 <a id="विषय-2"></a>

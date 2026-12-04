@@ -31,6 +31,8 @@ final class BhashPython {
         "_bhash_excel", "read_sheet", List.of(VALUE, VALUE), PythonSession.Result.HANDLE);
     private static final PythonSession.Binding EXCEL_SUM = new PythonSession.Binding(
         "_bhash_excel", "group_sum", List.of(HANDLE, VALUE, VALUE), PythonSession.Result.HANDLE);
+    private static final PythonSession.Binding EXCEL_FILTER_MINIMUM = new PythonSession.Binding(
+        "_bhash_excel", "filter_minimum", List.of(HANDLE, VALUE, VALUE), PythonSession.Result.HANDLE);
     private static final PythonSession.Binding EXCEL_WRITE = new PythonSession.Binding(
         "_bhash_excel", "write_sheet", List.of(HANDLE, VALUE, VALUE), PythonSession.Result.JSON);
     private static final PythonSession.Binding BAR_PNG = new PythonSession.Binding(
@@ -228,6 +230,10 @@ final class BhashPython {
 
     static Object pythonExcelSum(Object frame, String group, String amount) {
         return dataCall(EXCEL_SUM, frame, textValue(group), textValue(amount));
+    }
+
+    static Object pythonExcelFilterMinimum(Object frame, String column, double minimum) {
+        return dataCall(EXCEL_FILTER_MINIMUM, frame, textValue(column), new JsonPrimitive(minimum));
     }
 
     static void pythonExcelWrite(Object frame, String path, String sheet) {

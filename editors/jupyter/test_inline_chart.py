@@ -19,6 +19,7 @@ from test_kernel import execute
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from test_excel_interop import make_input
+from test_pandas_workflow import verify_summary
 
 
 def literal(path):
@@ -58,7 +59,13 @@ def main():
             client.wait_for_ready(timeout=30)
             execute(client, "आयात मानक.एक्सेल; आयात मानक.चित्रण; आयात मानक.पाइथनवस्तु; आयात मानक.पाइथन;")
             execute(client, f'स्थिर तालिका = एक्सेल.पत्रकपढ़ो({literal(source)}, "बिक्री");')
-            execute(client, 'स्थिर सारांश = एक्सेल.समूहयोग(तालिका, "क्षेत्र", "राशि");')
+            execute(client, 'एक्सेल.न्यूनतमचुनो(तालिका, "missing", ७.०);', status="error")
+            execute(client, 'स्थिर चुनी = एक्सेल.न्यूनतमचुनो(तालिका, "राशि", ७.०);')
+            execute(client, 'स्थिर सारांश = एक्सेल.समूहयोग(चुनी, "क्षेत्र", "राशि");')
+            execute(client, f'एक्सेल.पुस्तिकालिखो(सारांश, {literal(root / "summary.xlsx")}, "सारांश");')
+            verify_summary(root / "summary.xlsx")
+            execute(client, "पाइथनवस्तु.बंदकरो(चुनी); पाइथनवस्तु.बंदकरो(तालिका);")
+            execute(client, 'एक्सेल.न्यूनतमचुनो(तालिका, "राशि", ७.०);', status="error")
             chart = f'चित्रण.स्तंभदिखाओ(सारांश, "क्षेत्रवार बिक्री", {literal(args.font.resolve())});'
             images = []
             execute(client, chart, images=images)
@@ -68,7 +75,7 @@ def main():
                 colors = {color: count for count, color in image.convert("RGB").getcolors(1152 * 648)}
                 assert colors.get((54, 92, 141), 0) > 1000, "Missing blue bars"
             execute(client, chart, silent=True)
-            execute(client, "पाइथनवस्तु.बंदकरो(सारांश); पाइथनवस्तु.बंदकरो(तालिका);")
+            execute(client, "पाइथनवस्तु.बंदकरो(सारांश);")
             execute(client, chart, status="error")
             kernel = psutil.Process(manager.provisioner.pid)
             python = next(child for child in kernel.children(recursive=True)
@@ -91,7 +98,7 @@ def main():
         finally:
             client.stop_channels()
             manager.shutdown_kernel(now=True)
-    print("PASS inline Devanagari PNG, silent execution, handle release and kernel restart")
+    print("PASS pandas filtering across cells, inline Devanagari PNG, handle release and kernel restart")
 
 
 if __name__ == "__main__":

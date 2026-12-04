@@ -36,3 +36,10 @@ Streams, database connections, and statements also hold external resources. A `�
 ## Compression and external libraries
 
 When storing or sending byte data, read the [compression tutorial](../tutorial/compression/README.en.md) and run the [complete example](../tutorial/compression/roundtrip.bhash). Set an explicit output limit when decompressing input and handle errors through a typed Result. For external C libraries, the [binding guide](../docs/typed-c-library-bindings.en.md) explains the contract for ownership, GC, and platform distribution.
+
+For local Python data analysis, follow the [typed pandas workflow](../docs/python-excel.en.md#filter-group-and-plot)
+and run its [complete source](../src/test/resources/python/pandas-workflow.bhash).
+It reads an Excel sheet, filters numeric rows, groups totals and plots a chart.
+This requires the JVM target and the optional CPython `--plot` environment.
+Tables use `पाइथनवस्तु` handles; nested `अंततः` blocks release them on success and failure.
+Try changing the minimum from `७.०` to `१०.०` and compare the regional totals.

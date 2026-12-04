@@ -11,6 +11,7 @@ runs with the local account's permissions.
 | Bhash API | Python equivalent |
 | --- | --- |
 | `एक्सेल.पत्रकपढ़ो(path, sheet)` | `pandas.read_excel(..., sheet_name=sheet, engine="openpyxl")` |
+| `एक्सेल.न्यूनतमचुनो(frame, column, minimum)` | Convert a column to finite numbers and copy rows whose values are at least the minimum |
 | `एक्सेल.समूहयोग(frame, group, amount)` | Select the two columns and run `DataFrame.groupby(...).sum(min_count=1)` on numeric amounts |
 | `एक्सेल.पुस्तिकालिखो(frame, path, sheet)` | Create a new `openpyxl.Workbook`, populate cells and save it |
 
@@ -24,7 +25,7 @@ Reads use local `.xlsx` files. Writing creates a new workbook with one sheet
 and fails if the destination already exists. The output directory must exist.
 On Linux and macOS it must support hard links to publish the complete workbook.
 
-Both reading and grouping return `पाइथनवस्तु` handles. Use
+Reading, filtering and grouping return `पाइथनवस्तु` handles. Use
 `पाइथनवस्तु.बंदकरो` in `अंततः` to release each handle on success or failure.
 The [example program](../src/test/resources/python/excel-summary.bhash) expects
 an input sheet named `बिक्री` with headers `क्षेत्र` and `राशि` and creates a
@@ -43,3 +44,47 @@ From the spreadsheet environment, run `python scripts/test_excel_interop.py`
 to generate a Hindi workbook fixture and check the complete round trip.
 
 To plot the totals instead, see [Matplotlib chart export](python-plot.en.md).
+
+<a id="filter-group-and-plot"></a>
+
+## Filter, group and plot
+
+The [complete typed Bhash program](../src/test/resources/python/pandas-workflow.bhash)
+reads the `बिक्री` sheet, keeps rows where `राशि` is at least `७.०`, groups by
+`क्षेत्र`, and writes a summary workbook and a PNG. All operations use typed Bhash
+calls; pandas tables stay in the Python worker behind `पाइथनवस्तु` handles.
+The new filter signature is
+`एक्सेल.न्यूनतमचुनो(तालिका: पाइथनवस्तु, संख्यास्तंभ: पाठ, न्यूनतम: दशमलव) -> पाइथनवस्तु`.
+
+The filter includes values equal to the minimum and excludes blank numeric cells.
+Numeric text is accepted for comparison. Invalid numeric text, infinite values,
+a non-finite minimum, a missing column or a handle that is not a DataFrame raises
+a Bhash exception. Date and duration columns are rejected, including their blank
+cells. Filtering returns an independent copy with the original column
+values and row order; it does not change the input table. Release all three table
+handles in `अंततः`, as the complete program demonstrates.
+
+Prepare the optional `--plot` environment from the [chart guide](python-plot.en.md)
+and set `BHASH_PYTHON` to its interpreter. Supply a local `.xlsx` workbook with
+headers `क्षेत्र` and `राशि`, and a font covering the Hindi chart labels. For example,
+rows `उत्तर, 12`, `दक्षिण, 5`, `उत्तर, 8.5` produce only `उत्तर, 20.5` after filtering
+and grouping. Both output paths must be new files in existing directories.
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/pandas-workflow.bhash --target jvm -o target/pandas-workflow.jar
+java -jar target/pandas-workflow.jar sales.xlsx summary.xlsx sales.png /path/to/NotoSansDevanagari.ttf
+```
+
+Outputs are written separately: if chart rendering fails after the summary is
+saved, the summary remains. Choose new output paths before rerunning.
+
+For a reproducible fixture and checks of the filtered totals, chart, invalid
+values and input preservation, run the following with the plot environment's Python:
+
+```sh
+python scripts/test_pandas_workflow.py --font /path/to/NotoSansDevanagari.ttf
+```
+
+The Python interoperability CI runs this check on Windows, Linux and macOS.
+For the same workflow across notebook cells, see
+[inline charts in Jupyter](python-plot.en.md#inline-charts-in-jupyter).

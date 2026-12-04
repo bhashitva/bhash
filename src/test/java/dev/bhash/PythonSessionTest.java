@@ -196,6 +196,28 @@ class PythonSessionTest {
     }
 
     @Test
+    void pandasFilterChecksArgumentTypesAndTarget(@TempDir Path temp) throws Exception {
+        String fixture = Files.readString(Path.of("src/test/resources/python/pandas-workflow.bhash"));
+        // Use only the filter so another Python operation cannot hide a missing target check.
+        String filter = """
+            आयात मानक.एक्सेल;
+            आयात मानक.पाइथनवस्तु;
+            फलन छाँटो(तालिका: पाइथनवस्तु) -> पाइथनवस्तु {
+                लौटाओ एक्सेल.न्यूनतमचुनो(तालिका, "राशि", ७.०);
+            }
+            फलन मुख्य() -> शून्य {}
+            """;
+        new JvmCompiler().compile("workflow.bhash", fixture, temp.resolve("workflow.jar"));
+        new JvmCompiler().compile("filter.bhash", filter, temp.resolve("filter.jar"));
+        assertThrows(CompilationException.class, () -> new JvmCompiler().compile("bad.bhash",
+            filter.replace("७.०", "\"seven\""), temp.resolve("bad.jar")));
+        var source = List.of(new SourceFile("filter.bhash", filter));
+        assertThrows(CompilationException.class, () -> ManagedEmitter.emit(source, Target.CLR));
+        assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(source));
+        assertThrows(CompilationException.class, () -> ManagedEmitter.core(source));
+    }
+
+    @Test
     void declarativeHandlesCannotSurviveWorkerTimeout(@TempDir Path temp) throws Exception {
         assertEquals("Python request timed out\nPython session is closed\nclosed\n",
             runPythonFixture(temp, "timeout", 3_000));
