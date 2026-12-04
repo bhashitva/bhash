@@ -114,7 +114,7 @@ and does not need Maven, the Bhash compiler or ANTLR to run. Building Bhash prog
 requires a full JDK because this backend lowers checked Bhash to Java source and
 uses the JDK compiler to produce JVM bytecode. It is a compiler, not a parse-tree
 interpreter. CLR and browser WebAssembly output are also implemented (see below); the experimental native target supports Linux/Windows x86-64 and macOS 14+ Apple Silicon ARM64.
-See the [native design](docs/native-compilation-design.md), [Windows setup](docs/native-windows.md), and [macOS setup](docs/native-macos.md).
+See the [native design](docs/native-compilation-design.md), [Windows setup](docs/native-windows.md), and [macOS setup](docs/native-macos.en.md).
 
 To create, build and run a standalone Android app with the compiler JAR, follow the [Hindi Android starter tutorial](tutorial/android/README.md).
 
@@ -270,7 +270,7 @@ Native LLVM now supports `दशमलव` arithmetic, comparisons, checked conv
 
 The native target also supports every `मानक.गणित` and `मानक.यादृच्छिक` function, including matching seeded streams; see the [native math/random guide](docs/native-math-random.en.md).
 
-Native text split/join and strict JSON parsing/serialization are also available, with typed nested collections and safe partial-failure cleanup; see [native structured text](docs/native-json-text.md).
+Native text split/join and strict JSON parsing/serialization are also available, with typed nested collections and safe partial-failure cleanup; see [native structured text](docs/native-json-text.en.md).
 All six UTC time-library functions are available on native Linux; see [native time](docs/native-time.en.md).
 Native UTF-8 console input (`पाठपढ़ो()` and `पढ़ो()`) is described in [native console input](docs/native-console.en.md).
 Native bitwise operators, shifts, and `चयन` statements are described in [native control flow](docs/native-control-flow.en.md).
@@ -280,7 +280,7 @@ Native enums, conversions, typed selection, and singleton GC roots are described
 Native immutable records, structural equality, and map-key hashing are described in [native records](docs/native-records.en.md).
 Native user-defined generics, concrete specialization, typed layouts and GC validation are described in [native generics](docs/native-generics.en.md).
 Native exception stack traces, debug symbols and GDB usage are described in [native diagnostics](docs/native-diagnostics.en.md).
-Native setup checks, reproducible builds and executable distribution are described in [native releases](docs/native-releases.md).
+Native setup checks, reproducible builds and executable distribution are described in [native releases](docs/native-releases.en.md).
 Native builds without system LLVM/C development packages use the [managed Linux toolchain](docs/managed-native-toolchain.md).
 Native packed byte buffers, UTF-8 encoding/decoding and binary file I/O are also available; see [native bytes](docs/native-bytes.en.md).
 Native UTF-8 text file I/O is available through `मानक.फ़ाइल`; see [native files](docs/native-files.en.md).
@@ -540,7 +540,7 @@ See [Windows native setup and distribution](docs/native-windows.md).
 
 ### macOS Apple Silicon native builds
 
-Native compilation supports macOS 14+ ARM64 using a managed LLVM 18 SDK and locally installed Apple Command Line Tools. Use ARM64 VS Code and Java 17+ to build; generated applications require neither Java nor .NET nor LLVM. See [macOS native setup, packaging and debugging](docs/native-macos.md).
+Native compilation supports macOS 14+ ARM64 using a managed LLVM 18 SDK and locally installed Apple Command Line Tools. Use ARM64 VS Code and Java 17+ to build; generated applications require neither Java nor .NET nor LLVM. See [macOS native setup, packaging and debugging](docs/native-macos.en.md).
 
 ### Windows native debugging
 

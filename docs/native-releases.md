@@ -1,5 +1,7 @@
 # नेटिव निर्माण और वितरण (Native builds and distribution)
 
+[English edition](native-releases.en.md)
+
 Bhash के native targets Linux x86-64 + glibc, [Windows x64 + UCRT](native-windows.md), और [macOS 14+ Apple Silicon ARM64](native-macos.md) हैं। यह पृष्ठ Linux release workflow समझाता है। Compiler को Java 17+ और matching LLVM 18 tools चाहिए; generated application को Java, .NET या LLVM नहीं चाहिए। macOS builds के लिए स्थानीय Apple Command Line Tools आवश्यक हैं।
 
 ## स्थापना की जाँच (Toolchain doctor)
@@ -89,6 +91,4 @@ set substitute-path /bhash/source /absolute/path/to/source-root
 
 आगे की debugger जानकारी [native diagnostics](native-diagnostics.md) में है।
 
-Managed Linux toolchains can provide these compiler/linker/header dependencies without system development packages. See [managed native toolchain](managed-native-toolchain.md).
-
-**हिन्दी:** प्रबंधित Linux SDK सिस्टम के विकास पैकेजों के बिना संकलक, linker और headers देता है। [प्रबंधित उपकरण निर्देश](managed-native-toolchain.md) देखें।
+प्रबंधित Linux SDK सिस्टम के विकास पैकेजों के बिना संकलक, linker और headers देता है। [प्रबंधित उपकरण निर्देश](managed-native-toolchain.md) देखें।

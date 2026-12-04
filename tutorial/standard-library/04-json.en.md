@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](04-json.md)
 
-Split/join and JSON are available on native Linux x86-64. See [native scope, limits and GC behavior](../../docs/native-json-text.md). Byte buffers were outside the original native JSON milestone's profile; their subsequent implementation is documented separately in the [native bytes guide](../../docs/native-bytes.en.md).
+Split/join and JSON are available on native Linux x86-64. See [native scope, limits and GC behavior](../../docs/native-json-text.en.md). Byte buffers were outside the original native JSON milestone's profile; their subsequent implementation is documented separately in the [native bytes guide](../../docs/native-bytes.en.md).
 
 JSON is a data format, not executable code. जेसन.पढ़ो returns सर्ववस्तु; check its actual type or cast explicitly before using it. Digits inside JSON text must be ASCII even if Bhash source code uses Devanagari digits.
 

@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](01-text.md)
 
-Split/join and JSON are available on native Linux x86-64. See [native scope, limits and GC behavior](../../docs/native-json-text.md). Byte buffers were outside the original native JSON milestone's profile; their subsequent implementation is documented separately in the [native bytes guide](../../docs/native-bytes.en.md).
+Split/join and JSON are available on native Linux x86-64. See [native scope, limits and GC behavior](../../docs/native-json-text.en.md). Byte buffers were outside the original native JSON milestone's profile; their subsequent implementation is documented separately in the [native bytes guide](../../docs/native-bytes.en.md).
 
 Text is more than a count of visible letters. Bhash counts lengths and positions in Unicode scalar values. Positions start at zero; vowel marks can be separate scalars. Searching is literal, without automatic Unicode normalization or regular expressions.
 

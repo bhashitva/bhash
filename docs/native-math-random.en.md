@@ -105,4 +105,4 @@ The runnable example combines math, seeded sampling, decimal boxing, collections
 
 UTC time, file operations, the remaining byte-buffer helpers and other numeric widths were outside this milestone's [native profile](native-compilation-design.md).
 
-[Native structured text](native-json-text.md) subsequently added split/join and JSON.
+[Native structured text](native-json-text.en.md) subsequently added split/join and JSON.

@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 551,
+  "markdown_documents": 554,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -81,8 +81,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "d079024f9f7b861e7a30d5696f5d2e4e216368d8843f372048ff81bf96c1bc23",
-      "bytes": 32782,
+      "sha256": "eda7fae4fd6a9d09c031dd8712cda2c1abd129a82d2aa90df0134a50ba7cc8b6",
+      "bytes": 32794,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -241,8 +241,8 @@
     },
     {
       "path": "book/08-build-an-application.en.md",
-      "sha256": "285ccf6c4c030489e65ed7dfbdd1fee67c809aa7f060e57f72a641a77c27269c",
-      "bytes": 8700,
+      "sha256": "7afe6bd90552a49da3fe40cadc168c30da016b6dbf86712c30acddc389464246",
+      "bytes": 8706,
       "status": "paired",
       "language": "en",
       "counterpart": "book/08-build-an-application.md"
@@ -563,8 +563,8 @@
     },
     {
       "path": "docs/language-spec.md",
-      "sha256": "d4388e4dd628f0bce5892c7fb2a157e371b62abcbb2d58b5990c7fd4627fca26",
-      "bytes": 46990,
+      "sha256": "cd4263027118179e0e7bddbda3c53ea4890ea0ce243dcb200c2e474c24e597e0",
+      "bytes": 46996,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/language-spec-hi.md"
@@ -633,8 +633,8 @@
     },
     {
       "path": "docs/native-collections.md",
-      "sha256": "f34d2aab51cf7d4a38f529f368dff40481f1636cbde18baa01338578fed372c9",
-      "bytes": 11975,
+      "sha256": "1a9c3e96452659825c283685f6b54b3d23857ba7879ac56173741da9589f870a",
+      "bytes": 11978,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-collections-hi.md"
@@ -679,8 +679,8 @@
     },
     {
       "path": "docs/native-decimals.en.md",
-      "sha256": "38641da0c01763c32a73c839f657467c13e8613c819f97498e1bc6d60b3d7228",
-      "bytes": 9234,
+      "sha256": "2c2663ed05af6520874462830d9839edfba40c1895b7e587ee0c825482509091",
+      "bytes": 9237,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-decimals.md"
@@ -822,21 +822,41 @@
       "counterpart": "docs/native-interfaces-hi.md"
     },
     {
+      "path": "docs/native-json-text.en.md",
+      "sha256": "5e3b74a5086ecf7e823947a43d9c9465592f3dee7c582e7bca20c716683299e4",
+      "bytes": 10447,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-json-text.md"
+    },
+    {
       "path": "docs/native-json-text.md",
-      "sha256": "49fd63ab6b5d00929113d131c05d0995f3ab68fc8da42983279f1aa756254aa6",
-      "bytes": 12609,
-      "status": "pending"
+      "sha256": "877188133da9064669663e355636bd8a6aff4421e97cad808b1b717f85cffd43",
+      "bytes": 12883,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-json-text.en.md"
+    },
+    {
+      "path": "docs/native-macos.en.md",
+      "sha256": "c678c719dafe4408e807a986bbf0b12a98849995865c238c0f20a788eac9c4fb",
+      "bytes": 6203,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-macos.md"
     },
     {
       "path": "docs/native-macos.md",
-      "sha256": "4adccd6ebf4594cfcb7da0bfd4f2f01c53a98ff9f8a809a01d6c3d2789614ed0",
-      "bytes": 7955,
-      "status": "pending"
+      "sha256": "2cca0bda1329f44e4d8f517d9cef927267484cb89a39af429d5df75f0823cf9c",
+      "bytes": 8088,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-macos.en.md"
     },
     {
       "path": "docs/native-math-random.en.md",
-      "sha256": "346f4f4389641a551df1d914327d72252f3c7ff877cf3fd307cf3fe0121d9cb3",
-      "bytes": 10533,
+      "sha256": "c7c2f6cc1fd97345b8eabf0b42512e44e9e8026e2d3f57f0052ec494d1cc22f6",
+      "bytes": 10536,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-math-random.md"
@@ -882,10 +902,20 @@
       "counterpart": "docs/native-records.en.md"
     },
     {
+      "path": "docs/native-releases.en.md",
+      "sha256": "871b5146cb8f6dcd895b0aed3999ad8c68317282d6ab69a63f5f93d72424b740",
+      "bytes": 7943,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-releases.md"
+    },
+    {
       "path": "docs/native-releases.md",
-      "sha256": "49d10438693625325ac6dd79bea4bd9f7cc1a5dea05aff04901fd68e44bac6ba",
-      "bytes": 10978,
-      "status": "pending"
+      "sha256": "98e8758c952c613b0969b542d0085edbdec6b8e0b7e0f3dfcbd364422266a646",
+      "bytes": 10818,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-releases.en.md"
     },
     {
       "path": "docs/native-static-members.en.md",
@@ -913,8 +943,8 @@
     },
     {
       "path": "docs/native-text.md",
-      "sha256": "633f498f9f9f49db89079d0d56aef31003faeb690fd9d613124883b4e656754e",
-      "bytes": 8568,
+      "sha256": "8b1b6fb290a689bbff74ba5e3d9a2d7341c3415d10506f306200db4e04f18ed7",
+      "bytes": 8571,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-text-hi.md"
@@ -1821,8 +1851,8 @@
     },
     {
       "path": "tutorial/standard-library/01-text.en.md",
-      "sha256": "d1b6495a23d6e47bd2aaad5f966de048835d00bf389694a5bdf5ad3d66bc6f7d",
-      "bytes": 12408,
+      "sha256": "5e7b1efdb02d07b971c59f0f78a4fd5f306984b1f5b48cdd357f883a3f0ac524",
+      "bytes": 12411,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/01-text.md"
@@ -1869,8 +1899,8 @@
     },
     {
       "path": "tutorial/standard-library/04-json.en.md",
-      "sha256": "0c92ce99cd3d78da7451eab9fe27638011b26639f523f5010666aa37953cb8be",
-      "bytes": 5318,
+      "sha256": "6b573ac3afce0285e5b20347ad35a82ba40068e8d14148a35b748d745ee157ff",
+      "bytes": 5321,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/04-json.md"
@@ -4244,8 +4274,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 234,
-  "paired_pages": 468,
+  "pairs": 237,
+  "paired_pages": 474,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4271,9 +4301,6 @@
     "docs/jupyter-notebook-design.md",
     "docs/managed-native-toolchain.md",
     "docs/native-compilation-design.md",
-    "docs/native-json-text.md",
-    "docs/native-macos.md",
-    "docs/native-releases.md",
     "docs/native-vscode-debug.md",
     "docs/native-windows.md",
     "docs/networking.md",
@@ -4405,18 +4432,6 @@
     [
       "README-hi.md",
       "docs/native-compilation-design.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-json-text.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-macos.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-releases.md"
     ],
     [
       "README-hi.md",
@@ -4577,18 +4592,6 @@
     [
       "README.md",
       "docs/native-compilation-design.md"
-    ],
-    [
-      "README.md",
-      "docs/native-json-text.md"
-    ],
-    [
-      "README.md",
-      "docs/native-macos.md"
-    ],
-    [
-      "README.md",
-      "docs/native-releases.md"
     ],
     [
       "README.md",
@@ -4936,14 +4939,6 @@
     ],
     [
       "book/08-build-an-application.en.md",
-      "docs/native-macos.md"
-    ],
-    [
-      "book/08-build-an-application.en.md",
-      "docs/native-releases.md"
-    ],
-    [
-      "book/08-build-an-application.en.md",
       "docs/native-windows.md"
     ],
     [
@@ -4985,14 +4980,6 @@
     [
       "book/08-build-an-application.en.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "book/08-build-an-application.md",
-      "docs/native-macos.md"
-    ],
-    [
-      "book/08-build-an-application.md",
-      "docs/native-releases.md"
     ],
     [
       "book/08-build-an-application.md",
@@ -5132,14 +5119,6 @@
     ],
     [
       "docs/language-spec-hi.md",
-      "docs/native-macos.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "docs/native-releases.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
       "docs/native-windows.md"
     ],
     [
@@ -5216,14 +5195,6 @@
     ],
     [
       "docs/language-spec.md",
-      "docs/native-macos.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "docs/native-releases.md"
-    ],
-    [
-      "docs/language-spec.md",
       "docs/native-windows.md"
     ],
     [
@@ -5295,10 +5266,6 @@
       "docs/native-compilation-design.md"
     ],
     [
-      "docs/native-collections-hi.md",
-      "docs/native-json-text.md"
-    ],
-    [
       "docs/native-collections.md",
       "docs/collections.md"
     ],
@@ -5307,24 +5274,12 @@
       "docs/native-compilation-design.md"
     ],
     [
-      "docs/native-collections.md",
-      "docs/native-json-text.md"
-    ],
-    [
       "docs/native-decimals.en.md",
       "docs/native-compilation-design.md"
     ],
     [
-      "docs/native-decimals.en.md",
-      "docs/native-json-text.md"
-    ],
-    [
       "docs/native-decimals.md",
       "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-decimals.md",
-      "docs/native-json-text.md"
     ],
     [
       "docs/native-diagnostics.en.md",
@@ -5391,20 +5346,28 @@
       "docs/native-windows.md"
     ],
     [
+      "docs/native-json-text.en.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-json-text.en.md",
+      "docs/standard-library.md"
+    ],
+    [
+      "docs/native-json-text.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-json-text.md",
+      "docs/standard-library.md"
+    ],
+    [
       "docs/native-math-random.en.md",
       "docs/native-compilation-design.md"
     ],
     [
-      "docs/native-math-random.en.md",
-      "docs/native-json-text.md"
-    ],
-    [
       "docs/native-math-random.md",
       "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-math-random.md",
-      "docs/native-json-text.md"
     ],
     [
       "docs/native-objects-hi.md",
@@ -5423,20 +5386,28 @@
       "docs/native-windows.md"
     ],
     [
+      "docs/native-releases.en.md",
+      "docs/managed-native-toolchain.md"
+    ],
+    [
+      "docs/native-releases.en.md",
+      "docs/native-windows.md"
+    ],
+    [
+      "docs/native-releases.md",
+      "docs/managed-native-toolchain.md"
+    ],
+    [
+      "docs/native-releases.md",
+      "docs/native-windows.md"
+    ],
+    [
       "docs/native-text-hi.md",
       "docs/native-compilation-design.md"
     ],
     [
-      "docs/native-text-hi.md",
-      "docs/native-json-text.md"
-    ],
-    [
       "docs/native-text.md",
       "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-text.md",
-      "docs/native-json-text.md"
     ],
     [
       "docs/package-distribution.en.md",
@@ -5801,22 +5772,6 @@
     [
       "tutorial/README.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "tutorial/standard-library/01-text.en.md",
-      "docs/native-json-text.md"
-    ],
-    [
-      "tutorial/standard-library/01-text.md",
-      "docs/native-json-text.md"
-    ],
-    [
-      "tutorial/standard-library/04-json.en.md",
-      "docs/native-json-text.md"
-    ],
-    [
-      "tutorial/standard-library/04-json.md",
-      "docs/native-json-text.md"
     ],
     [
       "tutorial/standard-library/08-formatting.en.md",

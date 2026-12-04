@@ -103,4 +103,4 @@ Other numeric widths, exact decimal arithmetic and then-unsupported standard-lib
 
 [Native math and seeded randomness](native-math-random.en.md) subsequently added all existing functions in those two modules.
 
-[Native JSON](native-json-text.md) can now read/write boxed numeric values and nested collections.
+[Native JSON](native-json-text.en.md) can now read/write boxed numeric values and nested collections.

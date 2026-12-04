@@ -86,7 +86,7 @@ The task API is a local learning example. When adding users, identity (who someo
 
 ## From builds to distribution
 
-Once you have chosen a target, use `compile` to create the output. JAR files require Java, CLR output requires an appropriate .NET runtime, and native output requires the appropriate operating system and architecture. Test on a separate machine. The [distribution guide](../docs/native-releases.md) covers `native package`, manifests, and host checks for native distribution. Read the separate [Windows](../docs/native-windows.md) and [Apple Silicon](../docs/native-macos.md) requirements.
+Once you have chosen a target, use `compile` to create the output. JAR files require Java, CLR output requires an appropriate .NET runtime, and native output requires the appropriate operating system and architecture. Test on a separate machine. The [distribution guide](../docs/native-releases.en.md) covers `native package`, manifests, and host checks for native distribution. Read the separate [Windows](../docs/native-windows.md) and [Apple Silicon](../docs/native-macos.en.md) requirements.
 
 Configure database paths, credentials, and TLS certificates in the deployment environment. For a public HTTP service, check the reverse proxy, HTTPS, access control, and limits against the [server contract](../docs/web-applications.md) and [sample deployment](../examples/web-tasks/README.md). Back up existing tables, then run migrations on a test copy first.
 

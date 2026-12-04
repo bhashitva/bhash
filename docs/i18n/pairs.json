@@ -936,6 +936,18 @@
     {
       "en": "docs/native-interfaces.md",
       "hi": "docs/native-interfaces-hi.md"
+    },
+    {
+      "hi": "docs/native-json-text.md",
+      "en": "docs/native-json-text.en.md"
+    },
+    {
+      "hi": "docs/native-releases.md",
+      "en": "docs/native-releases.en.md"
+    },
+    {
+      "hi": "docs/native-macos.md",
+      "en": "docs/native-macos.en.md"
     }
   ],
   "shared": [

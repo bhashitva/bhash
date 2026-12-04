@@ -30,7 +30,7 @@ resolution and signature checking. Unsupported library functions still fail clea
 this is not complete native standard-library support.
 
 Subsequent milestones add [decimal formatting](native-decimals.en.md),
-[collections](native-collections.md), [split/join and JSON](native-json-text.md),
+[collections](native-collections.md), [split/join and JSON](native-json-text.en.md),
 and [ordinary classes](native-objects.md). Later milestones add [console input](native-console.en.md) and [byte buffers](native-bytes.en.md); they were outside this initial heap-text milestone. No grammar or public function signatures change.
 
 The repeat limit intentionally matches existing JVM/CLR behavior, including two

@@ -1,4 +1,8 @@
-# macOS Apple Silicon native compilation
+<a id="macos-apple-silicon-native-compilation"></a>
+
+[English edition](native-macos.en.md)
+
+# macOS Apple Silicon मूल-मशीन संकलन (Native Compilation)
 
 ## लक्ष्य और आवश्यकताएँ (Target and prerequisites)
 

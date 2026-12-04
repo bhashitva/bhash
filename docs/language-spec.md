@@ -56,8 +56,8 @@ async, null safety and tagged unions; it is no longer the initial Linux integer/
 literal-text subset. The compiler itself still needs Java. Native builds require
 a target toolchain; selected libraries require providers or system dependencies.
 Android libraries have a separate C/JNI boundary, not unrestricted desktop API
-availability. See [native distribution](native-releases.md), [Windows](native-windows.md),
-[macOS](native-macos.md), [Android](android-native-mobile-design.md) and
+availability. See [native distribution](native-releases.en.md), [Windows](native-windows.md),
+[macOS](native-macos.en.md), [Android](android-native-mobile-design.md) and
 [browser hosting](wasm-browser.md).
 
 <a id="section-1"></a>
