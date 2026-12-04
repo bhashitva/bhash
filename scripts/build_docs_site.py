@@ -28,7 +28,8 @@ NAVIGATION = (
     )),
     ("संदर्भ / Reference", (
         ("मानक संहिता / Library reference", "tutorial/standard-library/reference/README.md"),
-        ("भाषा / Language reference", "docs/language-spec.md"),
+        ("Language specification (English)", "docs/language-spec.md"),
+        ("भाष भाषा विनिर्देश (हिन्दी)", "docs/language-spec-hi.md"),
         ("पाइथन / Python", "docs/python-interop.md"),
     )),
 )
@@ -191,7 +192,7 @@ class Site(Book):
             '<p><a href="editors/vscode/README.html">VS Code</a> · <a href="editors/jupyter/README.html">Jupyter</a></p></section>'
             '<section><h3>संदर्भ / Look something up</h3><p lang="en">Find a library call or check how the language works.</p>'
             '<p><a href="tutorial/standard-library/reference/README.html">मानक संहिता / Library reference</a></p>'
-            '<p><a href="docs/language-spec.html">भाषा / Language reference</a> · <a href="docs/python-interop.html">पाइथन / Python</a></p>'
+            '<p><a href="docs/language-spec.html">Language specification</a> · <a href="docs/language-spec-hi.html">भाषा विनिर्देश</a> · <a href="docs/python-interop.html">पाइथन / Python</a></p>'
             '</section></div><h2>दस्तावेज़ खोजें / Find a guide</h2>'
             '<label for="search">शीर्षक खोजें / Search by title</label><br><input id="search" type="search">'
             '<p id="search-status" role="status"></p>'
