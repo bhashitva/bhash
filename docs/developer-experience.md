@@ -1,5 +1,7 @@
 # Diagnostics and editor assistance (extension 0.2.0)
 
+[हिन्दी संस्करण](developer-experience-hi.md)
+
 This release changes compiler feedback and editor assistance; the Bhash language
 syntax and the JVM/CLR/browser target contract remain unchanged.
 

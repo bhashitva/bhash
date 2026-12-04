@@ -256,6 +256,14 @@
     {
       "en": "docs/architecture.md",
       "hi": "docs/architecture-hi.md"
+    },
+    {
+      "en": "docs/browser-host.md",
+      "hi": "docs/browser-host-hi.md"
+    },
+    {
+      "en": "docs/developer-experience.md",
+      "hi": "docs/developer-experience-hi.md"
     }
   ],
   "shared": [

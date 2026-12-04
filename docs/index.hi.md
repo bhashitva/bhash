@@ -14,6 +14,8 @@
 ## भाषा और निष्पादन
 
 - [संकलक स्थापत्य](architecture-hi.md)
+- [निदान और संपादक सहायता](developer-experience-hi.md)
+- [Playground का पूर्वनिर्मित ब्राउज़र होस्ट](browser-host-hi.md)
 
 - [भाष में प्रोग्रामिंग: सभी आठ अध्याय](../book/README.md)
 - [कक्षा का पाठ्यक्रम: सभी बारह पाठ](../lessons/README.md)

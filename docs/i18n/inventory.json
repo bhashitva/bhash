@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 381,
+  "markdown_documents": 383,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "b161235960b13ed6ce905847e1694dbe1ac6a43e4cd67aa4352462d49c7b364c",
-      "bytes": 51664,
+      "sha256": "e04886e2f8288c5048d8c7b3bc33ed73dbd752abffc92924d77f9dd2fd66484c",
+      "bytes": 51667,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
@@ -374,10 +374,20 @@
       "counterpart": "docs/bitwise-hi.md"
     },
     {
+      "path": "docs/browser-host-hi.md",
+      "sha256": "6db97db6886f72c6544bb5ecbbc1af9d08b5e9386b39c53c2c5b557cbeff839f",
+      "bytes": 12532,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/browser-host.md"
+    },
+    {
       "path": "docs/browser-host.md",
-      "sha256": "6ec3f021aaea98663369b6e1b97bf164caa0d57bc185694a019e52a082c08c44",
-      "bytes": 5397,
-      "status": "pending"
+      "sha256": "ab403bcc7765de2c7bde41de33973943d7269d36f8f5c664a804c56c0a42b7b4",
+      "bytes": 5461,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/browser-host-hi.md"
     },
     {
       "path": "docs/building-examples-hi.md",
@@ -446,10 +456,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/developer-experience-hi.md",
+      "sha256": "adb73afb9175cfb1275f6f98e889bf993d5094d5fca9212c705e442b1d968125",
+      "bytes": 12817,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/developer-experience.md"
+    },
+    {
       "path": "docs/developer-experience.md",
-      "sha256": "29b8134dad49f1a1c260bcd284b73b3631e36def23029ec5afbba095726af62f",
-      "bytes": 5819,
-      "status": "pending"
+      "sha256": "89e0cfd8cd433577d1707e5addb3fd22cf6e3dc2462d3949ab1bde627fde3456",
+      "bytes": 5891,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/developer-experience-hi.md"
     },
     {
       "path": "docs/documentation-publishing-hi.md",
@@ -513,16 +533,16 @@
     },
     {
       "path": "docs/index.en.md",
-      "sha256": "0614d8b1efd19242fbdc08a25c968fb21cbaeb67dc89d6e98d1b4baea339cadc",
-      "bytes": 2391,
+      "sha256": "d74eecb18f5cd978a2be2d75c3c8a21679b252385aa35e8d92c7b8249d2314da",
+      "bytes": 2508,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/index.hi.md"
     },
     {
       "path": "docs/index.hi.md",
-      "sha256": "b3c187aadd404c3e9c0105cadcb0b38ed52d676d806f0533b22f26028a559812",
-      "bytes": 3932,
+      "sha256": "23014cecdc98585e6bbec9de9574ea5e2c027da3b53f5b29f67e3bbac2b37494",
+      "bytes": 4145,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/index.en.md"
@@ -2544,8 +2564,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 64,
-  "paired_pages": 128,
+  "pairs": 66,
+  "paired_pages": 132,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -2563,11 +2583,9 @@
     "docs/async-http-server.md",
     "docs/async-io.md",
     "docs/authentication.md",
-    "docs/browser-host.md",
     "docs/collections.md",
     "docs/contracts-generics.md",
     "docs/database-providers.md",
-    "docs/developer-experience.md",
     "docs/exceptions.md",
     "docs/hindi-syntax.md",
     "docs/jupyter-notebook-design.md",
@@ -2862,10 +2880,6 @@
     ],
     [
       "README-hi.md",
-      "docs/developer-experience.md"
-    ],
-    [
-      "README-hi.md",
       "docs/exceptions.md"
     ],
     [
@@ -3103,10 +3117,6 @@
     [
       "README.md",
       "docs/database-providers.md"
-    ],
-    [
-      "README.md",
-      "docs/developer-experience.md"
     ],
     [
       "README.md",
@@ -3835,6 +3845,14 @@
     [
       "docs/cli.md",
       "docs/managed-native-toolchain.md"
+    ],
+    [
+      "docs/developer-experience-hi.md",
+      "tutorial/safer-everyday/README.md"
+    ],
+    [
+      "docs/developer-experience.md",
+      "tutorial/safer-everyday/README.md"
     ],
     [
       "docs/language-spec-hi.md",
