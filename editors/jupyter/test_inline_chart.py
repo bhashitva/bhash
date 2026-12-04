@@ -5,6 +5,7 @@ import argparse
 from base64 import b64decode
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -37,12 +38,16 @@ def main():
         make_input(source)
         spec = root / "bhash"
         spec.mkdir()
+        source_path = str(Path(__file__).resolve().parent)
+        inherited_path = os.environ.get("PYTHONPATH")
+        if inherited_path:
+            source_path += os.pathsep + inherited_path
         (spec / "kernel.json").write_text(json.dumps({
             "argv": [sys.executable, "-m", "bhash_jupyter.kernel", "-f", "{connection_file}",
                      "--BhashKernel.compiler=" + str(args.compiler.resolve()), "--BhashKernel.java=" + args.java],
             "display_name": "Bhash", "language": "bhash",
             "env": {"BHASH_PYTHON": str(args.python.resolve()), "MPLCONFIGDIR": str(root / "matplotlib"),
-                    "JDK_JAVA_OPTIONS": "-Dbhash.python.timeoutMillis=60000"},
+                    "JDK_JAVA_OPTIONS": "-Dbhash.python.timeoutMillis=60000", "PYTHONPATH": source_path},
         }), encoding="utf-8")
         manager = KernelManager(kernel_name="bhash", connection_file=str(root / "connection.json"),
                                 kernel_spec_manager=KernelSpecManager(kernel_dirs=[directory]))
