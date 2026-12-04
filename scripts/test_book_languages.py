@@ -55,6 +55,17 @@ class BookLanguagesTest(unittest.TestCase):
             self.assertIn(included, rendered)
             self.assertNotIn(excluded, rendered)
 
+    def test_companion_includes_linked_python_workflow_source(self):
+        path = 'src/test/resources/python/pandas-workflow.bhash'
+        files = self.files() | {path: b'// complete Python workflow\n'}
+        for chapter in ('book/01-start.md', 'book/01-start.en.md'):
+            files[chapter] += f'\n[Source](../{path})\n'.encode()
+        for language in ('hi', 'en'):
+            companion = Book(files, 'abc123', '1.1.0', language).companion()
+            companion['assets/book.css'] = b''
+            self.assertEqual(companion[path], files[path])
+            check_links(companion, [p for p in companion if p.endswith('.html')])
+
 
 if __name__ == '__main__':
     unittest.main()

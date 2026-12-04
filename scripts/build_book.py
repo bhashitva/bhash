@@ -26,7 +26,7 @@ GITHUB = "https://github.com/bhashitva/bhash"
 CONTENTS = "book/README.md"
 TREES = ("book", "docs", "examples", "lessons", "tutorial", "editors/jupyter",
          "editors/vscode", "licenses", "src/main/resources/dev/bhash/stdlib",
-         "src/test/resources/sqlserver")
+         "src/test/resources/sqlserver", "src/test/resources/python")
 FILES = ("README.md", "SUPPORT.md", "LICENSING.md", "LICENSE", "NOTICE",
          "THIRD_PARTY_NOTICES.md", "scripts/generate_orm.py",
          "scripts/test_generate_orm.py", "src/main/antlr4/Bhash.g4")
