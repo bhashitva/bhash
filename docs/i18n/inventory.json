@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 548,
+  "markdown_documents": 551,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -319,8 +319,8 @@
     },
     {
       "path": "docs/architecture-hi.md",
-      "sha256": "81357999b7b524e30b5c2e65ea50dd0d9678d61ac8d0c59c8f4b6599c5154289",
-      "bytes": 46025,
+      "sha256": "05c92b7d3d46a6dfa8c8d8bf4988e2e2084e6d12385236f3c89c5a93eb67f3bb",
+      "bytes": 46034,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/architecture.md"
@@ -774,10 +774,20 @@
       "counterpart": "docs/native-generics.en.md"
     },
     {
+      "path": "docs/native-inheritance-hi.md",
+      "sha256": "969774eec6de7cc3b1e8a658696d952e20994333b25a1d1a60d0523359bf498d",
+      "bytes": 18612,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-inheritance.md"
+    },
+    {
       "path": "docs/native-inheritance.md",
-      "sha256": "c1be4f7ea2bb13b62aff856b1dcc527b8ea8610273e4169e0a85aa4481f99f47",
-      "bytes": 8503,
-      "status": "pending"
+      "sha256": "5e89667431288bfa50fb1ac7167d9f8341a2524a66a7ce753beb266fb2530342",
+      "bytes": 8802,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-inheritance-hi.md"
     },
     {
       "path": "docs/native-int32.en.md",
@@ -796,10 +806,20 @@
       "counterpart": "docs/native-int32.en.md"
     },
     {
+      "path": "docs/native-interfaces-hi.md",
+      "sha256": "e16d0532679e4844497c7607e49cb6ba8f288cf942590af4d77a423063d94c1a",
+      "bytes": 18371,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-interfaces.md"
+    },
+    {
       "path": "docs/native-interfaces.md",
-      "sha256": "0e404faaab4bb08e198a6bf8a3728e76eb966cb609b9e5a37a909e11d870a38d",
-      "bytes": 8647,
-      "status": "pending"
+      "sha256": "d533a2c6320c3c330d3941e8d37350019f33cd01b497c54c8a0a4282c6fc46b2",
+      "bytes": 8887,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-interfaces-hi.md"
     },
     {
       "path": "docs/native-json-text.md",
@@ -830,10 +850,20 @@
       "counterpart": "docs/native-math-random.en.md"
     },
     {
+      "path": "docs/native-objects-hi.md",
+      "sha256": "018020a15af99a803c0f730d34defe4f327eaffd1be7fc9c727451abdbe43eee",
+      "bytes": 18903,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-objects.md"
+    },
+    {
       "path": "docs/native-objects.md",
-      "sha256": "97cc2fa458559b67cd24ca4e4a34256738aab496ea7ccdc337c1862867bb50e2",
-      "bytes": 8478,
-      "status": "pending"
+      "sha256": "6ed4516f20bdea0263395936f14afcbc9bf384953ee0916534f8858b47100347",
+      "bytes": 8813,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-objects-hi.md"
     },
     {
       "path": "docs/native-records.en.md",
@@ -875,8 +905,8 @@
     },
     {
       "path": "docs/native-text-hi.md",
-      "sha256": "c0bfee2c6f32939a4005ea4c6cdfcb0f8de0b777e7e2f771f03eaea27b99cb94",
-      "bytes": 18148,
+      "sha256": "43daa773bdb04921c9f1f43dff8dbc8029d2d2e97e2dfcf7427c01ce9f2883fd",
+      "bytes": 18151,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-text.md"
@@ -4214,8 +4244,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 231,
-  "paired_pages": 462,
+  "pairs": 234,
+  "paired_pages": 468,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4241,11 +4271,8 @@
     "docs/jupyter-notebook-design.md",
     "docs/managed-native-toolchain.md",
     "docs/native-compilation-design.md",
-    "docs/native-inheritance.md",
-    "docs/native-interfaces.md",
     "docs/native-json-text.md",
     "docs/native-macos.md",
-    "docs/native-objects.md",
     "docs/native-releases.md",
     "docs/native-vscode-debug.md",
     "docs/native-windows.md",
@@ -5025,18 +5052,6 @@
     ],
     [
       "docs/architecture-hi.md",
-      "docs/native-inheritance.md"
-    ],
-    [
-      "docs/architecture-hi.md",
-      "docs/native-interfaces.md"
-    ],
-    [
-      "docs/architecture-hi.md",
-      "docs/native-objects.md"
-    ],
-    [
-      "docs/architecture-hi.md",
       "docs/objects.md"
     ],
     [
@@ -5058,18 +5073,6 @@
     [
       "docs/architecture.md",
       "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/architecture.md",
-      "docs/native-inheritance.md"
-    ],
-    [
-      "docs/architecture.md",
-      "docs/native-interfaces.md"
-    ],
-    [
-      "docs/architecture.md",
-      "docs/native-objects.md"
     ],
     [
       "docs/architecture.md",
@@ -5356,6 +5359,38 @@
       "tutorial/safer-everyday/README.md"
     ],
     [
+      "docs/native-inheritance-hi.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-inheritance-hi.md",
+      "docs/native-windows.md"
+    ],
+    [
+      "docs/native-inheritance.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-inheritance.md",
+      "docs/native-windows.md"
+    ],
+    [
+      "docs/native-interfaces-hi.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-interfaces-hi.md",
+      "docs/native-windows.md"
+    ],
+    [
+      "docs/native-interfaces.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-interfaces.md",
+      "docs/native-windows.md"
+    ],
+    [
       "docs/native-math-random.en.md",
       "docs/native-compilation-design.md"
     ],
@@ -5372,6 +5407,22 @@
       "docs/native-json-text.md"
     ],
     [
+      "docs/native-objects-hi.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-objects-hi.md",
+      "docs/native-windows.md"
+    ],
+    [
+      "docs/native-objects.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-objects.md",
+      "docs/native-windows.md"
+    ],
+    [
       "docs/native-text-hi.md",
       "docs/native-compilation-design.md"
     ],
@@ -5380,20 +5431,12 @@
       "docs/native-json-text.md"
     ],
     [
-      "docs/native-text-hi.md",
-      "docs/native-objects.md"
-    ],
-    [
       "docs/native-text.md",
       "docs/native-compilation-design.md"
     ],
     [
       "docs/native-text.md",
       "docs/native-json-text.md"
-    ],
-    [
-      "docs/native-text.md",
-      "docs/native-objects.md"
     ],
     [
       "docs/package-distribution.en.md",

@@ -1,5 +1,7 @@
 # Native heap-backed objects
 
+[हिन्दी संस्करण](native-objects-hi.md)
+
 The experimental Linux x86-64 / LLVM 18 backend now supports ordinary Bhash class
 instances on the automatically collected heap. This extends [native text](native-text.md)
 and preserves the [approved collector design](native-compilation-design.md).
@@ -25,8 +27,7 @@ the completed object is still returned to its caller. A constructor cannot expos
 existing declaration initializer. This milestone does not broaden those language rules.
 
 [Arrays, lists and maps](native-collections.md) are supported as reference fields.
-Static fields/methods, records, enums, user-defined generics remain outside the
-native class subset. Unsupported loaded declarations, even unused ones, produce
+Static fields/methods, records, enums and user-defined generics were outside this initial class milestone; later additions are listed in the [native profile](native-compilation-design.md). Unsupported loaded declarations, even unused ones, produce
 source-located `BH9001` diagnostics. Printing an object directly remains invalid;
 print its scalar fields or method results.
 
@@ -116,8 +117,7 @@ Identity currently compares reloaded pointers without allocating; it does not ex
 addresses to Bhash programs or promise permanent addresses for a future moving GC.
 
 No new collector policy, thread support, finalizer, weak reference or manual ownership
-rule is introduced. Existing linear heap lookup remains a performance limitation;
-this is a correctness milestone, not a production-scale graph benchmark.
+rule is introduced. At this initial milestone, linear heap lookup remained a performance limitation; later [collection work](native-collections.md) introduced an allocation-membership index. This is a correctness milestone, not a production-scale graph benchmark.
 
 ## Validation
 
@@ -133,7 +133,6 @@ without Java/.NET/build tools or networking, checking output and zero live objec
 at shutdown. Full managed/backend regressions guard the shared-analysis hooks.
 
 A host LLVM 23 development probe executes these programs at both `-O0` and `-O2`
-and compares them with JVM output. This does not establish a supported Windows
-native target; Linux LLVM 18 acceptance remains required before merge.
+and compares them with JVM output. This host probe did not establish Windows native support; Linux LLVM 18 acceptance was required for the milestone. Later [Windows support](native-windows.md) is documented separately.
 
-[Native दशमलव support](native-decimals.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.
+[Native दशमलव support](native-decimals.en.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.

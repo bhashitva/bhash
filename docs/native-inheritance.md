@@ -1,5 +1,7 @@
 # Native inheritance and virtual method dispatch
 
+[हिन्दी संस्करण](native-inheritance-hi.md)
+
 The experimental Linux x86-64 / LLVM 18 backend supports Bhash's existing single
 class inheritance model. This extends [native objects](native-objects.md) without
 requiring a JVM or .NET runtime in the compiled application. The compiler still
@@ -23,8 +25,7 @@ resolved from the immediate base type; if that implementation internally calls
 another virtual method on `यह`, that nested call still dispatches dynamically.
 Private methods are direct calls. Interface dispatch and runtime tests/casts are
 covered by the subsequent [native interfaces milestone](native-interfaces.md).
-Static members, records, enums, generics, collections and exceptions remain outside
-this native profile. Inheritance from the built-in exception runtime is therefore unsupported.
+Static members, records, enums, generics, collections and exceptions were outside this initial inheritance milestone, including inheritance from the built-in exception runtime. Later [native exceptions](native-exceptions.md) and other additions are documented in the [native profile](native-compilation-design.md).
 
 Existing semantic diagnostics reject cycles, hidden/duplicate fields, a missing
 `अधिलेखन`, an override without an inherited non-private method, changed signatures,
@@ -96,7 +97,7 @@ and exits 1. Output arguments still all finish evaluating before any are printed
 
 ## Private object ABI and memory management
 
-The compiler's private object ABI is now v3. Payload offset zero holds a nonmanaged
+This inheritance milestone introduced private object ABI v3. Payload offset zero holds a nonmanaged
 pointer to constant type metadata, which references the method table; all fields occupy eight-byte slots starting at
 offset eight. A derived object preserves every base field's offset and appends its
 own fields. Upcasts therefore preserve the same payload-base pointer and identity;
@@ -132,4 +133,4 @@ CI builds the existing bank example and the stress example as ordinary native
 executables, inspects dependencies, and runs them in a clean Ubuntu container
 without Java/.NET/build tools or networking. Existing text/object/runtime tests and
 full JVM/CLR/browser regressions remain required. Host LLVM 23 debug/optimized
-probes aid development; they do not establish a supported Windows native target.
+probes aid development; they did not establish Windows native support at this milestone. Later [Windows support](native-windows.md) is documented separately.

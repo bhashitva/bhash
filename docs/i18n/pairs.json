@@ -924,6 +924,18 @@
     {
       "en": "docs/native-exceptions.md",
       "hi": "docs/native-exceptions-hi.md"
+    },
+    {
+      "en": "docs/native-objects.md",
+      "hi": "docs/native-objects-hi.md"
+    },
+    {
+      "en": "docs/native-inheritance.md",
+      "hi": "docs/native-inheritance-hi.md"
+    },
+    {
+      "en": "docs/native-interfaces.md",
+      "hi": "docs/native-interfaces-hi.md"
     }
   ],
   "shared": [
