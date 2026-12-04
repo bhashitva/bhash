@@ -1,5 +1,7 @@
 # Bhash licensing
 
+[हिन्दी संस्करण](LICENSING-hi.md)
+
 Unless a file states otherwise, Bhash project materials in this repository, including
 the compiler, ANTLR grammar, runtime helpers, examples, scripts and documentation,
 are licensed under the **Apache License, Version 2.0** (`Apache-2.0`). The authoritative

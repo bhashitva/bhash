@@ -1,10 +1,12 @@
-# Bhash downloads / भाष डाउनलोड
+# Bhash downloads
+
+[हिन्दी संस्करण](DOWNLOADS-hi.md)
 
 Each section lists published releases newest first by publication time (UTC).
 
 [Standalone compiler](#standalone-compiler) · [VS Code extension](#vs-code-extension) · [Jupyter kernel](#jupyter-kernel) · [Hindi programming book](#hindi-programming-book) · [C-library providers](#c-library-providers)
 
-<!-- For new releases, use published_at from the GitHub Releases API and add the row to its section in descending order. -->
+<!-- For new releases, use published_at from the GitHub Releases API and add the row to its section in descending order. Then run python scripts/sync_downloads_hi.py and commit both files. -->
 
 ## Standalone compiler
 

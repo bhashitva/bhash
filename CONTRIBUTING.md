@@ -1,5 +1,7 @@
 # Contributing to Bhash
 
+[हिन्दी संस्करण](CONTRIBUTING-hi.md)
+
 For questions or collaboration, join the [Bhash Discord community](https://discord.gg/qC5zdJy6Qw) or read [SUPPORT.md](SUPPORT.md).
 
 Issues, language-design feedback, tests, documentation and pull requests are welcome.
@@ -29,3 +31,5 @@ Build every example application with `python scripts/build_examples.py` after pa
 the compiler. See [the example build guide](docs/building-examples.md) for target-specific
 outputs and native applicability. Build-script regression checks run with
 `python -m unittest discover -s scripts -p "test_build_examples.py"`.
+
+See the [documentation language policy](docs/i18n-policy.md) for translation pairs and links.
