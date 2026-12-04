@@ -6,7 +6,7 @@ Edition: 2026-12-04. Released compiler baseline: [0.30.1](https://github.com/bha
 
 ## Contents
 
-[1. Source and lexical rules](#section-1) · [2. Vocabulary](#section-2) · [3. Functions and program structure](#section-3) · [4. Bindings, scope and control flow](#section-4) · [5. Operators and portable behavior](#section-5) · [6. Runtime surface](#section-6) · [7. Object model](#section-7) · [8. Interfaces, generics, overloads and static members](#section-8) · [9. Selection statements](#section-9) · [10. Arrays, collections and iteration](#section-10) · [11. Exception handling](#section-11) · [12. Types, conversions and binary data](#section-12) · [13. Resource scopes](#section-13) · [14. Deferred design questions](#section-14) · [15. Function values, lambdas and closures](#section-15) · [16. Null safety](#section-16) · [17. Async functions and tasks](#section-17) · [18. Tagged unions, exhaustive matching and typed results](#section-18) · [19. Task scheduling, cancellation and asynchronous I/O](#section-19) · [20. Typed C-library interoperability and runtime ownership](#section-20) · [21. Standard library and developer documentation](#section-21) · [22. Package distribution and Python interoperability](#section-22) · [23. Grammar summary](#section-23)
+[0. Scope and conformance](#section-0) · [1. Source and lexical rules](#section-1) · [2. Vocabulary](#section-2) · [3. Functions and program structure](#section-3) · [4. Bindings, scope and control flow](#section-4) · [5. Operators and portable behavior](#section-5) · [6. Runtime surface](#section-6) · [7. Object model](#section-7) · [8. Interfaces, generics, overloads and static members](#section-8) · [9. Selection statements](#section-9) · [10. Arrays, collections and iteration](#section-10) · [11. Exception handling](#section-11) · [12. Types, conversions and binary data](#section-12) · [13. Resource scopes](#section-13) · [14. Deferred design questions](#section-14) · [15. Function values, lambdas and closures](#section-15) · [16. Null safety](#section-16) · [17. Async functions and tasks](#section-17) · [18. Tagged unions, exhaustive matching and typed results](#section-18) · [19. Task scheduling, cancellation and asynchronous I/O](#section-19) · [20. Typed C-library interoperability and runtime ownership](#section-20) · [21. Standard library and developer documentation](#section-21) · [22. Package distribution and Python interoperability](#section-22) · [23. Grammar summary](#section-23)
 
 <a id="section-0"></a>
 
@@ -47,6 +47,45 @@ The previous `कार्य` function keyword and binding-first loop forms are
 See [Hindi syntax and migration examples](hindi-syntax.md).
 
 - UTF-8 source files; `.bhash` extension. The CLI accepts one optional leading BOM.
+
+- Keywords and identifiers are case-sensitive and use Devanagari. No English keyword aliases.
+
+- Identifiers use the pinned Unicode 18.0.0 `bhash-devanagari-1` profile with
+  102 starting characters, 205 unconditional continuation characters, and two
+  contextual joiners. ASCII digits, Devanagari digits and underscore continue
+  names. U+0953/U+0954 remain explicit continuation exceptions.
+
+- ZWJ/ZWNJ are valid only after a virama preceded by an accepted letter and
+  optional nukta, and immediately before an accepted letter. Valid joiners are
+  removed from identifier comparison spelling before NFC. Bidi controls and
+  other default-ignorables are rejected in names. Canonical keyword spellings
+  retain their keyword token type and original source spelling.
+  See the [identifier decisions](unicode-identifiers-decisions.md),
+  [exact generated ranges](identifier-profile.json), and
+  [Hindi guide](../tutorial/unicode-identifiers/README.md).
+
+- Symbol tables must use NFC-normalized identifier keys via `Identifiers.key`.
+  Canonically equivalent names refer to the same symbol and duplicate definitions
+  are rejected. The parser preserves original token spelling;
+  strings and comments are not normalized as a side effect of name handling.
+
+- Numeric literals use ASCII digits (`123`) or Devanagari digits (`१२३`).
+  A single literal cannot mix scripts. Different literals in one file may use either.
+
+- Integers are decimal digits. Real literals require digits on both sides of `.`:
+  `१२.५`, `12.5`. No exponent, radix prefix or digit separator is accepted.
+
+- String literals use double quotes and allow arbitrary Unicode text. Escapes:
+  `\"`, `\\`, `\n`, `\r`, `\t`, and `\uXXXX` with four hexadecimal digits.
+  Literal newlines in strings are forbidden. The semantic literal decoder
+  rejects unpaired surrogate escapes; supplementary characters can be typed
+  directly or represented with a valid escaped surrogate pair.
+
+- Whitespace is insignificant. `//` begins a line comment; `/* ... */` is a
+  non-nesting block comment. Unterminated comments and invalid tokens are errors.
+
+- Braces delimit blocks; semicolons terminate simple statements. Danda `।`
+  does not substitute for a semicolon.
 
 <a id="section-2"></a>
 
@@ -211,7 +250,37 @@ Precedence, highest to lowest; binary operators associate left to right except
   operands promote to `पूर्णांक` in integer expressions; assignment/argument
   conversions remain explicit. See [conversion rules](types-conversions.md).
 
-Implementations shall preserve these arithmetic rules independently of host-platform defaults.
+- Integer range: −2^63 through 2^63−1. Out-of-range literals are compile-time
+  errors. The constant checker handles unary minus before range validation
+  so that the minimum signed integer can be expressed.
+
+- Integer arithmetic wraps in two's complement. Integer division truncates
+  toward zero; remainder has the dividend's sign. Division/remainder by zero
+  raises a catchable `अपवाद`; an uncaught failure terminates execution. MIN / −1 yields MIN; MIN % −1 yields zero.
+
+- `&`, `|`, `^`, `~`, `<<`, `>>` and `>>>` accept integers only. Bitwise results
+  preserve 64-bit two's-complement representation. Shift distance is `count & 63`,
+  including negative and wide counts. `>>` sign-extends; `>>>` zero-fills, while
+  retaining a signed result (a zero-distance shift preserves its input).
+  Shift characters must be adjacent. Nested generic closers remain supported.
+  See [bitwise rules and the bitboard example](bitwise.md).
+
+- Real operations use binary64; division by zero and NaN follow IEEE 754.
+  `%` is integer-only. Native backends must avoid unsafe fast-math assumptions.
+
+- `&&` and `||` evaluate the right operand only when needed. Other operands
+  evaluate left to right. `!` accepts booleans only; unary signs accept numbers.
+
+- Ordering comparisons require numbers. Equality accepts matching numeric,
+  boolean or text types. Text equality compares Unicode scalar sequences with
+  no normalization. `पाठ + पाठ` concatenates text; other values are not implicitly
+  converted to text. Records/unions have structural equality; ordinary class and
+  collection references use identity. Boxing preserves exact scalar kinds.
+
+- Chained comparisons such as `१ < २ < ३` parse, but fail type checking because
+  the first comparison produces a boolean. Use `१ < २ && २ < ३`.
+
+Implementations shall preserve these rules independently of host-platform defaults.
 
 <a id="section-6"></a>
 
