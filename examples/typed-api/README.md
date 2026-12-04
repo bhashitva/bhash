@@ -1,5 +1,7 @@
 # प्रकारयुक्त कार्य API (Typed Task API)
 
+[English edition](README.en.md)
+
 यह उदाहरण एक ही [अनुबंध](schema.json) से भाष के अभिलेख, JSON पाठक और लेखक,
 मार्ग-पंजीकरण और [OpenAPI दस्तावेज़](openapi.json) बनाता है। HTTP सेवा और
 एकीकरण परीक्षण एक ही मार्गक चलाते हैं। SQLite से शुरू करें और उसी सेवा को

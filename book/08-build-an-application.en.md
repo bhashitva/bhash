@@ -12,7 +12,7 @@ You now have a task record, validation rules, collections, a database, and tests
 
 ## Create, read, and validate tasks
 
-The [typed task API](../examples/typed-api/README.md) is divided into five small packages. Its [contract](../examples/typed-api/schema.json) generates Bhash records, JSON validation, routes, and OpenAPI documentation. Database and HTTP code read records of the same type. Explore it through these ordered checks.
+The [typed task API](../examples/typed-api/README.en.md) is divided into five small packages. Its [contract](../examples/typed-api/schema.json) generates Bhash records, JSON validation, routes, and OpenAPI documentation. Database and HTTP code read records of the same type. Explore it through these ordered checks.
 
 1. Run the SQLite service using the commands in the [API tutorial](../tutorial/typed-api/README.md). Send the [sample JSON](../tutorial/typed-api/task.json) to `POST /api/tasks`. After receiving `201`, read the same task with `GET /api/tasks/1`.
 2. Send priority `9` and check that you receive `422`. How does sending the same identifier twice differ from sending invalid JSON?
@@ -72,7 +72,7 @@ java -jar target/school.jar --init=true --db=school.db
 
 With optimistic concurrency, `बदलो` checks both the identifier and the record's old version. If another update has changed the version, it returns `ओआरएमसंघर्ष`. Perform related writes in an `असमकालिक संसाधन` transaction and call `प्रतीक्षा लेन.सहेजो()` on success. Leaving the block without saving rolls changes back.
 
-The [ORM tutorial](../tutorial/orm/README.md) shows writing, searching, pagination, and cancelling a query. The [school execution and test commands](../examples/orm/README.md) cover JVM, .NET, and native. The SQLite example uses a local file. PostgreSQL tests need a separate database and its TLS configuration. The [ORM reference](../docs/orm.md) describes types, composite keys, and query limitations.
+The [ORM tutorial](../tutorial/orm/README.md) shows writing, searching, pagination, and cancelling a query. The [school execution and test commands](../examples/orm/README.en.md) cover JVM, .NET, and native. The SQLite example uses a local file. PostgreSQL tests need a separate database and its TLS configuration. The [ORM reference](../docs/orm.md) describes types, composite keys, and query limitations.
 
 **Exercise.** Call `कक्षाकेविद्यार्थीलो(५)` on the same connection and print the returned names. Then set a student's grade-level identifier to `रिक्त` and check that the student is found while the grade level is absent.
 

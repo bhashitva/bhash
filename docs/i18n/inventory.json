@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 563,
+  "markdown_documents": 566,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "cf44f76a5887df9dc2e484806d9c68f9ea523e4874c5278b4f1a1439ce80be28",
-      "bytes": 51682,
+      "sha256": "2a260b437eacab1d5095d264d015ff6cebf03b981e885cf242b2536592b7e2f4",
+      "bytes": 51685,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
@@ -241,16 +241,16 @@
     },
     {
       "path": "book/08-build-an-application.en.md",
-      "sha256": "7c10bb819ad696fd21d3a7ff8b6830eddce699a8c2be3901b8974fab15e2c801",
-      "bytes": 8709,
+      "sha256": "1f22814bb13c1cda8ed4583dbdaa8ee7d75680cdedca395eb5a9a409b2376bab",
+      "bytes": 8715,
       "status": "paired",
       "language": "en",
       "counterpart": "book/08-build-an-application.md"
     },
     {
       "path": "book/08-build-an-application.md",
-      "sha256": "773ca151a18c4083b1e6b735cb87432f12183a0b5e59fbf917cd145a86ffa3d8",
-      "bytes": 14146,
+      "sha256": "a0ef23d66246ebd8ea03b8efb0bdfc0b5e92ad1d1591742470380c8d33d791e9",
+      "bytes": 14149,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/08-build-an-application.en.md"
@@ -1428,10 +1428,20 @@
       "status": "pending"
     },
     {
+      "path": "examples/orm/README.en.md",
+      "sha256": "bb2b0319c224794cb59eefba2c98b5188c68255404529745b13549ac133b4074",
+      "bytes": 2716,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "examples/orm/README.md"
+    },
+    {
       "path": "examples/orm/README.md",
-      "sha256": "9d48e3f5aa1046298f5a9bcb9382d5d23825a4375e6d14d4f9b7097a431a665b",
-      "bytes": 3878,
-      "status": "pending"
+      "sha256": "a4618f1b802dabc4e42394b7c71bce61cb782489c1ff329d572ffa3b4dfb7fa0",
+      "bytes": 3911,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "examples/orm/README.en.md"
     },
     {
       "path": "examples/packages/README-hi.md",
@@ -1466,16 +1476,36 @@
       "counterpart": "examples/sqlite/README-hi.md"
     },
     {
+      "path": "examples/typed-api/README.en.md",
+      "sha256": "83f3b312a0c0b31995839f8af10d7e3cfdbef6d91493c5e774a0b562b721859a",
+      "bytes": 1272,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "examples/typed-api/README.md"
+    },
+    {
       "path": "examples/typed-api/README.md",
-      "sha256": "c2455a4c8a6069a390da67f4000632388de685f339982a1356702faacf9aeb66",
-      "bytes": 2099,
-      "status": "pending"
+      "sha256": "cf56634d94c2fc6cb3bacbe70cde405796c98ae3698c74ad684ed325f8c45549",
+      "bytes": 2132,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "examples/typed-api/README.en.md"
+    },
+    {
+      "path": "examples/web-tasks/README-hi.md",
+      "sha256": "ee78f5af698fb75b67fd064f45de79d141ab379dbea52b1d43fc742dffb92712",
+      "bytes": 5082,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "examples/web-tasks/README.md"
     },
     {
       "path": "examples/web-tasks/README.md",
-      "sha256": "138d3bf4f641f59ac000ad6a7e705090dd521ce6d06e883e89f08743e7897483",
-      "bytes": 6103,
-      "status": "pending"
+      "sha256": "d9176cf78496aab81fd300a1e556be5b2072933cf125c85a3ff27cd31f05e934",
+      "bytes": 2745,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "examples/web-tasks/README-hi.md"
     },
     {
       "path": "lessons/01-output/README.en.md",
@@ -4364,8 +4394,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 246,
-  "paired_pages": 492,
+  "pairs": 249,
+  "paired_pages": 498,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4412,9 +4442,6 @@
     "examples/auth-sessions/README.md",
     "examples/live-task-board/README.md",
     "examples/live-task-board/deployment-hi.md",
-    "examples/orm/README.md",
-    "examples/typed-api/README.md",
-    "examples/web-tasks/README.md",
     "tutorial/android/README.md",
     "tutorial/android/release.md",
     "tutorial/android/task-list.md",
@@ -4548,10 +4575,6 @@
     ],
     [
       "README-hi.md",
-      "examples/web-tasks/README.md"
-    ],
-    [
-      "README-hi.md",
       "tutorial/android/README.md"
     ],
     [
@@ -4677,10 +4700,6 @@
     [
       "README.md",
       "examples/auth-sessions/README.md"
-    ],
-    [
-      "README.md",
-      "examples/web-tasks/README.md"
     ],
     [
       "README.md",
@@ -4944,18 +4963,6 @@
     ],
     [
       "book/08-build-an-application.en.md",
-      "examples/orm/README.md"
-    ],
-    [
-      "book/08-build-an-application.en.md",
-      "examples/typed-api/README.md"
-    ],
-    [
-      "book/08-build-an-application.en.md",
-      "examples/web-tasks/README.md"
-    ],
-    [
-      "book/08-build-an-application.en.md",
       "tutorial/authentication/README.md"
     ],
     [
@@ -4981,18 +4988,6 @@
     [
       "book/08-build-an-application.md",
       "examples/auth-sessions/README.md"
-    ],
-    [
-      "book/08-build-an-application.md",
-      "examples/orm/README.md"
-    ],
-    [
-      "book/08-build-an-application.md",
-      "examples/typed-api/README.md"
-    ],
-    [
-      "book/08-build-an-application.md",
-      "examples/web-tasks/README.md"
     ],
     [
       "book/08-build-an-application.md",
@@ -5375,6 +5370,14 @@
       "tutorial/http-sqlite/README.md"
     ],
     [
+      "examples/orm/README.en.md",
+      "tutorial/orm/README.md"
+    ],
+    [
+      "examples/orm/README.md",
+      "tutorial/orm/README.md"
+    ],
+    [
       "examples/packages/README-hi.md",
       "docs/source-packages.md"
     ],
@@ -5405,6 +5408,30 @@
     [
       "examples/sqlite/README.md",
       "tutorial/sqlite/README.md"
+    ],
+    [
+      "examples/typed-api/README.en.md",
+      "tutorial/typed-api/README.md"
+    ],
+    [
+      "examples/typed-api/README.md",
+      "tutorial/typed-api/README.md"
+    ],
+    [
+      "examples/web-tasks/README-hi.md",
+      "docs/web-applications.md"
+    ],
+    [
+      "examples/web-tasks/README-hi.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "examples/web-tasks/README.md",
+      "docs/web-applications.md"
+    ],
+    [
+      "examples/web-tasks/README.md",
+      "tutorial/web-applications/README.md"
     ],
     [
       "lessons/README.en.md",

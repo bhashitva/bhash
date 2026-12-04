@@ -450,7 +450,7 @@ Windows 10 संस्करण 1903+ पर स्रोत विराम-�
 
 ### HTTP सर्वर और वेब अनुप्रयोग
 
-सर्वर और मार्गनियोजक से वेब अनुप्रयोग बनाएँ: [कार्यपट्ट उदाहरण](examples/web-tasks/README.md), [हिन्दी अभ्यास](tutorial/web-applications/README.md) और [प्रोटोकॉल/तैनाती अनुबंध](docs/web-applications.md)। डेस्कटॉप JVM, CLR और नेटिव समर्थित हैं; ब्राउज़र/WASM HTTP अनुरोध सुन नहीं सकता।
+सर्वर और मार्गनियोजक से वेब अनुप्रयोग बनाएँ: [कार्यपट्ट उदाहरण](examples/web-tasks/README-hi.md), [हिन्दी अभ्यास](tutorial/web-applications/README.md) और [प्रोटोकॉल/तैनाती अनुबंध](docs/web-applications.md)। डेस्कटॉप JVM, CLR और नेटिव समर्थित हैं; ब्राउज़र/WASM HTTP अनुरोध सुन नहीं सकता।
 
 <a id="postgresql-and-migrations"></a>
 
