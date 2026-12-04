@@ -350,7 +350,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/factorial-object
 | `scripts/smoke_test.py` | संकुल संकलक CI परीक्षण |
 | [भाषा विनिर्देश](docs/language-spec-hi.md) | भाषा अनुबंध |
 | [वास्तुकला](docs/architecture-hi.md) | वर्तमान निर्माण क्रम और भविष्य के लक्ष्य |
-| [कार्ययोजना](docs/roadmap.md) | अगले चरण |
+| [कार्ययोजना](docs/roadmap-hi.md) | अगले चरण |
 | [विकल्पसमूह डिज़ाइन](docs/tagged-unions-pattern-matching-design.md) | स्वीकृत विकल्पसमूह, प्रतिरूप मिलान और परिणाम; [अभ्यास](tutorial/tagged-unions/README.md) |
 
 GitHub Actions Windows और Linux पर .NET 10, Maven परीक्षण और JVM/CLR अनुप्रयोग जाँच चलाता है। .NET 10 न हो तो स्थानीय CLR परीक्षण छूटते हैं; `BHASH_REQUIRE_CLR=true` से अनुपलब्ध SDK परीक्षण विफलता बनता है। CI में यह आवश्यक है। बने स्रोत, वर्ग, JAR और CLR निर्देशिकाएँ `target/` में हैं। [CLR विवरण](docs/clr-target-hi.md) देखें।
@@ -444,7 +444,7 @@ Windows 10 संस्करण 1903+ पर स्रोत विराम-�
 
 ### प्रमाणीकरण और सत्र
 
-कूटशब्द हैश, अपारदर्शी सर्वर सत्र, सुरक्षित कुकी, अनुमति और CSRF सुरक्षा डेस्कटॉप JVM, CLR और नेटिव पर हैं। [अभ्यास](tutorial/authentication/README.md), [प्रमाणित SQLite नोट्स](examples/auth-sessions/README.md) और [सुरक्षा अनुबंध](docs/authentication.md) देखें। सत्र प्रक्रिया-स्थानीय हैं; सार्वजनिक तैनाती को HTTPS चाहिए। Linux नेटिव कूटशब्द क्रियाओं को OpenSSL 3 का `libcrypto.so.3` चाहिए, विकास हेडर नहीं।
+कूटशब्द हैश, अपारदर्शी सर्वर सत्र, सुरक्षित कुकी, अनुमति और CSRF सुरक्षा डेस्कटॉप JVM, CLR और नेटिव पर हैं। [अभ्यास](tutorial/authentication/README.md), [प्रमाणित SQLite नोट्स](examples/auth-sessions/README.md) और [सुरक्षा अनुबंध](docs/authentication-hi.md) देखें। सत्र प्रक्रिया-स्थानीय हैं; सार्वजनिक तैनाती को HTTPS चाहिए। Linux नेटिव कूटशब्द क्रियाओं को OpenSSL 3 का `libcrypto.so.3` चाहिए, विकास हेडर नहीं।
 
 <a id="http-server-and-web-applications"></a>
 

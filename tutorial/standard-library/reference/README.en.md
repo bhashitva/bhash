@@ -216,7 +216,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Asynchronous tasks and cancellation
 
-[Topic guide](../../async/README.md)
+[Topic guide](../../async/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |

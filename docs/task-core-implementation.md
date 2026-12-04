@@ -87,4 +87,4 @@ deadlines, wait cancellation, resource order and suspending cleanup on JVM, CLR
 and native. Forced-GC tests check zero terminal live objects and bounded growth
 for repeated cyclic allocations. `TaskCoreFixtures` independently checks protocol
 invariants. Browser smoke tests exercise standalone/prebuilt hosts, cleanup,
-restart and isolation. See the [Hindi tutorial](../tutorial/async/README.md).
+restart and isolation. See the [Hindi tutorial](../tutorial/async/README.en.md).

@@ -24,7 +24,7 @@ SQL Server on JVM needs Microsoft's JDBC driver and a connection string. The [SQ
 
 ## Other work while waiting
 
-Calling an `असमकालिक फलन` returns `कार्यफल<T>`. Applying `प्रतीक्षा` yields its result or original exception and gives other ready tasks a chance to run. Start with `मानक.कार्य.विलंब`. Run the [task result example](../tutorial/async/tasks.bhash) and use the [async tutorial](../tutorial/async/README.md) to understand timeouts, cancellation, and `असमकालिक संसाधन`.
+Calling an `असमकालिक फलन` returns `कार्यफल<T>`. Applying `प्रतीक्षा` yields its result or original exception and gives other ready tasks a chance to run. Start with `मानक.कार्य.विलंब`. Run the [task result example](../tutorial/async/tasks.bhash) and use the [async tutorial](../tutorial/async/README.en.md) to understand timeouts, cancellation, and `असमकालिक संसाधन`.
 
 Putting a synchronous HTTP or SQL call inside an async function does not automatically make the call asynchronous. Choose the designated async methods in the [asynchronous HTTP and database tutorial](../tutorial/async-io/README.en.md). Cancellation is cooperative. It does not undo work already performed on a remote server. Transactions and cleanup scopes are still needed for incomplete local changes.
 

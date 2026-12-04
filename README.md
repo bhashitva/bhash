@@ -72,7 +72,7 @@ with familiar English names, runnable examples, expected output and API limits.
 Browse the [complete Hindi class and API reference](tutorial/standard-library/reference/README.en.md)
 or work through the [standard-library tutorials](tutorial/standard-library/README.en.md).
 
-See the [Hindi identifier and keyboard guide](tutorial/unicode-identifiers/README.md)
+See the [Hindi identifier and keyboard guide](tutorial/unicode-identifiers/README.en.md)
 for Unicode spellings, nukta, conjunct joiners, and editor diagnostics. The
 [design](docs/unicode-identifiers-design.md), [approved decisions](docs/unicode-identifiers-decisions.md),
 and [exact repertoire review](docs/unicode-identifiers-repertoire-review.md) are available with the user documentation.

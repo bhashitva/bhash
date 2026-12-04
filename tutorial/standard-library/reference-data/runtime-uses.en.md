@@ -38,7 +38,7 @@ The async client's internal operation starts with a cancellation token and end t
 
 ## Task scheduler
 
-See the [task scheduler source](../../../src/main/resources/dev/bhash/stdlib/tasks.bhash) and [async tasks tutorial](../../async/README.md).
+See the [task scheduler source](../../../src/main/resources/dev/bhash/stdlib/tasks.bhash) and [async tasks tutorial](../../async/README.en.md).
 
 The scheduler starts an await wrapper that respects a cancellation token.
 

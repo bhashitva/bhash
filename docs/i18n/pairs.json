@@ -1164,6 +1164,22 @@
     {
       "en": "docs/async-io.md",
       "hi": "docs/async-io-hi.md"
+    },
+    {
+      "hi": "tutorial/async/README.md",
+      "en": "tutorial/async/README.en.md"
+    },
+    {
+      "hi": "tutorial/unicode-identifiers/README.md",
+      "en": "tutorial/unicode-identifiers/README.en.md"
+    },
+    {
+      "en": "docs/authentication.md",
+      "hi": "docs/authentication-hi.md"
+    },
+    {
+      "en": "docs/roadmap.md",
+      "hi": "docs/roadmap-hi.md"
     }
   ],
   "shared": [

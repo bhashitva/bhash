@@ -18,8 +18,8 @@ This folder contains topic reference examples and explanations. Open the relevan
 | [Tagged unions and Result](tagged-unions/README.en.md) | Closed data states, nested matching, exhaustiveness, Result/Unit, and async results |
 | [Null safety](null-safety/README.en.md) | Optional types, null checks, safe member access, fallbacks, collections, and GC safety in async code |
 | [Your first Android app](android/README.en.md) | Creating a project, checking the SDK, building an APK, and running on a phone or emulator |
-| [Async tasks](async/README.md) | Awaiting, delay, cancellation, deadlines, resource cleanup, and browser behavior |
-| [Unicode identifiers and Hindi typing](unicode-identifiers/README.md) | Nukta, conjuncts, invisible join controls, equivalent names, and editor support |
+| [Async tasks](async/README.en.md) | Awaiting, delay, cancellation, deadlines, resource cleanup, and browser behavior |
+| [Unicode identifiers and Hindi typing](unicode-identifiers/README.en.md) | Nukta, conjuncts, invisible join controls, equivalent names, and editor support |
 | [Function values and closures](functions/README.en.md) | Typed callbacks, lambdas, shared captures, collections, and GC lifetime |
 | [Authentication and sessions](authentication/README.md) | Password hashes, secure cookies, sessions, CSRF, permissions, and login examples |
 | [Web applications](web-applications/README.md) | HTTP servers, routing, JSON, a SQLite task list, testing, and deployment |

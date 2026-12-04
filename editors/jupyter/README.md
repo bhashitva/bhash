@@ -42,7 +42,7 @@ Restart the kernel and put `// bhash:null-safety=strict` at the start of the fir
 
 ## Install
 
-For the prebuilt compiler and notebook, follow the first release entry under [Jupyter kernel downloads](../../DOWNLOADS.md#jupyter-kernel). Source builds below are for development. See the [identifier guide](../../tutorial/unicode-identifiers/README.md) for Devanagari equivalence, joiner diagnostics and examples.
+For the prebuilt compiler and notebook, follow the first release entry under [Jupyter kernel downloads](../../DOWNLOADS.md#jupyter-kernel). Source builds below are for development. See the [identifier guide](../../tutorial/unicode-identifiers/README.en.md) for Devanagari equivalence, joiner diagnostics and examples.
 
 Install in the Python environment running the Jupyter server, then restart it and reload the browser. **Record custom settings before registration.** Repeat previous `--compiler`, `--java`, `--mysql-driver` and `--sqlserver-driver` options in the registration command. Registration replaces the kernelspec. `--compiler` selects your own JAR instead of the bundled compiler; repeat it only if keeping that compiler.
 

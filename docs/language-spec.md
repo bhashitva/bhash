@@ -85,7 +85,7 @@ See [Hindi syntax and migration examples](hindi-syntax.en.md).
   retain their keyword token type and original source spelling.
   See the [identifier decisions](unicode-identifiers-decisions.md),
   [exact generated ranges](identifier-profile.json), and
-  [Hindi guide](../tutorial/unicode-identifiers/README.md).
+  [Hindi guide](../tutorial/unicode-identifiers/README.en.md).
 
 - Symbol tables must use NFC-normalized identifier keys via `Identifiers.key`.
   Canonically equivalent names refer to the same symbol and duplicate definitions
@@ -588,7 +588,7 @@ An `असमकालिक फलन` returns `कार्यफल<T>` to ca
 `प्रतीक्षा` suspends only inside async bodies. An async `मुख्य` drives
 structured task completion. `असमकालिक संसाधन` awaits `बंदकरो()->कार्यफल<शून्य>`;
 both sync and async resources drain children before disposal. See the
-[Hindi tutorial](../tutorial/async/README.md) and [approved design](async-await-design.md).
+[Hindi tutorial](../tutorial/async/README.en.md) and [approved design](async-await-design.md).
 
 <a id="section-18"></a>
 
