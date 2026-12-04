@@ -43,7 +43,7 @@ Where the type is already known, keep that type. At an open boundary such as JSO
 
 If a task's owner has not yet been assigned, do not represent that absence as a real student or owner. In the strict profile, `छात्र` is always a present student; `छात्र?` is a student or `रिक्त`. You can read members inside the `यदि (स्वामी != रिक्त)` branch. `स्वामी?.नाम ?? "अज्ञात"` supplies safe fallback text. In `पूर्णांक?`, `०` is a present value, not absence.
 
-Read the opt-in, constructor, and generic collection rules in the [null-safety tutorial](../tutorial/null-safety/README.md). Then run the complete [student lookup example](../tutorial/null-safety/null-safety.bhash) and compare its [expected output](../tutorial/null-safety/null-safety.expected.txt).
+Read the opt-in, constructor, and generic collection rules in the [null-safety tutorial](../tutorial/null-safety/README.en.md). Then run the complete [student lookup example](../tutorial/null-safety/null-safety.bhash) and compare its [expected output](../tutorial/null-safety/null-safety.expected.txt).
 
 **Try it yourself.** Change `खोजो(सत्य)` to `खोजो(असत्य)`. First predict which fallback name will print. Then replace `?.` with `.` and read the compiler's null-safety diagnostic.
 
@@ -51,4 +51,4 @@ Read the opt-in, constructor, and generic collection rules in the [null-safety t
 
 ## Tagged unions and expected failures
 
-When an operation has a fixed set of distinct states, give each state a separate variant with its required payload. The compiler checks all match possibilities. Make expected errors explicit with `मानक.परिणाम<त, द>`; exceptions and cancellation retain separate meanings. Read and run the [detailed tutorial](../tutorial/tagged-unions/README.md), [student lookup and Result program](../tutorial/tagged-unions/results.bhash), and [async Result program](../tutorial/tagged-unions/async-result.bhash).
+When an operation has a fixed set of distinct states, give each state a separate variant with its required payload. The compiler checks all match possibilities. Make expected errors explicit with `मानक.परिणाम<त, द>`; exceptions and cancellation retain separate meanings. Read and run the [detailed tutorial](../tutorial/tagged-unions/README.en.md), [student lookup and Result program](../tutorial/tagged-unions/results.bhash), and [async Result program](../tutorial/tagged-unions/async-result.bhash).

@@ -6,7 +6,7 @@ Baseline: the language contracts released in compiler/VS Code 0.26.0 and Jupyter
 
 This is the English companion to the Hindi proposal, with the same 23 sections,
 decisions, examples and review boundary. These are design examples; runnable programs
-are available in the [Hindi tutorial](../tutorial/tagged-unions/README.md). Bhash keywords, identifiers,
+are available in the [Hindi tutorial](../tutorial/tagged-unions/README.en.md). Bhash keywords, identifiers,
 strings and example comments remain in Hindi. English explanations do not introduce
 English keyword aliases.
 
@@ -701,8 +701,8 @@ Compiler, runtime and editor implementation starts only after approval.
 ## 23. Repository references
 
 - [Language specification](language-spec.md) and [types/conversions](types-conversions.md)
-- [Null-safety design and implemented decisions](null-safety-design.md)
-- [Safer everyday programming Hindi tutorial](../tutorial/safer-everyday/README.md)
+- [Null-safety design and implemented decisions](null-safety-design.en.md)
+- [Safer everyday programming Hindi tutorial](../tutorial/safer-everyday/README.en.md)
 - [Generics/contracts](contracts-generics.md) and [native specialization](native-generics.en.md)
 - [Native records and equality/GC contracts](native-records.en.md)
 - [Native selection/control flow](native-control-flow.en.md) and [exception root cleanup](native-exceptions.md)

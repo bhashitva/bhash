@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](03-functions-and-collections.md)
 
-[Safer everyday programming](../tutorial/safer-everyday/README.md) has runnable examples of local type inference, generic methods, and their constraints.
+[Safer everyday programming](../tutorial/safer-everyday/README.en.md) has runnable examples of local type inference, generic methods, and their constraints.
 
 [← Previous chapter](02-values-and-flow.en.md) · [Contents](README.en.md) · [Next chapter →](04-modeling.en.md)
 

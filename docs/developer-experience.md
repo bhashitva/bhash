@@ -83,7 +83,7 @@ Toolchain/environment failures retain their own messages.
   packages, execute code or cross independent workspace project boundaries.
 - Hover/F12 can follow resolved members; overload navigation lists declarations.
 
-Project-scoped rename/references are now available; see [the Hindi guide](../tutorial/safer-everyday/README.md).
+Project-scoped rename/references are now available; see [the Hindi guide](../tutorial/safer-everyday/README.en.md).
 Full receiver inference, incremental semantic compilation and a separate compiler-wide typed AST remain future work.
 
 ## Playground

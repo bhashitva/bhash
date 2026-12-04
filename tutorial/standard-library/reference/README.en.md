@@ -10,7 +10,7 @@ The Bhash compiler's `मानक` package exports 135 public types. Open each 
 
 Normally import names with `आयात मानक.प्रकार;`. Use the type name for static methods and an object name for instance methods.
 
-This list shows default legacy-profile signatures. In the strict profile, absent results and universal-value boundaries are nullable; JSON null has type सर्ववस्तु?. [Null-safety and migration rules](../../null-safety/README.md) provide more detail.
+This list shows default legacy-profile signatures. In the strict profile, absent results and universal-value boundaries are nullable; JSON null has type सर्ववस्तु?. [Null-safety and migration rules](../../null-safety/README.en.md) provide more detail.
 
 Types marked **runtime** serve compiler or library internals.
 
@@ -307,7 +307,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Tagged unions and typed results
 
-[Topic guide](../../tagged-unions/README.md)
+[Topic guide](../../tagged-unions/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |
@@ -320,7 +320,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Compression results and errors
 
-[Topic guide](../../compression/README.md)
+[Topic guide](../../compression/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |
@@ -332,7 +332,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Compression provider
 
-[Topic guide](../../compression/README.md)
+[Topic guide](../../compression/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |

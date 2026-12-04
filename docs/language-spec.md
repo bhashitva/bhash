@@ -375,7 +375,7 @@ member methods support type parameters and arguments (`पात्र<पूर
 methods and constructors can overload by their parameter type lists. All targets use the
 same overload resolution, specialization and interface-validation rules.
 See [contracts/static-member rules](contracts-generics.md) for the original model
-and [current generic-method/inference rules](../tutorial/safer-everyday/README.md) for additions.
+and [current generic-method/inference rules](../tutorial/safer-everyday/README.en.md) for additions.
 
 Generic function/method calls infer type arguments from actual arguments,
 including nested generic/array structure, not the expected return type.
@@ -567,8 +567,8 @@ Strict safe casts such as `सुरक्षितरूप<पूर्णा�
 failed checked casts to non-null types raise `अपवाद`. There is no postfix
 null-forgiving `!`; prefix `!` is boolean negation. Missing lookup/JSON/database
 values have explicit library contracts, not an automatic non-null conversion.
-See the [Hindi guide](../tutorial/null-safety/README.md) and
-[design decisions](null-safety-design.md).
+See the [Hindi guide](../tutorial/null-safety/README.en.md) and
+[design decisions](null-safety-design.en.md).
 
 ```bhash
 // bhash:null-safety=strict
@@ -629,7 +629,7 @@ shared values. Numeric enum semantics and non-exhaustive `चयन` remain unch
 union arguments cannot be `शून्य`. Result does not implicitly unwrap, propagate
 errors or convert exceptions, task faults, cancellation, SQL NULL or not-found
 values. Direct C/JNI union/Result exports are rejected; supported wrappers can
-use them internally. See the [Hindi tutorial](../tutorial/tagged-unions/README.md)
+use them internally. See the [Hindi tutorial](../tutorial/tagged-unions/README.en.md)
 and [design](tagged-unions-pattern-matching-design.en.md).
 
 ```bhash
@@ -702,7 +702,7 @@ capabilities. See [binding contracts and packaging](typed-c-library-bindings.en.
 bundled providers on supported desktop targets. Source packages use local or
 pinned-Git dependencies, `bhash.project` declarations and `bhash.lock`. Restore
 is explicit; compilation/editor lookup does not silently download binding
-artifacts. See [compression](../tutorial/compression/README.md) and
+artifacts. See [compression](../tutorial/compression/README.en.md) and
 [package management](source-packages.md).
 
 <a id="section-21"></a>

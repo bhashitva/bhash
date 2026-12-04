@@ -32,13 +32,13 @@ Install the wheel in the Python environment running the Jupyter **server**, then
 
 ## Compression, tagged unions and Result
 
-The kernel includes typed C bindings and bounded zlib/gzip compression through `मानक.संपीड़न` in 0.1.17, with verified Linux x64, Windows x64 and Apple Silicon providers; no separate C development tools are required. Download `compression.ipynb` from the [current Jupyter release](../../DOWNLOADS.md#jupyter-kernel) or read the [compression tutorial](../../tutorial/compression/README.md). For closed tagged unions (`विकल्पसमूह`), exhaustive matching (`मिलान`) and `मानक.परिणाम<त, द>`, separating success and expected failure into distinct types, see the [tutorial](../../tutorial/tagged-unions/README.md). Type/class/union and function declarations persist across cells; object bindings remain cell-local. Create and match a Result in one cell or use a persistent factory function. Restart the kernel after upgrading.
+The kernel includes typed C bindings and bounded zlib/gzip compression through `मानक.संपीड़न` in 0.1.17, with verified Linux x64, Windows x64 and Apple Silicon providers; no separate C development tools are required. Download `compression.ipynb` from the [current Jupyter release](../../DOWNLOADS.md#jupyter-kernel) or read the [compression tutorial](../../tutorial/compression/README.en.md). For closed tagged unions (`विकल्पसमूह`), exhaustive matching (`मिलान`) and `मानक.परिणाम<त, द>`, separating success and expected failure into distinct types, see the [tutorial](../../tutorial/tagged-unions/README.en.md). Type/class/union and function declarations persist across cells; object bindings remain cell-local. Create and match a Result in one cell or use a persistent factory function. Restart the kernel after upgrading.
 
 <a id="null-safety--रिक्त-सुरक्षा"></a>
 
 ## Null safety
 
-Restart the kernel and put `// bhash:null-safety=strict` at the start of the first cell before binding declarations. The profile and nullable scalar bindings persist across later cells. After `मान विकल्प: पूर्णांक? = रिक्त;`, `विकल्प ?? ७` in a later cell returns `७`. Read the [null-safety tutorial](../../tutorial/null-safety/README.md) for behavior and limits.
+Restart the kernel and put `// bhash:null-safety=strict` at the start of the first cell before binding declarations. The profile and nullable scalar bindings persist across later cells. After `मान विकल्प: पूर्णांक? = रिक्त;`, `विकल्प ?? ७` in a later cell returns `७`. Read the [null-safety tutorial](../../tutorial/null-safety/README.en.md) for behavior and limits.
 
 ## Install
 

@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 594,
+  "markdown_documents": 599,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0-hi.md",
@@ -59,8 +59,8 @@
     },
     {
       "path": "DOWNLOADS.md",
-      "sha256": "d40e0e6975fc51a2057621aebcbe7eec794da3b46457803110bf7e5cec7e803b",
-      "bytes": 28634,
+      "sha256": "c3b613226aa4b7e2a28e93fa3a3f7b72992bc7ea1343c28035f252e368d3a516",
+      "bytes": 28637,
       "status": "paired",
       "language": "en",
       "counterpart": "DOWNLOADS-hi.md"
@@ -91,8 +91,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "4885224a8df2435be6c8b0ca2c5c9a4ee45b7c1a7c87dc23b47ea41a5802eba7",
-      "bytes": 32821,
+      "sha256": "069c0ee09127c959c39866dea3898c627368eed444220097f652c452b81725e0",
+      "bytes": 32836,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -171,8 +171,8 @@
     },
     {
       "path": "book/03-functions-and-collections.en.md",
-      "sha256": "e6bd587c6a245a3fc137d40d1596a2fc7194b9b822e88a3a399f8cbf30d77acf",
-      "bytes": 3243,
+      "sha256": "2152f817c13d30aa27eedcacb1d1f113e1652dbc1d9bf00e93359e66bd1650b6",
+      "bytes": 3246,
       "status": "paired",
       "language": "en",
       "counterpart": "book/03-functions-and-collections.md"
@@ -187,8 +187,8 @@
     },
     {
       "path": "book/04-modeling.en.md",
-      "sha256": "fe62effe9f54909100f2b678ac7c46b010bc27db02ef0d61358e437a974b3e54",
-      "bytes": 5547,
+      "sha256": "603f2df9fc5a1c769d1368df0959d4e77ead2ef5199249b7c5ae6a18fb7eb43d",
+      "bytes": 5553,
       "status": "paired",
       "language": "en",
       "counterpart": "book/04-modeling.md"
@@ -203,8 +203,8 @@
     },
     {
       "path": "book/05-libraries-and-resources.en.md",
-      "sha256": "ddf076b0052cc24493478e7f59db5701e730cb8894d4b7d6a2298593ca07296f",
-      "bytes": 4032,
+      "sha256": "6066bb998e15fa19bd8075a5039c1fb7574c0a3edb049895053fd8eeb0e6b6c0",
+      "bytes": 4035,
       "status": "paired",
       "language": "en",
       "counterpart": "book/05-libraries-and-resources.md"
@@ -367,8 +367,8 @@
     },
     {
       "path": "docs/architecture.md",
-      "sha256": "75a233f2a8e24f9f33f6e834b435955ba70fdf54ee53ecd1025e7044db12da4d",
-      "bytes": 18573,
+      "sha256": "963b584f54617560ba8d577ebdb5188e0b2d00f1ac9adb31ecfe51f293203fe4",
+      "bytes": 18576,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/architecture-hi.md"
@@ -535,8 +535,8 @@
     },
     {
       "path": "docs/developer-experience.md",
-      "sha256": "89e0cfd8cd433577d1707e5addb3fd22cf6e3dc2462d3949ab1bde627fde3456",
-      "bytes": 5891,
+      "sha256": "f92e8c66d30e3dc3212c6c28fa8e575505c3f1f266a7cf1c6367931168a75140",
+      "bytes": 5894,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/developer-experience-hi.md"
@@ -663,8 +663,8 @@
     },
     {
       "path": "docs/language-spec.md",
-      "sha256": "becb603c3c6390db8940c79a03962126049452403877944bd5f4c30c13edc589",
-      "bytes": 47008,
+      "sha256": "5464698963a1dd4cb52334b975be5aab41a8bd40c8efcbe16f2d2bc49f43cc6b",
+      "bytes": 47023,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/language-spec-hi.md"
@@ -879,8 +879,8 @@
     },
     {
       "path": "docs/native-generics.en.md",
-      "sha256": "e887afd442c5062a22a327cfe2481f94b962ed18984ba9a6af380e0a3dae4ae5",
-      "bytes": 5310,
+      "sha256": "341f66435891e54f6b31bac3c1d1c2f90b63727b2b10046f36914a41c34a9415",
+      "bytes": 5313,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-generics.md"
@@ -1124,10 +1124,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/null-safety-design.en.md",
+      "sha256": "12349f1b0c583503bc0e4eddce59cb0b579ca03363a4584eb175f617220fad8f",
+      "bytes": 8695,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/null-safety-design.md"
+    },
+    {
       "path": "docs/null-safety-design.md",
-      "sha256": "9f1924a086ea7b278b737b27f209be8ba40ddcc83ea988d9ee6718b9b3fb284c",
-      "bytes": 13933,
-      "status": "pending"
+      "sha256": "d57a1b361a3c73415a8faaa41d7096a73fbc29c169f1e0479c4f7d4a243debe0",
+      "bytes": 13978,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/null-safety-design.en.md"
     },
     {
       "path": "docs/objects.md",
@@ -1167,8 +1177,8 @@
     },
     {
       "path": "docs/projects-packages.md",
-      "sha256": "c620403c011300682a3797e92b1ae60896c53c276af10b45568ec43a8731a523",
-      "bytes": 9843,
+      "sha256": "5c30c5a8e31f8c9052bebdb4f1037b2a416d99460efc2d7dcb17a58d85a29722",
+      "bytes": 9846,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/projects-packages-hi.md"
@@ -1305,8 +1315,8 @@
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.en.md",
-      "sha256": "ae9dae00c922719c6a9737259348da900f1afbb20f27f6eb0a38243e33cc4f59",
-      "bytes": 43303,
+      "sha256": "e73428a7fe45c56fbd03a2864aa3167256ed04f1e06e829483510b8653fc79a9",
+      "bytes": 43312,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/tagged-unions-pattern-matching-design.md"
@@ -1321,8 +1331,8 @@
     },
     {
       "path": "docs/tagged-unions-validation.en.md",
-      "sha256": "44b65b4768ea0e52ce1b81f687ca5e82e9454d8428758a6a6401fda058bd2693",
-      "bytes": 7427,
+      "sha256": "e38056234d6a50344a4fcec209d1ad3fc71169d40e42e5c6d9ae11e0dde8dab2",
+      "bytes": 7430,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/tagged-unions-validation.md"
@@ -1401,8 +1411,8 @@
     },
     {
       "path": "docs/typed-c-library-bindings.en.md",
-      "sha256": "50f60c65b928bda98c195bb546f7fc23ff6e389e1d1e34464a13c13064923e0c",
-      "bytes": 6794,
+      "sha256": "802195cb2c71b5b87a71e85605a6c5e4cad0f6ef16bb85791dfe636915344a71",
+      "bytes": 6797,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/typed-c-library-bindings.md"
@@ -1513,8 +1523,8 @@
     },
     {
       "path": "editors/jupyter/README.md",
-      "sha256": "ca3a226d648b55f918ce170c727c3b7ad1ff917828ffa4eb71ef14c0de37bcf0",
-      "bytes": 14732,
+      "sha256": "1d4a9a58b95191ab34071c448de1c0240b57377673300a14845d9c764cec3e88",
+      "bytes": 14741,
       "status": "paired",
       "language": "en",
       "counterpart": "editors/jupyter/README-hi.md"
@@ -2019,8 +2029,8 @@
     },
     {
       "path": "tutorial/README.en.md",
-      "sha256": "b51f55ba5a1f727c8066a4f8137f3e231164d6491292c3beb157260d50e6ac14",
-      "bytes": 4391,
+      "sha256": "22dcacc4cef53039c535ff3f8bb3441fa909ba7dccd8e8f169fa7568ac8ebaa8",
+      "bytes": 4403,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/README.md"
@@ -2086,10 +2096,20 @@
       "status": "pending"
     },
     {
+      "path": "tutorial/compression/README.en.md",
+      "sha256": "63b1e6765186a9b559d170e2bc59b510586183828edae7650b2601f8843d6e24",
+      "bytes": 7425,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/compression/README.md"
+    },
+    {
       "path": "tutorial/compression/README.md",
-      "sha256": "8b815249ec62c8a59366a4f6c6d98be08e23b1de52f8b1658dc5a70707a00ba0",
-      "bytes": 10959,
-      "status": "pending"
+      "sha256": "3f05122feb1a355be210bdd2288a0a83f8b55d2f4109ba897da4146f5c4694ba",
+      "bytes": 10992,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/compression/README.en.md"
     },
     {
       "path": "tutorial/database-providers/README.en.md",
@@ -2194,10 +2214,20 @@
       "counterpart": "tutorial/networking/README.en.md"
     },
     {
+      "path": "tutorial/null-safety/README.en.md",
+      "sha256": "7741d66be0be2fd868eda3cda947a23c9bb7143c8c9f4a48a73fb95edd7eb6a3",
+      "bytes": 7841,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/null-safety/README.md"
+    },
+    {
       "path": "tutorial/null-safety/README.md",
-      "sha256": "6aaa0babae56d12650149edf0c326e3330f12902172573ab5eb82343ee9d894c",
-      "bytes": 12703,
-      "status": "pending"
+      "sha256": "f6da8cb51443843b09daf87c88138d3326fe8da43263c391766854ba5adf5586",
+      "bytes": 12736,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/null-safety/README.en.md"
     },
     {
       "path": "tutorial/orm/README.md",
@@ -2238,10 +2268,20 @@
       "counterpart": "tutorial/packages/README.en.md"
     },
     {
+      "path": "tutorial/safer-everyday/README.en.md",
+      "sha256": "ecec15dbfc55e954644f7d0bc26dc1aff07451868f378c413dc0d1512a672433",
+      "bytes": 6529,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/safer-everyday/README.md"
+    },
+    {
       "path": "tutorial/safer-everyday/README.md",
-      "sha256": "f8df5d31d2875c4f2bb093d91b064c33c4b32efdd5d45ad5a80913b9e2a88273",
-      "bytes": 9630,
-      "status": "pending"
+      "sha256": "8ad1414ff2562d03affb4096fa72f79ca3984d27a8952959b95668734fc72c9e",
+      "bytes": 9879,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/safer-everyday/README.en.md"
     },
     {
       "path": "tutorial/sqlite/README.md",
@@ -2475,8 +2515,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/README.en.md",
-      "sha256": "45caacb3c0eaba899b58dc9025e28c2abf8da562f9664038e0bdd0aecb8fe7d1",
-      "bytes": 31460,
+      "sha256": "fc18666b0f43b80703c12d33d8259417f4f34221c0eabb86c471ade7698f6052",
+      "bytes": 31472,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/README.md"
@@ -2859,8 +2899,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/इकाई.en.md",
-      "sha256": "e385183a4b6bcfa3b96b1948fad91fcd50dcd47a1ab6f5de364315d136265abc",
-      "bytes": 1562,
+      "sha256": "520ba9a5794106908602b14b91c707b6bc812768e1e9d6c63e11137b80c27b31",
+      "bytes": 1565,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/इकाई.md"
@@ -3547,8 +3587,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/परिणाम.en.md",
-      "sha256": "a27648accd0f9925e5fb99d345448cdfb95bf7ab19edd27a741550dc93aa3ba8",
-      "bytes": 2011,
+      "sha256": "317d1fc0b63c9ff68aa5e8269375df738941ed3c36da9a17932b053fd0286735",
+      "bytes": 2014,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/परिणाम.md"
@@ -4379,8 +4419,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/संपीड़न.en.md",
-      "sha256": "1ff6389c2c04e5329c89e678099cc16801cbb90c43aa80eb07e173b4f6c544fc",
-      "bytes": 3638,
+      "sha256": "07251d88750a7f870049fa32b595a00af6add46d14b9cf458e9eb533516005a2",
+      "bytes": 3641,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/संपीड़न.md"
@@ -4395,8 +4435,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/संपीड़नदोष.en.md",
-      "sha256": "1a44624010658bd45f670cdb1cdeafe803d5ba63d993224385823fe054c08886",
-      "bytes": 2352,
+      "sha256": "a7b8d829f0413d5b97f31e0b1b0a264a93f55c3f79e7860e9b29468d6c5f3413",
+      "bytes": 2358,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/संपीड़नदोष.md"
@@ -4650,10 +4690,20 @@
       "counterpart": "tutorial/standard-library/reference/types/सुरक्षितवेब.en.md"
     },
     {
+      "path": "tutorial/tagged-unions/README.en.md",
+      "sha256": "18bdfc13cc9a97ed963474e27d83c2f79175ab24d532c297e4066302abf24cd4",
+      "bytes": 9507,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/tagged-unions/README.md"
+    },
+    {
       "path": "tutorial/tagged-unions/README.md",
-      "sha256": "d7a132b27abf862cdc9f66232b44b5c9fde2e97965ae12d4bd6c397ee7584c62",
-      "bytes": 15586,
-      "status": "pending"
+      "sha256": "7a5611f5c25446c72281600a6685dd5304910f21ef35362334a952bf2436461e",
+      "bytes": 15669,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/tagged-unions/README.en.md"
     },
     {
       "path": "tutorial/typed-api/README.md",
@@ -4674,8 +4724,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 277,
-  "paired_pages": 554,
+  "pairs": 282,
+  "paired_pages": 564,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4690,7 +4740,6 @@
     "docs/authentication.md",
     "docs/contracts-generics.md",
     "docs/networking.md",
-    "docs/null-safety-design.md",
     "docs/objects.md",
     "docs/orm.md",
     "docs/roadmap.md",
@@ -4709,13 +4758,9 @@
     "tutorial/application-foundations/README.md",
     "tutorial/async/README.md",
     "tutorial/authentication/README.md",
-    "tutorial/compression/README.md",
     "tutorial/http-sqlite/README.md",
-    "tutorial/null-safety/README.md",
     "tutorial/orm/README.md",
-    "tutorial/safer-everyday/README.md",
     "tutorial/sqlite/README.md",
-    "tutorial/tagged-unions/README.md",
     "tutorial/typed-api/README.md",
     "tutorial/unicode-identifiers/README.md",
     "tutorial/web-applications/README.md"
@@ -4726,16 +4771,8 @@
       "tutorial/android/README.md"
     ],
     [
-      "DOWNLOADS-hi.md",
-      "tutorial/compression/README.md"
-    ],
-    [
       "DOWNLOADS.md",
       "tutorial/android/README.md"
-    ],
-    [
-      "DOWNLOADS.md",
-      "tutorial/compression/README.md"
     ],
     [
       "README-hi.md",
@@ -4744,10 +4781,6 @@
     [
       "README-hi.md",
       "docs/contracts-generics.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/null-safety-design.md"
     ],
     [
       "README-hi.md",
@@ -4795,23 +4828,7 @@
     ],
     [
       "README-hi.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "README-hi.md",
-      "tutorial/null-safety/README.md"
-    ],
-    [
-      "README-hi.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "README-hi.md",
       "tutorial/sqlite/README.md"
-    ],
-    [
-      "README-hi.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "README-hi.md",
@@ -4828,10 +4845,6 @@
     [
       "README.md",
       "docs/contracts-generics.md"
-    ],
-    [
-      "README.md",
-      "docs/null-safety-design.md"
     ],
     [
       "README.md",
@@ -4875,23 +4888,7 @@
     ],
     [
       "README.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "README.md",
-      "tutorial/null-safety/README.md"
-    ],
-    [
-      "README.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "README.md",
       "tutorial/sqlite/README.md"
-    ],
-    [
-      "README.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "README.md",
@@ -4926,14 +4923,6 @@
       "docs/types-conversions.md"
     ],
     [
-      "book/03-functions-and-collections.en.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "book/03-functions-and-collections.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
       "book/04-modeling.en.md",
       "docs/contracts-generics.md"
     ],
@@ -4944,14 +4933,6 @@
     [
       "book/04-modeling.en.md",
       "docs/types-conversions.md"
-    ],
-    [
-      "book/04-modeling.en.md",
-      "tutorial/null-safety/README.md"
-    ],
-    [
-      "book/04-modeling.en.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "book/04-modeling.md",
@@ -4966,28 +4947,12 @@
       "docs/types-conversions.md"
     ],
     [
-      "book/04-modeling.md",
-      "tutorial/null-safety/README.md"
-    ],
-    [
-      "book/04-modeling.md",
-      "tutorial/tagged-unions/README.md"
-    ],
-    [
       "book/05-libraries-and-resources.en.md",
       "tutorial/application-foundations/README.md"
     ],
     [
-      "book/05-libraries-and-resources.en.md",
-      "tutorial/compression/README.md"
-    ],
-    [
       "book/05-libraries-and-resources.md",
       "tutorial/application-foundations/README.md"
-    ],
-    [
-      "book/05-libraries-and-resources.md",
-      "tutorial/compression/README.md"
     ],
     [
       "book/06-projects-and-testing.en.md",
@@ -5102,20 +5067,12 @@
       "docs/objects.md"
     ],
     [
-      "docs/architecture-hi.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
       "docs/architecture.md",
       "docs/contracts-generics.md"
     ],
     [
       "docs/architecture.md",
       "docs/objects.md"
-    ],
-    [
-      "docs/architecture.md",
-      "tutorial/safer-everyday/README.md"
     ],
     [
       "docs/collections-hi.md",
@@ -5142,14 +5099,6 @@
       "tutorial/orm/README.md"
     ],
     [
-      "docs/developer-experience-hi.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "docs/developer-experience.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
       "docs/language-spec-hi.md",
       "docs/android-native-mobile-design.md"
     ],
@@ -5167,10 +5116,6 @@
     ],
     [
       "docs/language-spec-hi.md",
-      "docs/null-safety-design.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
       "docs/objects.md"
     ],
     [
@@ -5180,14 +5125,6 @@
     [
       "docs/language-spec-hi.md",
       "tutorial/async/README.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "tutorial/safer-everyday/README.md"
     ],
     [
       "docs/language-spec-hi.md",
@@ -5211,10 +5148,6 @@
     ],
     [
       "docs/language-spec.md",
-      "docs/null-safety-design.md"
-    ],
-    [
-      "docs/language-spec.md",
       "docs/objects.md"
     ],
     [
@@ -5224,22 +5157,6 @@
     [
       "docs/language-spec.md",
       "tutorial/async/README.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "tutorial/null-safety/README.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "docs/language-spec.md",
@@ -5262,14 +5179,6 @@
       "editors/vscode/README.md"
     ],
     [
-      "docs/native-generics.en.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "docs/native-generics.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
       "docs/native-json-text.en.md",
       "docs/standard-library.md"
     ],
@@ -5278,32 +5187,12 @@
       "docs/standard-library.md"
     ],
     [
-      "docs/projects-packages-hi.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "docs/projects-packages.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
       "docs/tagged-unions-pattern-matching-design.en.md",
       "docs/contracts-generics.md"
     ],
     [
       "docs/tagged-unions-pattern-matching-design.en.md",
-      "docs/null-safety-design.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.en.md",
       "docs/types-conversions.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.en.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.en.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "docs/tagged-unions-pattern-matching-design.md",
@@ -5311,27 +5200,7 @@
     ],
     [
       "docs/tagged-unions-pattern-matching-design.md",
-      "docs/null-safety-design.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.md",
       "docs/types-conversions.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.md",
-      "tutorial/tagged-unions/README.md"
-    ],
-    [
-      "docs/tagged-unions-validation.en.md",
-      "tutorial/tagged-unions/README.md"
-    ],
-    [
-      "docs/tagged-unions-validation.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "docs/task-core-implementation-hi.md",
@@ -5374,14 +5243,6 @@
       "tutorial/application-foundations/README.md"
     ],
     [
-      "docs/typed-c-library-bindings.en.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "docs/typed-c-library-bindings.md",
-      "tutorial/compression/README.md"
-    ],
-    [
       "docs/unicode-identifiers-decisions-hi.md",
       "docs/unicode-identifiers-design.md"
     ],
@@ -5407,31 +5268,7 @@
     ],
     [
       "editors/jupyter/README-hi.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "editors/jupyter/README-hi.md",
-      "tutorial/null-safety/README.md"
-    ],
-    [
-      "editors/jupyter/README-hi.md",
-      "tutorial/tagged-unions/README.md"
-    ],
-    [
-      "editors/jupyter/README-hi.md",
       "tutorial/unicode-identifiers/README.md"
-    ],
-    [
-      "editors/jupyter/README.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "editors/jupyter/README.md",
-      "tutorial/null-safety/README.md"
-    ],
-    [
-      "editors/jupyter/README.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "editors/jupyter/README.md",
@@ -5535,15 +5372,7 @@
     ],
     [
       "tutorial/README.en.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
       "tutorial/http-sqlite/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
-      "tutorial/null-safety/README.md"
     ],
     [
       "tutorial/README.en.md",
@@ -5551,15 +5380,7 @@
     ],
     [
       "tutorial/README.en.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
       "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "tutorial/README.en.md",
@@ -5591,15 +5412,7 @@
     ],
     [
       "tutorial/README.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "tutorial/README.md",
       "tutorial/http-sqlite/README.md"
-    ],
-    [
-      "tutorial/README.md",
-      "tutorial/null-safety/README.md"
     ],
     [
       "tutorial/README.md",
@@ -5607,15 +5420,7 @@
     ],
     [
       "tutorial/README.md",
-      "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "tutorial/README.md",
       "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/README.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "tutorial/README.md",
@@ -5691,19 +5496,7 @@
     ],
     [
       "tutorial/standard-library/reference/README.en.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.en.md",
-      "tutorial/null-safety/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.en.md",
       "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.en.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "tutorial/standard-library/reference/README.en.md",
@@ -5723,19 +5516,7 @@
     ],
     [
       "tutorial/standard-library/reference/README.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.md",
-      "tutorial/null-safety/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.md",
       "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "tutorial/standard-library/reference/README.md",
@@ -5764,14 +5545,6 @@
     [
       "tutorial/standard-library/reference/types/असमडेटालेनदेन.md",
       "tutorial/orm/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/इकाई.en.md",
-      "tutorial/tagged-unions/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/इकाई.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.en.md",
@@ -5956,14 +5729,6 @@
     [
       "tutorial/standard-library/reference/types/पथ.md",
       "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/परिणाम.en.md",
-      "tutorial/tagged-unions/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/परिणाम.md",
-      "tutorial/tagged-unions/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/परीक्षण.en.md",
@@ -6164,22 +5929,6 @@
     [
       "tutorial/standard-library/reference/types/संचायक.md",
       "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/संपीड़न.en.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/संपीड़न.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/संपीड़नदोष.en.md",
-      "tutorial/compression/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/संपीड़नदोष.md",
-      "tutorial/compression/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/सत्र.en.md",

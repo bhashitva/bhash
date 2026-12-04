@@ -122,7 +122,7 @@ replacement of output with added or modified files. See [browser target](wasm-br
 
 ## Interfaces, generics, overloads and static storage
 
-The [safer everyday milestone](../tutorial/safer-everyday/README.md) adds source-located
+The [safer everyday milestone](../tutorial/safer-everyday/README.en.md) adds source-located
 local inference, argument-based generic call inference, method specialization and nominal
 constraints before closure conversion. Generic interface/override declarations are validated
 even without call sites. Instantiated method names share virtual slots across each family.

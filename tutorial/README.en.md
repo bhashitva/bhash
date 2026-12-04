@@ -13,10 +13,10 @@ This folder contains topic reference examples and explanations. Open the relevan
 | Tutorial | What it contains |
 | --- | --- |
 | [Jupyter library lookup](jupyter-library-lookup/README.en.md) | Hindi/English search, signatures, examples, calls inserted into the selected cell, and new example cells |
-| [Compression and external C libraries](compression/README.md) | Zlib, gzip, bounded memory, Result errors, and safe provider distribution |
-| [Safer everyday programming](safer-everyday/README.md) | Immutable fields in constructors, type inference, generic methods/constraints, and safe rename/references |
-| [Tagged unions and Result](tagged-unions/README.md) | Closed data states, nested matching, exhaustiveness, Result/Unit, and async results |
-| [Null safety](null-safety/README.md) | Optional types, null checks, safe member access, fallbacks, collections, and GC safety in async code |
+| [Compression and external C libraries](compression/README.en.md) | Zlib, gzip, bounded memory, Result errors, and safe provider distribution |
+| [Safer everyday programming](safer-everyday/README.en.md) | Immutable fields in constructors, type inference, generic methods/constraints, and safe rename/references |
+| [Tagged unions and Result](tagged-unions/README.en.md) | Closed data states, nested matching, exhaustiveness, Result/Unit, and async results |
+| [Null safety](null-safety/README.en.md) | Optional types, null checks, safe member access, fallbacks, collections, and GC safety in async code |
 | [Your first Android app](android/README.md) | Creating a project, checking the SDK, building an APK, and running on a phone or emulator |
 | [Async tasks](async/README.md) | Awaiting, delay, cancellation, deadlines, resource cleanup, and browser behavior |
 | [Unicode identifiers and Hindi typing](unicode-identifiers/README.md) | Nukta, conjuncts, invisible join controls, equivalent names, and editor support |

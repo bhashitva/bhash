@@ -1108,6 +1108,26 @@
     {
       "hi": "tutorial/networking/README.md",
       "en": "tutorial/networking/README.en.md"
+    },
+    {
+      "hi": "tutorial/safer-everyday/README.md",
+      "en": "tutorial/safer-everyday/README.en.md"
+    },
+    {
+      "hi": "tutorial/compression/README.md",
+      "en": "tutorial/compression/README.en.md"
+    },
+    {
+      "hi": "tutorial/null-safety/README.md",
+      "en": "tutorial/null-safety/README.en.md"
+    },
+    {
+      "hi": "tutorial/tagged-unions/README.md",
+      "en": "tutorial/tagged-unions/README.en.md"
+    },
+    {
+      "hi": "docs/null-safety-design.md",
+      "en": "docs/null-safety-design.en.md"
     }
   ],
   "shared": [

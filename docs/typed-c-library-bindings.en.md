@@ -3,7 +3,7 @@
 [हिन्दी संस्करण](typed-c-library-bindings.md)
 
 This guide is for binding authors. The [approved design](typed-c-interop-design.en.md) describes the language and runtime
-contract. Application users should start with the [Hindi compression tutorial](../tutorial/compression/README.md).
+contract. Application users should start with the [Hindi compression tutorial](../tutorial/compression/README.en.md).
 
 ## Contract and project
 

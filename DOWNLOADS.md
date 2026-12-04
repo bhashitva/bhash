@@ -117,7 +117,7 @@ Read the [online edition](book/README.en.md), download the PDF, or get the compa
 
 ## C-library providers
 
-Compiler 0.28.0+, VS Code 0.28.0+ and Jupyter 0.1.14+ bundle these verified compression providers. Use this separate archive when preparing an offline provider catalog or rebuilding packages. It includes static and shared providers for Linux x64 (glibc 2.35+), Windows x64 (UCRT), and macOS Apple Silicon (macOS 14+), with redistribution notices. Browser and Android C-library calls are not supported. See the [Hindi compression tutorial](tutorial/compression/README.md) and [typed binding design](docs/typed-c-interop-design.en.md).
+Compiler 0.28.0+, VS Code 0.28.0+ and Jupyter 0.1.14+ bundle these verified compression providers. Use this separate archive when preparing an offline provider catalog or rebuilding packages. It includes static and shared providers for Linux x64 (glibc 2.35+), Windows x64 (UCRT), and macOS Apple Silicon (macOS 14+), with redistribution notices. Browser and Android C-library calls are not supported. See the [Hindi compression tutorial](tutorial/compression/README.en.md) and [typed binding design](docs/typed-c-interop-design.en.md).
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |

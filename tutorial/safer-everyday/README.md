@@ -1,5 +1,7 @@
 # सुरक्षित दैनिक प्रोग्रामिंग (Safer Everyday Programming)
 
+[English edition](README.en.md)
+
 एक व्यक्ति का नाम बनाते समय भरें, बाद में बदलने न दें, और अनावश्यक प्रकार दोहराए
 बिना उस व्यक्ति के साथ काम करें। [पूरा उदाहरण](../../examples/safer-everyday.bhash)
 JVM, .NET, native और browser में एक ही अर्थ रखता है।
@@ -110,5 +112,4 @@ Scalar notebook bindings का inferred प्रकार भी पिछल�
 तरह cells के बीच रहता है। Object bindings की मौजूदा notebook lifetime सीमा नहीं
 बदलती। स्रोत क्रम, early return और block scope के नियम वही हैं।
 
-अगला अलग प्रस्ताव [रिक्त-सुरक्षा का design](../../docs/null-safety-design.md) है।
-उसमें दिखाए `T?`, `?.` और `??` अभी लागू नहीं हैं।
+बाद के अलग [रिक्त-सुरक्षा अभिकल्प](../../docs/null-safety-design.md) में `T?`, `?.` और `??` प्रस्तावित हुए; वे इस पहले चरण में लागू नहीं थे। उनके बाद के कार्यान्वयन के लिए [रिक्त-सुरक्षा अभ्यास](../null-safety/README.md) देखें।

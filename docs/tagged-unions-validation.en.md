@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](tagged-unions-validation.md)
 
-This is a local validation record from १९ November २०२६, not a claim that GitHub Actions passed. The approved contract has independent editions; read the [contract](tagged-unions-pattern-matching-design.en.md) and use its language switch for Hindi. Runnable examples are in the [tutorial](../tutorial/tagged-unions/README.md).
+This is a local validation record from १९ November २०२६, not a claim that GitHub Actions passed. The approved contract has independent editions; read the [contract](tagged-unions-pattern-matching-design.en.md) and use its language switch for Hindi. Runnable examples are in the [tutorial](../tutorial/tagged-unions/README.en.md).
 
 <a id="कार्यान्वयन-implementation"></a>
 

@@ -53,7 +53,7 @@ See [SUPPORT.md](SUPPORT.md) for help and bug-report guidance.
 [Bhash documentation](https://bhashitva.github.io/bhash/docs/index.en.html) brings together
 the getting-started guides, Hindi book, tutorials, and searchable reference index.
 
-The [safer everyday programming tutorial](tutorial/safer-everyday/README.md) covers constructor-assigned immutable fields, local/call type inference, generic methods and constraints, and VS Code rename/find references. The [null-safety tutorial](tutorial/null-safety/README.md) covers opt-in `T?`, safe `?.`/`??`, flow analysis and GC safety. The [approved design](docs/null-safety-design.md) records the decisions. These tutorials are currently in Hindi.
+The [safer everyday programming tutorial](tutorial/safer-everyday/README.en.md) covers constructor-assigned immutable fields, local/call type inference, generic methods and constraints, and VS Code rename/find references. The [null-safety tutorial](tutorial/null-safety/README.en.md) covers opt-in `T?`, safe `?.`/`??`, flow analysis and GC safety. The [approved design](docs/null-safety-design.en.md) records the decisions. These tutorials are currently in Hindi.
 
 Read [Programming with Bhash](book/README.en.md), a Hindi
 book that follows a task list from the first program to a tested web API.
@@ -287,7 +287,7 @@ Native UTF-8 text file I/O is available through `मानक.फ़ाइल`; 
 
 ## Typed C libraries and compression
 
-Compiler/VS Code 0.28.0+ and Jupyter 0.1.14+ bundle verified C providers for Linux x64, Windows x64 and Apple Silicon. Use `मानक.संपीड़न` for bounded zlib/gzip data with typed Results. JVM/.NET applications need no C development tools; native builds use the supported native toolchain. [Hindi compression tutorial](tutorial/compression/README.md) · [Binding-author guide](docs/typed-c-library-bindings.en.md).
+Compiler/VS Code 0.28.0+ and Jupyter 0.1.14+ bundle verified C providers for Linux x64, Windows x64 and Apple Silicon. Use `मानक.संपीड़न` for bounded zlib/gzip data with typed Results. JVM/.NET applications need no C development tools; native builds use the supported native toolchain. [Hindi compression tutorial](tutorial/compression/README.en.md) · [Binding-author guide](docs/typed-c-library-bindings.en.md).
 
 Providers are bundled. Compilation and editor analysis do not automatically download or load external code. Browser and Android C bindings are unsupported; ordinary library facilities remain available.
 
@@ -442,7 +442,7 @@ Java method/class limits; optimization and debug source maps remain future work.
 | `docs/language-spec.md` | Language contract |
 | `docs/architecture.md` | Current pipeline and future targets |
 | `docs/roadmap.md` | Next milestones |
-| [Tagged-union design](docs/tagged-unions-pattern-matching-design.en.md) | Approved tagged-union, pattern-matching and Result design; implemented with [Hindi examples](tutorial/tagged-unions/README.md) |
+| [Tagged-union design](docs/tagged-unions-pattern-matching-design.en.md) | Approved tagged-union, pattern-matching and Result design; implemented with [Hindi examples](tutorial/tagged-unions/README.en.md) |
 
 GitHub Actions installs .NET 10 and runs Maven tests plus JVM/CLR application
 checks on Windows and Linux. CLR integration tests are skipped locally if .NET 10

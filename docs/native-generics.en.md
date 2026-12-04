@@ -51,6 +51,6 @@ Each closed generic class has separate static fields and class-initialization st
 
 Unused template bodies parse, but, as on managed targets, are not semantically checked until instantiated. Each instantiated body is checked for its actual types. The shared limit for expanding recursive definitions is **256 distinct specializations**, combined across functions and types rather than separate for each type.
 
-Specialization can increase generated-code size. Runtime generic reflection, dynamic instantiation and separate generic library compilation are not yet available. Constraints, generic member methods and call inference now use the shared [safer everyday programming rules](../tutorial/safer-everyday/README.md). Existing source packages expand at build time.
+Specialization can increase generated-code size. Runtime generic reflection, dynamic instantiation and separate generic library compilation are not yet available. Constraints, generic member methods and call inference now use the shared [safer everyday programming rules](../tutorial/safer-everyday/README.en.md). Existing source packages expand at build time.
 
 The [complete example](../examples/native/generics.bhash) runs generic records, functions and separate closed static storage through failures and allocating finally blocks. Shared JVM/CLR/native fixtures test scalar/reference layouts, recursive types, dispatch, casts, structural keys and forced collection. Native CI checks debug/optimized execution, LLVM verification, sanitizers and example output in a deployment container without JVM/.NET.

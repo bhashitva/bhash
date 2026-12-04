@@ -1,5 +1,7 @@
 # रिक्त-सुरक्षा का प्रस्ताव (Null-safety design)
 
+[English edition](null-safety-design.en.md)
+
 स्थिति: **स्वीकृत डिज़ाइन; opt-in कार्यान्वयन स्रोत में उपलब्ध है।** Legacy default
 बना रहता है। प्रकाशित compiler, extension और kernel में उपलब्धता उनके अगले
 package release पर निर्भर है।

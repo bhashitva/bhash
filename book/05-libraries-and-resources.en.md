@@ -35,4 +35,4 @@ Streams, database connections, and statements also hold external resources. A `à
 
 ## Compression and external libraries
 
-When storing or sending byte data, read the [compression tutorial](../tutorial/compression/README.md) and run the [complete example](../tutorial/compression/roundtrip.bhash). Set an explicit output limit when decompressing input and handle errors through a typed Result. For external C libraries, the [binding guide](../docs/typed-c-library-bindings.en.md) explains the contract for ownership, GC, and platform distribution.
+When storing or sending byte data, read the [compression tutorial](../tutorial/compression/README.en.md) and run the [complete example](../tutorial/compression/roundtrip.bhash). Set an explicit output limit when decompressing input and handle errors through a typed Result. For external C libraries, the [binding guide](../docs/typed-c-library-bindings.en.md) explains the contract for ownership, GC, and platform distribution.
