@@ -3,10 +3,18 @@
 import json
 from pathlib import Path
 import re
-
-from build_book import slug
+from html import unescape
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def slug(text):
+    # Match published heading IDs while keeping the Unicode CLI independent of
+    # the book renderer and its optional third-party dependencies.
+    text = unescape(re.sub(r'<[^>]*>', '', text)).lower()
+    return ''.join('-' if char == ' ' else char for char in text
+                   if char in ' -_' or unicodedata.category(char)[0] in 'LMN')
 
 
 def review_editions(text, english_path):

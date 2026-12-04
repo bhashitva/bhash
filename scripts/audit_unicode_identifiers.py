@@ -239,6 +239,7 @@ def main():
                 "## Approved follow-up", "",
                 "The approved profile retains U+0953/U+0954 as explicit continuation exceptions and accepts the listed additions, including U+02BC and U+20F0. Its final counts are 102 starts and 205 unconditional continuations, plus two contextual joiners. See the decision document for the final rules. The original-formula removals above remain visible as audit history.", ""])
     for path, text in review_editions("\n".join(out), args.output).items():
+        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8", newline="\n")
     print(f"Wrote {args.output}: starts {len(old_start)} -> {len(new_start)}, continuations {len(old_continue)} -> {len(new_continue)}, plus two contextual joiners")
 

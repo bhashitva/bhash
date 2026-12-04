@@ -1,11 +1,19 @@
 # SPDX-License-Identifier: Apache-2.0
 from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 from unicode_review_languages import ROOT, review_editions
 
 
 class UnicodeReviewLanguageTest(unittest.TestCase):
+    def test_profile_generator_does_not_require_book_dependencies(self):
+        result = subprocess.run([sys.executable, '-S', str(ROOT / 'scripts/generate_identifier_profile.py'), '--help'],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn('--data-dir', result.stdout)
+
     def test_regeneration_preserves_both_editions_and_audit_data(self):
         path = Path('docs/unicode-identifiers-repertoire-review.md')
         english = (ROOT / path).read_text(encoding='utf-8')
