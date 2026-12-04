@@ -337,7 +337,7 @@ Integer arithmetic retains wrapping behavior; no arbitrary-precision integer typ
 
 General-purpose formatting uses `मानक.पाठ्य.स्वरूप` with indexed placeholders,
 alignment and numeric precision; this is a library function, not interpolation
-syntax. See the [Hindi formatting guide](../tutorial/standard-library/08-formatting.md).
+syntax. See the [Hindi formatting guide](../tutorial/standard-library/08-formatting.en.md).
 
 Strings are immutable sequences of Unicode scalars; their physical representation
 may differ by backend. Text has no indexing or character type yet. Manual memory-management syntax is not implemented. Managed targets use host GC; native
@@ -430,7 +430,7 @@ array dimensions, evaluation order and multi-file examples.
 not a reserved keyword. `जोड़ो`, `हटाओ` and `है` return booleans; `संघ`,
 `प्रतिच्छेद` and `अंतर` produce new sets. `प्रत्येक` accepts one typed element
 binding. Equality/hashing follow the scalar, structural record/union and ordinary
-reference-identity rules. See the [Hindi Set guide](../tutorial/standard-library/09-sets.md)
+reference-identity rules. See the [Hindi Set guide](../tutorial/standard-library/09-sets.en.md)
 and [complete API](../tutorial/standard-library/reference/types/समुच्चय.en.md).
 
 ```bhash

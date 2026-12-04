@@ -45,10 +45,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Build the compiler for API inspection
         run: mvn --batch-mode --no-transfer-progress -DskipTests package
       - name: Check localization completeness and edition rendering
         run: python -m unittest discover -s scripts -p "test_library_reference_languages.py"
+      - name: Check signatures and snippets in available tutorial editions
+        run: node tutorial/standard-library/verify.mjs --coverage-only
       - name: Check public API coverage and run the reference examples
         run: python scripts/build_library_reference.py --check --test-examples jvm
       - name: Check the Playground catalog against the compiler and Hindi reference

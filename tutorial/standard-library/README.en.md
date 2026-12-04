@@ -15,18 +15,18 @@ Bhash's standard library ships with the compiler in the मानक package. No
 | Topic | Distinct functions |
 | --- | --- |
 | [Text and strings](01-text.md) | 17 |
-| [String formatting](08-formatting.md) | 1 |
+| [String formatting](08-formatting.en.md) | 1 |
 | [Mathematics](02-math.md) | 13 |
 | [Python and statistics](10-python.en.md) | 6 |
 | [Pseudorandom numbers](03-random.en.md) | 3 |
 | [JSON parsing and serialization](04-json.en.md) | 2 |
 | [UTC date and time](05-time.en.md) | 6 |
 | [File I/O](06-files.md) | 6 |
-| [Errors and recipes](07-errors-and-recipes.md) | Common mistakes and combined use |
+| [Errors and recipes](07-errors-and-recipes.en.md) | Common mistakes and combined use |
 
 These chapters cover **५३ distinct functions and ५६ signatures**. निरपेक्ष, न्यूनतम and अधिकतम each have integer and decimal overloads. The index below links directly to every function.
 
-[Sets](09-sets.md) demonstrates membership, iteration and set operations with `मानक.समुच्चय<त>`.
+[Sets](09-sets.en.md) demonstrates membership, iteration and set operations with `मानक.समुच्चय<त>`.
 
 <a id="शुरुआत-getting-started"></a>
 
@@ -126,7 +126,7 @@ The default compiler path is target/bhash-compiler-0.1.0-SNAPSHOT.jar. Override 
 | मानक.पाठ्य | [छोटाअक्षर (To Lower Case)](01-text.md#छोटाअक्षर-to-lower-case) |
 | मानक.पाठ्य | [दोहराओ (Repeat)](01-text.md#दोहराओ-repeat) |
 | मानक.पाठ्य | [संख्यापाठ (Fixed Decimal Formatting / To Fixed)](01-text.md#संख्यापाठ-fixed-decimal-formatting--to-fixed) |
-| मानक.पाठस्वरूप | [बनाओ (Format)](08-formatting.md) |
+| मानक.पाठस्वरूप | [बनाओ (Format)](08-formatting.en.md) |
 | मानक.पाठ्य | [अंकदेवनागरी (Convert Digits to Devanagari)](01-text.md#अंकदेवनागरी-convert-digits-to-devanagari) |
 | मानक.पाठ्य | [यूटीएफ८ (Encode UTF-8)](01-text.md#यूटीएफ८-encode-utf-8) |
 | मानक.पाठ्य | [यूटीएफ८पाठ (Decode UTF-8)](01-text.md#यूटीएफ८पाठ-decode-utf-8) |

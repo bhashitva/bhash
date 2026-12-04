@@ -848,6 +848,18 @@
     {
       "en": "tutorial/standard-library/README.en.md",
       "hi": "tutorial/standard-library/README.md"
+    },
+    {
+      "en": "tutorial/standard-library/07-errors-and-recipes.en.md",
+      "hi": "tutorial/standard-library/07-errors-and-recipes.md"
+    },
+    {
+      "en": "tutorial/standard-library/08-formatting.en.md",
+      "hi": "tutorial/standard-library/08-formatting.md"
+    },
+    {
+      "en": "tutorial/standard-library/09-sets.en.md",
+      "hi": "tutorial/standard-library/09-sets.md"
     }
   ],
   "shared": [

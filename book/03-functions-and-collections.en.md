@@ -27,7 +27,7 @@ The parentheses contain parameters. The value returned by `लौटाओ` must
 | A fixed number of slots | An array such as `पूर्णांक[]` |
 | Add tasks and read them in order | A growable list such as `सूची<पाठ>` |
 | Find a task directly by identifier | A key-value map such as `मानचित्र<पूर्णांक,पाठ>` |
-| Keep each member once | A [set such as `समुच्चय<पाठ>`](../tutorial/standard-library/09-sets.md) |
+| Keep each member once | A [set such as `समुच्चय<पाठ>`](../tutorial/standard-library/09-sets.en.md) |
 
 The first position is `०`. To read in order, write `प्रत्येक (कामों में नाम: पाठ)`. Test an empty list before making decisions based on its size. Run the [arrays lesson](../lessons/07-arrays/README.en.md), [lists and maps lesson](../lessons/08-collections/README.en.md), and [multi-file collections example](../examples/collections/bhash.project). The [collections reference](../docs/collections.md) covers reading keys and values together, bounds checks, and mutation rules.
 

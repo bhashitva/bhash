@@ -1,5 +1,7 @@
 # साँचे से पाठ बनाना (String Formatting)
 
+[English edition](08-formatting.en.md)
+
 [`पाठस्वरूप.बनाओ`](../../docs/standard-library.md#portable-contracts) (Format) एक
 साँचा और मानों की सूची लेता है। वह साँचे के स्थानचिह्नों की जगह सूची के मान
 रखता है और नया `पाठ` लौटाता है। बने पाठ को छाप सकते हैं, फ़ाइल में लिख सकते

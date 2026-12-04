@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 529,
+  "markdown_documents": 532,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -161,8 +161,8 @@
     },
     {
       "path": "book/03-functions-and-collections.en.md",
-      "sha256": "2a8502128e988f58da28f4eeff3f8261ec61986604c6280b50ed01ab8c8b2f81",
-      "bytes": 3237,
+      "sha256": "25061d20b22938cd4a30bacd28416e3ce346f38c34c76f275a37efa7c76d7d94",
+      "bytes": 3240,
       "status": "paired",
       "language": "en",
       "counterpart": "book/03-functions-and-collections.md"
@@ -563,8 +563,8 @@
     },
     {
       "path": "docs/language-spec.md",
-      "sha256": "00fdcc8265b9601fc06198021a07555daed01339efdc753a310961d207b99ec7",
-      "bytes": 46984,
+      "sha256": "d4388e4dd628f0bce5892c7fb2a157e371b62abcbb2d58b5990c7fd4627fca26",
+      "bytes": 46990,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/language-spec-hi.md"
@@ -1726,22 +1726,52 @@
       "status": "pending"
     },
     {
+      "path": "tutorial/standard-library/07-errors-and-recipes.en.md",
+      "sha256": "874953d9021db1fc0f5b490a81e66bb35d3881682a374a1b3d4454ce52a64c1d",
+      "bytes": 6737,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/07-errors-and-recipes.md"
+    },
+    {
       "path": "tutorial/standard-library/07-errors-and-recipes.md",
-      "sha256": "b89685ae72d93d791ee0f5d26ce509ca5d0562b433037b762bfeecc1d7922b73",
-      "bytes": 8727,
-      "status": "pending"
+      "sha256": "f8e527a30f5de69f97f09b6ac96562d285df4021980db5b3775fe2b177d8633d",
+      "bytes": 9055,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/07-errors-and-recipes.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/08-formatting.en.md",
+      "sha256": "20301cec15f431c6e7a230301657f6314ba7ff57a5268e6b77b958d6935002c2",
+      "bytes": 3822,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/08-formatting.md"
     },
     {
       "path": "tutorial/standard-library/08-formatting.md",
-      "sha256": "53959753293803187c7470040144602a7631ac45c90fae41ef7834ed738bc2f4",
-      "bytes": 6431,
-      "status": "pending"
+      "sha256": "0eeaa086c5670546cf3e21e5afc5373ec4e354bb98ec2e83490f6261572b065a",
+      "bytes": 6471,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/08-formatting.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/09-sets.en.md",
+      "sha256": "1d27d805692d15172cb647e0df57b6de353e2b6b3f0f0f7fcdbd417d6191e9ad",
+      "bytes": 4723,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/09-sets.md"
     },
     {
       "path": "tutorial/standard-library/09-sets.md",
-      "sha256": "490b6f153dfc2ef334f5e71a5dcb96d9ab953915bffc0f19966a896ab60779ea",
-      "bytes": 7013,
-      "status": "pending"
+      "sha256": "aa9ee0d82adea7bb728675140737854c52d4381f2d8fd41ddd6edae250293275",
+      "bytes": 7047,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/09-sets.en.md"
     },
     {
       "path": "tutorial/standard-library/10-python.en.md",
@@ -1761,8 +1791,8 @@
     },
     {
       "path": "tutorial/standard-library/README.en.md",
-      "sha256": "28f7321ebc8cb40585e4054740c34956aad93cc453e9de34c49e7916ced890c9",
-      "bytes": 12598,
+      "sha256": "80d89647836b877926c0625bd6979840b9ca16b39023a2cf23ea1563b7075069",
+      "bytes": 12610,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/README.md"
@@ -2881,8 +2911,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/पथ.en.md",
-      "sha256": "9869362e616cb57fcf26f90bdc4f7beb4c13cbc072c1a9d57060ff2163f38726",
-      "bytes": 2244,
+      "sha256": "675afa05ff21ea812a38d4deedb355d395136a7ff8db2353d5ec442b9fcdb42b",
+      "bytes": 2247,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पथ.md"
@@ -2977,8 +3007,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/पाठस्वरूप.en.md",
-      "sha256": "6a951eccbee850687d8d09a5ec91c5528d7e52027d4d37deb29e7768d3d1310f",
-      "bytes": 2283,
+      "sha256": "235ef7a2a3e2f96aac5c82bcad48033bfd92ec4e377cc1c098e3ec013f364b18",
+      "bytes": 2289,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पाठस्वरूप.md"
@@ -3873,8 +3903,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/समुच्चय.en.md",
-      "sha256": "f15d263c110a7a3aa24c3bce40077a3c0c7e047ccf4232e2825c8cce9d15aa6a",
-      "bytes": 3415,
+      "sha256": "8b69c7be14add1035603d9b0bc9f9d5b0ff9796b421eea195b74bc8107a20d6b",
+      "bytes": 3424,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/समुच्चय.md"
@@ -4024,8 +4054,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 212,
-  "paired_pages": 424,
+  "pairs": 215,
+  "paired_pages": 430,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4127,9 +4157,6 @@
     "tutorial/standard-library/01-text.md",
     "tutorial/standard-library/02-math.md",
     "tutorial/standard-library/06-files.md",
-    "tutorial/standard-library/07-errors-and-recipes.md",
-    "tutorial/standard-library/08-formatting.md",
-    "tutorial/standard-library/09-sets.md",
     "tutorial/tagged-unions/README.md",
     "tutorial/typed-api/README.md",
     "tutorial/unicode-identifiers/README.md",
@@ -4653,10 +4680,6 @@
       "tutorial/safer-everyday/README.md"
     ],
     [
-      "book/03-functions-and-collections.en.md",
-      "tutorial/standard-library/09-sets.md"
-    ],
-    [
       "book/03-functions-and-collections.md",
       "docs/collections.md"
     ],
@@ -4667,10 +4690,6 @@
     [
       "book/03-functions-and-collections.md",
       "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "book/03-functions-and-collections.md",
-      "tutorial/standard-library/09-sets.md"
     ],
     [
       "book/04-modeling.en.md",
@@ -5162,10 +5181,6 @@
     ],
     [
       "docs/language-spec-hi.md",
-      "tutorial/standard-library/08-formatting.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
       "tutorial/unicode-identifiers/README.md"
     ],
     [
@@ -5259,14 +5274,6 @@
     [
       "docs/language-spec.md",
       "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "tutorial/standard-library/08-formatting.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "tutorial/standard-library/09-sets.md"
     ],
     [
       "docs/language-spec.md",
@@ -5721,6 +5728,22 @@
       "docs/native-json-text.md"
     ],
     [
+      "tutorial/standard-library/08-formatting.en.md",
+      "docs/standard-library.md"
+    ],
+    [
+      "tutorial/standard-library/08-formatting.md",
+      "docs/standard-library.md"
+    ],
+    [
+      "tutorial/standard-library/09-sets.en.md",
+      "docs/collections.md"
+    ],
+    [
+      "tutorial/standard-library/09-sets.md",
+      "docs/collections.md"
+    ],
+    [
       "tutorial/standard-library/README.en.md",
       "docs/standard-library.md"
     ],
@@ -5737,18 +5760,6 @@
       "tutorial/standard-library/06-files.md"
     ],
     [
-      "tutorial/standard-library/README.en.md",
-      "tutorial/standard-library/07-errors-and-recipes.md"
-    ],
-    [
-      "tutorial/standard-library/README.en.md",
-      "tutorial/standard-library/08-formatting.md"
-    ],
-    [
-      "tutorial/standard-library/README.en.md",
-      "tutorial/standard-library/09-sets.md"
-    ],
-    [
       "tutorial/standard-library/README.md",
       "docs/standard-library.md"
     ],
@@ -5763,18 +5774,6 @@
     [
       "tutorial/standard-library/README.md",
       "tutorial/standard-library/06-files.md"
-    ],
-    [
-      "tutorial/standard-library/README.md",
-      "tutorial/standard-library/07-errors-and-recipes.md"
-    ],
-    [
-      "tutorial/standard-library/README.md",
-      "tutorial/standard-library/08-formatting.md"
-    ],
-    [
-      "tutorial/standard-library/README.md",
-      "tutorial/standard-library/09-sets.md"
     ],
     [
       "tutorial/standard-library/reference-data/runtime-uses.en.md",
@@ -6437,16 +6436,8 @@
       "tutorial/application-foundations/README.md"
     ],
     [
-      "tutorial/standard-library/reference/types/पथ.en.md",
-      "tutorial/standard-library/07-errors-and-recipes.md"
-    ],
-    [
       "tutorial/standard-library/reference/types/पथ.md",
       "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/पथ.md",
-      "tutorial/standard-library/07-errors-and-recipes.md"
     ],
     [
       "tutorial/standard-library/reference/types/परिणाम.en.md",
@@ -6471,14 +6462,6 @@
     [
       "tutorial/standard-library/reference/types/परीक्षण.md",
       "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/पाठस्वरूप.en.md",
-      "tutorial/standard-library/08-formatting.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/पाठस्वरूप.md",
-      "tutorial/standard-library/08-formatting.md"
     ],
     [
       "tutorial/standard-library/reference/types/पूर्णांकक्रम.en.md",
@@ -6927,14 +6910,6 @@
     [
       "tutorial/standard-library/reference/types/समवेबचालक.md",
       "docs/async-http-server.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/समुच्चय.en.md",
-      "tutorial/standard-library/09-sets.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/समुच्चय.md",
-      "tutorial/standard-library/09-sets.md"
     ],
     [
       "tutorial/standard-library/reference/types/समूहकार्य.en.md",
