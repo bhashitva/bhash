@@ -769,8 +769,8 @@
     },
     {
       "path": "docs/managed-native-toolchain.md",
-      "sha256": "081e4d7b6fd5c4a805f48f980c830fa80f6dfa0ce8e386895eef893c517611ce",
-      "bytes": 18503,
+      "sha256": "9eb778b3ad425b11a3b31e47961cc07a4590fd1df12b11f850c54b12ff7c12f0",
+      "bytes": 18601,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/managed-native-toolchain.en.md"
