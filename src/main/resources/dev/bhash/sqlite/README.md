@@ -1,5 +1,7 @@
 # Pinned SQLite runtime inputs
 
+[हिन्दी संस्करण](README-hi.md)
+
 SQLite 3.54.1 comes from the official amalgamation archive named in
 `sqlite.lock.json`. Both its archive and `sqlite3.c` SHA3-256 digests are checked
 before extraction. SQLite is public-domain software; see

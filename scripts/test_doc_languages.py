@@ -1,10 +1,27 @@
 # SPDX-License-Identifier: Apache-2.0
 import json
+import io
 import unittest
+from unittest.mock import patch
 
-from check_doc_languages import check, REGISTRY
+from check_doc_languages import check, main, REGISTRY
 
 class DocumentationLanguageTest(unittest.TestCase):
+    def test_cli_reports_hindi_diagnostics_on_windows_redirected_output(self):
+        output = io.BytesIO()
+        console = io.TextIOWrapper(output, encoding="cp1252")
+        report = {"pairs": 0, "unpaired": [], "pending_edges": [],
+                  "link_errors": [], "code_errors": [],
+                  "errors": ["wrong-language link #मार्गदर्शिका"]}
+        with patch("sys.stdout", console), patch("sys.argv", ["check_doc_languages.py"]), \
+                patch("check_doc_languages.subprocess.check_output", return_value=b""), \
+                patch("check_doc_languages.check", return_value=report):
+            with self.assertRaises(SystemExit) as result:
+                main()
+            self.assertEqual(result.exception.code, 1)
+        console.flush()
+        self.assertIn("#मार्गदर्शिका", output.getvalue().decode("utf-8"))
+
     def files(self):
         return {
             REGISTRY: json.dumps({"version": 1, "pairs": [

@@ -7,6 +7,7 @@ import hashlib
 from pathlib import Path, PurePosixPath
 import posixpath
 import subprocess
+import sys
 from urllib.parse import unquote, urlsplit
 
 import mistune
@@ -163,6 +164,10 @@ def check(files):
             "link_errors": link_errors, "code_errors": code_errors}
 
 def main():
+    # Windows redirected consoles may default to cp1252, which cannot report
+    # Hindi filenames or fragments when a language/link validation fails.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-complete", action="store_true",
                         help="Fail if any tracked Markdown file is not paired or explicitly shared")

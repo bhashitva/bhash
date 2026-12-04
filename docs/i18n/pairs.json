@@ -972,6 +972,18 @@
     {
       "en": "docs/exceptions.md",
       "hi": "docs/exceptions-hi.md"
+    },
+    {
+      "en": "packages/README.md",
+      "hi": "packages/README-hi.md"
+    },
+    {
+      "en": "src/main/resources/dev/bhash/sqlite/README.md",
+      "hi": "src/main/resources/dev/bhash/sqlite/README-hi.md"
+    },
+    {
+      "en": "src/test/resources/network/README.md",
+      "hi": "src/test/resources/network/README-hi.md"
     }
   ],
   "shared": [

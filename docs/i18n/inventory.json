@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 560,
+  "markdown_documents": 563,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -1718,10 +1718,20 @@
       "counterpart": "lessons/teacher-guide.en.md"
     },
     {
+      "path": "packages/README-hi.md",
+      "sha256": "5debac762fb9db60d1efb9eceb93ce30671e9b669a3f60d580c22a6ea1c96218",
+      "bytes": 3255,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "packages/README.md"
+    },
+    {
       "path": "packages/README.md",
-      "sha256": "94e1958b588f650d6064d25b36d96297220948fb6bbaa2c1e1b63d93d0efe894",
-      "bytes": 2768,
-      "status": "pending"
+      "sha256": "ecf01dcac2bf45e922b6a02bace8502776a473538d57c812b828de0bb21db0c7",
+      "bytes": 1729,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "packages/README-hi.md"
     },
     {
       "path": "packages/examples/text-utils/README-hi.md",
@@ -1740,16 +1750,36 @@
       "counterpart": "packages/examples/text-utils/README-hi.md"
     },
     {
+      "path": "src/main/resources/dev/bhash/sqlite/README-hi.md",
+      "sha256": "fdd42a0290cd5b26ddc59d23bad5c1202084a7416275173327718af009cfccf5",
+      "bytes": 2351,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "src/main/resources/dev/bhash/sqlite/README.md"
+    },
+    {
       "path": "src/main/resources/dev/bhash/sqlite/README.md",
-      "sha256": "d552ec69024e8f92e45fe16da4b05b56f0ed48de64c9d78a9c8360a90026bc1e",
-      "bytes": 1073,
-      "status": "pending"
+      "sha256": "cea97743696fe22c3da85c977e82fbbf0b4f66f0f1bf29fd2cd32e4b1f42c799",
+      "bytes": 1131,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "src/main/resources/dev/bhash/sqlite/README-hi.md"
+    },
+    {
+      "path": "src/test/resources/network/README-hi.md",
+      "sha256": "81398dd90de0da6186b4ec9539ae994f88d3863cbb74c332e467eb0d180b2c34",
+      "bytes": 2429,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "src/test/resources/network/README.md"
     },
     {
       "path": "src/test/resources/network/README.md",
-      "sha256": "2066a601dd6ac377492d35a105308c55017a50951bc12a25dd03af53b53d3edb",
-      "bytes": 995,
-      "status": "pending"
+      "sha256": "46c8cc67407aba37033a8bd6e1823d93fded63255e73f16c374508a1bf333241",
+      "bytes": 1053,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "src/test/resources/network/README-hi.md"
     },
     {
       "path": "tutorial/CONTRIBUTING.en.md",
@@ -4334,8 +4364,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 243,
-  "paired_pages": 486,
+  "pairs": 246,
+  "paired_pages": 492,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4385,9 +4415,6 @@
     "examples/orm/README.md",
     "examples/typed-api/README.md",
     "examples/web-tasks/README.md",
-    "packages/README.md",
-    "src/main/resources/dev/bhash/sqlite/README.md",
-    "src/test/resources/network/README.md",
     "tutorial/android/README.md",
     "tutorial/android/release.md",
     "tutorial/android/task-list.md",
@@ -5386,6 +5413,14 @@
     [
       "lessons/README.md",
       "editors/vscode/README.md"
+    ],
+    [
+      "packages/README-hi.md",
+      "tutorial/package-distribution/README.md"
+    ],
+    [
+      "packages/README.md",
+      "tutorial/package-distribution/README.md"
     ],
     [
       "packages/examples/text-utils/README-hi.md",
