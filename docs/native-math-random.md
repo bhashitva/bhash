@@ -148,6 +148,6 @@ unwinding और restart हैं। Debug, optimized तथा Linux ASan/UBSa
 CI example को compiler/JVM/.NET के बिना साफ Linux container में चलाता है।
 
 UTC समय, फ़ाइल संक्रियाएँ, शेष बाइटबफ़र सहायक और अन्य संख्यात्मक चौड़ाइयाँ इस चरण की
-[मूल-मशीन रूपरेखा](native-compilation-design.md) के बाहर थीं।
+[मूल-मशीन रूपरेखा](native-compilation-design-hi.md) के बाहर थीं।
 
 [Native structured text](native-json-text.md) अब split/join और JSON उपलब्ध करता है।

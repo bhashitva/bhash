@@ -52,7 +52,7 @@ At this breakpoint, `मूल = 21` and `उत्तर = 42` appear. Use `ste
 
 If the source tree has moved, use GDB's `set substitute-path OLD NEW`. Debug metadata stores source paths; source files are not embedded in the executable.
 
-Named scalar parameters/locals and reference slots are available in DWARF. Windows/Linux/WSL VS Code integration adds read-only text previews, pretty-printers for object fields, collections and boxing, and bounded Bhash Watch expressions; see [native VS Code debugging](native-vscode-debug.md) for setup, Watch examples, limits and forced-GC validation. Function calls, assignments and reference editing are unsupported. Generated protected callbacks may appear as artificial helper frames in a machine backtrace; VS Code displays their Bhash labels. Lexically shadowed locals currently appear at function/helper scope.
+Named scalar parameters/locals and reference slots are available in DWARF. Windows/Linux/WSL VS Code integration adds read-only text previews, pretty-printers for object fields, collections and boxing, and bounded Bhash Watch expressions; see [native VS Code debugging](native-vscode-debug.en.md) for setup, Watch examples, limits and forced-GC validation. Function calls, assignments and reference editing are unsupported. Generated protected callbacks may appear as artificial helper frames in a machine backtrace; VS Code displays their Bhash labels. Lexically shadowed locals currently appear at function/helper scope.
 
 <a id="स्मृति-अनुबंध-memory-contract"></a>
 

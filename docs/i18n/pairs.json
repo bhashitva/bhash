@@ -956,6 +956,14 @@
     {
       "hi": "docs/managed-native-toolchain.md",
       "en": "docs/managed-native-toolchain.en.md"
+    },
+    {
+      "en": "docs/native-compilation-design.md",
+      "hi": "docs/native-compilation-design-hi.md"
+    },
+    {
+      "hi": "docs/native-vscode-debug.md",
+      "en": "docs/native-vscode-debug.en.md"
     }
   ],
   "shared": [

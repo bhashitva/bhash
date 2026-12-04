@@ -549,7 +549,7 @@ source breakpoints, stepping, Hindi call stacks and read-only heap inspection.
 Run **Bhash: Debug Native**; a separate verified GDB/Python package is installed
 automatically. Java 17+ and Microsoft's C/C++ extension are required on that host;
 WSL and preinstalled LLVM/C development tools are unnecessary. See the
-[Hindi native debugging guide](docs/native-vscode-debug.md).
+[Hindi native debugging guide](docs/native-vscode-debug.en.md).
 
 ### Authentication and sessions
 

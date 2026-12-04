@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 556,
+  "markdown_documents": 558,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -73,16 +73,16 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "d690b07410154bcea4f511128e77c89ae9fe2ef563e218a8ed5da1d879aeea4b",
-      "bytes": 51673,
+      "sha256": "8af0cd3f9403c77b50822504d20043fd8138a41321fd038738b65ee3029ba22f",
+      "bytes": 51676,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
     },
     {
       "path": "README.md",
-      "sha256": "c7f883ccb77dcebdeb5bab07ac0d20ab49cacad84b47345453205a13c326a84e",
-      "bytes": 32803,
+      "sha256": "83644c767a708800aacaf0bae326ad897a6c7e386066f8dc9b7e773394f7d9e2",
+      "bytes": 32806,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -209,8 +209,8 @@
     },
     {
       "path": "book/06-projects-and-testing.en.md",
-      "sha256": "e633d44d2c7b34b5d7ebf1b845492db24a63f3c7e87c324e5f93e05c815905d2",
-      "bytes": 3193,
+      "sha256": "70115dafb07f7d163cd713f650899d7338111ced33139ebd69236cf244a005b2",
+      "bytes": 3196,
       "status": "paired",
       "language": "en",
       "counterpart": "book/06-projects-and-testing.md"
@@ -319,8 +319,8 @@
     },
     {
       "path": "docs/architecture-hi.md",
-      "sha256": "05c92b7d3d46a6dfa8c8d8bf4988e2e2084e6d12385236f3c89c5a93eb67f3bb",
-      "bytes": 46034,
+      "sha256": "46f5481c3567bccf8f64e328bd1684ab58f9d9457e1e19507c3cf5c949286001",
+      "bytes": 46037,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/architecture.md"
@@ -635,8 +635,8 @@
     },
     {
       "path": "docs/native-collections-hi.md",
-      "sha256": "01d57b8467d31cf286f3c567d9df1a9396291747195670163717f99dc290fa3b",
-      "bytes": 24662,
+      "sha256": "590685eec6c53fb2e7fe1457cb93a4c459680d826ff936a353d4be2ab5e2f24e",
+      "bytes": 24665,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-collections.md"
@@ -650,10 +650,20 @@
       "counterpart": "docs/native-collections-hi.md"
     },
     {
+      "path": "docs/native-compilation-design-hi.md",
+      "sha256": "2abd6fc17221b84920829d6730c3f1c3cd1374338219955b76b3bd8f9d238a1d",
+      "bytes": 37255,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-compilation-design.md"
+    },
+    {
       "path": "docs/native-compilation-design.md",
-      "sha256": "ea45b3fc1f92c4badf20960f1ee43b9794f157e33eba0af513d2ad0988c86d3e",
-      "bytes": 15900,
-      "status": "pending"
+      "sha256": "643b022ce602f5b1d819ecc0c6ab9781d3e63b4d6e8719f86d35ce5c00b17981",
+      "bytes": 16616,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-compilation-design-hi.md"
     },
     {
       "path": "docs/native-console.en.md",
@@ -697,16 +707,16 @@
     },
     {
       "path": "docs/native-decimals.md",
-      "sha256": "b518e9c7dc395e250f923aca8acc1a12b317ca40086b73fccb11d6a355ab0be9",
-      "bytes": 12443,
+      "sha256": "bbb8c0d7c2046a5ec6d1e81577f8c6907e87d76c00139b9d678007cd722328be",
+      "bytes": 12446,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-decimals.en.md"
     },
     {
       "path": "docs/native-diagnostics.en.md",
-      "sha256": "fb3c7b7cc99bab27349b6e08ed8afd1c4535d5247162fae2e2cbb76e8ea5cef6",
-      "bytes": 5893,
+      "sha256": "1675541d378364b2a324e6a4663b43fbdd6fc403f89c5717cae7c8c82ec99882",
+      "bytes": 5896,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-diagnostics.md"
@@ -737,8 +747,8 @@
     },
     {
       "path": "docs/native-exceptions-hi.md",
-      "sha256": "0a773eb47a3ed39be83d26a0dc0b2e6e5aec7ececdbc3f3a490638670a839ff2",
-      "bytes": 22779,
+      "sha256": "ca828137d52504158bb4705e677009a846174f003a848f9f0de81aae3946a668",
+      "bytes": 22785,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-exceptions.md"
@@ -785,8 +795,8 @@
     },
     {
       "path": "docs/native-inheritance-hi.md",
-      "sha256": "969774eec6de7cc3b1e8a658696d952e20994333b25a1d1a60d0523359bf498d",
-      "bytes": 18612,
+      "sha256": "1897abb4058ee4fe6e633e10e1a367583f8f4ff63f3866db2843e4ded1294ef2",
+      "bytes": 18615,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-inheritance.md"
@@ -817,8 +827,8 @@
     },
     {
       "path": "docs/native-interfaces-hi.md",
-      "sha256": "e16d0532679e4844497c7607e49cb6ba8f288cf942590af4d77a423063d94c1a",
-      "bytes": 18371,
+      "sha256": "e2326da5e8571625244d739a3a0d1f187f59498373fe2f531fa4e8adbf692174",
+      "bytes": 18374,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-interfaces.md"
@@ -841,8 +851,8 @@
     },
     {
       "path": "docs/native-json-text.md",
-      "sha256": "877188133da9064669663e355636bd8a6aff4421e97cad808b1b717f85cffd43",
-      "bytes": 12883,
+      "sha256": "64fc3eaa81995d566dbaac3831cc326c5845523baecac18b6d4dd8cb4bf707b0",
+      "bytes": 12889,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-json-text.en.md"
@@ -873,16 +883,16 @@
     },
     {
       "path": "docs/native-math-random.md",
-      "sha256": "617f025f41d0c32fa35c3fcc069929293354132b9b96bc71e07071db8a10865d",
-      "bytes": 13647,
+      "sha256": "eff1eb3b350c3ff4cccb94f30be8ed7a7d6ac8a623647878a1c74773755ff9bb",
+      "bytes": 13650,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-math-random.en.md"
     },
     {
       "path": "docs/native-objects-hi.md",
-      "sha256": "018020a15af99a803c0f730d34defe4f327eaffd1be7fc9c727451abdbe43eee",
-      "bytes": 18903,
+      "sha256": "d9e62d48b8165dc931e981b979c51a2f5966344c2705e17e671e5b534588ba27",
+      "bytes": 18909,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-objects.md"
@@ -945,8 +955,8 @@
     },
     {
       "path": "docs/native-text-hi.md",
-      "sha256": "43daa773bdb04921c9f1f43dff8dbc8029d2d2e97e2dfcf7427c01ce9f2883fd",
-      "bytes": 18151,
+      "sha256": "4047b9bab0d988b6eec8118ede3e6fe9dd41f5781220f2623ebb3281e8b735ab",
+      "bytes": 18157,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-text.md"
@@ -976,15 +986,25 @@
       "counterpart": "docs/native-time.en.md"
     },
     {
+      "path": "docs/native-vscode-debug.en.md",
+      "sha256": "b95e539922221a49cd005f7148aab5aa86c9d6f8246036075a837bad4f1c47b0",
+      "bytes": 14709,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-vscode-debug.md"
+    },
+    {
       "path": "docs/native-vscode-debug.md",
-      "sha256": "fcbc9a3b6e8d6adc5602222bde26a4ed50e47a2c7c666797d5df066167f95613",
-      "bytes": 21260,
-      "status": "pending"
+      "sha256": "134e2061a6eb1cb26ca4c5e818c3f2b17b82d0206482e3f890f4642a251640ef",
+      "bytes": 21306,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-vscode-debug.en.md"
     },
     {
       "path": "docs/native-windows.en.md",
-      "sha256": "86bef3c338f725d79cea6f2da811122e4f37eb354b5375337b3d51887c880993",
-      "bytes": 6158,
+      "sha256": "67c471027e8cd7227f9ef58d11a1aa7943d250beab212ce70785c7a2b3aef366",
+      "bytes": 6161,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-windows.md"
@@ -1165,8 +1185,8 @@
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.en.md",
-      "sha256": "ba2a0901aa8ebd277f48fc4b84b788a9fc36f47e3d47f0bf8878c28ed1c8e38d",
-      "bytes": 43300,
+      "sha256": "ae9dae00c922719c6a9737259348da900f1afbb20f27f6eb0a38243e33cc4f59",
+      "bytes": 43303,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/tagged-unions-pattern-matching-design.md"
@@ -4294,8 +4314,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 239,
-  "paired_pages": 478,
+  "pairs": 241,
+  "paired_pages": 482,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4319,8 +4339,6 @@
     "docs/exceptions.md",
     "docs/hindi-syntax.md",
     "docs/jupyter-notebook-design.md",
-    "docs/native-compilation-design.md",
-    "docs/native-vscode-debug.md",
     "docs/networking.md",
     "docs/null-safety-design.md",
     "docs/objects.md",
@@ -4434,14 +4452,6 @@
     [
       "README-hi.md",
       "docs/hindi-syntax.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-vscode-debug.md"
     ],
     [
       "README-hi.md",
@@ -4586,14 +4596,6 @@
     [
       "README.md",
       "docs/hindi-syntax.md"
-    ],
-    [
-      "README.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "README.md",
-      "docs/native-vscode-debug.md"
     ],
     [
       "README.md",
@@ -4833,10 +4835,6 @@
     ],
     [
       "book/06-projects-and-testing.en.md",
-      "docs/native-vscode-debug.md"
-    ],
-    [
-      "book/06-projects-and-testing.en.md",
       "editors/vscode/README.md"
     ],
     [
@@ -4846,10 +4844,6 @@
     [
       "book/06-projects-and-testing.md",
       "docs/application-foundations.md"
-    ],
-    [
-      "book/06-projects-and-testing.md",
-      "docs/native-vscode-debug.md"
     ],
     [
       "book/06-projects-and-testing.md",
@@ -5010,10 +5004,6 @@
     [
       "docs/architecture-hi.md",
       "docs/contracts-generics.md"
-    ],
-    [
-      "docs/architecture-hi.md",
-      "docs/native-compilation-design.md"
     ],
     [
       "docs/architecture-hi.md",
@@ -5034,10 +5024,6 @@
     [
       "docs/architecture.md",
       "docs/contracts-generics.md"
-    ],
-    [
-      "docs/architecture.md",
-      "docs/native-compilation-design.md"
     ],
     [
       "docs/architecture.md",
@@ -5232,48 +5218,24 @@
       "docs/collections.md"
     ],
     [
-      "docs/native-collections-hi.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
       "docs/native-collections.md",
       "docs/collections.md"
     ],
     [
-      "docs/native-collections.md",
-      "docs/native-compilation-design.md"
+      "docs/native-compilation-design-hi.md",
+      "editors/vscode/README.md"
     ],
     [
-      "docs/native-decimals.en.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-decimals.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-diagnostics.en.md",
-      "docs/native-vscode-debug.md"
-    ],
-    [
-      "docs/native-diagnostics.md",
-      "docs/native-vscode-debug.md"
+      "docs/native-compilation-design.md",
+      "editors/vscode/README.md"
     ],
     [
       "docs/native-exceptions-hi.md",
       "docs/exceptions.md"
     ],
     [
-      "docs/native-exceptions-hi.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
       "docs/native-exceptions.md",
       "docs/exceptions.md"
-    ],
-    [
-      "docs/native-exceptions.md",
-      "docs/native-compilation-design.md"
     ],
     [
       "docs/native-generics.en.md",
@@ -5284,68 +5246,12 @@
       "tutorial/safer-everyday/README.md"
     ],
     [
-      "docs/native-inheritance-hi.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-inheritance.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-interfaces-hi.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-interfaces.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-json-text.en.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
       "docs/native-json-text.en.md",
       "docs/standard-library.md"
     ],
     [
       "docs/native-json-text.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-json-text.md",
       "docs/standard-library.md"
-    ],
-    [
-      "docs/native-math-random.en.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-math-random.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-objects-hi.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-objects.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-text-hi.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-text.md",
-      "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-windows.en.md",
-      "docs/native-vscode-debug.md"
-    ],
-    [
-      "docs/native-windows.md",
-      "docs/native-vscode-debug.md"
     ],
     [
       "docs/package-distribution.en.md",
@@ -5366,10 +5272,6 @@
     [
       "docs/tagged-unions-pattern-matching-design.en.md",
       "docs/jupyter-notebook-design.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.en.md",
-      "docs/native-vscode-debug.md"
     ],
     [
       "docs/tagged-unions-pattern-matching-design.en.md",
@@ -5394,10 +5296,6 @@
     [
       "docs/tagged-unions-pattern-matching-design.md",
       "docs/jupyter-notebook-design.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.md",
-      "docs/native-vscode-debug.md"
     ],
     [
       "docs/tagged-unions-pattern-matching-design.md",

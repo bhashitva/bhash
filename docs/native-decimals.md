@@ -140,7 +140,7 @@ Linux sanitizer builds में करते हैं। CI executable को 
 
 अन्य संख्यात्मक चौड़ाइयाँ, सटीक दशमलव अंकगणित और उस समय असमर्थित मानक संहिता के
 समय/फ़ाइल API इस चरण में नहीं जुड़े। आगे के मूल-मशीन कार्यक्षेत्र के लिए
-[native profile](native-compilation-design.md) देखें।
+[native profile](native-compilation-design-hi.md) देखें।
 
 [मूल-मशीन गणित और बीजित यादृच्छिकता](native-math-random.md) ने बाद में इन दोनों अनुखंडों के सभी मौजूदा फलन जोड़े।
 

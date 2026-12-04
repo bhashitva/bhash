@@ -32,6 +32,6 @@ You can repeat this with `--target clr` or `--target native`. [Testing and appli
 
 ## Pause and inspect values
 
-Set a breakpoint before the line producing an incorrect result. Open the [native debugging example](../examples/native/debugging.bhash) in VS Code. On a supported host, choose **Bhash: Debug Native**. As you step, observe function entry, changed values, and the return line. Read the expression being evaluated in Watch and compare it with your prediction. The [VS Code setup](../editors/vscode/README.md) and [debugging instructions](../docs/native-vscode-debug.md) describe host, debugger, and Watch limitations.
+Set a breakpoint before the line producing an incorrect result. Open the [native debugging example](../examples/native/debugging.bhash) in VS Code. On a supported host, choose **Bhash: Debug Native**. As you step, observe function entry, changed values, and the return line. Read the expression being evaluated in Watch and compare it with your prediction. The [VS Code setup](../editors/vscode/README.md) and [debugging instructions](../docs/native-vscode-debug.en.md) describe host, debugger, and Watch limitations.
 
 **Try it yourself.** Deliberately change the expected number in an existing test. Read the failure and restore the correct expectation. Then add a boundary case to that test. When returning to old examples with a new compiler, use the [batch build instructions](../docs/building-examples.md).

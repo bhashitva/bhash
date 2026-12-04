@@ -5,7 +5,7 @@
 प्रायोगिक Linux x86-64 / LLVM 18 target पर `पाठ्य.बाँटो`, `पाठ्य.जोड़ो`,
 `जेसन.पढ़ो` और `जेसन.पाठबनाओ` उपलब्ध हैं। Applications को JVM या .NET की
 आवश्यकता नहीं है। मौजूदा [standard-library contracts](standard-library.md#json-data-model)
-और [native profile](native-compilation-design.md) लागू हैं।
+और [native profile](native-compilation-design-hi.md) लागू हैं।
 
 ## बाँटना (Split) और जोड़ना (Join)
 
@@ -81,7 +81,7 @@ Real overflow/nonfinite values पर मौजूदा finite-value error म�
 का output `{}` है, भले declared key type अलग हो। Map insertion order बचता है।
 
 Ordinary classes और exceptions को पहले explicit data map/list में बदलें; automatic
-object reflection नहीं है। अभिलेख, गणनाएँ और अन्य संख्यात्मक चौड़ाइयाँ इस आरंभिक चरण के बाहर थीं; बाद का समर्थन [मूल-मशीन रूपरेखा](native-compilation-design.md) में है। बाइटबफ़र JSON समर्थन इस चरण में नहीं जुड़ा।
+object reflection नहीं है। अभिलेख, गणनाएँ और अन्य संख्यात्मक चौड़ाइयाँ इस आरंभिक चरण के बाहर थीं; बाद का समर्थन [मूल-मशीन रूपरेखा](native-compilation-design-hi.md) में है। बाइटबफ़र JSON समर्थन इस चरण में नहीं जुड़ा।
 
 Real values में decimal/exponent marker रहता है ताकि `१.०` वापस `दशमलव` पढ़ा जाए।
 Nonfinite reals अस्वीकार होते हैं। Floating-point spelling canonical cross-target byte

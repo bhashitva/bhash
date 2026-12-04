@@ -1,5 +1,7 @@
 # Native LLVM compilation and automatic memory management
 
+[हिन्दी संस्करण](native-compilation-design-hi.md)
+
 Status: **Approved architecture; experimental implementation with initial Linux/LLVM validation.**
 Date: 2026-10-27.
 
@@ -20,7 +22,7 @@ This first stage makes applications independent of JVM/.NET. The compiler itself
 remains Java-based; making it independently installable is separate work. Native
 executables still depend on their documented OS libraries and loader. The initial
 Linux x86-64 baseline is Ubuntu 24.04, not every Linux distribution or architecture.
-Windows, ARM64, macOS, WASI and cross-compilation are follow-ups.
+Windows, ARM64, macOS, WASI and cross-compilation were follow-ups to this initial decision. Subsequent [Windows x64](native-windows.en.md) and [macOS ARM64](native-macos.en.md) support is documented separately.
 
 ## Pipeline and toolchain
 
@@ -49,8 +51,7 @@ and [object generation](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/L
 
 The experimental backend requires LLVM 18 (`clang-18`, `opt-18`). Explicit executable
 paths can be supplied using `BHASH_CLANG` and `BHASH_LLVM_OPT`; these are paths, not
-shell commands or lists of flags. Tool versions are checked. Tools are not downloaded
-automatically. Build-time JDK/LLVM requirements do not carry over to the executable.
+shell commands or lists of flags. Tool versions are checked. This initial system-toolchain workflow does not download tools automatically; subsequent [managed toolchains](managed-native-toolchain.en.md) provide verified installation. Build-time JDK/LLVM requirements do not carry over to the executable.
 
 ## Initial supported language
 
@@ -70,18 +71,18 @@ automatically. Build-time JDK/LLVM requirements do not carry over to the executa
   in [native universal values](native-boxing.md).
 - Arrays, growable lists, insertion-ordered maps and iteration in [native collections](native-collections.md).
 - Typed exceptions, catch/finally, throw/rethrow and safe root unwinding in [native exceptions](native-exceptions.md).
-- Binary64 `दशमलव` arithmetic, comparisons, conversions, formatting and boxing in [native decimals](native-decimals.md).
-- All six UTC time-library functions in [native time](native-time.md), including strict timestamps and full year 0001–9999 calendar ranges.
-- All existing math and random library signatures in [native math/random](native-math-random.md), including exact seeded sequences.
-- Unsigned bytes, packed byte buffers, strict UTF-8 encoding/decoding and binary file I/O in [native bytes](native-bytes.md).
-- UTF-8 whole-file text I/O in [native files](native-files.md), with the existing 16 MiB limit.
-- Text split/join and strict JSON parsing/serialization in [native structured text](native-json-text.md).
+- Binary64 `दशमलव` arithmetic, comparisons, conversions, formatting and boxing in [native decimals](native-decimals.en.md).
+- All six UTC time-library functions in [native time](native-time.en.md), including strict timestamps and full year 0001–9999 calendar ranges.
+- All existing math and random library signatures in [native math/random](native-math-random.en.md), including exact seeded sequences.
+- Unsigned bytes, packed byte buffers, strict UTF-8 encoding/decoding and binary file I/O in [native bytes](native-bytes.en.md).
+- UTF-8 whole-file text I/O in [native files](native-files.en.md), with the existing 16 MiB limit.
+- Text split/join and strict JSON parsing/serialization in [native structured text](native-json-text.en.md).
 - Signed 32-bit `लघुपूर्णांक`, checked conversions, exact boxed types and scalar collections
-  in [native int32](native-int32.md).
+  in [native int32](native-int32.en.md).
 - 64-bit bitwise operators, masked shifts, and integer/byte/text/boolean selection in
-  [native bitwise operations and selection](native-control-flow.md).
+  [native bitwise operations and selection](native-control-flow.en.md).
 - `लिखो` with multiple arguments and blank lines, plus UTF-8 console input using
-  `पाठपढ़ो()` and `पढ़ो()` in [native console input](native-console.md).
+  `पाठपढ़ो()` and `पढ़ो()` in [native console input](native-console.en.md).
 - Existing multi-file/package resolution and lockfile verification, provided all
   loaded user/dependency declarations fit this profile.
 
@@ -91,12 +92,12 @@ unused template bodies are not semantically checked until instantiated. Unsuppor
 injected compiler metadata alone does not require library execution.
 
 Static fields/methods and lazy class initialization now use the shared contract and precise
-persistent roots described in [native static members](native-static-members.md).
+persistent roots described in [native static members](native-static-members.en.md).
 
-Native enums and typed selection are described in [native enums](native-enums.md).
-Native immutable records and structural equality/hash contracts are described in [native records](native-records.md).
+Native enums and typed selection are described in [native enums](native-enums.en.md).
+Native immutable records and structural equality/hash contracts are described in [native records](native-records.en.md).
 User-defined generics use shared concrete specialization before native profile validation;
-see [native generics](native-generics.md) for layouts, static roots and limits.
+see [native generics](native-generics.en.md) for layouts, static roots and limits.
 
 Unsupported conversions and standard-library calls,
 interop and concurrency are not yet available. The decimal-area calculation is supported;
@@ -153,10 +154,7 @@ as well as payloads. An allocation failure triggers collection/retry; continued
 failure emits a constant diagnostic through OS writes and terminates without managed
 allocation or finalization callbacks.
 
-Allocation lookup currently scans the heap list. This makes worst-case graph tracing
-quadratic. That is acceptable for the initial correctness experiment, not a claim of
-production-scale GC performance. An indexed allocation lookup, allocator improvements
-and fragmentation measurements should precede substantial heap-heavy applications.
+The initial allocation lookup scanned the heap list, making worst-case graph tracing quadratic. That was acceptable for the initial correctness experiment, not a claim of production-scale GC performance. Subsequent [collection work](native-collections.md) introduced indexed allocation lookup; allocator improvements and fragmentation measurements remain relevant before substantial heap-heavy applications.
 
 ## Contracts for future collectors
 
@@ -193,10 +191,10 @@ Output is an executable file. Applicable Bhash license notices are embedded and
 accessible using the reserved `--bhash-license` argument. JVM remains the default.
 Builds use private temporary files, bounded tool output, timeouts, verification and
 staging; a failed build must preserve existing output. Source/dependency protection
-remains enforced. Native binary byte-for-byte reproducibility is not promised yet.
+remains enforced. This initial milestone did not promise native binary byte-for-byte reproducibility; subsequent [distribution work](native-releases.en.md) defines its supported boundaries.
 
 Native execution has normal user OS permissions. This is not a sandbox and is not
-connected to the public playground. No extension or playground deployment is included.
+connected to the public playground. This initial milestone included no extension or playground deployment; subsequent [VS Code integration](../editors/vscode/README.md#native-on-windows-linux-and-wsl) is documented separately.
 
 ## Validation and completion gate
 
@@ -241,9 +239,9 @@ regression checks and the expanded cross-backend corpus must also pass on the fi
 PR revision before this experimental milestone is considered ready to merge.
 
 Native runtime stack traces and optional DWARF/source debugging are described in
-[native diagnostics](native-diagnostics.md). Internal ABI v14 adds precise exception-header
+[native diagnostics](native-diagnostics.en.md). Internal ABI v14 adds precise exception-header
 trace ownership and unwindable logical frames without changing user object payload layouts.
 
 ## Deployment/runtime contract update
 
-The current internal native ABI is 17. A versioned link guard rejects mismatched runtime objects; embedded build metadata and static compatibility inspection support distribution. See [native releases](native-releases.md) for source-root mapping, reproducibility boundaries and glibc requirements.
+The current internal native ABI is 18. A versioned link guard rejects mismatched runtime objects; embedded build metadata and static compatibility inspection support distribution. See [native releases](native-releases.en.md) for source-root mapping, reproducibility boundaries and glibc requirements.

@@ -81,7 +81,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/factorial-co
 java -jar target/factorial.jar
 ```
 
-बनी JAR को केवल **Java 17+** चाहिए; इसमें छोटा कंसोल निष्पादनकाल (runtime) है और इसे चलाने के लिए Maven, भाष संकलक या ANTLR आवश्यक नहीं। संकलन के लिए पूरा JDK चाहिए, क्योंकि जाँचे हुए भाष से Java स्रोत बनता है और JDK संकलक JVM बाइटकोड बनाता है। यह व्याकरण-वृक्ष की व्याख्या नहीं करता, बल्कि संकलित करता है। CLR और ब्राउज़र WebAssembly भी उपलब्ध हैं; प्रायोगिक नेटिव लक्ष्य Linux/Windows x86-64 और macOS 14+ Apple Silicon ARM64 हैं। [नेटिव डिज़ाइन](docs/native-compilation-design.md), [Windows स्थापना](docs/native-windows.md) और [macOS स्थापना](docs/native-macos.md) देखें।
+बनी JAR को केवल **Java 17+** चाहिए; इसमें छोटा कंसोल निष्पादनकाल (runtime) है और इसे चलाने के लिए Maven, भाष संकलक या ANTLR आवश्यक नहीं। संकलन के लिए पूरा JDK चाहिए, क्योंकि जाँचे हुए भाष से Java स्रोत बनता है और JDK संकलक JVM बाइटकोड बनाता है। यह व्याकरण-वृक्ष की व्याख्या नहीं करता, बल्कि संकलित करता है। CLR और ब्राउज़र WebAssembly भी उपलब्ध हैं; प्रायोगिक नेटिव लक्ष्य Linux/Windows x86-64 और macOS 14+ Apple Silicon ARM64 हैं। [नेटिव डिज़ाइन](docs/native-compilation-design-hi.md), [Windows स्थापना](docs/native-windows.md) और [macOS स्थापना](docs/native-macos.md) देखें।
 
 Android अनुप्रयोग के लिए [आरंभिक अभ्यास](tutorial/android/README.md) देखें। Windows में देवनागरी निवेश बिगड़े तो Java से पहले `chcp 65001` चलाएँ और देवनागरी समर्थित फ़ॉन्ट चुनें। पहले से बनी JAR और गुणनफल अनुप्रयोग सफल [GitHub Actions निर्माण](https://github.com/bhashitva/bhash/actions) की फ़ाइलों में मिलते हैं; चलाने से पहले ZIP निकालें।
 
