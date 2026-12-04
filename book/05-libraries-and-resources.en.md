@@ -17,7 +17,7 @@ To find the exact method on a class or another public type, open its page in the
 | Read and write JSON | [JSON](../tutorial/standard-library/04-json.en.md) |
 | Dates and time | [Time](../tutorial/standard-library/05-time.en.md) |
 | UTF-8 text, byte buffers, and local files | [Files](../tutorial/standard-library/06-files.en.md), [binary example](../examples/native/bytes.bhash) |
-| Streams, paths, directories, and common collection algorithms | [Application foundations](../tutorial/application-foundations/README.md) |
+| Streams, paths, directories, and common collection algorithms | [Application foundations](../tutorial/application-foundations/README.en.md) |
 
 When JSON arrives from an API, check its shape and types first. JSON objects become `मानचित्र<पाठ,सर्ववस्तु>` and JSON arrays become `सूची<सर्ववस्तु>`. Building JSON by concatenating text can fail for titles containing quotation marks or newlines. Construct a map or list and pass it to `जेसन.पाठबनाओ`. In the [JSON example](../tutorial/standard-library/examples/04-json.bhash), replace a title with `भारत😀`, then read it back and compare.
 

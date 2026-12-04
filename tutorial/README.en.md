@@ -28,7 +28,7 @@ This folder contains topic reference examples and explanations. Open the relevan
 | [HTTP and SQLite together](http-sqlite/README.en.md) | Local storage from HTTP JSON, parameterized SQL, transactions, offline queries, and rollback |
 | [SQLite databases](sqlite/README.en.md) | Parameters, types, rows, transactions, cleanup, and distribution |
 | [HTTP / HTTPS networking](networking/README.en.md) | Requests, responses, headers, UTF-8 and binary bodies, timeouts, redirects, and TLS |
-| [Application foundations](application-foundations/README.md) | Collections, streams, paths, resource cleanup, configuration, logging, and tests |
+| [Application foundations](application-foundations/README.en.md) | Collections, streams, paths, resource cleanup, configuration, logging, and tests |
 | [Standard library](standard-library/README.en.md) | Runnable examples of basic functions and expected output |
 | [Reusable packages](packages/README.en.md) | Local and Git dependencies, lockfiles, restore, and verification |
 

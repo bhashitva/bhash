@@ -1,9 +1,11 @@
 # अनुप्रयोग का आधार (Application foundations)
 
+[English edition](README.en.md)
+
 इन संहिताओं से संग्रह संसाधित करना, फ़ाइलों पर काम करना, विन्यास पढ़ना और
 अपने क्रमानुदेश की जाँच करना आसान होता है। उदाहरण पूर्ण क्रमानुदेश हैं; Playground
 में **Full program** चुनें। फ़ाइल, निर्देशिका और परिवेश के उदाहरण अपने कंप्यूटर पर चलाएँ।
-सभी हस्ताक्षर तथा सीमाएँ [API संदर्भ](../../docs/application-foundations.md) में हैं।
+सभी हस्ताक्षर तथा सीमाएँ [API संदर्भ](../../docs/application-foundations-hi.md) में हैं।
 
 ## संग्रह के कार्य (Collection algorithms)
 
@@ -217,6 +219,6 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar test examples/foundations --t
 fail और कुल क्रमानुदेशों की संख्या मिलती है। assertion की संख्या अलग से नहीं
 गिनी जाती। समय-सीमा के बाद अटका क्रमानुदेश बंद किया जाता है।
 
-साझा library जाँचने के लिए `नाम.test/bhash.project` वाला परीक्षण project बनाएँ
+साझा संहिता (library) जाँचने के लिए `नाम.test/bhash.project` वाला परीक्षण project बनाएँ
 और सामान्य package dependency घोषित करें। प्रक्रिया अलग है, पर फ़ाइल तंत्र
 अलग sandbox नहीं है; परीक्षणों को अस्थायी, नियंत्रित पथ दें।

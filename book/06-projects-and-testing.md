@@ -36,7 +36,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar test examples/foundations --t
 ```
 
 इसे `--target clr` या `--target native` पर भी दोहरा सकते हैं।
-[परीक्षण और अनुप्रयोग आधार](../docs/application-foundations.md) में
+[परीक्षण और अनुप्रयोग आधार](../docs/application-foundations-hi.md) में
 समयसीमा, अलग प्रक्रिया और विफल आउटपुट के नियम हैं। वहीं `विन्यास` से
 तर्क व परिवेश पढ़ने और `लेखा` से संरचित लॉग लिखने के उदाहरण हैं।
 पासवर्ड और निजी डेटा लॉग में डालने से बचें।

@@ -189,7 +189,7 @@ limit भी लागू है। व्यस्त डेटाबेस प
 `ग.संदेश` पढ़ें। पूरी engine-specific अंग्रेज़ी error string पर निर्भर न रहें।
 [offline.test.bhash](../../examples/sqlite/offline.test.bhash) parameter injection से बचाव
 का चलने योग्य परीक्षण है। पूर्ण contract, वितरण checksums और cleanup विवरण
-[SQLite संदर्भ](../../docs/sqlite.md) में हैं। `डेटानियम`, `डेटाअवस्था` और `डाटातंत्र`
+[SQLite संदर्भ](../../docs/sqlite-hi.md) में हैं। `डेटानियम`, `डेटाअवस्था` और `डाटातंत्र`
 आंतरिक implementation हैं; अनुप्रयोग को ऊपर दिए चार सार्वजनिक प्रकारों का उपयोग करना चाहिए।
 
 (Rollback Only) लेनदेन के भीतर SQL चलाने में engine त्रुटि आए तो scope केवल rollback योग्य हो जाता है। उसके बाद SQL या commit से पहले `वापसलो`/`बंदकरो` करें। SQLite अपने-आप rollback करे तब अगला SQL चुपचाप autocommit में नहीं चलेगा; केवल कथन रीसेट करना पर्याप्त नहीं है।

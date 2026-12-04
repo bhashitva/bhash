@@ -120,4 +120,4 @@ mvn "-Dtest=NativeBackendTest#nativeSqliteHttpExampleCachesAndRollsBackWithForce
 
 Native tests force GC and check zero live Bhash heap objects after successful and failed processes. Native CI applies platform sanitizer policy. HTTP fixtures/child processes close after every test; databases live in JUnit temporary directories.
 
-See [HTTP](../networking/README.en.md), [SQLite](../sqlite/README.en.md) and [resources/configuration](../application-foundations/README.md) for full APIs. This is a small synchronous client/cache example, not background refresh, ORM, migrations or browser SQLite.
+See [HTTP](../networking/README.en.md), [SQLite](../sqlite/README.en.md) and [resources/configuration](../application-foundations/README.en.md) for full APIs. This is a small synchronous client/cache example, not background refresh, ORM, migrations or browser SQLite.

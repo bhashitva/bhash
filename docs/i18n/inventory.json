@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 615,
+  "markdown_documents": 621,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0-hi.md",
@@ -83,8 +83,8 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "3a7680b8f0c044b1b72f865d21678894edde5b07745f36fc3fc1c329abd78732",
-      "bytes": 51703,
+      "sha256": "cbb819ba89e4c1857819f53687e117e38201e18556b3bab79b21f5ef53c57931",
+      "bytes": 51715,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
@@ -163,8 +163,8 @@
     },
     {
       "path": "book/02-values-and-flow.md",
-      "sha256": "dd2928a844af53f9a3afc697f4ef6e66db818645a72a7965e5246fd37559b234",
-      "bytes": 4916,
+      "sha256": "9961af3872b980fa918f0d4d2eea51201a4d21bc769ff2df3a01cb4ce98f6fcf",
+      "bytes": 4919,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/02-values-and-flow.en.md"
@@ -195,16 +195,16 @@
     },
     {
       "path": "book/04-modeling.md",
-      "sha256": "d21ab054967da9aa02e39baa288e93847514bdac3a9e271a0ccab9750fdf27ad",
-      "bytes": 8971,
+      "sha256": "1dc73242034cee5dd99007384e574a68d70462784f59f17bf41e0b0cc439fdc3",
+      "bytes": 8983,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/04-modeling.en.md"
     },
     {
       "path": "book/05-libraries-and-resources.en.md",
-      "sha256": "6066bb998e15fa19bd8075a5039c1fb7574c0a3edb049895053fd8eeb0e6b6c0",
-      "bytes": 4035,
+      "sha256": "f7cf57f7d3f451fd8ddfb368fd75775e2a78cac59bca86ff36c8e5ff9bc89f13",
+      "bytes": 4038,
       "status": "paired",
       "language": "en",
       "counterpart": "book/05-libraries-and-resources.md"
@@ -227,8 +227,8 @@
     },
     {
       "path": "book/06-projects-and-testing.md",
-      "sha256": "b51597274b90ef064e1e9776b75a7cad4c2f58af05eea9f61082d8ccccd96474",
-      "bytes": 5258,
+      "sha256": "fc00e2ef26dbd5fe8f71a1bc62087a171e3ae9b22ab1e57b875f0f3e36d3dd87",
+      "bytes": 5261,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/06-projects-and-testing.en.md"
@@ -362,15 +362,25 @@
       "counterpart": "docs/android-native-mobile-design-hi.md"
     },
     {
+      "path": "docs/application-foundations-hi.md",
+      "sha256": "3c58018eaa416e2ecf70d61e42134ca58ef5877b94442699c450b6a1470655ed",
+      "bytes": 26450,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/application-foundations.md"
+    },
+    {
       "path": "docs/application-foundations.md",
-      "sha256": "834c7cc0b45aafaa9ea90edc436a7bcce20ee965c03af8dde9b5aa076f6e7073",
-      "bytes": 23385,
-      "status": "pending"
+      "sha256": "06dea262c8a9aa8dcae18189a8091b573d356d256bbddf4aa41baa8c2f017c52",
+      "bytes": 14142,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/application-foundations-hi.md"
     },
     {
       "path": "docs/architecture-hi.md",
-      "sha256": "b5ac1d7205a0d8c7f2fbf16b5fc949731a236964ccf3598ede4a62f44ba87be7",
-      "bytes": 46043,
+      "sha256": "7b002a5204c01fcbf51b412c2bb3700ee7173bcaa9103e0b5c50efbd20e56ca7",
+      "bytes": 46049,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/architecture.md"
@@ -519,8 +529,8 @@
     },
     {
       "path": "docs/collections-hi.md",
-      "sha256": "0b9fd9402d05ac5eb987c9ce87a8ac48f711d7fc4a36bfdbc88a75948707d91f",
-      "bytes": 23740,
+      "sha256": "ed5365e7dd54714ab661704ea7e3eabaa08620c2b214f1785ec21eb5fc4e4cbd",
+      "bytes": 23743,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/collections.md"
@@ -534,10 +544,20 @@
       "counterpart": "docs/collections-hi.md"
     },
     {
+      "path": "docs/contracts-generics-hi.md",
+      "sha256": "2ce385849a2d833aeace9cb58052cb02fc9986b20402ea9b91e8bd4354924fcb",
+      "bytes": 16233,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/contracts-generics.md"
+    },
+    {
       "path": "docs/contracts-generics.md",
-      "sha256": "f13cbe3018dd8072607d0f5be7001daa87be7df72002192965e4b714f43486fd",
-      "bytes": 17688,
-      "status": "pending"
+      "sha256": "298ea89e177aa7959e9e19ee72f801335286239989c594a303cbf12da0b43236",
+      "bytes": 8965,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/contracts-generics-hi.md"
     },
     {
       "path": "docs/database-providers-hi.md",
@@ -685,8 +705,8 @@
     },
     {
       "path": "docs/language-spec-hi.md",
-      "sha256": "7e69cc35935c22f95fdb10a4ef076d58b2fce72a09079cd13f008234fdcfec69",
-      "bytes": 70222,
+      "sha256": "62709ca7b5ccd62be9a8583d3ff70465e09126fb00f09ccb8fec03f183e39c1d",
+      "bytes": 70237,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/language-spec.md"
@@ -1180,10 +1200,20 @@
       "counterpart": "docs/null-safety-design.en.md"
     },
     {
+      "path": "docs/objects-hi.md",
+      "sha256": "79a9d79df7878cece6f10a445fdee9f47b647a372e5eb849d455ea6d81496594",
+      "bytes": 14931,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/objects.md"
+    },
+    {
       "path": "docs/objects.md",
-      "sha256": "c2ee856a6bd1c0aeb441a79cd5180cae9726137e4531b02c9aad70c7d484e142",
-      "bytes": 17163,
-      "status": "pending"
+      "sha256": "d416420862bfbcaf6b9fab2492ed952e8c8833e02b285e312a7659041216a9df",
+      "bytes": 5062,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/objects-hi.md"
     },
     {
       "path": "docs/orm.en.md",
@@ -1346,10 +1376,20 @@
       "counterpart": "docs/source-packages-hi.md"
     },
     {
+      "path": "docs/sqlite-hi.md",
+      "sha256": "789d38f08b81010a66f0346a16b5c11ae30e648b55b045d22396693162f68332",
+      "bytes": 19786,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/sqlite.md"
+    },
+    {
       "path": "docs/sqlite.md",
-      "sha256": "9a680a0a99aab35637b1eacbee118117ed43f95024d56fc313dd4eb18fd13ac6",
-      "bytes": 9429,
-      "status": "pending"
+      "sha256": "df1e240c0bfadaaba96b72bea686018b87bcb7e4950136b6d9d549aecb105675",
+      "bytes": 9490,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/sqlite-hi.md"
     },
     {
       "path": "docs/standard-library.md",
@@ -1383,8 +1423,8 @@
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.md",
-      "sha256": "bfcdad23b2ae7579e580639e36c374f522f04526d887f384b67ae58fe20922aa",
-      "bytes": 62165,
+      "sha256": "947a815df6daac0197cbe851f14a5244cc23d97e65fdc12c0666016510f538d6",
+      "bytes": 62171,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/tagged-unions-pattern-matching-design.en.md"
@@ -1439,8 +1479,8 @@
     },
     {
       "path": "docs/typed-c-interop-design.en.md",
-      "sha256": "9c8896d1934db554ee67923c4c9bd9b0097113013ad9738c800955e37b950fa6",
-      "bytes": 30139,
+      "sha256": "c514cea5fdf9b38ac497c4b144302568d99b6949ae5c0e9da92ce40c92d33f8a",
+      "bytes": 30142,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/typed-c-interop-design.md"
@@ -1486,10 +1526,20 @@
       "counterpart": "docs/typed-c-library-bindings.en.md"
     },
     {
+      "path": "docs/types-conversions-hi.md",
+      "sha256": "c01044d1adae09738e8caca177ec7d27412c1845cccd11fddb175061718a2eed",
+      "bytes": 24728,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/types-conversions.md"
+    },
+    {
       "path": "docs/types-conversions.md",
-      "sha256": "296e1c73d65a120e8b440306dec5b2b554ff47516c712b24116da9b55b54c712",
-      "bytes": 25396,
-      "status": "pending"
+      "sha256": "03db272fa68d2fbbe2ac73c2dfcbe97bad8b7f109fc3e405a07eacfb88e835d7",
+      "bytes": 13770,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/types-conversions-hi.md"
     },
     {
       "path": "docs/unicode-identifiers-decisions-hi.md",
@@ -1731,8 +1781,8 @@
     },
     {
       "path": "examples/sqlite/README-hi.md",
-      "sha256": "b60f3116a5d9b990e76155226e33f9a697897120cbfe45ad0633cb1e248ae943",
-      "bytes": 1368,
+      "sha256": "ae757bb07d34321c1cf724caad5596a368377a8ac83e2cc91cd4371b8834bcbe",
+      "bytes": 1371,
       "status": "paired",
       "language": "hi",
       "counterpart": "examples/sqlite/README.md"
@@ -2099,8 +2149,8 @@
     },
     {
       "path": "tutorial/README.en.md",
-      "sha256": "5696569bcb93bc3143c43540de8858ba1f5024ce1828b3383fc6d37e7ae695e1",
-      "bytes": 4424,
+      "sha256": "9353d4146f4c54289855075a98677bc08a6d8c96cd4b4e03d2175682a8f0d041",
+      "bytes": 4427,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/README.md"
@@ -2162,10 +2212,20 @@
       "counterpart": "tutorial/android/task-list.en.md"
     },
     {
+      "path": "tutorial/application-foundations/README.en.md",
+      "sha256": "bad9503bccac133f7e051ed1278ee24b95108c96f0d26dba432aa01515ce0229",
+      "bytes": 12183,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/application-foundations/README.md"
+    },
+    {
       "path": "tutorial/application-foundations/README.md",
-      "sha256": "796e3314c13f5062a597b006757c402d371f4318630ce95bb16156ee7b5e470c",
-      "bytes": 18199,
-      "status": "pending"
+      "sha256": "2a849725f1f7164eb31ccdbfc03ca2d7dad65401ba5706674d9d70fc488042ee",
+      "bytes": 18256,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/application-foundations/README.en.md"
     },
     {
       "path": "tutorial/async-io/README.en.md",
@@ -2287,8 +2347,8 @@
     },
     {
       "path": "tutorial/http-sqlite/README.en.md",
-      "sha256": "c072cbba5f91f332f6f24f64bbcc3b79e3ba4c3f346125009acaf6376098edda",
-      "bytes": 9040,
+      "sha256": "cf3332e7a7b1db746f4d6980a45dfa985bfd5a63e8884c9a6acd99d4b9bd9b05",
+      "bytes": 9043,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/http-sqlite/README.md"
@@ -2423,8 +2483,8 @@
     },
     {
       "path": "tutorial/sqlite/README.md",
-      "sha256": "1ab0a09045ac62289c613a9b18f1d6878b2e5fd26bf44db725f294244c0b7a4d",
-      "bytes": 20952,
+      "sha256": "7d78ca6ef4f9825c6171abcc4457495172ec4d0d150733556b42ff3223fbd8d8",
+      "bytes": 20955,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/sqlite/README.en.md"
@@ -2655,8 +2715,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/README.en.md",
-      "sha256": "a6c4b07b79e40b384c02ef69a6d95eb4c9b1c7a31dc4bf4b91cc8010b85c3c68",
-      "bytes": 31478,
+      "sha256": "daa38e9d90121c38c6dd2c7d54c557388a30d1ce62ccb35ee0682c259d5b0faa",
+      "bytes": 31481,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/README.md"
@@ -3359,8 +3419,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/चयनक.en.md",
-      "sha256": "b09e85e54bc9bf6a586c968da352129699f6b94fd84b8a38820a72b30ad1e81a",
-      "bytes": 2041,
+      "sha256": "b86d18512f12e3145136ba3fae3dd58a007586d1ca814d91dbfa646f02e9c9eb",
+      "bytes": 2044,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/चयनक.md"
@@ -3615,8 +3675,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/तुलनाकार.en.md",
-      "sha256": "a22ef3ec0a554943dd48c4d00bf0a60efe54c216fc29840eb706396add066d16",
-      "bytes": 2399,
+      "sha256": "1cd058754a613ed9faeac0e0ca59f14cd458fdf181d2ea9c8bc456289119f137",
+      "bytes": 2402,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/तुलनाकार.md"
@@ -3695,8 +3755,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/निर्देशिका.en.md",
-      "sha256": "5855022781defb8813bd4ee0d193f303c7c74829da963da7dbc8e9fe5e752d33",
-      "bytes": 2436,
+      "sha256": "c0a6bd3cb28c1ea8464515cc32b5ae02e2d32897cde1307c3004ef9fb78e3fd8",
+      "bytes": 2445,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/निर्देशिका.md"
@@ -3711,8 +3771,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/पथ.en.md",
-      "sha256": "675afa05ff21ea812a38d4deedb355d395136a7ff8db2353d5ec442b9fcdb42b",
-      "bytes": 2247,
+      "sha256": "0a2848ff09affc70d33e0994650a427f02fd150ed02c87901cea3618773a1b15",
+      "bytes": 2253,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पथ.md"
@@ -3743,8 +3803,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/परीक्षण.en.md",
-      "sha256": "8773609a02dd74899cd6311faf9cf81ece5abc9fae36f62cd780d8653593b03c",
-      "bytes": 2623,
+      "sha256": "3a6f1d4cbdf18590ccbd87d6f9940d8e9df9e1504b7755622d5d2e936870a950",
+      "bytes": 2629,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/परीक्षण.md"
@@ -3839,8 +3899,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/पूर्णांकक्रम.en.md",
-      "sha256": "5609eea3b968e5771c6436ac378edcbf72803304c70d6c8d00c1230b68c1f9ca",
-      "bytes": 2416,
+      "sha256": "995c8b274d3001f7a264db1ff8873abf458b018a3b692e061200831b8eb3516e",
+      "bytes": 2419,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पूर्णांकक्रम.md"
@@ -3903,8 +3963,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/प्रवाह.en.md",
-      "sha256": "2c93acc186b0380d3443220a40942d9cfb5cc880c3ba799595d94671b99cb6b4",
-      "bytes": 3346,
+      "sha256": "71fbf47fe70ed6e35be00df9488704ec51e5790e145157c8534c1dae12b3fc12",
+      "bytes": 3355,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/प्रवाह.md"
@@ -3967,8 +4027,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/बंदनीय.en.md",
-      "sha256": "add98130aa47b33f0779a1c52101b2b263083fbc4c1ccff6ea4d6ebb45749483",
-      "bytes": 2532,
+      "sha256": "f462511eeb887ca55d21cae071ce62e237d1fbf9e740d69a617e4debb9fb1e9b",
+      "bytes": 2535,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/बंदनीय.md"
@@ -4063,8 +4123,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/रूपांतरक.en.md",
-      "sha256": "3f66daab2e3c8b6b459c94f3f3af6164433fc510a835860bb5838f42a10c7008",
-      "bytes": 2050,
+      "sha256": "6824dbbe71623e647199052c45d62f6a7334f4f855577c3d205ff68561fdb806",
+      "bytes": 2053,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/रूपांतरक.md"
@@ -4079,8 +4139,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/रूपांतरण.en.md",
-      "sha256": "950b8eb869de5762331a723eb4d050d2babace87ad24573953cc99037fe25960",
-      "bytes": 2501,
+      "sha256": "615847b23e52b6a117ded092acd1ddd6486c7ba902c31c25b46f6ded4bb2181b",
+      "bytes": 2504,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/रूपांतरण.md"
@@ -4095,8 +4155,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/लेखा.en.md",
-      "sha256": "d14a0d0581a336a3b32853f66bc943dae585bfed6334fb58b557c7615593e095",
-      "bytes": 2316,
+      "sha256": "5fdcb5df69a3b2371bc89b841a272a434b39db21363599647480106731992d99",
+      "bytes": 2322,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/लेखा.md"
@@ -4159,8 +4219,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/विन्यास.en.md",
-      "sha256": "3124e7a7f928c3cc1e59e03a836a47ac676ae4e8931f9a10cf2ea87c0c9d54be",
-      "bytes": 2957,
+      "sha256": "ab0dc149e8e692be4d598eb48eed2ddbe3e35c712210c1da0f982e5099450af5",
+      "bytes": 2963,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/विन्यास.md"
@@ -4527,8 +4587,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/संग्रह.en.md",
-      "sha256": "d3d401155718644f50701dae34d622cce3b5fbc794bddcec2c6980c319b85371",
-      "bytes": 3970,
+      "sha256": "4524eca956be446be28a62ee7c9d17cab36892d531c06e968e384a2e158dbab5",
+      "bytes": 3973,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/संग्रह.md"
@@ -4543,8 +4603,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/संचायक.en.md",
-      "sha256": "a74c04b0bcc31f678e5be91a14b812a151b537f8d9bc0d6fa166243dffaa8942",
-      "bytes": 2166,
+      "sha256": "0e10eb71f62fd4e9de90c24f932a779bc2b14d94141784913322ebbe74f0f04e",
+      "bytes": 2169,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/संचायक.md"
@@ -4735,8 +4795,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/समूहन.en.md",
-      "sha256": "c773811c80e405b6f8534beae05e84c4476ee60f940961d14977d093abb6162b",
-      "bytes": 2281,
+      "sha256": "770daf4f22989f77806b083fc93a16d678043aaf62b7baeecc40624e8fc94c5a",
+      "bytes": 2284,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/समूहन.md"
@@ -4884,8 +4944,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 298,
-  "paired_pages": 596,
+  "pairs": 304,
+  "paired_pages": 608,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4893,42 +4953,20 @@
     "benchmarks/README.md",
     "benchmarks/playground-profiling/after-prebuilt/report.md",
     "benchmarks/playground-profiling/report.md",
-    "docs/application-foundations.md",
     "docs/async-await-design.md",
-    "docs/contracts-generics.md",
-    "docs/objects.md",
-    "docs/sqlite.md",
     "docs/standard-library.md",
-    "docs/types-conversions.md",
     "docs/unicode-identifiers-design.md",
     "docs/unicode-identifiers-repertoire-review.md",
     "docs/web-applications.md",
     "editors/vscode/CHANGELOG.md",
     "editors/vscode/README.md",
-    "tutorial/application-foundations/README.md",
     "tutorial/authentication/README.md",
     "tutorial/web-applications/README.md"
   ],
   "pending_edges": [
     [
       "README-hi.md",
-      "docs/contracts-generics.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/objects.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/sqlite.md"
-    ],
-    [
-      "README-hi.md",
       "docs/standard-library.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/types-conversions.md"
     ],
     [
       "README-hi.md",
@@ -4956,23 +4994,7 @@
     ],
     [
       "README.md",
-      "docs/contracts-generics.md"
-    ],
-    [
-      "README.md",
-      "docs/objects.md"
-    ],
-    [
-      "README.md",
-      "docs/sqlite.md"
-    ],
-    [
-      "README.md",
       "docs/standard-library.md"
-    ],
-    [
-      "README.md",
-      "docs/types-conversions.md"
     ],
     [
       "README.md",
@@ -5007,56 +5029,8 @@
       "editors/vscode/README.md"
     ],
     [
-      "book/02-values-and-flow.en.md",
-      "docs/types-conversions.md"
-    ],
-    [
-      "book/02-values-and-flow.md",
-      "docs/types-conversions.md"
-    ],
-    [
-      "book/04-modeling.en.md",
-      "docs/contracts-generics.md"
-    ],
-    [
-      "book/04-modeling.en.md",
-      "docs/objects.md"
-    ],
-    [
-      "book/04-modeling.en.md",
-      "docs/types-conversions.md"
-    ],
-    [
-      "book/04-modeling.md",
-      "docs/contracts-generics.md"
-    ],
-    [
-      "book/04-modeling.md",
-      "docs/objects.md"
-    ],
-    [
-      "book/04-modeling.md",
-      "docs/types-conversions.md"
-    ],
-    [
-      "book/05-libraries-and-resources.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "book/05-libraries-and-resources.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "book/06-projects-and-testing.en.md",
-      "docs/application-foundations.md"
-    ],
-    [
       "book/06-projects-and-testing.en.md",
       "editors/vscode/README.md"
-    ],
-    [
-      "book/06-projects-and-testing.md",
-      "docs/application-foundations.md"
     ],
     [
       "book/06-projects-and-testing.md",
@@ -5095,22 +5069,6 @@
       "benchmarks/playground-profiling/after-prebuilt/report.md"
     ],
     [
-      "docs/architecture-hi.md",
-      "docs/contracts-generics.md"
-    ],
-    [
-      "docs/architecture-hi.md",
-      "docs/objects.md"
-    ],
-    [
-      "docs/architecture.md",
-      "docs/contracts-generics.md"
-    ],
-    [
-      "docs/architecture.md",
-      "docs/objects.md"
-    ],
-    [
       "docs/async-io-hi.md",
       "docs/async-await-design.md"
     ],
@@ -5119,52 +5077,12 @@
       "docs/async-await-design.md"
     ],
     [
-      "docs/collections-hi.md",
-      "docs/types-conversions.md"
-    ],
-    [
-      "docs/collections.md",
-      "docs/types-conversions.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "docs/application-foundations.md"
-    ],
-    [
       "docs/language-spec-hi.md",
       "docs/async-await-design.md"
     ],
     [
-      "docs/language-spec-hi.md",
-      "docs/contracts-generics.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "docs/objects.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "docs/types-conversions.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "docs/application-foundations.md"
-    ],
-    [
       "docs/language-spec.md",
       "docs/async-await-design.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "docs/contracts-generics.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "docs/objects.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "docs/types-conversions.md"
     ],
     [
       "docs/managed-native-toolchain.en.md",
@@ -5199,36 +5117,12 @@
       "docs/async-await-design.md"
     ],
     [
-      "docs/tagged-unions-pattern-matching-design.en.md",
-      "docs/contracts-generics.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.en.md",
-      "docs/types-conversions.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.md",
-      "docs/contracts-generics.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.md",
-      "docs/types-conversions.md"
-    ],
-    [
       "docs/task-core-implementation-hi.md",
       "docs/async-await-design.md"
     ],
     [
       "docs/task-core-implementation.md",
       "docs/async-await-design.md"
-    ],
-    [
-      "docs/typed-c-interop-design.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "docs/typed-c-interop-design.md",
-      "tutorial/application-foundations/README.md"
     ],
     [
       "docs/unicode-identifiers-decisions-hi.md",
@@ -5253,14 +5147,6 @@
     [
       "examples/auth-sessions/README.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "examples/sqlite/README-hi.md",
-      "docs/sqlite.md"
-    ],
-    [
-      "examples/sqlite/README.md",
-      "docs/sqlite.md"
     ],
     [
       "examples/web-tasks/README-hi.md",
@@ -5288,19 +5174,11 @@
     ],
     [
       "tutorial/README.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
       "tutorial/authentication/README.md"
     ],
     [
       "tutorial/README.en.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "tutorial/README.md",
-      "tutorial/application-foundations/README.md"
     ],
     [
       "tutorial/README.md",
@@ -5317,22 +5195,6 @@
     [
       "tutorial/async/README.md",
       "docs/async-await-design.md"
-    ],
-    [
-      "tutorial/http-sqlite/README.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/http-sqlite/README.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/sqlite/README.en.md",
-      "docs/sqlite.md"
-    ],
-    [
-      "tutorial/sqlite/README.md",
-      "docs/sqlite.md"
     ],
     [
       "tutorial/standard-library/08-formatting.en.md",
@@ -5352,19 +5214,11 @@
     ],
     [
       "tutorial/standard-library/reference/README.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.en.md",
       "tutorial/authentication/README.md"
     ],
     [
       "tutorial/standard-library/reference/README.en.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.md",
-      "tutorial/application-foundations/README.md"
     ],
     [
       "tutorial/standard-library/reference/README.md",
@@ -5415,62 +5269,6 @@
       "tutorial/authentication/README.md"
     ],
     [
-      "tutorial/standard-library/reference/types/चयनक.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/चयनक.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/तुलनाकार.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/तुलनाकार.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/निर्देशिका.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/निर्देशिका.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/पथ.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/पथ.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/परीक्षण.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/परीक्षण.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/पूर्णांकक्रम.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/पूर्णांकक्रम.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/प्रवाह.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/प्रवाह.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
       "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.en.md",
       "tutorial/authentication/README.md"
     ],
@@ -5487,52 +5285,12 @@
       "tutorial/authentication/README.md"
     ],
     [
-      "tutorial/standard-library/reference/types/बंदनीय.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/बंदनीय.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/रूपांतरक.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/रूपांतरक.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/रूपांतरण.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/रूपांतरण.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/लेखा.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/लेखा.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
       "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.en.md",
       "tutorial/authentication/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/विन्यास.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/विन्यास.md",
-      "tutorial/application-foundations/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/वेब.en.md",
@@ -5607,22 +5365,6 @@
       "tutorial/web-applications/README.md"
     ],
     [
-      "tutorial/standard-library/reference/types/संग्रह.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/संग्रह.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/संचायक.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/संचायक.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
       "tutorial/standard-library/reference/types/सत्र.en.md",
       "tutorial/authentication/README.md"
     ],
@@ -5653,14 +5395,6 @@
     [
       "tutorial/standard-library/reference/types/सत्रप्रविष्टि.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/समूहन.en.md",
-      "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/समूहन.md",
-      "tutorial/application-foundations/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/सुरक्षा.en.md",

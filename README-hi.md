@@ -246,7 +246,7 @@ JVM, CLR और ब्राउज़र WASM पर संकलक `मान�
 
 ### SQLite डेटाबेस
 
-`मानक.एसक्यूलाइट`, `डेटाबेस`, `कथन` और `लेनदेन` से मापदंडयुक्त SQL, सख्त रूपांतरण, पंक्ति पुनरावृत्ति और दायरे में लेनदेन JVM, CLR, नेटिव Linux/Windows x64 और macOS ARM64 पर करें। SQLite संकलित डेटाबेस अनुप्रयोग में है; अलग डेटाबेस सर्वर या SQLite स्थापना नहीं चाहिए। [SQLite अनुबंध](docs/sqlite.md), [अभ्यास](tutorial/sqlite/README.md) और [उदाहरण](examples/sqlite/README-hi.md) देखें। ब्राउज़र डेटाबेस पहुँच उपलब्ध नहीं है।
+`मानक.एसक्यूलाइट`, `डेटाबेस`, `कथन` और `लेनदेन` से मापदंडयुक्त SQL, सख्त रूपांतरण, पंक्ति पुनरावृत्ति और दायरे में लेनदेन JVM, CLR, नेटिव Linux/Windows x64 और macOS ARM64 पर करें। SQLite संकलित डेटाबेस अनुप्रयोग में है; अलग डेटाबेस सर्वर या SQLite स्थापना नहीं चाहिए। [SQLite अनुबंध](docs/sqlite-hi.md), [अभ्यास](tutorial/sqlite/README.md) और [उदाहरण](examples/sqlite/README-hi.md) देखें। ब्राउज़र डेटाबेस पहुँच उपलब्ध नहीं है।
 
 <a id="types-conversions-and-binary-data"></a>
 
@@ -264,7 +264,7 @@ v0.9 में जाँचे संख्यात्मक रूपांत
 }
 ```
 
-`परिवर्तित<T>(value)` जाँचा रूपांतरण करता है; `प्रकारहै<T>(value)` वास्तविक प्रकार जाँचता है और `सुरक्षितरूप<T>(value)` विफल संदर्भ रूपांतरण पर रिक्त देता है। हर लक्ष्य पर सामान्य संग्रह के तत्व प्रकार अलग पहचाने जाते हैं। पुनर्निर्माण के बाद `examples/types` JVM/CLR पर चलाएँ या `--target wasm-browser` से बनाएँ। [प्रकार और बफ़र नियम](docs/types-conversions.md), [बहु-फ़ाइल उदाहरण](examples/types/) देखें।
+`परिवर्तित<T>(value)` जाँचा रूपांतरण करता है; `प्रकारहै<T>(value)` वास्तविक प्रकार जाँचता है और `सुरक्षितरूप<T>(value)` विफल संदर्भ रूपांतरण पर रिक्त देता है। हर लक्ष्य पर सामान्य संग्रह के तत्व प्रकार अलग पहचाने जाते हैं। पुनर्निर्माण के बाद `examples/types` JVM/CLR पर चलाएँ या `--target wasm-browser` से बनाएँ। [प्रकार और बफ़र नियम](docs/types-conversions-hi.md), [बहु-फ़ाइल उदाहरण](examples/types/) देखें।
 
 <a id="the-program"></a>
 
@@ -301,7 +301,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/objects.bhash --
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/factorial-objects.bhash --target clr
 ```
 
-खाता उदाहरण तीनों लक्ष्यों पर `मनोज १५० १५ १६५` छापता है। वस्तु-आधारित गुणनफल कंसोल निवेश लेकर मूल वर्ग के संदर्भ से विधि चुनता है। [वस्तु नियम](docs/objects.md) में वाक्यरचना, निर्माता, पहुँच और संदर्भ हैं।
+खाता उदाहरण तीनों लक्ष्यों पर `मनोज १५० १५ १६५` छापता है। वस्तु-आधारित गुणनफल कंसोल निवेश लेकर मूल वर्ग के संदर्भ से विधि चुनता है। [वस्तु नियम](docs/objects-hi.md) में वाक्यरचना, निर्माता, पहुँच और संदर्भ हैं।
 
 <a id="commands"></a>
 
@@ -380,7 +380,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/contracts-generi
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/contracts-generics.bhash --target clr
 ```
 
-[पूरा उदाहरण](examples/contracts-generics.bhash) और [v0.3 नियम](docs/contracts-generics.md) देखें। वर्तमान नियमों में बाद में जोड़ा गया प्रकार-अनुमान भी है; भाषा विनिर्देश देखें।
+[पूरा उदाहरण](examples/contracts-generics.bhash) और [v0.3 नियम](docs/contracts-generics-hi.md) देखें। वर्तमान नियमों में बाद में जोड़ा गया प्रकार-अनुमान भी है; भाषा विनिर्देश देखें।
 
 <a id="selection-statements"></a>
 

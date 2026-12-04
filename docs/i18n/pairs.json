@@ -1192,6 +1192,30 @@
     {
       "hi": "tutorial/sqlite/README.md",
       "en": "tutorial/sqlite/README.en.md"
+    },
+    {
+      "en": "docs/sqlite.md",
+      "hi": "docs/sqlite-hi.md"
+    },
+    {
+      "hi": "tutorial/application-foundations/README.md",
+      "en": "tutorial/application-foundations/README.en.md"
+    },
+    {
+      "en": "docs/application-foundations.md",
+      "hi": "docs/application-foundations-hi.md"
+    },
+    {
+      "en": "docs/contracts-generics.md",
+      "hi": "docs/contracts-generics-hi.md"
+    },
+    {
+      "en": "docs/types-conversions.md",
+      "hi": "docs/types-conversions-hi.md"
+    },
+    {
+      "en": "docs/objects.md",
+      "hi": "docs/objects-hi.md"
     }
   ],
   "shared": [

@@ -79,7 +79,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Collections and application foundations
 
-[Topic guide](../../application-foundations/README.md)
+[Topic guide](../../application-foundations/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |
