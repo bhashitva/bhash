@@ -7,6 +7,17 @@ from unittest.mock import patch
 from check_doc_languages import check, main, REGISTRY
 
 class DocumentationLanguageTest(unittest.TestCase):
+    def test_generated_catalog_links_validate_language_and_anchors(self):
+        files = self.files()
+        files['README.md'] += '\n\n[Search](https://bhashitva.github.io/bhash/catalog.en.html#search)'
+        report = check(files)
+        self.assertEqual(report['errors'], [])
+        self.assertEqual(report['link_errors'], [])
+        files['README.md'] += '\n\n[Wrong](https://bhashitva.github.io/bhash/catalog.hi.html#missing)'
+        report = check(files)
+        self.assertTrue(any('wrong-language catalog' in message for message in report['errors']))
+        self.assertTrue(any('missing anchor' in message for message in report['link_errors']))
+
     def test_cli_reports_hindi_diagnostics_on_windows_redirected_output(self):
         output = io.BytesIO()
         console = io.TextIOWrapper(output, encoding="cp1252")

@@ -5,6 +5,12 @@ from build_docs_site import Site
 
 
 class SiteLanguagesTest(unittest.TestCase):
+    def test_published_catalog_links_work_in_local_previews(self):
+        site = self.site()
+        self.assertEqual(site.link('docs/guide.en.md', 'docs/guide.en.html',
+                                  'https://bhashitva.github.io/bhash/catalog.en.html#search'),
+                         '../catalog.en.html#search')
+
     def site(self):
         site = Site.__new__(Site)
         site.language_pairs = {

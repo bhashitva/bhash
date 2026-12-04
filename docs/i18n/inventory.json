@@ -5072,9 +5072,6 @@
   "unpaired": [],
   "pending_edges": [],
   "errors": [],
-  "link_errors": [
-    "docs/index.en.md: missing target https://bhashitva.github.io/bhash/catalog.en.html#search",
-    "docs/index.hi.md: missing target https://bhashitva.github.io/bhash/catalog.hi.html#search"
-  ],
+  "link_errors": [],
   "code_errors": []
 }

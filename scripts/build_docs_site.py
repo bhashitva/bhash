@@ -9,7 +9,7 @@ import re
 from urllib.parse import quote, unquote, urlsplit
 
 from build_book import Book, HtmlLinks, ROOT, check_links, git, relative, snapshot
-from check_doc_languages import load_registry
+from check_doc_languages import GENERATED_CATALOGS, load_registry
 
 
 ROOT_PAGES = {"README.md", "DOWNLOADS.md", "SUPPORT.md", "CONTRIBUTING.md", "LICENSING.md"}
@@ -144,6 +144,9 @@ class Site(Book):
     def link(self, source, output, url, pdf=False):
         parsed = urlsplit(url)
         if parsed.scheme or parsed.netloc:
+            catalog = parsed.path.removeprefix('/bhash/')
+            if parsed.netloc == 'bhashitva.github.io' and catalog in GENERATED_CATALOGS:
+                return relative(output, catalog) + ('#' + quote(unquote(parsed.fragment)) if parsed.fragment else '')
             return url if parsed.scheme in {"https", "http", "mailto"} else ""
         target = posixpath.normpath(posixpath.join(posixpath.dirname(source), unquote(parsed.path))) if parsed.path else source
         if target == ".." or target.startswith(("../", "/")):

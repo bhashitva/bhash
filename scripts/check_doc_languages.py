@@ -15,6 +15,10 @@ from build_book import Book, HtmlLinks
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "docs/i18n/pairs.json"
+GENERATED_CATALOGS = {
+    f"catalog.{language}.html": (language, {"search", "search-status", "catalog", "document-list"})
+    for language in ("en", "hi")
+}
 
 def read_text(value):
     return value.decode("utf-8") if isinstance(value, bytes) else value
@@ -48,6 +52,9 @@ def resolve(source, url, files):
         if parsed.netloc == "github.com" and path.startswith("/bhashitva/bhash/blob/main/"):
             path = path[len("/bhashitva/bhash/blob/main/"):]
         elif parsed.netloc == "bhashitva.github.io" and path.startswith("/bhash/") and path.endswith(".html"):
+            generated = path[len("/bhash/"):]
+            if generated in GENERATED_CATALOGS:
+                return generated, unquote(parsed.fragment)
             path = path[len("/bhash/"):-5] + ".md"
         else:
             return None, ""
@@ -105,6 +112,10 @@ def audit_links(files, markdown):
             target, fragment = resolve(source, url, files)
             if target is None:
                 continue
+            if target in GENERATED_CATALOGS:
+                if fragment and fragment not in GENERATED_CATALOGS[target][1]:
+                    errors.append(f"{source}: missing anchor {url}")
+                continue
             if target not in files:
                 if target not in directories:
                     errors.append(f"{source}: missing target {url}")
@@ -135,6 +146,8 @@ def check(files):
                 continue
             if target in index and index[target][0] != lang:
                 errors.append(f"{source}: wrong-language link {url}; use {index[target][1]}")
+            elif target in GENERATED_CATALOGS and GENERATED_CATALOGS[target][0] != lang:
+                errors.append(f"{source}: wrong-language catalog {url}; use catalog.{lang}.html")
             elif target.endswith(".md") and target in files and target not in index and target not in shared:
                 pending_edges.add((source, target))
         if not has_switch:
