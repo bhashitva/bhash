@@ -124,7 +124,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## SQLite
 
-[Topic guide](../../sqlite/README.md)
+[Topic guide](../../sqlite/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |

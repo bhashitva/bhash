@@ -23,10 +23,10 @@ This folder contains topic reference examples and explanations. Open the relevan
 | [Function values and closures](functions/README.en.md) | Typed callbacks, lambdas, shared captures, collections, and GC lifetime |
 | [Authentication and sessions](authentication/README.md) | Password hashes, secure cookies, sessions, CSRF, permissions, and login examples |
 | [Web applications](web-applications/README.md) | HTTP servers, routing, JSON, a SQLite task list, testing, and deployment |
-| [Typed web API](typed-api/README.md) | Records, JSON validation, OpenAPI, SQLite/PostgreSQL, and integration testing |
+| [Typed web API](typed-api/README.en.md) | Records, JSON validation, OpenAPI, SQLite/PostgreSQL, and integration testing |
 | [Typed databases: ORM](orm/README.en.md) | Generated records, async CRUD, student/grade-level relationships, transactions, and version conflicts |
-| [HTTP and SQLite together](http-sqlite/README.md) | Local storage from HTTP JSON, parameterized SQL, transactions, offline queries, and rollback |
-| [SQLite databases](sqlite/README.md) | Parameters, types, rows, transactions, cleanup, and distribution |
+| [HTTP and SQLite together](http-sqlite/README.en.md) | Local storage from HTTP JSON, parameterized SQL, transactions, offline queries, and rollback |
+| [SQLite databases](sqlite/README.en.md) | Parameters, types, rows, transactions, cleanup, and distribution |
 | [HTTP / HTTPS networking](networking/README.en.md) | Requests, responses, headers, UTF-8 and binary bodies, timeouts, redirects, and TLS |
 | [Application foundations](application-foundations/README.md) | Collections, streams, paths, resource cleanup, configuration, logging, and tests |
 | [Standard library](standard-library/README.en.md) | Runnable examples of basic functions and expected output |

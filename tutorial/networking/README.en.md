@@ -126,4 +126,4 @@ The complete CLI example is [client.bhash](../../examples/networking/client.bhas
 
 Request fields `विधि`, `पता`, `समयसीमा`, `अनुसरणसीमा`, `शीर्ष` and `सामग्री` are mutable, for example `अ.विधि = "PATCH";` and `अ.पता = "https://example.com/api";`. Even direct header-list mutation is revalidated by `भेजो` for structure/values.
 
-For fetching JSON over HTTP, saving in SQLite, reading offline and observing rollback, see the [combined HTTP + SQLite example](../http-sqlite/README.md).
+For fetching JSON over HTTP, saving in SQLite, reading offline and observing rollback, see the [combined HTTP + SQLite example](../http-sqlite/README.en.md).

@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 612,
+  "markdown_documents": 615,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0-hi.md",
@@ -91,8 +91,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "6fb909b294d3f137d5f9be65ac8ed6d65cc9627bbe927a4e1e2bd893fc24745a",
-      "bytes": 32842,
+      "sha256": "4a8fdeff63ca60f42dda4ee08ea33296170347268ca0f12efadb507cb4f40279",
+      "bytes": 32845,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -235,8 +235,8 @@
     },
     {
       "path": "book/07-io-and-async.en.md",
-      "sha256": "2897fb4a1d3290283d9cb5b03e796999b72abcc6a031c54df6c689d3587e9155",
-      "bytes": 3501,
+      "sha256": "16a498c005cf474c9bee0d4532dad103d470d55b8fd1d3bdf5655bcb505cc89e",
+      "bytes": 3507,
       "status": "paired",
       "language": "en",
       "counterpart": "book/07-io-and-async.md"
@@ -251,8 +251,8 @@
     },
     {
       "path": "book/08-build-an-application.en.md",
-      "sha256": "c12efd5d8df656651f41775e66d9b0c2f78706b341ca94b6a26460fd8a567f7a",
-      "bytes": 8724,
+      "sha256": "3f9ee223684a6fec468965ef40402ff3bae1e8f47e46cf1bd2513c5a54fb7112",
+      "bytes": 8727,
       "status": "paired",
       "language": "en",
       "counterpart": "book/08-build-an-application.md"
@@ -1651,8 +1651,8 @@
     },
     {
       "path": "examples/http-sqlite/README.en.md",
-      "sha256": "ef65caa68101f3289692a72e84bc80fb2574f73b20e3b2c485eb6f3bfef93df7",
-      "bytes": 1336,
+      "sha256": "eb246b4bec0db1e0e4915d33cd0025f5014f7a2412fb350f53ad8982629405fe",
+      "bytes": 1339,
       "status": "paired",
       "language": "en",
       "counterpart": "examples/http-sqlite/README.md"
@@ -1739,16 +1739,16 @@
     },
     {
       "path": "examples/sqlite/README.md",
-      "sha256": "2077e9c6620ece2da8588df199dd3d191e4c0b9fcc4c5fb86a14225beef15c4d",
-      "bytes": 688,
+      "sha256": "eeac26c8fb26c86313194cfd20891410ff893a840ceb96e74254c54d221bc058",
+      "bytes": 691,
       "status": "paired",
       "language": "en",
       "counterpart": "examples/sqlite/README-hi.md"
     },
     {
       "path": "examples/typed-api/README.en.md",
-      "sha256": "83f3b312a0c0b31995839f8af10d7e3cfdbef6d91493c5e774a0b562b721859a",
-      "bytes": 1272,
+      "sha256": "b7b5e65324b8646fb5853454947afa2c9bb88a22d7f6ae9b05202d9fea2bf0d9",
+      "bytes": 1275,
       "status": "paired",
       "language": "en",
       "counterpart": "examples/typed-api/README.md"
@@ -2099,8 +2099,8 @@
     },
     {
       "path": "tutorial/README.en.md",
-      "sha256": "fdb8cdf0e5ecc7a15240820aca40c333a4548326c4681d1e397042a824298ef2",
-      "bytes": 4415,
+      "sha256": "5696569bcb93bc3143c43540de8858ba1f5024ce1828b3383fc6d37e7ae695e1",
+      "bytes": 4424,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/README.md"
@@ -2286,10 +2286,20 @@
       "counterpart": "tutorial/functions/README.en.md"
     },
     {
+      "path": "tutorial/http-sqlite/README.en.md",
+      "sha256": "c072cbba5f91f332f6f24f64bbcc3b79e3ba4c3f346125009acaf6376098edda",
+      "bytes": 9040,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/http-sqlite/README.md"
+    },
+    {
       "path": "tutorial/http-sqlite/README.md",
-      "sha256": "02c8273603937328f95ae2dcce088b2520b9e624b6ebdb78e3e5365e2294be48",
-      "bytes": 15361,
-      "status": "pending"
+      "sha256": "8287bee5e3c47aaa175009ef902eeec431ca81c654712e46d42c645f832d5d41",
+      "bytes": 15394,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/http-sqlite/README.en.md"
     },
     {
       "path": "tutorial/jupyter-library-lookup/README.en.md",
@@ -2309,8 +2319,8 @@
     },
     {
       "path": "tutorial/networking/README.en.md",
-      "sha256": "1d34110c70ff87576e17c05011df91efa95a164568cd9913bec15c8f54c7877c",
-      "bytes": 8765,
+      "sha256": "0bdb05323ad8163575ae826e7476dbfe6d353e333820fbb84033eaac40464e00",
+      "bytes": 8768,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/networking/README.md"
@@ -2404,10 +2414,20 @@
       "counterpart": "tutorial/safer-everyday/README.en.md"
     },
     {
+      "path": "tutorial/sqlite/README.en.md",
+      "sha256": "9075472657a394d03a2c0d89e615595df8908b24406ee33fc941d6eb76788e44",
+      "bytes": 13056,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/sqlite/README.md"
+    },
+    {
       "path": "tutorial/sqlite/README.md",
-      "sha256": "9a094bd7465ad30d03ab564bc360372d023c3f8787c59dd3047659d27db27fff",
-      "bytes": 20919,
-      "status": "pending"
+      "sha256": "1ab0a09045ac62289c613a9b18f1d6878b2e5fd26bf44db725f294244c0b7a4d",
+      "bytes": 20952,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/sqlite/README.en.md"
     },
     {
       "path": "tutorial/standard-library/01-text.en.md",
@@ -2635,8 +2655,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/README.en.md",
-      "sha256": "cbcc34149e8acf965d464a308a3f52dfee256944521f4db5fb1b677eac1aab7c",
-      "bytes": 31475,
+      "sha256": "a6c4b07b79e40b384c02ef69a6d95eb4c9b1c7a31dc4bf4b91cc8010b85c3c68",
+      "bytes": 31478,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/README.md"
@@ -3131,8 +3151,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/एसक्यूलाइट.en.md",
-      "sha256": "7197c83aee3471c9180496607847774d526cfc35e869611f382c2c66ef72d302",
-      "bytes": 3479,
+      "sha256": "8f51217c0f504cb1b1344ce857066fa39751f7396116d53d1a5b40fc32dec5bd",
+      "bytes": 3482,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/एसक्यूलाइट.md"
@@ -3147,8 +3167,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/कथन.en.md",
-      "sha256": "7e39375892e45ce1461f4dfc3b5177e4833ba0ee5edadfd717d75e42c6e9a754",
-      "bytes": 5715,
+      "sha256": "d954d25f17ec0219f4225da5212eb63968b92f99548f81addeaa8bb6876603ec",
+      "bytes": 5721,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/कथन.md"
@@ -3467,8 +3487,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटाअवस्था.en.md",
-      "sha256": "f1070dbfea5e3876f714f538aefda66f0afd7163727d50d2e54501130e610e44",
-      "bytes": 2298,
+      "sha256": "5e7db9ff4cd9b92ece9312fcd2f482f21733b8e67abaa4be835b8b56eb1797ab",
+      "bytes": 2301,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/डेटाअवस्था.md"
@@ -3515,8 +3535,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटानियम.en.md",
-      "sha256": "221c137e82bc89724a6c03ca6de9a8a03088463cbd4cd32dec7352dd25c4c904",
-      "bytes": 2471,
+      "sha256": "ab9b6e0d67b70f0d3efbec2ff4e64a868b11b129525483edaa0877ef65fc51c1",
+      "bytes": 2474,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/डेटानियम.md"
@@ -3531,8 +3551,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटाबेस.en.md",
-      "sha256": "84cd77b795f7114cafc0dc184736c5c60b2c3974fff08593d92edcb38a6756e1",
-      "bytes": 2332,
+      "sha256": "59f3ae425ceb510d04067eee4db2e4c43b7c60aa3e5ff95acda11ae0933caa05",
+      "bytes": 2338,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/डेटाबेस.md"
@@ -4091,8 +4111,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/लेनदेन.en.md",
-      "sha256": "de2b0e5f1398e8181859541ccc65d70c8713be76772db38ea5589db482c13f78",
-      "bytes": 2787,
+      "sha256": "2f169d0b26d99e4bd8705f37bfbdbe594c1df643aa2ca77112384b3edd2ca891",
+      "bytes": 2793,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/लेनदेन.md"
@@ -4826,10 +4846,20 @@
       "counterpart": "tutorial/tagged-unions/README.en.md"
     },
     {
+      "path": "tutorial/typed-api/README.en.md",
+      "sha256": "8402c61fa7a21f79c62d6ba9c3d466541b75603044a9967aee90fe4d58056287",
+      "bytes": 8610,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/typed-api/README.md"
+    },
+    {
       "path": "tutorial/typed-api/README.md",
-      "sha256": "720b61f2ccbef792f6f3fbf1a8493f6423e4a63a5dca5f2b5986a0794d085dae",
-      "bytes": 15493,
-      "status": "pending"
+      "sha256": "641c0ecb0d308799403b2a6a74dd5eff886d8dfc220204abb0e5bf12dcab296d",
+      "bytes": 15529,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/typed-api/README.en.md"
     },
     {
       "path": "tutorial/unicode-identifiers/README.en.md",
@@ -4854,8 +4884,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 295,
-  "paired_pages": 590,
+  "pairs": 298,
+  "paired_pages": 596,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4877,9 +4907,6 @@
     "editors/vscode/README.md",
     "tutorial/application-foundations/README.md",
     "tutorial/authentication/README.md",
-    "tutorial/http-sqlite/README.md",
-    "tutorial/sqlite/README.md",
-    "tutorial/typed-api/README.md",
     "tutorial/web-applications/README.md"
   ],
   "pending_edges": [
@@ -4925,10 +4952,6 @@
     ],
     [
       "README-hi.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "README-hi.md",
       "tutorial/web-applications/README.md"
     ],
     [
@@ -4970,10 +4993,6 @@
     [
       "README.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "README.md",
-      "tutorial/sqlite/README.md"
     ],
     [
       "README.md",
@@ -5044,32 +5063,12 @@
       "editors/vscode/README.md"
     ],
     [
-      "book/07-io-and-async.en.md",
-      "tutorial/http-sqlite/README.md"
-    ],
-    [
-      "book/07-io-and-async.en.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "book/07-io-and-async.md",
-      "tutorial/http-sqlite/README.md"
-    ],
-    [
-      "book/07-io-and-async.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
       "book/08-build-an-application.en.md",
       "docs/web-applications.md"
     ],
     [
       "book/08-build-an-application.en.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "book/08-build-an-application.en.md",
-      "tutorial/typed-api/README.md"
     ],
     [
       "book/08-build-an-application.en.md",
@@ -5082,10 +5081,6 @@
     [
       "book/08-build-an-application.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "book/08-build-an-application.md",
-      "tutorial/typed-api/README.md"
     ],
     [
       "book/08-build-an-application.md",
@@ -5260,36 +5255,12 @@
       "tutorial/authentication/README.md"
     ],
     [
-      "examples/http-sqlite/README.en.md",
-      "tutorial/http-sqlite/README.md"
-    ],
-    [
-      "examples/http-sqlite/README.md",
-      "tutorial/http-sqlite/README.md"
-    ],
-    [
       "examples/sqlite/README-hi.md",
       "docs/sqlite.md"
     ],
     [
-      "examples/sqlite/README-hi.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
       "examples/sqlite/README.md",
       "docs/sqlite.md"
-    ],
-    [
-      "examples/sqlite/README.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "examples/typed-api/README.en.md",
-      "tutorial/typed-api/README.md"
-    ],
-    [
-      "examples/typed-api/README.md",
-      "tutorial/typed-api/README.md"
     ],
     [
       "examples/web-tasks/README-hi.md",
@@ -5325,18 +5296,6 @@
     ],
     [
       "tutorial/README.en.md",
-      "tutorial/http-sqlite/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
-      "tutorial/typed-api/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
       "tutorial/web-applications/README.md"
     ],
     [
@@ -5346,18 +5305,6 @@
     [
       "tutorial/README.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "tutorial/README.md",
-      "tutorial/http-sqlite/README.md"
-    ],
-    [
-      "tutorial/README.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/README.md",
-      "tutorial/typed-api/README.md"
     ],
     [
       "tutorial/README.md",
@@ -5372,12 +5319,20 @@
       "docs/async-await-design.md"
     ],
     [
-      "tutorial/networking/README.en.md",
-      "tutorial/http-sqlite/README.md"
+      "tutorial/http-sqlite/README.en.md",
+      "tutorial/application-foundations/README.md"
     ],
     [
-      "tutorial/networking/README.md",
-      "tutorial/http-sqlite/README.md"
+      "tutorial/http-sqlite/README.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/sqlite/README.en.md",
+      "docs/sqlite.md"
+    ],
+    [
+      "tutorial/sqlite/README.md",
+      "docs/sqlite.md"
     ],
     [
       "tutorial/standard-library/08-formatting.en.md",
@@ -5405,10 +5360,6 @@
     ],
     [
       "tutorial/standard-library/reference/README.en.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.en.md",
       "tutorial/web-applications/README.md"
     ],
     [
@@ -5418,10 +5369,6 @@
     [
       "tutorial/standard-library/reference/README.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.md",
-      "tutorial/sqlite/README.md"
     ],
     [
       "tutorial/standard-library/reference/README.md",
@@ -5444,24 +5391,8 @@
       "tutorial/web-applications/README.md"
     ],
     [
-      "tutorial/standard-library/reference/types/एसक्यूलाइट.en.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/एसक्यूलाइट.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/कथन.en.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
       "tutorial/standard-library/reference/types/कथन.en.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/कथन.md",
-      "tutorial/sqlite/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/कथन.md",
@@ -5490,30 +5421,6 @@
     [
       "tutorial/standard-library/reference/types/चयनक.md",
       "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/डेटाअवस्था.en.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/डेटाअवस्था.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/डेटानियम.en.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/डेटानियम.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/डेटाबेस.en.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/डेटाबेस.md",
-      "tutorial/sqlite/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/तुलनाकार.en.md",
@@ -5610,14 +5517,6 @@
     [
       "tutorial/standard-library/reference/types/लेखा.md",
       "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/लेनदेन.en.md",
-      "tutorial/sqlite/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/लेनदेन.md",
-      "tutorial/sqlite/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.en.md",
@@ -5777,6 +5676,14 @@
     ],
     [
       "tutorial/standard-library/reference/types/सुरक्षितवेब.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/typed-api/README.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/typed-api/README.md",
       "tutorial/authentication/README.md"
     ],
     [

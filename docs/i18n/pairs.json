@@ -1180,6 +1180,18 @@
     {
       "en": "docs/roadmap.md",
       "hi": "docs/roadmap-hi.md"
+    },
+    {
+      "hi": "tutorial/typed-api/README.md",
+      "en": "tutorial/typed-api/README.en.md"
+    },
+    {
+      "hi": "tutorial/http-sqlite/README.md",
+      "en": "tutorial/http-sqlite/README.en.md"
+    },
+    {
+      "hi": "tutorial/sqlite/README.md",
+      "en": "tutorial/sqlite/README.en.md"
     }
   ],
   "shared": [

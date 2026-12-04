@@ -14,7 +14,7 @@ You now have a task record, validation rules, collections, a database, and tests
 
 The [typed task API](../examples/typed-api/README.en.md) is divided into five small packages. Its [contract](../examples/typed-api/schema.json) generates Bhash records, JSON validation, routes, and OpenAPI documentation. Database and HTTP code read records of the same type. Explore it through these ordered checks.
 
-1. Run the SQLite service using the commands in the [API tutorial](../tutorial/typed-api/README.md). Send the [sample JSON](../tutorial/typed-api/task.json) to `POST /api/tasks`. After receiving `201`, read the same task with `GET /api/tasks/1`.
+1. Run the SQLite service using the commands in the [API tutorial](../tutorial/typed-api/README.en.md). Send the [sample JSON](../tutorial/typed-api/task.json) to `POST /api/tasks`. After receiving `201`, read the same task with `GET /api/tasks/1`.
 2. Send priority `9` and check that you receive `422`. How does sending the same identifier twice differ from sending invalid JSON?
 3. Inspect the priority limit in `GET /openapi.json`. Then complete the tutorial's exercise for adding a field. Check both the default for old data and rejection of an invalid new value.
 4. Run the same tests on JVM, CLR, and native wherever the tools are available. Router tests execute real SQL and JSON. HTTP tests also send actual loopback requests.

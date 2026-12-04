@@ -6,7 +6,7 @@
 
 This example generates Bhash records, JSON readers/writers, route registration and [OpenAPI documentation](openapi.json) from one [contract](schema.json). The HTTP service and integration tests use the same router. Start with SQLite and run the same service with PostgreSQL.
 
-The [tutorial](../../tutorial/typed-api/README.md) includes execution commands, sample requests, tests and an exercise in changing the contract.
+The [tutorial](../../tutorial/typed-api/README.en.md) includes execution commands, sample requests, tests and an exercise in changing the contract.
 
 | Package | Role |
 | --- | --- |

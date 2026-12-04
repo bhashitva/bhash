@@ -6,7 +6,7 @@
 
 `main.bhash` reads JSON articles over HTTP, updates a local SQLite store using parameterized SQL and a transaction, then displays an SQL query result. With `--offline=true`, it reads the same store without making an HTTP request.
 
-The [reference tutorial](../../tutorial/http-sqlite/README.md) contains the full explanation, commands for all three targets, expected results, and rollback experiment. Use Bhash 0.11.0 or a newer compiler. SQLite is unavailable in Playground/browser environments.
+The [reference tutorial](../../tutorial/http-sqlite/README.en.md) contains the full explanation, commands for all three targets, expected results, and rollback experiment. Use Bhash 0.11.0 or a newer compiler. SQLite is unavailable in Playground/browser environments.
 
 From the repository root, run the fixture in one terminal:
 

@@ -1,5 +1,7 @@
 # HTTP से SQLite संग्रह तक (HTTP + SQLite)
 
+[English edition](README.en.md)
+
 (Application example) इस उदाहरण में हम HTTP से लेखों की JSON सूची लाते हैं,
 उसे अपनी SQLite फ़ाइल में सहेजते हैं और SQL query से पढ़ते हैं। अगली बार नेटवर्क
 के बिना भी सहेजे हुए लेख देख सकते हैं। पूरा चलने योग्य क्रमानुदेश
