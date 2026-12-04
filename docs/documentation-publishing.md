@@ -12,8 +12,13 @@ to `main`. GitHub release publication events also request a refresh of
 environment continues to accept deployments only from `main`, and publishing
 an older tag does not roll the site back.
 
-The download guide is maintained in `DOWNLOADS.md`, and the site's **Releases**
-link opens GitHub's live release list. GitHub does not start workflows for most
+Add new published packages to the top of their sections in `DOWNLOADS.md`.
+Link setup guides to those sections and use a version-independent local JAR
+name in command examples. Keep fixed version numbers for historical notes
+and commands that intentionally install a specific release.
+
+The site's **Releases** link opens GitHub's live release list.
+GitHub does not start workflows for most
 events generated using the built-in `GITHUB_TOKEN`. A release workflow using
 that token can explicitly run **Documentation on GitHub Pages** on `main` if
 another deployment is needed after publishing. [GitHub workflow trigger rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
