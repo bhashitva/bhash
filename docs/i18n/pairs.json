@@ -904,6 +904,14 @@
     {
       "en": "docs/native-text.md",
       "hi": "docs/native-text-hi.md"
+    },
+    {
+      "en": "docs/native-boxing.md",
+      "hi": "docs/native-boxing-hi.md"
+    },
+    {
+      "en": "docs/native-collections.md",
+      "hi": "docs/native-collections-hi.md"
     }
   ],
   "shared": [

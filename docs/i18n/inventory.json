@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 543,
+  "markdown_documents": 545,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "e04886e2f8288c5048d8c7b3bc33ed73dbd752abffc92924d77f9dd2fd66484c",
-      "bytes": 51667,
+      "sha256": "e92011d19372c6cea5509d482be20ea10ff9df0cdc51d54fde2402edb12073dc",
+      "bytes": 51670,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
@@ -319,8 +319,8 @@
     },
     {
       "path": "docs/architecture-hi.md",
-      "sha256": "7ad975e9e52e814768e8c55ff0c690bca4d475d5cbe20ba1cc9072777c5ad66b",
-      "bytes": 46016,
+      "sha256": "f867cba1871ec81556876e821646260f6e6aa8a5814e1882d6d6594905a2a8d8",
+      "bytes": 46022,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/architecture.md"
@@ -592,10 +592,20 @@
       "counterpart": "docs/native-array-access-hi.md"
     },
     {
+      "path": "docs/native-boxing-hi.md",
+      "sha256": "9f3f0e56eeaa8bd69a08cdb90cf50692d7b5d219f86bd7c4e40205095fbd8c99",
+      "bytes": 18926,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-boxing.md"
+    },
+    {
       "path": "docs/native-boxing.md",
-      "sha256": "0e47a7d79fa3dac1bf64c83e50d49b984a3d2f9782a5adbe4b01062ddf1330c6",
-      "bytes": 10326,
-      "status": "pending"
+      "sha256": "e375a89fa81c8e0287e9ff1af95460110c258d095c9184a99c6afc6117d4ba4f",
+      "bytes": 9885,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-boxing-hi.md"
     },
     {
       "path": "docs/native-bytes.en.md",
@@ -614,10 +624,20 @@
       "counterpart": "docs/native-bytes.en.md"
     },
     {
+      "path": "docs/native-collections-hi.md",
+      "sha256": "6aae476b26e711d7c5d2ec8fb2708ce3c58e1675924c04097041b2f9d8639f31",
+      "bytes": 24656,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-collections.md"
+    },
+    {
       "path": "docs/native-collections.md",
-      "sha256": "b2d6ecec4e8a68062cfca86a0b122b83719d2c255ce3ac49ab902f7c4175e7d4",
-      "bytes": 13001,
-      "status": "pending"
+      "sha256": "f34d2aab51cf7d4a38f529f368dff40481f1636cbde18baa01338578fed372c9",
+      "bytes": 11975,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-collections-hi.md"
     },
     {
       "path": "docs/native-compilation-design.md",
@@ -825,8 +845,8 @@
     },
     {
       "path": "docs/native-text-hi.md",
-      "sha256": "d689f9e13fceb9563104719e2b30cdd0479d7ca44c344ec8c8e04dc1f43c7451",
-      "bytes": 18145,
+      "sha256": "c0bfee2c6f32939a4005ea4c6cdfcb0f8de0b777e7e2f771f03eaea27b99cb94",
+      "bytes": 18148,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-text.md"
@@ -4164,8 +4184,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 226,
-  "paired_pages": 452,
+  "pairs": 228,
+  "paired_pages": 456,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4190,8 +4210,6 @@
     "docs/hindi-syntax.md",
     "docs/jupyter-notebook-design.md",
     "docs/managed-native-toolchain.md",
-    "docs/native-boxing.md",
-    "docs/native-collections.md",
     "docs/native-compilation-design.md",
     "docs/native-control-flow.md",
     "docs/native-diagnostics.md",
@@ -4329,10 +4347,6 @@
     [
       "README-hi.md",
       "docs/managed-native-toolchain.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-collections.md"
     ],
     [
       "README-hi.md",
@@ -4517,10 +4531,6 @@
     [
       "README.md",
       "docs/managed-native-toolchain.md"
-    ],
-    [
-      "README.md",
-      "docs/native-collections.md"
     ],
     [
       "README.md",
@@ -5008,14 +5018,6 @@
     ],
     [
       "docs/architecture-hi.md",
-      "docs/native-boxing.md"
-    ],
-    [
-      "docs/architecture-hi.md",
-      "docs/native-collections.md"
-    ],
-    [
-      "docs/architecture-hi.md",
       "docs/native-compilation-design.md"
     ],
     [
@@ -5053,14 +5055,6 @@
     [
       "docs/architecture.md",
       "docs/contracts-generics.md"
-    ],
-    [
-      "docs/architecture.md",
-      "docs/native-boxing.md"
-    ],
-    [
-      "docs/architecture.md",
-      "docs/native-collections.md"
     ],
     [
       "docs/architecture.md",
@@ -5295,6 +5289,46 @@
       "tutorial/unicode-identifiers/README.md"
     ],
     [
+      "docs/native-boxing-hi.md",
+      "docs/native-exceptions.md"
+    ],
+    [
+      "docs/native-boxing.md",
+      "docs/native-exceptions.md"
+    ],
+    [
+      "docs/native-collections-hi.md",
+      "docs/collections.md"
+    ],
+    [
+      "docs/native-collections-hi.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-collections-hi.md",
+      "docs/native-exceptions.md"
+    ],
+    [
+      "docs/native-collections-hi.md",
+      "docs/native-json-text.md"
+    ],
+    [
+      "docs/native-collections.md",
+      "docs/collections.md"
+    ],
+    [
+      "docs/native-collections.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-collections.md",
+      "docs/native-exceptions.md"
+    ],
+    [
+      "docs/native-collections.md",
+      "docs/native-json-text.md"
+    ],
+    [
       "docs/native-decimals.en.md",
       "docs/native-compilation-design.md"
     ],
@@ -5336,10 +5370,6 @@
     ],
     [
       "docs/native-text-hi.md",
-      "docs/native-collections.md"
-    ],
-    [
-      "docs/native-text-hi.md",
       "docs/native-compilation-design.md"
     ],
     [
@@ -5349,10 +5379,6 @@
     [
       "docs/native-text-hi.md",
       "docs/native-objects.md"
-    ],
-    [
-      "docs/native-text.md",
-      "docs/native-collections.md"
     ],
     [
       "docs/native-text.md",

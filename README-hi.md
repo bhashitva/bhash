@@ -173,7 +173,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/collections --ta
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/collections --target wasm-browser -o target/collections-web
 ```
 
-[संग्रह नियम](docs/collections.md) देखें। प्रायोगिक Linux x86-64 नेटिव लक्ष्य में पूर्णांक, तार्किक, पाठ, वस्तु/अनुबंध संदर्भ और `सर्ववस्तु` के संग्रह तथा पुनरावृत्ति उपलब्ध हैं। [नेटिव संग्रह और GC](docs/native-collections.md) देखें।
+[संग्रह नियम](docs/collections.md) देखें। प्रायोगिक Linux x86-64 नेटिव लक्ष्य में पूर्णांक, तार्किक, पाठ, वस्तु/अनुबंध संदर्भ और `सर्ववस्तु` के संग्रह तथा पुनरावृत्ति उपलब्ध हैं। [नेटिव संग्रह और GC](docs/native-collections-hi.md) देखें।
 
 <a id="exception-handling"></a>
 

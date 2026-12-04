@@ -1,4 +1,8 @@
-# Native सर्ववस्तु boxing and unboxing
+<a id="native-सर्ववस्तु-boxing-and-unboxing"></a>
+
+[हिन्दी संस्करण](native-boxing-hi.md)
+
+# Native universal-value boxing and unboxing
 
 The experimental Linux x86-64 / LLVM 18 backend supports `सर्ववस्तु` containing
 `पूर्णांक` (signed 64-bit integer), `तार्किक` (boolean), `पाठ` (text), ordinary
@@ -41,11 +45,11 @@ class/interface or `सर्ववस्तु`; `सुरक्षितर�
 
 ## Hindi reference examples
 
-### बॉक्सिंग (Boxing)
+<a id="बॉक्सिंग-boxing"></a>
 
-`सर्ववस्तु` अलग-अलग प्रकार के मूल्यों को रख सकता है। पूर्णांक, तार्किक और पाठ
-देने पर संकलक अपने-आप एक प्रबंधित बॉक्स बनाता है। प्रोग्रामर को स्मृति आवंटन
-या मुक्त करने का काम नहीं करना पड़ता।
+### Boxing
+
+`सर्ववस्तु` can hold values of different types. When given an integer, boolean or text, the compiler automatically creates a managed box. Programmers need not allocate or free memory.
 
 ```bhash
 फलन पहचान(व: सर्ववस्तु) -> सर्ववस्तु { लौटाओ व; }
@@ -59,11 +63,11 @@ class/interface or `सर्ववस्तु`; `सुरक्षितर�
 
 Output: `४२ सत्य नमस्ते, दुनिया!`
 
-### अनबॉक्सिंग और प्रकार जाँच (Unboxing and type test)
+<a id="अनबॉक्सिंग-और-प्रकार-जाँच-unboxing-and-type-test"></a>
 
-`प्रकारहै` से वास्तविक प्रकार जाँचें और `परिवर्तित` से उसी प्रकार का मूल्य
-निकालें। बॉक्स में रखा प्रकार नहीं बदलता। गलत प्रकार निकालने पर रनटाइम त्रुटि
-मिलती है; `रिक्त` से पूर्णांक, तार्किक या पाठ नहीं निकाला जा सकता।
+### Unboxing and type test
+
+Use `प्रकारहै` to check the actual type and `परिवर्तित` to extract a value of that same type. The boxed type does not change. Extracting the wrong type produces a runtime error; an integer, boolean or text cannot be extracted from `रिक्त`.
 
 ```bhash
 फलन मुख्य() -> शून्य {
@@ -76,10 +80,11 @@ Output: `४२ सत्य नमस्ते, दुनिया!`
 
 Output: `सत्य असत्य`, then `४२` on the next line.
 
-### वस्तु की पहचान और सुरक्षित रूपांतरण (Object identity and safe cast)
+<a id="वस्तु-की-पहचान-और-सुरक्षित-रूपांतरण-object-identity-and-safe-cast"></a>
 
-वर्ग या अनुबंध का संदर्भ `सर्ववस्तु` में रखने पर नई वस्तु नहीं बनती। रूपांतरण
-के बाद भी वही मूल वस्तु मिलती है। असंगत सुरक्षित रूपांतरण `रिक्त` देता है।
+### Object identity and safe cast
+
+Storing a class or interface reference in `सर्ववस्तु` does not create a new object. Casting returns the same original object. An incompatible safe cast returns `रिक्त`.
 
 ```bhash
 वर्ग क {}
@@ -142,8 +147,7 @@ host reflection is involved.
 ## Scope and validation
 
 [Arrays, lists and maps](native-collections.md) now support these universal values.
-Other numeric widths, records/enums, user-defined generics, static
-members and foreign interoperability remain outside the native profile.
+Other numeric widths and foreign interoperability were outside this milestone. Later milestones add [records](native-records.en.md), [enums](native-enums.en.md), [user-defined generics](native-generics.en.md) and [static members](native-static-members.en.md).
 There are no user-managed allocation/free operations and no new public C ABI.
 
 `NativeBackendTest` compares native execution with JVM output and exit status,
@@ -153,4 +157,4 @@ unboxed-text lifetimes, cyclic universal fields and bounded collector retention.
 Linux CI verifies LLVM IR, runs native tests with sanitizers, and executes the
 example under GC stress in a clean container without Java, .NET or build tools.
 
-[Native दशमलव support](native-decimals.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.
+[Native दशमलव support](native-decimals.en.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.

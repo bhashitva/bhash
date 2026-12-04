@@ -1,5 +1,7 @@
 # Native arrays, lists and maps
 
+[हिन्दी संस्करण](native-collections-hi.md)
+
 The experimental Linux x86-64 / LLVM 18 target now supports Bhash arrays, growable
 lists, insertion-ordered hash maps, and `प्रत्येक` iteration. Applications run
 without JVM or .NET. Java and LLVM remain build-time requirements.
@@ -55,11 +57,11 @@ immediately after mutation does not advance again and therefore does not fail.
 
 ## Hindi reference examples
 
-### सरणी (Array)
+<a id="सरणी-array"></a>
 
-सरणी की लंबाई बनने के बाद नहीं बदलती। सूचकांक शून्य से शुरू होता है। नई पूर्णांक
-सरणी में `०`, तार्किक सरणी में `असत्य`, पाठ सरणी में खाली पाठ और संदर्भ सरणी में
-`रिक्त` मिलता है। प्रत्येक बहुआयामी पंक्ति अलग सरणी होती है।
+### Array
+
+An array has a fixed length after creation. Indices start at zero. New integer arrays contain `०`, boolean arrays `असत्य`, text arrays empty text, and reference arrays `रिक्त`. Each multidimensional row is a separate array.
 
 ```bhash
 फलन मुख्य() -> शून्य {
@@ -73,11 +75,11 @@ immediately after mutation does not advance again and therefore does not fail.
 
 Output: `४२ ० २`, followed by `अ` and `ब` on separate lines.
 
-### सूची (List)
+<a id="सूची-list"></a>
 
-सूची में नए मूल्य जोड़े जा सकते हैं और पुराने मूल्य हटाए जा सकते हैं। `डालो`
-दिए गए सूचकांक से पहले मूल्य डालता है। `हटाओ` हटाया गया मूल्य लौटाता है। संग्रह
-में रखे गए पाठ और वस्तु संदर्भ अपने-आप कचरा संग्रहण द्वारा सुरक्षित रहते हैं।
+### List
+
+Lists permit adding new values and removing old ones. `डालो` inserts a value before the given index. `हटाओ` returns the removed value. Garbage collection automatically protects text and object references stored in collections.
 
 ```bhash
 फलन मुख्य() -> शून्य {
@@ -90,11 +92,11 @@ Output: `४२ ० २`, followed by `अ` and `ब` on separate lines.
 
 Output: `१ ३`, followed by `२`, `३`, and `४` on separate lines.
 
-### मानचित्र (Map)
+<a id="मानचित्र-map"></a>
 
-मानचित्र हर कुंजी को एक मूल्य से जोड़ता है। नई कुंजियाँ डालने के क्रम में रहती
-हैं। पुरानी कुंजी का मूल्य बदलने पर उसका स्थान नहीं बदलता। `लो` का दूसरा तर्क
-वैकल्पिक मूल्य है; बिना उसके, अनजान कुंजी पढ़ने पर त्रुटि मिलती है।
+### Map
+
+A map associates each key with a value. New keys retain insertion order. Replacing an existing value does not move its key. The second argument of `लो` is a fallback value; without it, reading an unknown key produces an error.
 
 ```bhash
 फलन मुख्य() -> शून्य {
@@ -109,11 +111,11 @@ Output: `१ ३`, followed by `२`, `३`, and `४` on separate lines.
 
 Output: `०`, then `एक १`, `दो २०`, `तीन ३`, and `३ सत्य` on separate lines.
 
-### सामान्य मूल्य (Universal value)
+<a id="सामान्य-मूल्य-universal-value"></a>
 
-`सर्ववस्तु` संग्रह में अलग-अलग समर्थित प्रकार रखे जा सकते हैं। पूर्णांक और
-तार्किक प्रकार अलग रहते हैं। पाठ की समानता उसके अक्षरों से और वस्तु या संग्रह
-की समानता उसकी पहचान से तय होती है।
+### Universal value
+
+A `सर्ववस्तु` collection can hold different supported types. Integers and booleans remain distinct. Text equality compares characters; object and collection equality compares identity.
 
 ```bhash
 फलन मुख्य() -> शून्य {
@@ -184,10 +186,6 @@ snapshot lifetimes, rejection of invalid descriptors, and collector restart. Lin
 CI runs LLVM verification and sanitizers and executes the example under GC stress
 inside a clean container without Java, .NET or development tools.
 
-Other numeric widths, records/enums, user-defined generics, static members and
-foreign interoperability remain outside the native profile. Built-in
-collection type arguments are supported; this does not add user-defined generic
-classes/functions. Standard-library intrinsics outside the existing native text
-subset remain unsupported. Packed byte buffers and file APIs are now supported; see [native bytes](native-bytes.md). [JSON and text split/join](native-json-text.md) are now supported.
+Other numeric widths and foreign interoperability were outside this milestone. Built-in collection type arguments were supported without adding user-defined generic classes/functions at that stage. Subsequent milestones add [records](native-records.en.md), [enums](native-enums.en.md), [user-defined generics](native-generics.en.md), [static members](native-static-members.en.md) and further standard-library intrinsics; see the [native profile](native-compilation-design.md). Packed byte buffers and file APIs are now supported; see [native bytes](native-bytes.en.md). [JSON and text split/join](native-json-text.md) are now supported.
 
-[Native दशमलव support](native-decimals.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.
+[Native दशमलव support](native-decimals.en.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.
