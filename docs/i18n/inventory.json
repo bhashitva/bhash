@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 383,
+  "markdown_documents": 520,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -81,8 +81,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "754f59a7d18ecdbbd27ded254ecb6b665fd55247728548fe9885b35a3f66a6e4",
-      "bytes": 32737,
+      "sha256": "25f858e18dcb942287dd24b9881a5ba790fdfea69a93e234e564070a08e36696",
+      "bytes": 32740,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -193,8 +193,8 @@
     },
     {
       "path": "book/05-libraries-and-resources.en.md",
-      "sha256": "a37c25a17675656de4bfb3dbed4330938f870ba3752dacab1c855267b4fc1f24",
-      "bytes": 4011,
+      "sha256": "3f36836e421f222979e6b734a4a04cd9364cb9e31c5e854377b6cd59a98b6f1e",
+      "bytes": 4014,
       "status": "paired",
       "language": "en",
       "counterpart": "book/05-libraries-and-resources.md"
@@ -273,8 +273,8 @@
     },
     {
       "path": "book/README.en.md",
-      "sha256": "d777863a159ad8cea0576fdd59ef8b7c4f7b8520d91b00a91b427759fe7866e8",
-      "bytes": 3455,
+      "sha256": "4af7a73371c0351eb19a73ac5352c515f719b21ac479055709f2c26437465742",
+      "bytes": 3458,
       "status": "paired",
       "language": "en",
       "counterpart": "book/README.md"
@@ -533,16 +533,16 @@
     },
     {
       "path": "docs/index.en.md",
-      "sha256": "d74eecb18f5cd978a2be2d75c3c8a21679b252385aa35e8d92c7b8249d2314da",
-      "bytes": 2508,
+      "sha256": "76fe3554d9ba834d32256b92a10852ab3458c312440456943fb20e38ca338984",
+      "bytes": 2596,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/index.hi.md"
     },
     {
       "path": "docs/index.hi.md",
-      "sha256": "23014cecdc98585e6bbec9de9574ea5e2c027da3b53f5b29f67e3bbac2b37494",
-      "bytes": 4145,
+      "sha256": "167d0026662c0649bf9343b3fb08a991ffb71167db51bf0aadbdcbf449fb08a1",
+      "bytes": 4256,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/index.en.md"
@@ -563,8 +563,8 @@
     },
     {
       "path": "docs/language-spec.md",
-      "sha256": "f6ae6c5f47b70de125b11c01d1897fa7a382f91e85449799cf11878a1ff2290c",
-      "bytes": 46975,
+      "sha256": "00fdcc8265b9601fc06198021a07555daed01339efdc753a310961d207b99ec7",
+      "bytes": 46984,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/language-spec-hi.md"
@@ -1479,8 +1479,8 @@
     },
     {
       "path": "tutorial/README.en.md",
-      "sha256": "e7ccaf2338d05adf587a897586af904b224809046eda7ff057682b07548ee204",
-      "bytes": 4364,
+      "sha256": "64e12e4d2761c8e8b8b0ce000ea741cc7cb397420e74419234e283208f040d68",
+      "bytes": 4367,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/README.md"
@@ -1703,841 +1703,2211 @@
     },
     {
       "path": "tutorial/standard-library/reference-data/README.en.md",
-      "sha256": "f376d68216c95e2fb19c69a2b3008091827c91b720183b718b233a1354ba86ff",
-      "bytes": 1694,
+      "sha256": "4b17d52c07ecac8c253d37eace1131001fc450a7b98a1b147bae0ee279180836",
+      "bytes": 2588,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference-data/README.md"
     },
     {
       "path": "tutorial/standard-library/reference-data/README.md",
-      "sha256": "899ffd45761a3ba9c75bc10847a73b082d3dec7c97cf6ab3f0b9d6b9c9d09149",
-      "bytes": 3125,
+      "sha256": "2c2267c18b203ef39a825845e8858aa22b34ede7cb41c6a2881f30140cd4b4aa",
+      "bytes": 5052,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference-data/README.en.md"
     },
     {
+      "path": "tutorial/standard-library/reference-data/runtime-uses.en.md",
+      "sha256": "b8e5d12c9cdf8ca5a4c9082e34399cda5b3b7523a3e4306d2801f349d14c405f",
+      "bytes": 5819,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference-data/runtime-uses.md"
+    },
+    {
       "path": "tutorial/standard-library/reference-data/runtime-uses.md",
-      "sha256": "65629c273743618f1092cb689d651b4d0f6021dc66f77ef2f02a8e8208761b0e",
-      "bytes": 7413,
-      "status": "pending"
+      "sha256": "e037588cb95e6f70a753bb538953fb43d53f74d629ab77ca42c929f8938ea47d",
+      "bytes": 7452,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference-data/runtime-uses.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/README.en.md",
+      "sha256": "a65e4a555ab72801f3a32b9399003efd16ec30b1c3c147b8da13068432b583b1",
+      "bytes": 31439,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/README.md"
     },
     {
       "path": "tutorial/standard-library/reference/README.md",
-      "sha256": "1752845b8c66b1bef6437c5bb018a6e1efd5639c125164978665ba6d227a8bb4",
-      "bytes": 46083,
-      "status": "pending"
+      "sha256": "1336817dd59dff6ce772927e2fdd42e6274485e8789bbfbc9c5ff10684e4a47a",
+      "bytes": 46116,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/README.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/अधिकृतचालक.en.md",
+      "sha256": "e561316bb9fdb7786621fed6a7f51a439dabf28bbd7153d163c3b87ff342df44",
+      "bytes": 2603,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/अधिकृतचालक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/अधिकृतचालक.md",
-      "sha256": "452a8a8886d6f20437dd858921b9716d09b32b899e30c4794c03fb33173b690b",
-      "bytes": 3067,
-      "status": "pending"
+      "sha256": "4608c46cdef7b9cdd7b9ced6271b99e07ceadffc8ac577e97c66d47a6404b44d",
+      "bytes": 3124,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/अधिकृतचालक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.en.md",
+      "sha256": "72dbaafced6bc7c7ed9f1c5c087bd5c3356ed074299d1f2c20519f27bccc367b",
+      "bytes": 5325,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.md",
-      "sha256": "8866e9b54a175f2129ba644224c1fb70605caeae44e9e658f9d5263cb60cbd36",
-      "bytes": 6697,
-      "status": "pending"
+      "sha256": "7ea940ae8de8a05fb64189c209ea71110bc330c45bd6230dab9771d8db2a677c",
+      "bytes": 6772,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमकालिकबंदनीय.en.md",
+      "sha256": "1fb22ede72b4dff08b3af7f9e075d5bd6e38ea7b4a93b162cc6bdc88cb751b98",
+      "bytes": 2706,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमकालिकबंदनीय.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमकालिकबंदनीय.md",
-      "sha256": "ce13ed5a60f4ba6451c380eeeea6f76ba0907ce5303a617e2c436cf5a00db4f3",
-      "bytes": 3437,
-      "status": "pending"
+      "sha256": "d54a10b4fa6ff1d33a876bfb162580d8c6951d85c870ce30a8e5df4fe8472862",
+      "bytes": 3506,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमकालिकबंदनीय.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमजाल.en.md",
+      "sha256": "e940886dbfc2f78c3715c07aa7b67013e53aa533db504993f27cf3dfa4309d51",
+      "bytes": 2414,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमजाल.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमजाल.md",
-      "sha256": "5855000f5770e9f4bf0aaa3bdf0d36535d4e9ec1a635c8b8736dc35d7650618c",
-      "bytes": 3064,
-      "status": "pending"
+      "sha256": "b254cc0334f90a6c37ca55497c75c04481bad636c41cf2835dc02ef08e31707c",
+      "bytes": 3109,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमजाल.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमजालप्रवाह.en.md",
+      "sha256": "75c5c0b0255a59856f18c4b8303d38121adfb585a86ccd4a95dee936ac3584d4",
+      "bytes": 2325,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमजालप्रवाह.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमजालप्रवाह.md",
-      "sha256": "efc9472257ecc9c5fdaf8eb57c79740a1a64a24c4b4578a9a5ccb396203a45cd",
-      "bytes": 3073,
-      "status": "pending"
+      "sha256": "61963636cd1b41898cb966ca144d973d9b2faec8799943933b72d053b1b1d949",
+      "bytes": 3136,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमजालप्रवाह.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमजालप्रवेश.en.md",
+      "sha256": "51fea3a32d4422db476519f1125d77b8bd150b05855911b637f2ba61c9a3f569",
+      "bytes": 2235,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमजालप्रवेश.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमजालप्रवेश.md",
-      "sha256": "c1f917e059f21daf2c1f24fc1aa3f5c5e7e5135a306f6656ed2fd493ec89db12",
-      "bytes": 3003,
-      "status": "pending"
+      "sha256": "0bdadb6e64fec6c9bda691e987f723cca254462e33883eb68c74c0991842ca33",
+      "bytes": 3066,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमजालप्रवेश.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमडाटातंत्र.en.md",
+      "sha256": "2f3379dba075b6f6adc0283fd2349358f6e46f608bb456f5207875f861d20fb4",
+      "bytes": 5475,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमडाटातंत्र.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडाटातंत्र.md",
-      "sha256": "c73ee300ea35d716d919ba5b05ac6a4c1357150111eeb86ba73fa4ef0e9c4499",
-      "bytes": 7562,
-      "status": "pending"
+      "sha256": "443f2dc45330354fb543a05fa7a7d39cce0b836759e8a9bf173cd56b1a412cf9",
+      "bytes": 7625,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमडाटातंत्र.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमडेटा.en.md",
+      "sha256": "4a796fdb09087a6658af848f2263995e30c9dac933edc74063379258db03626e",
+      "bytes": 4761,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटा.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटा.md",
-      "sha256": "6f56115ecb30e8051b3daa7999a7fad33305ef4dcf71805562fc98ac5862f950",
-      "bytes": 5514,
-      "status": "pending"
+      "sha256": "17d6a86e81bb4abdca2b2f841663324fbe9883b93f7d5c24fe30adc41dc577e7",
+      "bytes": 5562,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटा.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमडेटाकथन.en.md",
+      "sha256": "5f87ea6bcdb09c9f9c2d2cffef61e7fbc3fd87bf7dfa6e596a7b823bf2009470",
+      "bytes": 6694,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटाकथन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटाकथन.md",
-      "sha256": "cb7da1c1f7f773f65cdd77636fb7cb3ef90003f78263d93cba7e9841f13f19e2",
-      "bytes": 9591,
-      "status": "pending"
+      "sha256": "a1671b2542b1853ac5c72bd0beb43cc321c28eabad7ff4b58e523c92eb117a43",
+      "bytes": 9648,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटाकथन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमडेटाक्रिया.en.md",
+      "sha256": "8d4c47d8b3ccbf0bce0809c67437e5a7f93c58a044d724476d3cdd4cfb662b88",
+      "bytes": 4385,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटाक्रिया.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटाक्रिया.md",
-      "sha256": "a04d28e76e18a20fa3e2d59e87a8e81fb4dff78177b03840146a3256f5a13456",
-      "bytes": 5482,
-      "status": "pending"
+      "sha256": "0ec2694b92c143b4b22d4252351f1a04528cdc5d18f8be901df56ed82c943215",
+      "bytes": 5548,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटाक्रिया.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.en.md",
+      "sha256": "ad60feacec15ef345f7b43fcca9a7c71883bcad828b1665ab4be5734eafeeff4",
+      "bytes": 10262,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.md",
-      "sha256": "572a47b0ab6e034d06078fd6ecc512b4f7b6d966ee5d262f494b28e67cdf94d1",
-      "bytes": 14135,
-      "status": "pending"
+      "sha256": "d7477920552bca2a33a224fedb09cbb93355c808660a363cc3d561b0d4645b8d",
+      "bytes": 14210,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमडेटाप्रवेश.en.md",
+      "sha256": "9673879d63b6a45f50193ca42de9e10d7a048b788c4cfcf826b31c764c0ba496",
+      "bytes": 2327,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटाप्रवेश.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटाप्रवेश.md",
-      "sha256": "febf0de22a076375329fd781b861af8a1f0eabb3f64b0311a8ab4a2a9ac1240d",
-      "bytes": 2961,
-      "status": "pending"
+      "sha256": "f6d90d68ed97aea1078d84bed11896eca4adf675b80c498a24e27407ce83086f",
+      "bytes": 3027,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटाप्रवेश.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमडेटालेनदेन.en.md",
+      "sha256": "7f4331f4b7d48f38dc0adc1f237a10f393425b7236aa7a219418f6e00cda2adc",
+      "bytes": 3738,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटालेनदेन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटालेनदेन.md",
-      "sha256": "02cebd83639caefcacc86bcbae76814d502048608481a8f4fe42e5118b73dfce",
-      "bytes": 4973,
-      "status": "pending"
+      "sha256": "b4050ef5772fc9727fe70efb63bb85433ba6075883140e234ecafdd6858b8338",
+      "bytes": 5039,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटालेनदेन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमडेटासंबंध.en.md",
+      "sha256": "fe26e70c680848db4a8a7f3a67b120635590429fee7e05d5dc0f9757a4a3a637",
+      "bytes": 6285,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटासंबंध.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटासंबंध.md",
-      "sha256": "11d0216ce524d0d4d2d4a8d592b7774ea330d24885cf3e35629b1088523ab766",
-      "bytes": 8163,
-      "status": "pending"
+      "sha256": "e04a66db7aa07430b8860cd39874bcc5de171faf8062e454946b35d48795e8b3",
+      "bytes": 8226,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमडेटासंबंध.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.en.md",
+      "sha256": "b509e3732bd2e1116306ee07f36815e809f4347c475296af466aeb4cf6eef0e9",
+      "bytes": 3311,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.md",
-      "sha256": "84b2bb60262cdcef2ecabff4a2b59d2cf711914a1b8eb2b07bded42e4e3b1a4e",
-      "bytes": 3943,
-      "status": "pending"
+      "sha256": "58222110317d8910787a43f392f373c28b01d6a5144e8c2d6e02056b5c424984",
+      "bytes": 4015,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबआगमन.en.md",
+      "sha256": "a5bad04abb825d178a9bb30d105a0b99e016ad0a129fa9540871f6b9e27a160d",
+      "bytes": 2396,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबआगमन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमवेबआगमन.md",
-      "sha256": "2bf8f5895a921bfe407242d65bbf63d080156f8799dea954ebc314f165bd1560",
-      "bytes": 3092,
-      "status": "pending"
+      "sha256": "1e4d54f4f366bcd90dac0532f5e88d76bab0f81f5ce2fe21c7fad2f05df18412",
+      "bytes": 3149,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबआगमन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.en.md",
+      "sha256": "ced6cc00178a63e73cf8a96b730a203b592d2bcd765dadffcaee8a63a9e725fb",
+      "bytes": 4561,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.md",
-      "sha256": "37d9e811fea30066053f3cee9e7289988ca1208eea7db8d19d39f99c5afad26e",
-      "bytes": 5238,
-      "status": "pending"
+      "sha256": "85058c8807bd39be0714cd2dc4faead215564229142797e7bf16f2ab136c90f9",
+      "bytes": 5310,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबउन्नयन.en.md",
+      "sha256": "cabc566d76cc8f9fcc51fce7404d464c7f1018eaa0445548cf6c8fa4ecd458db",
+      "bytes": 1843,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबउन्नयन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमवेबउन्नयन.md",
-      "sha256": "6d90410174540c61dd880a1172b5ef40cc1ff546b0dc8cc4846e2300f456def8",
-      "bytes": 2303,
-      "status": "pending"
+      "sha256": "342398c5c28e590e6971850448405920c21e833b2a774a9ebf373d4c0bfbbece",
+      "bytes": 2366,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबउन्नयन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबचालक.en.md",
+      "sha256": "43132979bd375b99ef210e1bf8e3068a1297ad203e3c5728ff4dd57385f4f992",
+      "bytes": 2085,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबचालक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमवेबचालक.md",
-      "sha256": "6e73f565fe6e1d9424df2a64209ca4dc1eca54c8defd230f45326a492f1cf168",
-      "bytes": 2537,
-      "status": "pending"
+      "sha256": "7cf87a33a827a740bb2024fdba754616f1194be1813ed3e44255ab95b0bda3ce",
+      "bytes": 2594,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबचालक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबधारा.en.md",
+      "sha256": "b4952873d762eb75c962d9b2edbafbc5943e452d526e8eb652a57cf3faf56225",
+      "bytes": 2436,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबधारा.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमवेबधारा.md",
-      "sha256": "d9fb9f39255d3d69f98b3c205bcc8311be3cb1478b3149af5ab1b76d8be69dbb",
-      "bytes": 3166,
-      "status": "pending"
+      "sha256": "d1d3661d74c9b58d96bae467f4d5596399b6214d05da72434334dd69d13d4a52",
+      "bytes": 3223,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबधारा.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबमार्ग.en.md",
+      "sha256": "393cb35ba451c71504fcce0f297a07dfba63819e19dab0c15a04c3ab7f4bf543",
+      "bytes": 2488,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबमार्ग.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमवेबमार्ग.md",
-      "sha256": "a0d39716c1fe91b114cc7322a92e3fc9c451233704d59472c072b6c9b301905e",
-      "bytes": 3068,
-      "status": "pending"
+      "sha256": "34c074ce93f1d915676c48e91031066481a250d749b4ee097f503d412d52e58f",
+      "bytes": 3128,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमवेबमार्ग.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमसुरक्षितवेब.en.md",
+      "sha256": "0daca00b63a48d1c420f569c8b76085700bd6e9b81ce85da1774edf6ffd1b35b",
+      "bytes": 2546,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमसुरक्षितवेब.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमसुरक्षितवेब.md",
-      "sha256": "97723d144295a6955f6b51148f3c966a15e988f0131936ec1eb5778d183f6fbf",
-      "bytes": 3040,
-      "status": "pending"
+      "sha256": "fef78250bfe21401f6e36700c9f3351113309cb7638c02c091465ef5fcf0dd89",
+      "bytes": 3109,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमसुरक्षितवेब.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमसॉकेटधारा.en.md",
+      "sha256": "a74e480506461a41008618971c9960817a4241b10ac68fac3dd17c1240893ec7",
+      "bytes": 3057,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/असमसॉकेटधारा.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमसॉकेटधारा.md",
-      "sha256": "3162384b32e5721052db06cb21dc4dbf4fb6cb1cffe1d98f5595a5f859b29ee1",
-      "bytes": 3778,
-      "status": "pending"
+      "sha256": "eb0aac9d56df7814491e99a96bf5a85edcb2f20f4304fc4697531ca71a994a74",
+      "bytes": 3841,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/असमसॉकेटधारा.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/इकाई.en.md",
+      "sha256": "e385183a4b6bcfa3b96b1948fad91fcd50dcd47a1ab6f5de364315d136265abc",
+      "bytes": 1562,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/इकाई.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/इकाई.md",
-      "sha256": "e5a35e3f08739bba7e77c2ab533b8051cb1ef4fc2f103dd413759e4ece90eee7",
-      "bytes": 1995,
-      "status": "pending"
+      "sha256": "90c3d502ea71fa6bcee331cfaddfe32c25efc9d6de080982935787fd15361091",
+      "bytes": 2034,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/इकाई.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एक्सेल.en.md",
+      "sha256": "85794f05784568147f585c0a6a1bc8b62761ca2180bc27a49e072c15a66cf0ba",
+      "bytes": 2564,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/एक्सेल.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/एक्सेल.md",
-      "sha256": "3e7272cf06ee6e4702ed03688b81b10625d5de2284baea64a7265ca8a492379b",
-      "bytes": 3673,
-      "status": "pending"
+      "sha256": "e779363e4256b707b624050d049d344ff17dc939d0c7b2257409c777f3e247e7",
+      "bytes": 3718,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/एक्सेल.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एचटीटीपी.en.md",
+      "sha256": "e6c7b9ac140c6f7ea40757dcfdd2a13dd53dd9276fcf5114216f40fa2c9b1b51",
+      "bytes": 3732,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/एचटीटीपी.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/एचटीटीपी.md",
-      "sha256": "b8f54f3759ef110964788ab75390707ccddfe00370540eab9cb9ff8d6a3a15a7",
-      "bytes": 4940,
-      "status": "pending"
+      "sha256": "b866a6210417db9c099f53b3c0c10e342c1117f3546f5358fbbc3d90aad9db98",
+      "bytes": 4991,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/एचटीटीपी.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.en.md",
+      "sha256": "81c9e90c74c83800d279e0f793566d9db241aa571f0bd067e910ed62897dca99",
+      "bytes": 3831,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.md",
-      "sha256": "a6f834962c5be72e5c93137f54ac0de7cb589fe8f72905d40f2abe79305234e0",
-      "bytes": 5190,
-      "status": "pending"
+      "sha256": "e99ce59488583614c8362cd46d2ed0ef346c3e948ec7a4d22a4b1b4e89b4962c",
+      "bytes": 5259,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.en.md",
+      "sha256": "017572967aa8634f390ca963043ad409594501fdadb3ddaf45c8f8eacee29fdd",
+      "bytes": 3218,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md",
-      "sha256": "eef255bcf861d0de47a7c83ce56851840c0a5eefae76017cca80ca95c16b69da",
-      "bytes": 4114,
-      "status": "pending"
+      "sha256": "d51c686c942ceeb076ee8ef9d981a313cdcf0d4ce33182ee455cca198f78f6da",
+      "bytes": 4180,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.en.md",
+      "sha256": "8316b0d4ee367c307b30c21503d79f829d4521842c34726a9b307c1eb5f9f29b",
+      "bytes": 4166,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.md",
-      "sha256": "f277e7bc4ee048f359d8b9c69e7c56c9e7c68dcb05e0b90671b937b73dc36472",
-      "bytes": 5376,
-      "status": "pending"
+      "sha256": "9e4c51265469778d39c134c1f9b2e8c86214c9306c522fc68de337303b346c04",
+      "bytes": 5442,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एसक्यूएलनियम.en.md",
+      "sha256": "88cc1ca79765dca3e62d30945716bd7cd54a1eabbb248b99bf7e92d8cc7d9347",
+      "bytes": 3190,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/एसक्यूएलनियम.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/एसक्यूएलनियम.md",
-      "sha256": "ade90a5b6ea14ce9ca41cbaf2463d94e48802f5a1e2d06f043f088855c467c18",
-      "bytes": 3849,
-      "status": "pending"
+      "sha256": "f90bed589c9ed4d958dd35160f0e3e7049542b541c707c018649740c2f022b56",
+      "bytes": 3912,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/एसक्यूएलनियम.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एसक्यूलाइट.en.md",
+      "sha256": "7197c83aee3471c9180496607847774d526cfc35e869611f382c2c66ef72d302",
+      "bytes": 3479,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/एसक्यूलाइट.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/एसक्यूलाइट.md",
-      "sha256": "002efe98f2eeeaeaac8f8a9c9c4f7625626a427398ee27f57c153e370d5fd502",
-      "bytes": 4015,
-      "status": "pending"
+      "sha256": "d5074783b7f358ed90e6c61e2131a81769c141704c95486bd2175f2c40b2994d",
+      "bytes": 4072,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/एसक्यूलाइट.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कथन.en.md",
+      "sha256": "7e39375892e45ce1461f4dfc3b5177e4833ba0ee5edadfd717d75e42c6e9a754",
+      "bytes": 5715,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कथन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कथन.md",
-      "sha256": "954091edfff33dd8a0fbb12574e19dedf38fbb4c0ce64c0f756df99252d013e3",
-      "bytes": 8279,
-      "status": "pending"
+      "sha256": "338849db5f18374d202a17e454990f7747b5759edd9b966b1a4ac154d66ad31d",
+      "bytes": 8315,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कथन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्य.en.md",
+      "sha256": "7a10fe031b185d9a8526cfb7ceccdd3b9e4d8cec706153720f802cf5b2cb7e52",
+      "bytes": 2668,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कार्य.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कार्य.md",
-      "sha256": "58ecc249714b461167d32ee32816de748d16736d6c856b2f0d4d81b0a5c9cf3f",
-      "bytes": 3469,
-      "status": "pending"
+      "sha256": "a7a0950f8135e0edd6fbc44739c10dd1cd2f55d6661c954e461942421df8942a",
+      "bytes": 3511,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कार्य.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यआधार.en.md",
+      "sha256": "e1075e1f3a76cbcfaf34d92113bcdd00f535d7c90d4b3c8dc4af70041804d89d",
+      "bytes": 6883,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यआधार.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कार्यआधार.md",
-      "sha256": "1f340abbef6f321a68fb0a5f9a67c3448bead9d2ea685fc10e6670b2c3b73532",
-      "bytes": 10417,
-      "status": "pending"
+      "sha256": "568ff86f06ef630be0fc5da73e801b91bcf5bdea283603dcee1bfd9f3c023afb",
+      "bytes": 10471,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यआधार.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यघड़ी.en.md",
+      "sha256": "db0d7773fb67c15a1a5058550bf28da99de6dbb52dd8f848999de1fbee1ad86f",
+      "bytes": 2562,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यघड़ी.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कार्यघड़ी.md",
-      "sha256": "ad303b76101fbbfc3e049e29fed3aecafa20ebbf392427354edb9c75267f0a7a",
-      "bytes": 3353,
-      "status": "pending"
+      "sha256": "ca906c8ee53f8bd536154eed9c189a9895409303220743f2d20b97cd41e3d968",
+      "bytes": 3407,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यघड़ी.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यतंत्र.en.md",
+      "sha256": "363d4e78ea4d926f92f340f9128c7c3ea6da11b7413665d46bbe0bdf4ddb09d2",
+      "bytes": 3626,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यतंत्र.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कार्यतंत्र.md",
-      "sha256": "b8775e632388d55e6aa57725628e488c8ed272eb6f36b6213e4d66fd97cf90f2",
-      "bytes": 5071,
-      "status": "pending"
+      "sha256": "7b46695ad4b57896df3697f53edeb4662b0f0df70127251075aa7b6926b14c16",
+      "bytes": 5128,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यतंत्र.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यफल.en.md",
+      "sha256": "1b0404ed672e43700d9c7ea817a1a61a0a449d9bc838638827e0bedcbbb668bd",
+      "bytes": 9715,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यफल.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कार्यफल.md",
-      "sha256": "5b09cb8d6bee2fdb570cc36d6f99df8fc3fd9f143f94e4362d91baf12aabb31b",
-      "bytes": 13807,
-      "status": "pending"
+      "sha256": "e18a556dc476f1d8d46f5569e0dcf0669846a48b8ab665b9178aa9ace0bd5dd8",
+      "bytes": 13855,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यफल.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यशून्य.en.md",
+      "sha256": "db9b9c03d5357c3e080a95e6bfc754f15620fc41566a9000748df2ec55a3185b",
+      "bytes": 2027,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यशून्य.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कार्यशून्य.md",
-      "sha256": "e88116c9e4df3fdc6f7e5ba6a5cc033f14ff896344cba716521058a44604aa25",
-      "bytes": 2418,
-      "status": "pending"
+      "sha256": "c76f6bae15598ca500169a13f8c44a831d1418acaef372ea143b444da40823bf",
+      "bytes": 2475,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यशून्य.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यसमूह.en.md",
+      "sha256": "c5337538a7c939729c1c053821054d36b5dabeb7fff46f24f1ab082ca81ef739",
+      "bytes": 2762,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यसमूह.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कार्यसमूह.md",
-      "sha256": "15039ca5ce39ac6b6c5cbcef01c33394f4b1bc03e940fbee09c902f1f256e9dd",
-      "bytes": 3599,
-      "status": "pending"
+      "sha256": "91aa54c10deb332351ed92c40dca6059a6879404a861ebbff3ec607ec9dbba28",
+      "bytes": 3653,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यसमूह.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यसीमा.en.md",
+      "sha256": "4ea9245fc9125b030c957a4cb77068e643810c2ed8b5f704e0099242e0a8f02e",
+      "bytes": 9884,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यसीमा.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कार्यसीमा.md",
-      "sha256": "0ba1f8930c36e3a4e2409fccfa96735d23956eba17224b915e751578411c13d2",
-      "bytes": 13721,
-      "status": "pending"
+      "sha256": "cc81d31143929c27b938afca3dd1575cf786300865686c11b69c91bcb71dff9e",
+      "bytes": 13775,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कार्यसीमा.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कुकी.en.md",
+      "sha256": "e8363732afae57c26dbd87a4f56bbdbf94618d7e4075941b280b9fff2634cef2",
+      "bytes": 2904,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कुकी.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कुकी.md",
-      "sha256": "783978a5a2ecb1318580a1d6c2b27c588f21191e5d8ca3aec4f2247c60347008",
-      "bytes": 3841,
-      "status": "pending"
+      "sha256": "5dc4e8bd5d5b8faa73f2d6575e30f8aa27ad12ecae41c5757c99ccfd9fc06bc8",
+      "bytes": 3880,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कुकी.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कूटशब्द.en.md",
+      "sha256": "2c2d83da1fb36fbc4dd9b519cf695d5f8604032b3b2819bb421717fa69ae0b5f",
+      "bytes": 2397,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/कूटशब्द.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/कूटशब्द.md",
-      "sha256": "fd649c2af3a0fd7f55bf47a7bebbb2ff972583996c2e5df48ae80cd8caed5053",
-      "bytes": 3266,
-      "status": "pending"
+      "sha256": "b59ec3e127987de5bcea52be316c94dc3d1c22726d7db94f54a73d8185b57007",
+      "bytes": 3314,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/कूटशब्द.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/गणित.en.md",
+      "sha256": "25819afa0ebf937b126dfe41ede8b6dd65cb464cf4848330ff1a4b4d35853d5b",
+      "bytes": 4218,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/गणित.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/गणित.md",
-      "sha256": "f3dd5cd83da52eb3a24c4211d4c0136cc4473d5cc08bc23af729a44f68675b76",
-      "bytes": 5978,
-      "status": "pending"
+      "sha256": "9eb37ece06f7717e2a724edacb8fc560b3fca1f079725d822e5f7cd53a478889",
+      "bytes": 6017,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/गणित.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/चयनक.en.md",
+      "sha256": "b09e85e54bc9bf6a586c968da352129699f6b94fd84b8a38820a72b30ad1e81a",
+      "bytes": 2041,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/चयनक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/चयनक.md",
-      "sha256": "fa04746efee61f0c5d8076e220e895f8d3b997a6fb515c1ad90ea983b564e8f8",
-      "bytes": 2523,
-      "status": "pending"
+      "sha256": "7285b8ce310cd16633434157c8ec9adba16adfa78999de5239cce7eea869638a",
+      "bytes": 2562,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/चयनक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/चित्रण.en.md",
+      "sha256": "56474fa4270120136c4f6e26dae8f9eaf647529fad393c9220da5cf67efab447",
+      "bytes": 2347,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/चित्रण.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/चित्रण.md",
-      "sha256": "e805ad6b62b048503a3ff1044a504341f5cafbd6ec87bddc2ba67e52dce27007",
-      "bytes": 3203,
-      "status": "pending"
+      "sha256": "b027c80146a7646af4e176c4cc3b2afc3e127165ff2e920228e663de9fa20ff2",
+      "bytes": 3248,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/चित्रण.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.en.md",
+      "sha256": "75185af6b16a8baba894afbeafdb3e22857c871ca50232ddaceba0322dc07fe4",
+      "bytes": 2695,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.md",
-      "sha256": "15206483bab4aa363a0b581008bd345d6877812dd9c8fde1d25312866b27f863",
-      "bytes": 3486,
-      "status": "pending"
+      "sha256": "ed4e981070b11ae2a3433cc28d2dbb7d96bc5c1e93c5798ace4afa033ef7ba10",
+      "bytes": 3555,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/जालतंत्र.en.md",
+      "sha256": "409f15d7f4ea611fb88f39f8d3f6e4fda2bf1351789f30ed3df4c95368098aa5",
+      "bytes": 3977,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/जालतंत्र.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/जालतंत्र.md",
-      "sha256": "e9a50435ac5b3b938543f2c89f9c94bf439b661daa3f04a479de49448a7c4b48",
-      "bytes": 5338,
-      "status": "pending"
+      "sha256": "ebfd09b9db3cf81a0f329ba5f6ae674f6dd370fc7c09fe15a8c1655f4fee3723",
+      "bytes": 5389,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/जालतंत्र.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/जालनियम.en.md",
+      "sha256": "76bd131bf886d64a21ca65f3ad60858b1aaa4188a4d285c03a3109582c86e2c6",
+      "bytes": 3388,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/जालनियम.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/जालनियम.md",
-      "sha256": "c6e11a22c9accc625ba54b96caae0a9b09941850627ce61a6e358c9cbfbed226",
-      "bytes": 4333,
-      "status": "pending"
+      "sha256": "69a17f8d978ce1971661ff8f355b4051a69b6e517ce8d32fe399707ec3948ba7",
+      "bytes": 4381,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/जालनियम.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/जेसन.en.md",
+      "sha256": "639ffa16ba32c255e8284e9171442f86ee80d996b5a0d486c45bad75c025e1ed",
+      "bytes": 2778,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/जेसन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/जेसन.md",
-      "sha256": "1a4ffeef0948cdd7858f30b79658db275308a9b70ef2b993e814f252ebcee90b",
-      "bytes": 3767,
-      "status": "pending"
+      "sha256": "552e4b2087dac03297993ff75d8a5e3e63f2f43f901203025821038bed4ddaed",
+      "bytes": 3806,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/जेसन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डाटातंत्र.en.md",
+      "sha256": "bc6f205f5461a5715e5ce068db11fc8b1887d57149cd2eb4f15590f5d7cdb0d7",
+      "bytes": 6099,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/डाटातंत्र.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/डाटातंत्र.md",
-      "sha256": "81837e5fad80dc6d31ef7aff6ba313afe5012b5da4a0239f2f19426a04e99639",
-      "bytes": 8376,
-      "status": "pending"
+      "sha256": "d664e226827dbe884a9a49ef690ad92e135b967d1e1e5f96d711d39f5235ff4b",
+      "bytes": 8430,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/डाटातंत्र.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डेटा.en.md",
+      "sha256": "b916576f47040e452011a28b7496b3a04ae7e151869d3763a1d53bf1345f07ad",
+      "bytes": 3667,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/डेटा.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटा.md",
-      "sha256": "d5b3680b85286fd046f155998c33f4756fba0e8b5e07e29ee7553dc13b4b10dd",
-      "bytes": 4323,
-      "status": "pending"
+      "sha256": "8e3039230a44536967f41ee0a47011857ce0eeb851aa913b5d5dcf1002e546f9",
+      "bytes": 4362,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/डेटा.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डेटाअवस्था.en.md",
+      "sha256": "f1070dbfea5e3876f714f538aefda66f0afd7163727d50d2e54501130e610e44",
+      "bytes": 2298,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/डेटाअवस्था.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटाअवस्था.md",
-      "sha256": "848f4b2fe633f4305ee54499278223f1b0f410cd3af02386fddb08bbdd5b281a",
-      "bytes": 3036,
-      "status": "pending"
+      "sha256": "6d30a234100072a4f6a3fd17b63b8d157d1b00731f7b924b38a35e2f05c7f3cf",
+      "bytes": 3093,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/डेटाअवस्था.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डेटाकथन.en.md",
+      "sha256": "eb2d607e08dc5237a6fb508e884bd82809c5562640e7ce171eda7fa35b4357ba",
+      "bytes": 5945,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/डेटाकथन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटाकथन.md",
-      "sha256": "8589ce66b9f9c881acc151d19f448625b6f60745bc7bdf6877a5946ff1ac0beb",
-      "bytes": 8520,
-      "status": "pending"
+      "sha256": "0e6ffd1a3236700c8025e9a564578aada838b73551d6bd18c809cdb919886335",
+      "bytes": 8568,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/डेटाकथन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डेटाचेकसम.en.md",
+      "sha256": "be24cd16b830aa51a06a0286bba54b46896253adbb954162f4f20ff702d7deac",
+      "bytes": 2967,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/डेटाचेकसम.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटाचेकसम.md",
-      "sha256": "0c8f4508174be8aabdf51cd40580a5d2e0d4fa1400c0c0fdebbdc72f2271d979",
-      "bytes": 3318,
-      "status": "pending"
+      "sha256": "b7130008998df75016d04c47952dc5dd07993cb2c6d6f868b7fddf1754a6ce53",
+      "bytes": 3372,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/डेटाचेकसम.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डेटानियम.en.md",
+      "sha256": "221c137e82bc89724a6c03ca6de9a8a03088463cbd4cd32dec7352dd25c4c904",
+      "bytes": 2471,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/डेटानियम.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटानियम.md",
-      "sha256": "04ff9cdf8db1ae24dae4c0209e28e0b1f23d7adaaf79c7e5af7136d44655d299",
-      "bytes": 3138,
-      "status": "pending"
+      "sha256": "2509a6634f3441f41e3f0203edab9de7a51492a6fe78471f22462ac3047a1aaa",
+      "bytes": 3189,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/डेटानियम.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डेटाबेस.en.md",
+      "sha256": "6d5cc1ea77c83588f17d948cee63a0221689cf8030beb270670628f5efa9827b",
+      "bytes": 2329,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/डेटाबेस.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटाबेस.md",
-      "sha256": "abb1006ce6043c21428396469123311d832a6f6227811774872063b7d0b71548",
-      "bytes": 3150,
-      "status": "pending"
+      "sha256": "a347934eec01ba21cbbc3628080669fd7032481dfa8d57b994a4f086109111a2",
+      "bytes": 3198,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/डेटाबेस.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डेटालेनदेन.en.md",
+      "sha256": "74372cac3d87ebf4ac8c3132b56e80ad78a68f9ba28588eb097b81742d0e2097",
+      "bytes": 3487,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/डेटालेनदेन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटालेनदेन.md",
-      "sha256": "fbef7370da3d8442904ed42ef0c4e2acdfaef59762b699eac353b1110883905c",
-      "bytes": 4242,
-      "status": "pending"
+      "sha256": "74f36b36cdb188aa787147f0c046099dbc0c0a6c4e4148c7bd8c0028fe652158",
+      "bytes": 4299,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/डेटालेनदेन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डेटासंबंध.en.md",
+      "sha256": "a4e53a259ff1c50b0f3ba49641f6f6afe8a5b3f1d9e8fc713977516a72189832",
+      "bytes": 4297,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/डेटासंबंध.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटासंबंध.md",
-      "sha256": "eae9c62adee333eaecf5332ccb2620dc2053f43327d74380a3be52315c7fb801",
-      "bytes": 5376,
-      "status": "pending"
+      "sha256": "652118fa246e96742f39c7781c126fbff32e3b4e3c0ca2a42660c6d16d3f095b",
+      "bytes": 5430,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/डेटासंबंध.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/तंत्र.en.md",
+      "sha256": "8209dcaea066b1497ea3e98f7cc42b4637175414d168184a61629954b90cde6d",
+      "bytes": 4136,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/तंत्र.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/तंत्र.md",
-      "sha256": "79e15b15577c9e0bde7d412cb27e608e67feea11492882d1dfd11d3bf7ef9850",
-      "bytes": 5715,
-      "status": "pending"
+      "sha256": "073aebeb56094c1ebd9fc0abc775a327a9318a24c79793c6ab6288686f494d1c",
+      "bytes": 5757,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/तंत्र.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/तुलनाकार.en.md",
+      "sha256": "a22ef3ec0a554943dd48c4d00bf0a60efe54c216fc29840eb706396add066d16",
+      "bytes": 2399,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/तुलनाकार.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/तुलनाकार.md",
-      "sha256": "621fc285c56fba61978eb7129cc1c73d7606631c50b27faa07d48663c3c45037",
-      "bytes": 2891,
-      "status": "pending"
+      "sha256": "e6fbe765edd349b0fd741b6cdd6a2e3ddf952d47f5e30aa86b1c6eeb5e944158",
+      "bytes": 2942,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/तुलनाकार.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/द्विदिशधारा.en.md",
+      "sha256": "6c3650db1e980cd49613541819bc660d40137e195daac5d966d12bb2ce9e1778",
+      "bytes": 4734,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/द्विदिशधारा.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/द्विदिशधारा.md",
-      "sha256": "088161a6a6af4455ca90d329048fa1f97bb3cb6f51f9109e302043571f4e639a",
-      "bytes": 5735,
-      "status": "pending"
+      "sha256": "c767c353c62da2e5d8761b69d2938a0a049bf7f1cd41ec76c3d7fe2e80fb1a4e",
+      "bytes": 5795,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/द्विदिशधारा.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/निरस्तअपवाद.en.md",
+      "sha256": "19ac03e74959c1458ca6903c83ead64084be35c61d05b20356c8db296fa20fa3",
+      "bytes": 2105,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/निरस्तअपवाद.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/निरस्तअपवाद.md",
-      "sha256": "01907eaf930387c5840818730ef740e294bdeb877af8860569d148052e8e0653",
-      "bytes": 2787,
-      "status": "pending"
+      "sha256": "bf9eb876ec969570e19a976b1808e670a4d67cd96084640a1b1107233bc271ee",
+      "bytes": 2847,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/निरस्तअपवाद.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.en.md",
+      "sha256": "d34aea3da29e15905e30e2161a866a3c1acdcf3a47d20e5b12302c055e3666ad",
+      "bytes": 2869,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.md",
-      "sha256": "e5b4cd4b6657bfcace9000a2d9602f9360f48ed43d13118aaac0249f91b35f89",
-      "bytes": 3610,
-      "status": "pending"
+      "sha256": "65121cde6943515885cbdde9dfd3d91f91423201e8ddce4f0871a34f753a9922",
+      "bytes": 3682,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.en.md",
+      "sha256": "cd41801469c6dc3df96f0c3320bb1827a9fd062be4c3be12cc399dafdebe5186",
+      "bytes": 3709,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.md",
-      "sha256": "4102c4b42d4a01377249a515c98e876a8363bef0d219e016ec10a2e137033195",
-      "bytes": 4789,
-      "status": "pending"
+      "sha256": "b477c5798ed496e422628be103b08f786dc13d8bb8a2ecd2d4b61cfeffec6c42",
+      "bytes": 4861,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/निर्देशिका.en.md",
+      "sha256": "5855022781defb8813bd4ee0d193f303c7c74829da963da7dbc8e9fe5e752d33",
+      "bytes": 2436,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/निर्देशिका.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/निर्देशिका.md",
-      "sha256": "67841239b92d3cc9e3113b1a15cf0af18510120152d5392a876facc00feb21f3",
-      "bytes": 3356,
-      "status": "pending"
+      "sha256": "be307364ce05f25c6faeb078a085e75dba83531e151869a1e0f5d76ac54e0dce",
+      "bytes": 3413,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/निर्देशिका.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/पथ.en.md",
+      "sha256": "9869362e616cb57fcf26f90bdc4f7beb4c13cbc072c1a9d57060ff2163f38726",
+      "bytes": 2244,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/पथ.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पथ.md",
-      "sha256": "e24343902ed481f3c9a00ae78162f456c76b7cd4222d2ec7507b613597484260",
-      "bytes": 3127,
-      "status": "pending"
+      "sha256": "44c86048cd11a31d8b61895bc7c371a2bb914e4d58157126652f921142479f2a",
+      "bytes": 3160,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/पथ.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/परिणाम.en.md",
+      "sha256": "a27648accd0f9925e5fb99d345448cdfb95bf7ab19edd27a741550dc93aa3ba8",
+      "bytes": 2011,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/परिणाम.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/परिणाम.md",
-      "sha256": "b478af94f5cc60634a75e69226394e5032eec3d4524c721fb2dec9c27ecdfcba",
-      "bytes": 2757,
-      "status": "pending"
+      "sha256": "e691a78e6fe5b7388cc5e3b41ea1e385fd1549ccb8187ccf02174a6155701aa2",
+      "bytes": 2802,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/परिणाम.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/परीक्षण.en.md",
+      "sha256": "421befb78ace47962b6a7b352c7b296756c6fc4b8f6c724dcfe7a734f44f817f",
+      "bytes": 2620,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/परीक्षण.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/परीक्षण.md",
-      "sha256": "b38793d11b78588185abe4297434f2c440787a1e501121558a5582dc76314a4c",
-      "bytes": 3635,
-      "status": "pending"
+      "sha256": "0e54e30a622214ade337cc921714b2a3da4e5892aeeb5141c31997dfc3ece772",
+      "bytes": 3683,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/परीक्षण.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/पाइथन.en.md",
+      "sha256": "ead357cb69b8577f39ed38cbd9d6304127d01bc183f72f8b4616052fca9196b8",
+      "bytes": 1841,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/पाइथन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथन.md",
-      "sha256": "b297915ebb0c010167f8f5655393b384fb6e7193ea093f2a23ece2ced02e1e9a",
-      "bytes": 2556,
-      "status": "pending"
+      "sha256": "3adcd51fea61463aa8c2ad214e17c155977370271ee495f0315d85a025a51ecd",
+      "bytes": 2598,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/पाइथन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md",
+      "sha256": "4140c0a44dd5bf96c1753871a5886844f325a2a4d7624da7a192d8a337bf6e6c",
+      "bytes": 2666,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/पाइथनबंधन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनबंधन.md",
-      "sha256": "71b0e903024149dca4e5ced494984acbe5448e63da8f9d2bff97435eb82c0a7a",
-      "bytes": 3482,
-      "status": "pending"
+      "sha256": "0885d0190de815f6686d3beead91372da09c549b814acccff98772b71d9341db",
+      "bytes": 3536,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/पाइथनवस्तु.en.md",
+      "sha256": "223b34197576b13f69c842464ed64c5a46521b15bfb0555d59b4dc0fd9273836",
+      "bytes": 1802,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/पाइथनवस्तु.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनवस्तु.md",
-      "sha256": "6d23c3749915c307e8e1884fb4a51d0cb80893049b72fe7b2b58a8bfc2fb9a8b",
-      "bytes": 2532,
-      "status": "pending"
+      "sha256": "2a3655888a18ec384a86c141543eb86e2eb9f66e228efec6417a06308c9f7bcd",
+      "bytes": 2589,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/पाइथनवस्तु.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/पाठस्वरूप.en.md",
+      "sha256": "6a951eccbee850687d8d09a5ec91c5528d7e52027d4d37deb29e7768d3d1310f",
+      "bytes": 2283,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/पाठस्वरूप.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाठस्वरूप.md",
-      "sha256": "69d6eed885ae8c570f56b91bf8602895294231384182f6c5c4f1dfd3d0bb18e9",
-      "bytes": 3185,
-      "status": "pending"
+      "sha256": "c3fe312ad1f7be156a8b627c77a6d958985328e5eb1b8c63a55fe0e8aae1f829",
+      "bytes": 3239,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/पाठस्वरूप.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/पाठ्य.en.md",
+      "sha256": "31dda714fb030ce6d89dfee3e920aaabf63c633e4244b33f475407bd035fb801",
+      "bytes": 4906,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/पाठ्य.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाठ्य.md",
-      "sha256": "b74bf272ed4a26ab6628a4b905ae55f3c833953e6520fe64377618e555cfcb75",
-      "bytes": 7040,
-      "status": "pending"
+      "sha256": "c51ca702c5e8823371c40f412d3de8e9b29197b2b4d30b76508a15db37e1ca30",
+      "bytes": 7082,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/पाठ्य.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/पूर्णांकक्रम.en.md",
+      "sha256": "5609eea3b968e5771c6436ac378edcbf72803304c70d6c8d00c1230b68c1f9ca",
+      "bytes": 2416,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/पूर्णांकक्रम.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पूर्णांकक्रम.md",
-      "sha256": "34bf35ab5fd503d64112c66a0a636bd1475ca83081298efb9c22a198fae6d49e",
-      "bytes": 2951,
-      "status": "pending"
+      "sha256": "2fe8e4aa836c67d9cb7467c75ed18dcac7e20c9a41e86a06de3272419198fbd8",
+      "bytes": 3014,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/पूर्णांकक्रम.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.en.md",
+      "sha256": "2f18a740f1edcf9925d715a002a8cb16ddcc9f23df7dad8d64b8a9f2d85d0758",
+      "bytes": 3616,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.md",
-      "sha256": "c3cdefff01e7ec08d4399f84b2a8e738399dd6e825349ff9ea13e8c5042cf140",
-      "bytes": 5071,
-      "status": "pending"
+      "sha256": "46edb1ca63ce09b0465634f23152aed9d96f8134b739d1517cf22bdae8c2a7e5",
+      "bytes": 5149,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/पोस्टतंत्र.en.md",
+      "sha256": "f93fad7451051b2528ad52e4789090ea4514c1ed1131714fc8fd33f3ac799400",
+      "bytes": 6957,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/पोस्टतंत्र.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पोस्टतंत्र.md",
-      "sha256": "405c605537c7d2597fdeca853606b6e91c71fdab94d6017aeab523463cf5d7a5",
-      "bytes": 9648,
-      "status": "pending"
+      "sha256": "fa014c24d41465cdb7d51af93ac1c72cc1f8292955b115d2a42f9b4838d36307",
+      "bytes": 9705,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/पोस्टतंत्र.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.en.md",
+      "sha256": "23f65a2855d8f0d70ed48dacbf528fbd46ba4da9706e934d69e72be6176dd9de",
+      "bytes": 9951,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.md",
-      "sha256": "733736a828c1bc047dbc8f2cd012549d3b1ac565e8535bf74fd1b8f0cdd8cc05",
-      "bytes": 13805,
-      "status": "pending"
+      "sha256": "bab8d86a9fdc0f5901d0c3db411da1ac23705def0b0aa967e5506e6c2c76e5e2",
+      "bytes": 13874,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/प्रवाह.en.md",
+      "sha256": "2c93acc186b0380d3443220a40942d9cfb5cc880c3ba799595d94671b99cb6b4",
+      "bytes": 3346,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/प्रवाह.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/प्रवाह.md",
-      "sha256": "91f0b608365c5ed5ada3e2b27ded553ffc18ba63adfee8479846097bdc2b476d",
-      "bytes": 4643,
-      "status": "pending"
+      "sha256": "e89673f0c96153fe7269ea6a9463b3c86c1557e06b698afefcc185b1768d9928",
+      "bytes": 4688,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/प्रवाह.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.en.md",
+      "sha256": "18873ba1e6411b114fbd42f242cb2a89ddc6ed6080fcd205ac47a0db7a5d3c2a",
+      "bytes": 3199,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.md",
-      "sha256": "6065726fab010736a84cd102144588d6f29b6721671c7ef52f93a20d4d12526a",
-      "bytes": 3877,
-      "status": "pending"
+      "sha256": "95b131e7b259798f805dd9517ad94a9cdd08fa277e459faea11b9ab925b5695a",
+      "bytes": 3949,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/प्रवेशरक्षक.en.md",
+      "sha256": "006dd80446597e9feed7b48ade63ea64aab13ab04673dc307ce27c971f0339db",
+      "bytes": 2838,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/प्रवेशरक्षक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/प्रवेशरक्षक.md",
-      "sha256": "d02436429704a8308743318b86add0818c34f9efdbf172b7b229f4857b8f6762",
-      "bytes": 3683,
-      "status": "pending"
+      "sha256": "7e2f08361a8e0d95d09850a2b07363879993f0f7442ecd394fe6109aefb3b904",
+      "bytes": 3743,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/प्रवेशरक्षक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/फ़ाइल.en.md",
+      "sha256": "ae035c659b64772d8c2d0ce21af0940bb2c32d39f115e8720e321a2b94a3036a",
+      "bytes": 2895,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/फ़ाइल.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/फ़ाइल.md",
-      "sha256": "c7f9f4020a2220cb1f5a107ead2996a1cd84d89b355549bf249317f0bb6373af",
-      "bytes": 4104,
-      "status": "pending"
+      "sha256": "507333932e3f1ffcef80c4be29bbb8c5f95dc198e14a673939dfedc06778c7aa",
+      "bytes": 4146,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/फ़ाइल.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/बंदनीय.en.md",
+      "sha256": "add98130aa47b33f0779a1c52101b2b263083fbc4c1ccff6ea4d6ebb45749483",
+      "bytes": 2532,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/बंदनीय.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/बंदनीय.md",
-      "sha256": "20b4e2af99af38d83f2c32306514492d6993120ef53d74e94e03a162fb91e69c",
-      "bytes": 3040,
-      "status": "pending"
+      "sha256": "e20cc61fda4dfb7b2c221ecbd6f7d99df3e74310043df5d10e348854d35c1b5e",
+      "bytes": 3085,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/बंदनीय.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/माइग्रेशन.en.md",
+      "sha256": "5456ee12333a9a0a8df61a6324e66ef77eb20c68c545da3a4a7bbbd4b0efffd5",
+      "bytes": 2635,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/माइग्रेशन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/माइग्रेशन.md",
-      "sha256": "24e2a7dd213ed75409daef557b952c530160559f9a09cd3720df0ecb6e027a80",
-      "bytes": 3291,
-      "status": "pending"
+      "sha256": "ec967be431495754a5e1d3b17bb238df381cfee9574c3457c547c7c09f45fc0c",
+      "bytes": 3345,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/माइग्रेशन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/माइग्रेशनयोजना.en.md",
+      "sha256": "f1f9d556a64873c8c8d6c0418199d2f2a895798c85885f79164d893153f00573",
+      "bytes": 3195,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/माइग्रेशनयोजना.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/माइग्रेशनयोजना.md",
-      "sha256": "d6fd16700f21c205a48f3055f6bdbceee152488565854e351dc6566aa61eed1e",
-      "bytes": 4197,
-      "status": "pending"
+      "sha256": "a0f45e88c5f99cb6ba0f3f7ef220aa7ce515a7f8290663a62197f8b99e47c21c",
+      "bytes": 4266,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/माइग्रेशनयोजना.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.en.md",
+      "sha256": "bf7fb96d8bb1fc1aedc6f5b11853a14fd213040c6609f609a045c94f979ea5b3",
+      "bytes": 2638,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.md",
-      "sha256": "d6d3da31239e300c02b0ebf509dd5f779909945a1f27bbd084bc24a4b464a6bb",
-      "bytes": 3357,
-      "status": "pending"
+      "sha256": "b401384a967516c4da90c7b4bf892838da466bd79092356184792d52a5346a99",
+      "bytes": 3429,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.en.md",
+      "sha256": "d445581ed7353c754286c172fcf234c1981f0835bec62fa679cb6a0378041779",
+      "bytes": 3190,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.md",
-      "sha256": "439249580d2eb230056ff7a4c9a2bf777a31f85bfece9a340f65076c47983e78",
-      "bytes": 4365,
-      "status": "pending"
+      "sha256": "ab715f8f8e20945e390c56ec1f4d2a3a7b5f935af8e99e6ccbedd03fe2fb6146",
+      "bytes": 4446,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/यादृच्छिक.en.md",
+      "sha256": "31d5c02e94541bfa27773560f9a3c13143de1b64053c5feb478316fc8a6917a0",
+      "bytes": 2615,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/यादृच्छिक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/यादृच्छिक.md",
-      "sha256": "7f43c4cd72d110d96a65be7aa01786d84af0aa88db229177221de6e3e9a371f6",
-      "bytes": 3689,
-      "status": "pending"
+      "sha256": "adb8296db04e6d75e40b74f889f6e31b13cc33c1b31ad7a660138c958c932d6b",
+      "bytes": 3743,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/यादृच्छिक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/रूपांतरक.en.md",
+      "sha256": "3f66daab2e3c8b6b459c94f3f3af6164433fc510a835860bb5838f42a10c7008",
+      "bytes": 2050,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/रूपांतरक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/रूपांतरक.md",
-      "sha256": "1e9d4aa58f3714fd26eb1c2e0b097ecd55eaebf18f308952fce7f87ad773658f",
-      "bytes": 2576,
-      "status": "pending"
+      "sha256": "ade67b88ce2ddc6f19cfab836c8f931078ea731dd7b9e8b8acc9d380ed806fe5",
+      "bytes": 2627,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/रूपांतरक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/रूपांतरण.en.md",
+      "sha256": "950b8eb869de5762331a723eb4d050d2babace87ad24573953cc99037fe25960",
+      "bytes": 2501,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/रूपांतरण.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/रूपांतरण.md",
-      "sha256": "e7b01940aae5243b5c68e8c745381f88bf4f3fd4fa3d79c2aaf7f24358daaad2",
-      "bytes": 3211,
-      "status": "pending"
+      "sha256": "f163c58117b2a6a73c7e86a8fb91547e71b1c4cc71df86f1f86360caea3463ab",
+      "bytes": 3262,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/रूपांतरण.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/लेखा.en.md",
+      "sha256": "d14a0d0581a336a3b32853f66bc943dae585bfed6334fb58b557c7615593e095",
+      "bytes": 2316,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/लेखा.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/लेखा.md",
-      "sha256": "be2c887db043b7410d8d1d7e6a245a3e7e19a1f59d059acb07231db692f5ad00",
-      "bytes": 3286,
-      "status": "pending"
+      "sha256": "fded2e23b39a43717719fa3491406018c28904936b4ed47ffc38768d430ee36c",
+      "bytes": 3325,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/लेखा.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/लेनदेन.en.md",
+      "sha256": "de2b0e5f1398e8181859541ccc65d70c8713be76772db38ea5589db482c13f78",
+      "bytes": 2787,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/लेनदेन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/लेनदेन.md",
-      "sha256": "2e287b3a734023c76ea3bd737146236a021de1f75cb0cb3aef191fcae70fd158",
-      "bytes": 3468,
-      "status": "pending"
+      "sha256": "312e75256851517efa1745c54e4df2dea67bc2d4ad6d41edc458068149717c29",
+      "bytes": 3513,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/लेनदेन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.en.md",
+      "sha256": "771fddd89141ba841d0f533bab994d4c2a446955e63ae0452a51d0adf7443cb9",
+      "bytes": 2476,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md",
-      "sha256": "b716f710754747caacca2d6fa0ac26f06ee257b3b3d147606d1b10c30997be05",
-      "bytes": 2996,
-      "status": "pending"
+      "sha256": "0292f6ce869532676f40d0878730aa6503f58e4ebd56aa9739eb6fb2cf64f579",
+      "bytes": 3092,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.en.md",
+      "sha256": "a65f7ac9cc65e8261e5854001001e7ec809b19c7141d70a37105b695a8c1ad74",
+      "bytes": 2230,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.md",
-      "sha256": "1f927aaf3de168706bb59ac882ddbc4c95d9c381adf5dbc54c407a3883546086",
-      "bytes": 2653,
-      "status": "pending"
+      "sha256": "563d914ed91805064e222eff123523977c3a5165399ff921de9bd65ffbf86f41",
+      "bytes": 2728,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/विन्यास.en.md",
+      "sha256": "a8cbd9ee39c341dc2ec4f1c03a757158a4c8094ea1fc0ac12fc3e9c8f501bf64",
+      "bytes": 2954,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/विन्यास.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/विन्यास.md",
-      "sha256": "9b8d0b3fbedbdb7c6f71449828797917d719cafb5898b0b84a8856dde633f783",
-      "bytes": 4112,
-      "status": "pending"
+      "sha256": "1f527c1659918b64902f1db513e06d88be167215f13a8e1fef9b8d07ff8b45dc",
+      "bytes": 4160,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/विन्यास.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/विलंबकार्य.en.md",
+      "sha256": "4c160a39a4908756011ff6a0b87cd53ca55e97b3b9c49995edda9c871c28a8e3",
+      "bytes": 9947,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/विलंबकार्य.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/विलंबकार्य.md",
-      "sha256": "b2db486c42fddc633e94b3503ebc8685f0701572052148e9d1d613913458e2f2",
-      "bytes": 13831,
-      "status": "pending"
+      "sha256": "5f86273f353dc2757e841348dd92bacfea825ae1215551f15848d387ea135070",
+      "bytes": 13888,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/विलंबकार्य.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेब.en.md",
+      "sha256": "9f7c32a5cf357480b1b88760304ea76e5a0dfb58bcc6b46db32e225762ffb0a8",
+      "bytes": 3770,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेब.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेब.md",
-      "sha256": "22c6463686c4c88eb353835a1917790191e858aa8614aaad43aa38aafe8422f1",
-      "bytes": 4787,
-      "status": "pending"
+      "sha256": "8f8a7ff15450900fe05ccda94296c890195114bbddee0dcc570f63c90cd5e079",
+      "bytes": 4823,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेब.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबअनुप्रयोग.en.md",
+      "sha256": "ee7393c0e262e804c4142af62e4a10be80e1e66ce1d8fc9d249a929a522df3c8",
+      "bytes": 2772,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबअनुप्रयोग.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबअनुप्रयोग.md",
-      "sha256": "85d1e046bee8ab4925e842ee849b5cd530edfedfc58e86e932d430aec3aa7e89",
-      "bytes": 3447,
-      "status": "pending"
+      "sha256": "438431905183df04e78b32a167cc5db6da32719ea55c76d39964401ffcb9abca",
+      "bytes": 3510,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबअनुप्रयोग.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबअनुरोध.en.md",
+      "sha256": "643134066337b60106c0b4fd7090acca2e9ff5153eba398587628c29c8e479d1",
+      "bytes": 4478,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबअनुरोध.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबअनुरोध.md",
-      "sha256": "43cfb6e185ff405a0669eaa178d31ed783f9908ea2970ffcd2c6c6da36ba1d07",
-      "bytes": 5809,
-      "status": "pending"
+      "sha256": "1ae8a1fd7ddeaa0a16713b81cb54d7a1b5b6a99596fa8cbf09e20b5f5db1eca7",
+      "bytes": 5863,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबअनुरोध.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबउत्तर.en.md",
+      "sha256": "83be482eb7fbbd4f65a779cfdfc7bc18ce91fc4b4df18c3f0ccc979149d354cf",
+      "bytes": 3220,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबउत्तर.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबउत्तर.md",
-      "sha256": "15cf41ff6f90f26916116e44596f7aa8ce821d1091e9451e3194f0f0efa2ce03",
-      "bytes": 4182,
-      "status": "pending"
+      "sha256": "7272a666c112ac0cdc2d8f5e2d75bc28c0db49b1d108d6dd50e1752613ed923f",
+      "bytes": 4233,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबउत्तर.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबचालक.en.md",
+      "sha256": "ceafda4fede57ebe243680230f5e8b014bebb7c7f6e18e6a9ecd602fa78ef411",
+      "bytes": 2066,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबचालक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबचालक.md",
-      "sha256": "0b45bc1bc20a5e468422f1f1ec3e4cdf21b51ede27c824300ccb6d99aa1a8446",
-      "bytes": 2522,
-      "status": "pending"
+      "sha256": "be92b051a75dc4d14071f4ce875f191b14f6eedd4fc1ff58d8bf31a4ed7a7fdd",
+      "bytes": 2570,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबचालक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबत्रुटि.en.md",
+      "sha256": "43c650420169717d5b5f4b180693ce5e8d20d6daabe430faeefd9d512dbadc7d",
+      "bytes": 2961,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबत्रुटि.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबत्रुटि.md",
-      "sha256": "7bf81fc7d1970a3bfe5ca6214142f2d1b0ad42a74507f8b9294c95d8e4e99080",
-      "bytes": 3809,
-      "status": "pending"
+      "sha256": "bd12e1ea46a70def05374277f254af682b7b446e85caabe6d13d84efa566e797",
+      "bytes": 3863,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबत्रुटि.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबमार्ग.en.md",
+      "sha256": "077ab4a3ab052ed9d0be066dd1661e0badfbbd0bb3548039e66c42d7b4558c6d",
+      "bytes": 2279,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबमार्ग.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबमार्ग.md",
-      "sha256": "0e809952150b30696ec74579e64b31fbf7481a93d03b790470f63c0ae1dfd340",
-      "bytes": 2887,
-      "status": "pending"
+      "sha256": "70340681f404bb9771a2a4539d80dce6772d220882fdabedef58c64def1c056d",
+      "bytes": 2938,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबमार्ग.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबशीर्षभाग.en.md",
+      "sha256": "faf535ac3247f94a8303e948f2d520fffa720837aa10a7cb3326a2a7148f8b4d",
+      "bytes": 3237,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबशीर्षभाग.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबशीर्षभाग.md",
-      "sha256": "4d32fe8e3f1b28ba6385faef056856ae118eec8e24c78836000baa193b8d37f6",
-      "bytes": 4173,
-      "status": "pending"
+      "sha256": "030858ddb2689a86c47bbc7c5cc63579487250b0534b14bcb6a5cb9a454c3d26",
+      "bytes": 4233,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबशीर्षभाग.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसंबंध.en.md",
+      "sha256": "9af4a0cc08ddd961c0fbcb1ecf4a8b558e3d1643e29ee5755a061a6de2392960",
+      "bytes": 3511,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसंबंध.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसंबंध.md",
-      "sha256": "18604b983679291b6508d701d177e8da5a609166cce0a96c23beaeada38f3b72",
-      "bytes": 4598,
-      "status": "pending"
+      "sha256": "c0112d2e72dee107f5e790fd5e32da69ca5b43823e6b9a249904898436b47eff",
+      "bytes": 4649,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसंबंध.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.en.md",
+      "sha256": "a46d7570db24f8ce54d064ee188e81d1561297f96188ec4debba25f669a3668c",
+      "bytes": 3389,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.md",
-      "sha256": "fdce36418378e3ce836f298ed56c93c1594e857da1ac28e1f20c97517588f81a",
-      "bytes": 4160,
-      "status": "pending"
+      "sha256": "f5b1fbb33bd4e2cc03a075c21616f7e5e381b1ebf58638b602173e672b057690",
+      "bytes": 4229,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.en.md",
+      "sha256": "e713d020724b93704fe9c8e28e952e046456227d954363250bd75549410fd45a",
+      "bytes": 2820,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.md",
-      "sha256": "a0b2abbe87f570b5ba3813c7c975c0de4dcbc4bcb3a6341c75cce54e38675e64",
-      "bytes": 3414,
-      "status": "pending"
+      "sha256": "2ffa7717dc716a7f720eec205f4c8a7c0fb09178df71de6470119c90d7dc6d41",
+      "bytes": 3474,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.en.md",
+      "sha256": "15f26f4b935e5eade05cf8b267b019293f492cabfe03ca8c46dfb338f11ababa",
+      "bytes": 3897,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.md",
-      "sha256": "12d874e44d9b44bb3f46298bf742788f61444728956bf5c2c04e26df45af657a",
-      "bytes": 4348,
-      "status": "pending"
+      "sha256": "5579adca9e1fdd2ba8532fd52c8203811ebe25a18623f2c990529580c18da019",
+      "bytes": 4411,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md",
+      "sha256": "c7ee69ac0eeaf81cb4a10e82bd2536b8e329910787f03f3ed6562ac46e9a300d",
+      "bytes": 2478,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md",
-      "sha256": "609a5339457f13e3933d2c02b27a22ce23592d65bff1c6660420a93f5b76c4e6",
-      "bytes": 2955,
-      "status": "pending"
+      "sha256": "e8d1b32762c1bcd012a53905c84550660b6a156ad4aa09dc08584fa9f57f47be",
+      "bytes": 3024,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.en.md",
+      "sha256": "ebe518ae2bc6562d417a5eabfc36dc01267a43d032f236a8f5f9844237cda0cc",
+      "bytes": 2161,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.md",
-      "sha256": "15bb84cbaf6f8b5a4ba1ea7b9fe4786cd28d978508e067cae3b027e555173364",
-      "bytes": 2688,
-      "status": "pending"
+      "sha256": "a04325c5cf9659e5bf249b0264481f2d7b06cf89e69495f214554f431317bba2",
+      "bytes": 2751,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.en.md",
+      "sha256": "d387f62418b8913a306f934654afec7761f10e75d247de6587700b69290911e9",
+      "bytes": 2802,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.md",
-      "sha256": "66f59e1c2bcac7a85e45d899316c8ae86c0537dc0727122c9812e859dbc4e458",
-      "bytes": 3407,
-      "status": "pending"
+      "sha256": "b1fd9117d2e9f0de5dd4a4a2d8f7f46c609a23259d600fd04a734d0627399ab5",
+      "bytes": 3494,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.en.md",
+      "sha256": "0b2edad3d88cb25ee8ca41c8162646e03a0e196b8618c62034b9f8af773666e9",
+      "bytes": 2691,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.md",
-      "sha256": "9e8ee0433b8dc59cec1d782b46805f183b1433e7deb11a2fd97de53387f25823",
-      "bytes": 3165,
-      "status": "pending"
+      "sha256": "a8f78587bdd3025f290f8842eb02e19cce7e8bac40e8a7f7b1d405a9510dc566",
+      "bytes": 3234,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.en.md",
+      "sha256": "6075082ea3bab6979f18849e2b590e018335d621baa424e2626823d3ce8e813b",
+      "bytes": 3469,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.md",
-      "sha256": "d9e900ac4b353c1eae73cf6b50c83eacbc4dc43ab7fe28c133e1783924861bd2",
-      "bytes": 4506,
-      "status": "pending"
+      "sha256": "9d8132a2fa1e9a4f0da10c8cff8ac281ee03ccf95a7af55697a2fe5ad8ef0639",
+      "bytes": 4572,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.en.md",
+      "sha256": "66af8412f7e505f730220f4c92ec0e1dcaa7740af8facac8b0f4c286e530a684",
+      "bytes": 3112,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.md",
-      "sha256": "513a3a1ce3056414497989e212935a878fa764e99ec3a0d2c199808715983ecd",
-      "bytes": 4037,
-      "status": "pending"
+      "sha256": "02f4bc833981eacf3d6c9569704a59fbcd79d17908e6539ba439b428407f547b",
+      "bytes": 4130,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.en.md",
+      "sha256": "de0d56a4508497dd21fc0fb5857357a6ab3524efa262695dce4df7ee030e2b8a",
+      "bytes": 4379,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.md",
-      "sha256": "ffedeb45a1c094a32594834a46cf847b02cdcff53e642a4361ec3b4b6d35c71f",
-      "bytes": 5065,
-      "status": "pending"
+      "sha256": "99c1e4e3f34e1100d3080c281622861e0d2e9dfe9e9152007781bdea3ed3d788",
+      "bytes": 5134,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.en.md",
+      "sha256": "d5a2f0aa95618ad76bdd211456f1026e20fff4f7ca517d086ce094af61e2670d",
+      "bytes": 2781,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.md",
-      "sha256": "6611c12eb4111a566d9e60806184c80ff6778ccf97824af4bd6893224a8a6e95",
-      "bytes": 3508,
-      "status": "pending"
+      "sha256": "a8b7a114113f50d433919eed73eafc83a92780712b62bea75d43ec4aa1651556",
+      "bytes": 3574,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.en.md",
+      "sha256": "b254cea02827fcadee520b649e720d75eaf66bba97fb224abf0d9fc0a409567a",
+      "bytes": 5294,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.md",
-      "sha256": "8b2acfed562d89d847dff0a2ed327e6e0ce57d9e7610a8d144f42b973465bcd5",
-      "bytes": 6748,
-      "status": "pending"
+      "sha256": "b56d3738e8f27b0170902adc4675ff9f50fdc988cc26b8b39056667201a64b25",
+      "bytes": 6814,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/संग्रह.en.md",
+      "sha256": "d3d401155718644f50701dae34d622cce3b5fbc794bddcec2c6980c319b85371",
+      "bytes": 3970,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/संग्रह.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/संग्रह.md",
-      "sha256": "0680a3e87d542e51b8ea08e3acd4c1fbf6aa8d6c91059978cdf5da93a90742ac",
-      "bytes": 5359,
-      "status": "pending"
+      "sha256": "edca028a27468e7a8f39ef328997e84699e2ca880d073164901d1db92d1c34e6",
+      "bytes": 5404,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/संग्रह.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/संचायक.en.md",
+      "sha256": "a74c04b0bcc31f678e5be91a14b812a151b537f8d9bc0d6fa166243dffaa8942",
+      "bytes": 2166,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/संचायक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/संचायक.md",
-      "sha256": "464c9dc32e8490e414d06e668319b569e3ff2e24ea486c52e932dfedcccb078b",
-      "bytes": 2597,
-      "status": "pending"
+      "sha256": "02899b52c980bfa382bb988853fd77729e284a4ec319ce106e7da195481a8c68",
+      "bytes": 2642,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/संचायक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/संपीड़न.en.md",
+      "sha256": "1ff6389c2c04e5329c89e678099cc16801cbb90c43aa80eb07e173b4f6c544fc",
+      "bytes": 3638,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/संपीड़न.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/संपीड़न.md",
-      "sha256": "81c978351f498c382a3ab3f5e912cc884a3ea0f65d3d208eb33f0c109d5e2d68",
-      "bytes": 4335,
-      "status": "pending"
+      "sha256": "ceb72f0e9982b68a37e320a3b639c50da3309e1e60af1384c63dc825909f4807",
+      "bytes": 4383,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/संपीड़न.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/संपीड़नदोष.en.md",
+      "sha256": "1a44624010658bd45f670cdb1cdeafe803d5ba63d993224385823fe054c08886",
+      "bytes": 2352,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/संपीड़नदोष.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/संपीड़नदोष.md",
-      "sha256": "ca9145101eca77c2449608ba10648706e35668e5ae3f8ef8f42ce2e2aaa86a19",
-      "bytes": 3011,
-      "status": "pending"
+      "sha256": "308ffe787fb48b0880fc5ea8af0d9b305d696ded62e9620ae3b5738a4d0ed255",
+      "bytes": 3068,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/संपीड़नदोष.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/सत्र.en.md",
+      "sha256": "fe62416a3ffaaf3f7c93b053859092c6610f4c5f3f9bd7e807e131ec8e385537",
+      "bytes": 2971,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/सत्र.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सत्र.md",
-      "sha256": "ed6dcb0f8cb934df32930328898206355a3f51d9474fdff6edfcc8d389fbcb17",
-      "bytes": 3688,
-      "status": "pending"
+      "sha256": "ecef235606a7f2d3e93f9457cc4b6fcfcb1773b938e473f42ffc745c3ee98fa1",
+      "bytes": 3727,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/सत्र.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/सत्रघड़ी.en.md",
+      "sha256": "3f24b778d36c1cfed8cbd8c039cfa4c18c2892371e7da51493b0d7820c7673f9",
+      "bytes": 2010,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/सत्रघड़ी.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सत्रघड़ी.md",
-      "sha256": "372839c675e8110cf26c4e9d5d60bdc7cd1aa7805cb8ec76ef8e61c85ebb37d5",
-      "bytes": 2507,
-      "status": "pending"
+      "sha256": "3a1159a974501b40c05c2fdddc167459e1831ed15f893a43d629b4c43084c196",
+      "bytes": 2558,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/सत्रघड़ी.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/सत्रप्रबंधक.en.md",
+      "sha256": "001c25784b9296d284b24e71c9c74912f4be38fdc120dc1f0e50628ad304289d",
+      "bytes": 8936,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/सत्रप्रबंधक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सत्रप्रबंधक.md",
-      "sha256": "cb379547331ffa39f1adcd71b454bd9942e2fa35a6f4b5fafe8a712f571402b3",
-      "bytes": 10765,
-      "status": "pending"
+      "sha256": "a00774e97e5ab2aeed16ccda1183effbc74858729b1274180086474d03cfb88f",
+      "bytes": 10825,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/सत्रप्रबंधक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/सत्रप्रविष्टि.en.md",
+      "sha256": "435a84491fbad5584c302f8584966817042b5eef0884fa580b1710c228592faa",
+      "bytes": 3091,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/सत्रप्रविष्टि.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सत्रप्रविष्टि.md",
-      "sha256": "8d006e6197b4e6c5becd7ccc46743576328ebf7d9651bcba7a3fe632ebc8c8a1",
-      "bytes": 3875,
-      "status": "pending"
+      "sha256": "ecad9499d27ff71b5b2693eef94f763334a703932ada72afab1f84030401b51e",
+      "bytes": 3941,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/सत्रप्रविष्टि.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/समय.en.md",
+      "sha256": "9743c837729984d3d95cb4c462da03ac637dfb759099c210c52cd9f2fcb9d92d",
+      "bytes": 2638,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/समय.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/समय.md",
-      "sha256": "1aec5855ca0dfb4eefc130590ac170423847cd35d6829670011cc05cb9b20c24",
-      "bytes": 3629,
-      "status": "pending"
+      "sha256": "98307b53ae2fbe901443a3b1448714e3a1ea6adc4f5413e710acee9859828cab",
+      "bytes": 3665,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/समय.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/समयसीमाअपवाद.en.md",
+      "sha256": "479c269dc66223458b19d925097a87dd3c1db18c5085c2bba9b13d7ed0b6f2ed",
+      "bytes": 2531,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/समयसीमाअपवाद.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/समयसीमाअपवाद.md",
-      "sha256": "774a24d9c0452dc1f6a0823f9bb96142e8ffb96f65b393ddf817c32148edac0f",
-      "bytes": 2973,
-      "status": "pending"
+      "sha256": "22fc8052afb3a90237361c3b8e7832af3fedfdae407d1ce2981e54a91bb2b4fd",
+      "bytes": 3036,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/समयसीमाअपवाद.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/समवेबचालक.en.md",
+      "sha256": "af7dd21586a45944fe9c20eb6bf0c3f789b337dd1b5ce3c7b3bd3816d062732d",
+      "bytes": 2389,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/समवेबचालक.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/समवेबचालक.md",
-      "sha256": "383d55eecefb5d409eb385a18fe8f7b65616aaaa28b618e840a4dfa2eed36f88",
-      "bytes": 3006,
-      "status": "pending"
+      "sha256": "a8a8d674e24e8d358cde459fb49b40b3dbee2fa84ecd69bf665eb6517d4bb73d",
+      "bytes": 3060,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/समवेबचालक.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/समुच्चय.en.md",
+      "sha256": "f15d263c110a7a3aa24c3bce40077a3c0c7e047ccf4232e2825c8cce9d15aa6a",
+      "bytes": 3415,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/समुच्चय.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/समुच्चय.md",
-      "sha256": "fd24795c9722b7fc6202e05e87e450af946062422be833d24d73b888f54c3df8",
-      "bytes": 5135,
-      "status": "pending"
+      "sha256": "7c474a1faf87db4f46130b4082725f17904dc74863ef0591b42c05859cb8a41c",
+      "bytes": 5183,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/समुच्चय.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/समूहकार्य.en.md",
+      "sha256": "0d85a9b29c50553c2cae852a568b5f8b74f511ccf67e5342edc02011437a4e71",
+      "bytes": 9818,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/समूहकार्य.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/समूहकार्य.md",
-      "sha256": "2256f9914943393df1efb70f70272081fc46236f6ae76d7dd36708b6171c0b2c",
-      "bytes": 13692,
-      "status": "pending"
+      "sha256": "4c85dc98b7c9bec8a4de377ece7350f8a4a5af2953440967350735a4359e2662",
+      "bytes": 13746,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/समूहकार्य.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/समूहन.en.md",
+      "sha256": "c773811c80e405b6f8534beae05e84c4476ee60f940961d14977d093abb6162b",
+      "bytes": 2281,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/समूहन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/समूहन.md",
-      "sha256": "cfe1e7c5fd24a7f972a2cb9e6cdbabfb8d85ed64c975bcc00144bc1cef88ddd2",
-      "bytes": 3016,
-      "status": "pending"
+      "sha256": "90ef71f451535bd5991fc9a9dbe16ba904fa1f2af74d0c3374db8e46d44a593c",
+      "bytes": 3058,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/समूहन.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/सर्वरतंत्र.en.md",
+      "sha256": "a3195efce670c44f8e5739cc5dd44a64c08ef902d8284c37f894b3daa625af85",
+      "bytes": 3775,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/सर्वरतंत्र.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सर्वरतंत्र.md",
-      "sha256": "ed469fc59534134ed0c8e51f5fd9895aee926546f59ba562dd777b74e9889502",
-      "bytes": 5091,
-      "status": "pending"
+      "sha256": "4d2dfd73683a17f75fcdc4ba1aedf933894531c3643b15b6213e40c85c8b30ad",
+      "bytes": 5148,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/सर्वरतंत्र.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/सांख्यिकी.en.md",
+      "sha256": "6c60b95e04a7138003bc2e09397cd63b71279b18b6ccf54459f565988307cc6f",
+      "bytes": 2441,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/सांख्यिकी.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सांख्यिकी.md",
-      "sha256": "221a1620bb122fdfcfa1c1568b1f5404949319f12c8a1061d50032138eadfc8a",
-      "bytes": 3210,
-      "status": "pending"
+      "sha256": "f285e9d3a5b64c4e8a6c7ba4ee089b0c60bedd69dd890566dcdbbeb529fa5f8b",
+      "bytes": 3264,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/सांख्यिकी.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/सुरक्षा.en.md",
+      "sha256": "3437e4ed5270263ba59e1d9c115834b19083e223e0b0d663d64221ec41395464",
+      "bytes": 2028,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/सुरक्षा.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सुरक्षा.md",
-      "sha256": "3f0d0a079f3aeeaff506a07c0c093316af1ab090888a3bbda22c85f5fe1fb099",
-      "bytes": 2671,
-      "status": "pending"
+      "sha256": "66809df219ff9664d0735945c86ae9d1774c1e9fcca5dd332f39af846d18927e",
+      "bytes": 2719,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/सुरक्षा.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/सुरक्षाघड़ी.en.md",
+      "sha256": "4d3f63d159d79c7adda2787fe941545191430fa92f1255f2ef95a44925908416",
+      "bytes": 2139,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/सुरक्षाघड़ी.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सुरक्षाघड़ी.md",
-      "sha256": "a17beb5beecf9964384607f63f49eb2030c596626d6a9d4c56b2e3a94dae6349",
-      "bytes": 2887,
-      "status": "pending"
+      "sha256": "4a8a7d223dc069d66dcabd5377e3af94a926adaa27205922b4d0d47761c73a1c",
+      "bytes": 2947,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/सुरक्षाघड़ी.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/सुरक्षितवेब.en.md",
+      "sha256": "1ed1e512fe567abf7efb82a0e97c1d5c4d2426d9e0a5db90029456810684caa0",
+      "bytes": 2714,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/reference/types/सुरक्षितवेब.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सुरक्षितवेब.md",
-      "sha256": "696689710449460e5e56993d71b08d9300be60ed7790c0c9d27e8e587736b1a4",
-      "bytes": 3174,
-      "status": "pending"
+      "sha256": "fc9b33d2b0cb425c159553d8fa193be1d4085c5ec287415f4a267ed0ebcfbfcb",
+      "bytes": 3234,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/reference/types/सुरक्षितवेब.en.md"
     },
     {
       "path": "tutorial/tagged-unions/README.md",
@@ -2564,8 +3934,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 66,
-  "paired_pages": 132,
+  "pairs": 203,
+  "paired_pages": 406,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -2679,143 +4049,6 @@
     "tutorial/standard-library/09-sets.md",
     "tutorial/standard-library/10-python.md",
     "tutorial/standard-library/README.md",
-    "tutorial/standard-library/reference-data/runtime-uses.md",
-    "tutorial/standard-library/reference/README.md",
-    "tutorial/standard-library/reference/types/अधिकृतचालक.md",
-    "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.md",
-    "tutorial/standard-library/reference/types/असमकालिकबंदनीय.md",
-    "tutorial/standard-library/reference/types/असमजाल.md",
-    "tutorial/standard-library/reference/types/असमजालप्रवाह.md",
-    "tutorial/standard-library/reference/types/असमजालप्रवेश.md",
-    "tutorial/standard-library/reference/types/असमडाटातंत्र.md",
-    "tutorial/standard-library/reference/types/असमडेटा.md",
-    "tutorial/standard-library/reference/types/असमडेटाकथन.md",
-    "tutorial/standard-library/reference/types/असमडेटाक्रिया.md",
-    "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.md",
-    "tutorial/standard-library/reference/types/असमडेटाप्रवेश.md",
-    "tutorial/standard-library/reference/types/असमडेटालेनदेन.md",
-    "tutorial/standard-library/reference/types/असमडेटासंबंध.md",
-    "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.md",
-    "tutorial/standard-library/reference/types/असमवेबआगमन.md",
-    "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.md",
-    "tutorial/standard-library/reference/types/असमवेबउन्नयन.md",
-    "tutorial/standard-library/reference/types/असमवेबचालक.md",
-    "tutorial/standard-library/reference/types/असमवेबधारा.md",
-    "tutorial/standard-library/reference/types/असमवेबमार्ग.md",
-    "tutorial/standard-library/reference/types/असमसुरक्षितवेब.md",
-    "tutorial/standard-library/reference/types/असमसॉकेटधारा.md",
-    "tutorial/standard-library/reference/types/इकाई.md",
-    "tutorial/standard-library/reference/types/एक्सेल.md",
-    "tutorial/standard-library/reference/types/एचटीटीपी.md",
-    "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.md",
-    "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md",
-    "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.md",
-    "tutorial/standard-library/reference/types/एसक्यूएलनियम.md",
-    "tutorial/standard-library/reference/types/एसक्यूलाइट.md",
-    "tutorial/standard-library/reference/types/कथन.md",
-    "tutorial/standard-library/reference/types/कार्य.md",
-    "tutorial/standard-library/reference/types/कार्यआधार.md",
-    "tutorial/standard-library/reference/types/कार्यघड़ी.md",
-    "tutorial/standard-library/reference/types/कार्यतंत्र.md",
-    "tutorial/standard-library/reference/types/कार्यफल.md",
-    "tutorial/standard-library/reference/types/कार्यशून्य.md",
-    "tutorial/standard-library/reference/types/कार्यसमूह.md",
-    "tutorial/standard-library/reference/types/कार्यसीमा.md",
-    "tutorial/standard-library/reference/types/कुकी.md",
-    "tutorial/standard-library/reference/types/कूटशब्द.md",
-    "tutorial/standard-library/reference/types/गणित.md",
-    "tutorial/standard-library/reference/types/चयनक.md",
-    "tutorial/standard-library/reference/types/चित्रण.md",
-    "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.md",
-    "tutorial/standard-library/reference/types/जालतंत्र.md",
-    "tutorial/standard-library/reference/types/जालनियम.md",
-    "tutorial/standard-library/reference/types/जेसन.md",
-    "tutorial/standard-library/reference/types/डाटातंत्र.md",
-    "tutorial/standard-library/reference/types/डेटा.md",
-    "tutorial/standard-library/reference/types/डेटाअवस्था.md",
-    "tutorial/standard-library/reference/types/डेटाकथन.md",
-    "tutorial/standard-library/reference/types/डेटाचेकसम.md",
-    "tutorial/standard-library/reference/types/डेटानियम.md",
-    "tutorial/standard-library/reference/types/डेटाबेस.md",
-    "tutorial/standard-library/reference/types/डेटालेनदेन.md",
-    "tutorial/standard-library/reference/types/डेटासंबंध.md",
-    "tutorial/standard-library/reference/types/तंत्र.md",
-    "tutorial/standard-library/reference/types/तुलनाकार.md",
-    "tutorial/standard-library/reference/types/द्विदिशधारा.md",
-    "tutorial/standard-library/reference/types/निरस्तअपवाद.md",
-    "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.md",
-    "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.md",
-    "tutorial/standard-library/reference/types/निर्देशिका.md",
-    "tutorial/standard-library/reference/types/पथ.md",
-    "tutorial/standard-library/reference/types/परिणाम.md",
-    "tutorial/standard-library/reference/types/परीक्षण.md",
-    "tutorial/standard-library/reference/types/पाइथन.md",
-    "tutorial/standard-library/reference/types/पाइथनबंधन.md",
-    "tutorial/standard-library/reference/types/पाइथनवस्तु.md",
-    "tutorial/standard-library/reference/types/पाठस्वरूप.md",
-    "tutorial/standard-library/reference/types/पाठ्य.md",
-    "tutorial/standard-library/reference/types/पूर्णांकक्रम.md",
-    "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.md",
-    "tutorial/standard-library/reference/types/पोस्टतंत्र.md",
-    "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.md",
-    "tutorial/standard-library/reference/types/प्रवाह.md",
-    "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.md",
-    "tutorial/standard-library/reference/types/प्रवेशरक्षक.md",
-    "tutorial/standard-library/reference/types/फ़ाइल.md",
-    "tutorial/standard-library/reference/types/बंदनीय.md",
-    "tutorial/standard-library/reference/types/माइग्रेशन.md",
-    "tutorial/standard-library/reference/types/माइग्रेशनयोजना.md",
-    "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.md",
-    "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.md",
-    "tutorial/standard-library/reference/types/यादृच्छिक.md",
-    "tutorial/standard-library/reference/types/रूपांतरक.md",
-    "tutorial/standard-library/reference/types/रूपांतरण.md",
-    "tutorial/standard-library/reference/types/लेखा.md",
-    "tutorial/standard-library/reference/types/लेनदेन.md",
-    "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md",
-    "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.md",
-    "tutorial/standard-library/reference/types/विन्यास.md",
-    "tutorial/standard-library/reference/types/विलंबकार्य.md",
-    "tutorial/standard-library/reference/types/वेब.md",
-    "tutorial/standard-library/reference/types/वेबअनुप्रयोग.md",
-    "tutorial/standard-library/reference/types/वेबअनुरोध.md",
-    "tutorial/standard-library/reference/types/वेबउत्तर.md",
-    "tutorial/standard-library/reference/types/वेबचालक.md",
-    "tutorial/standard-library/reference/types/वेबत्रुटि.md",
-    "tutorial/standard-library/reference/types/वेबमार्ग.md",
-    "tutorial/standard-library/reference/types/वेबशीर्षभाग.md",
-    "tutorial/standard-library/reference/types/वेबसंबंध.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटकूट.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटचालक.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.md",
-    "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.md",
-    "tutorial/standard-library/reference/types/संग्रह.md",
-    "tutorial/standard-library/reference/types/संचायक.md",
-    "tutorial/standard-library/reference/types/संपीड़न.md",
-    "tutorial/standard-library/reference/types/संपीड़नदोष.md",
-    "tutorial/standard-library/reference/types/सत्र.md",
-    "tutorial/standard-library/reference/types/सत्रघड़ी.md",
-    "tutorial/standard-library/reference/types/सत्रप्रबंधक.md",
-    "tutorial/standard-library/reference/types/सत्रप्रविष्टि.md",
-    "tutorial/standard-library/reference/types/समय.md",
-    "tutorial/standard-library/reference/types/समयसीमाअपवाद.md",
-    "tutorial/standard-library/reference/types/समवेबचालक.md",
-    "tutorial/standard-library/reference/types/समुच्चय.md",
-    "tutorial/standard-library/reference/types/समूहकार्य.md",
-    "tutorial/standard-library/reference/types/समूहन.md",
-    "tutorial/standard-library/reference/types/सर्वरतंत्र.md",
-    "tutorial/standard-library/reference/types/सांख्यिकी.md",
-    "tutorial/standard-library/reference/types/सुरक्षा.md",
-    "tutorial/standard-library/reference/types/सुरक्षाघड़ी.md",
-    "tutorial/standard-library/reference/types/सुरक्षितवेब.md",
     "tutorial/tagged-unions/README.md",
     "tutorial/typed-api/README.md",
     "tutorial/unicode-identifiers/README.md",
@@ -3084,10 +4317,6 @@
     ],
     [
       "README-hi.md",
-      "tutorial/standard-library/reference/README.md"
-    ],
-    [
-      "README-hi.md",
       "tutorial/tagged-unions/README.md"
     ],
     [
@@ -3312,10 +4541,6 @@
     ],
     [
       "README.md",
-      "tutorial/standard-library/reference/README.md"
-    ],
-    [
-      "README.md",
       "tutorial/tagged-unions/README.md"
     ],
     [
@@ -3483,10 +4708,6 @@
       "tutorial/standard-library/06-files.md"
     ],
     [
-      "book/05-libraries-and-resources.en.md",
-      "tutorial/standard-library/reference/README.md"
-    ],
-    [
       "book/05-libraries-and-resources.md",
       "docs/exceptions.md"
     ],
@@ -3523,10 +4744,6 @@
       "tutorial/standard-library/06-files.md"
     ],
     [
-      "book/05-libraries-and-resources.md",
-      "tutorial/standard-library/reference/README.md"
-    ],
-    [
       "book/06-projects-and-testing.en.md",
       "docs/application-foundations.md"
     ],
@@ -3725,14 +4942,6 @@
     [
       "book/08-build-an-application.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "book/README.en.md",
-      "tutorial/standard-library/reference/README.md"
-    ],
-    [
-      "book/README.md",
-      "tutorial/standard-library/reference/README.md"
     ],
     [
       "docs/architecture-hi.md",
@@ -3940,14 +5149,6 @@
     ],
     [
       "docs/language-spec-hi.md",
-      "tutorial/standard-library/reference/README.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "tutorial/standard-library/reference/types/समुच्चय.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
       "tutorial/unicode-identifiers/README.md"
     ],
     [
@@ -4049,14 +5250,6 @@
     [
       "docs/language-spec.md",
       "tutorial/standard-library/09-sets.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "tutorial/standard-library/reference/README.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "tutorial/standard-library/reference/types/समुच्चय.md"
     ],
     [
       "docs/language-spec.md",
@@ -4376,10 +5569,6 @@
     ],
     [
       "tutorial/README.en.md",
-      "tutorial/standard-library/reference/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
       "tutorial/tagged-unions/README.md"
     ],
     [
@@ -4468,10 +5657,6 @@
     ],
     [
       "tutorial/README.md",
-      "tutorial/standard-library/reference/README.md"
-    ],
-    [
-      "tutorial/README.md",
       "tutorial/tagged-unions/README.md"
     ],
     [
@@ -4495,12 +5680,1316 @@
       "tutorial/standard-library/README.md"
     ],
     [
-      "tutorial/standard-library/reference-data/README.en.md",
-      "tutorial/standard-library/reference/README.md"
+      "tutorial/standard-library/reference-data/runtime-uses.en.md",
+      "tutorial/async/README.md"
     ],
     [
-      "tutorial/standard-library/reference-data/README.md",
-      "tutorial/standard-library/reference/README.md"
+      "tutorial/standard-library/reference-data/runtime-uses.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "docs/collections.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/compression/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/null-safety/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/tagged-unions/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "docs/collections.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/compression/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/null-safety/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/tagged-unions/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/README.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/अधिकृतचालक.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/अधिकृतचालक.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमकालिकबंदनीय.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमकालिकबंदनीय.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमजाल.en.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमजाल.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमजालप्रवाह.en.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमजालप्रवाह.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमजालप्रवेश.en.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमजालप्रवेश.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडाटातंत्र.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडाटातंत्र.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटा.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटा.en.md",
+      "tutorial/database-providers/sqlserver.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटा.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटा.md",
+      "tutorial/database-providers/sqlserver.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटाकथन.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटाकथन.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटाक्रिया.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटाक्रिया.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटाप्रवेश.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटाप्रवेश.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटालेनदेन.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटालेनदेन.en.md",
+      "tutorial/orm/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटालेनदेन.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटालेनदेन.md",
+      "tutorial/orm/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटासंबंध.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटासंबंध.en.md",
+      "tutorial/database-providers/sqlserver.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटासंबंध.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमडेटासंबंध.md",
+      "tutorial/database-providers/sqlserver.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबआगमन.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबआगमन.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबउन्नयन.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबउन्नयन.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबचालक.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबचालक.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबधारा.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबधारा.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबमार्ग.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमवेबमार्ग.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमसुरक्षितवेब.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमसुरक्षितवेब.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमसॉकेटधारा.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/असमसॉकेटधारा.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/इकाई.en.md",
+      "tutorial/tagged-unions/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/इकाई.md",
+      "tutorial/tagged-unions/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपी.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपी.en.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपी.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपी.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.en.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.en.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एसक्यूएलनियम.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एसक्यूएलनियम.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एसक्यूलाइट.en.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/एसक्यूलाइट.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कथन.en.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कथन.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कथन.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कथन.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्य.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्य.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यआधार.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यआधार.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यघड़ी.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यघड़ी.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यतंत्र.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यतंत्र.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यफल.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यफल.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यशून्य.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यशून्य.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यसमूह.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यसमूह.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यसीमा.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कार्यसीमा.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कुकी.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कुकी.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कूटशब्द.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/कूटशब्द.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/गणित.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/गणित.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/चयनक.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/चयनक.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.en.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/जालतंत्र.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/जालतंत्र.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/जालनियम.en.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/जालनियम.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/जेसन.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/जेसन.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डाटातंत्र.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डाटातंत्र.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटा.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटा.en.md",
+      "tutorial/database-providers/sqlserver.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटा.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटा.md",
+      "tutorial/database-providers/sqlserver.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटाअवस्था.en.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटाअवस्था.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटाकथन.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटाकथन.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटाचेकसम.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटाचेकसम.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटानियम.en.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटानियम.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटाबेस.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटाबेस.en.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटाबेस.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटाबेस.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटालेनदेन.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटालेनदेन.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटासंबंध.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटासंबंध.en.md",
+      "tutorial/database-providers/sqlserver.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटासंबंध.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/डेटासंबंध.md",
+      "tutorial/database-providers/sqlserver.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/तंत्र.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/तंत्र.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/तुलनाकार.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/तुलनाकार.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/द्विदिशधारा.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/द्विदिशधारा.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/निरस्तअपवाद.en.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/निरस्तअपवाद.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/निरस्तअपवाद.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/निरस्तअपवाद.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/निर्देशिका.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/निर्देशिका.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पथ.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पथ.en.md",
+      "tutorial/standard-library/07-errors-and-recipes.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पथ.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पथ.md",
+      "tutorial/standard-library/07-errors-and-recipes.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/परिणाम.en.md",
+      "tutorial/tagged-unions/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/परिणाम.md",
+      "tutorial/tagged-unions/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/परीक्षण.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/परीक्षण.en.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/परीक्षण.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/परीक्षण.md",
+      "tutorial/networking/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पाठस्वरूप.en.md",
+      "tutorial/standard-library/08-formatting.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पाठस्वरूप.md",
+      "tutorial/standard-library/08-formatting.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पाठ्य.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पाठ्य.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पूर्णांकक्रम.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पूर्णांकक्रम.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पोस्टतंत्र.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/पोस्टतंत्र.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/प्रवाह.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/प्रवाह.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/प्रवेशरक्षक.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/प्रवेशरक्षक.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/फ़ाइल.en.md",
+      "tutorial/standard-library/06-files.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/फ़ाइल.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/फ़ाइल.md",
+      "tutorial/standard-library/06-files.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/फ़ाइल.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/बंदनीय.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/बंदनीय.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/माइग्रेशन.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/माइग्रेशन.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/माइग्रेशनयोजना.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/माइग्रेशनयोजना.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/यादृच्छिक.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/यादृच्छिक.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/रूपांतरक.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/रूपांतरक.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/रूपांतरण.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/रूपांतरण.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/लेखा.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/लेखा.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/लेनदेन.en.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/लेनदेन.md",
+      "tutorial/sqlite/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.en.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.en.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md",
+      "tutorial/async-io/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/विन्यास.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/विन्यास.en.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/विन्यास.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/विन्यास.md",
+      "tutorial/database-providers/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/विलंबकार्य.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/विलंबकार्य.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेब.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेब.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबअनुप्रयोग.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबअनुप्रयोग.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबअनुरोध.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबअनुरोध.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबउत्तर.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबउत्तर.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबचालक.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबचालक.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबत्रुटि.en.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबत्रुटि.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबत्रुटि.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबत्रुटि.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबमार्ग.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबमार्ग.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबशीर्षभाग.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबशीर्षभाग.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसंबंध.en.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसंबंध.md",
+      "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटकूट.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटकूट.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटचालक.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटचालक.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.md",
+      "docs/websocket.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/संग्रह.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/संग्रह.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/संचायक.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/संचायक.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/संपीड़न.en.md",
+      "tutorial/compression/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/संपीड़न.md",
+      "tutorial/compression/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/संपीड़नदोष.en.md",
+      "tutorial/compression/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/संपीड़नदोष.md",
+      "tutorial/compression/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सत्र.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सत्र.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सत्रघड़ी.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सत्रघड़ी.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सत्रप्रबंधक.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सत्रप्रबंधक.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सत्रप्रविष्टि.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सत्रप्रविष्टि.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समय.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समय.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समयसीमाअपवाद.en.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समयसीमाअपवाद.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समयसीमाअपवाद.md",
+      "docs/exceptions.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समयसीमाअपवाद.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समवेबचालक.en.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समवेबचालक.md",
+      "docs/async-http-server.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समुच्चय.en.md",
+      "tutorial/standard-library/09-sets.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समुच्चय.md",
+      "tutorial/standard-library/09-sets.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समूहकार्य.en.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समूहकार्य.md",
+      "tutorial/async/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समूहन.en.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/समूहन.md",
+      "tutorial/application-foundations/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सर्वरतंत्र.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सर्वरतंत्र.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सुरक्षा.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सुरक्षा.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सुरक्षाघड़ी.en.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सुरक्षाघड़ी.md",
+      "tutorial/standard-library/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सुरक्षितवेब.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "tutorial/standard-library/reference/types/सुरक्षितवेब.md",
+      "tutorial/authentication/README.md"
     ]
   ],
   "errors": [],

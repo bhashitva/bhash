@@ -37,6 +37,8 @@ This index lists English editions with a registered Hindi counterpart. During th
 
 ## Packages and interoperability
 
+- [Complete standard-library API](../tutorial/standard-library/reference/README.en.md)
+
 - [Package distribution](package-distribution.en.md)
 - [Typed C-library binding guide](typed-c-library-bindings.en.md)
 - [C interoperability design](typed-c-interop-design.en.md)

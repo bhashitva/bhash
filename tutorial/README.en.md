@@ -6,7 +6,7 @@
 
 For a learning sequence, read the [Programming with Bhash book](../book/README.en.md).
 
-To find an API on a class, interface, or record, open the [complete standard-library type list](standard-library/reference/README.md).
+To find an API on a class, interface, or record, open the [complete standard-library type list](standard-library/reference/README.en.md).
 
 This folder contains topic reference examples and explanations. Open the relevant page when working on a particular task, run its examples, and understand the limitations. This is not a sequenced classroom course; that is in [lessons/](../lessons/README.en.md).
 

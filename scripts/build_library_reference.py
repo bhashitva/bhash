@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Build or check the Hindi reference using the compiler's public API and source examples."""
+"""Build or check independent Hindi and English references from one compiler API inventory."""
 
 import argparse
 from collections import defaultdict
@@ -13,6 +13,7 @@ import re
 import subprocess
 import tempfile
 import textwrap
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 TUTORIAL = ROOT / "tutorial/standard-library"
@@ -53,6 +54,52 @@ GUIDES = {
     "सुरक्षा": "tutorial/authentication/README.md",
 }
 KINDS = {"class": "वर्ग", "interface": "अनुबंध", "record": "अभिलेख", "union": "विकल्पसमूह"}
+ENGLISH_GROUPS = (
+    "Basic functions and runtime bindings", "Collections and application foundations", "HTTP client",
+    "SQLite", "Shared database providers", "Database migrations", "HTTP server and web applications",
+    "Authentication and sessions", "Asynchronous tasks and cancellation", "Asynchronous databases",
+    "Asynchronous HTTP server and streams", "WebSocket server and messages", "Tagged unions and typed results",
+    "Compression results and errors", "Compression provider",
+)
+
+
+def tx(language, hindi, english):
+    return hindi if language == "hi" else english
+
+
+def heading(level, hindi, english, language):
+    if language == "hi" or hindi == english:
+        return "#" * level + " " + hindi
+    # Keep all public Hindi destinations usable in the companion edition too.
+    anchor = "".join("-" if ch == " " else ch for ch in hindi.lower()
+                     if ch in " -_" or unicodedata.category(ch)[0] in "LMN")
+    return f'<a id="{anchor}"></a>\n\n' + "#" * level + " " + english
+
+
+@lru_cache
+def documentation_pairs():
+    registry = json.loads((ROOT / "docs/i18n/pairs.json").read_text(encoding="utf-8"))
+    return {pair[lang]: (lang, pair["hi" if lang == "en" else "en"])
+            for pair in registry["pairs"] for lang in ("hi", "en")}
+
+
+def localized_data(language):
+    schemas = {"types": (3, 4), "methods": (3, 3), "fields": (2, 2), "notes": (2, 2)}
+    result = []
+    for name, bounds in schemas.items():
+        original = rows(name + ".txt", *bounds)
+        translated = rows(name + ".en.txt", 2, 2)
+        if set(original) != set(translated):
+            raise ValueError(f"{name}.en.txt: missing={set(original) - set(translated)} extra={set(translated) - set(original)}")
+        if language == "hi":
+            result.append(original)
+        elif name == "types":
+            result.append({key: (value[0], translated[key][0], *value[2:]) for key, value in original.items()})
+        elif name == "methods":
+            result.append({key: (value[0], translated[key][0]) for key, value in original.items()})
+        else:
+            result.append(translated)
+    return result
 
 
 @dataclass(order=True)
@@ -95,7 +142,15 @@ def rows(name, minimum, maximum):
     return result
 
 
-def link(page, target, label):
+def link(page, target, label, edition_switch=False):
+    target = Path(target).as_posix()
+    if not edition_switch:
+        language = "en" if page.name.endswith(".en.md") else "hi"
+        if target.startswith(OUTPUT.relative_to(ROOT).as_posix() + "/"):
+            if language == "en" and not target.endswith(".en.md"):
+                target = target[:-3] + ".en.md"
+        elif target in documentation_pairs() and documentation_pairs()[target][0] != language:
+            target = documentation_pairs()[target][1]
     path = ROOT / target
     if not path.is_file() and not path.is_relative_to(OUTPUT):
         raise ValueError(f"Missing reference target: {target}")
@@ -170,26 +225,26 @@ def inherited(api_type, types):
         yield from walk(parent)
 
 
-def method_row(methods, owner, member, inherited_from=""):
+def method_row(methods, owner, member, inherited_from="", language="hi"):
     english, description = describe(methods, owner, member)
     name = f"{code(member['name'])} ({english})"
-    modifiers = ["साझा" if member["shared"] else "सदस्य"]
+    modifiers = [tx(language, "साझा", "static") if member["shared"] else tx(language, "सदस्य", "instance")]
     result = code(member["result"])
     if member["async"]:
-        modifiers.append("असमकालिक")
-        result += " · प्रतीक्षा का फल"
+        modifiers.append(tx(language, "असमकालिक", "async"))
+        result += tx(language, " · प्रतीक्षा का फल", " · awaited result")
     if member["name"].startswith("आंतरिक"):
-        modifiers.append("रनटाइम")
+        modifiers.append(tx(language, "रनटाइम", "runtime"))
     if inherited_from:
         description = inherited_from + " · " + description
     return f"| {name} | {', '.join(modifiers)} | {code(parameters(member)) if member['parameters'] else '—'} | {result} | {description} |"
 
 
-def field_row(descriptions, owner, member, origin=""):
-    access = "पढ़ना और लिखना" if member["mutable"] else "केवल पढ़ना"
-    shared = "साझा" if member["shared"] else "सदस्य"
+def field_row(descriptions, owner, member, origin="", language="hi"):
+    access = tx(language, "पढ़ना और लिखना", "read/write") if member["mutable"] else tx(language, "केवल पढ़ना", "read-only")
+    shared = tx(language, "साझा", "static") if member["shared"] else tx(language, "सदस्य", "instance")
     if member["name"].startswith("आंतरिक"):
-        access += " · रनटाइम के लिए"
+        access += tx(language, " · रनटाइम के लिए", " · runtime only")
     name = member["name"]
     description = (descriptions.get(f"{owner}.{name}") or descriptions[name])[0]
     return f"| {code(name)} | {code(member['result'])} | {shared} | {access}{origin} | {description} |"
@@ -200,7 +255,8 @@ def example_sources():
     paths = []
     for rank, folder in enumerate(roots):
         paths.extend((5 if path == RUNTIME_EXAMPLES else rank, path) for path in sorted((ROOT / folder).rglob("*"))
-                     if not path.is_relative_to(OUTPUT) and path.suffix in {".bhash", ".md"})
+                     if not path.is_relative_to(OUTPUT) and path.suffix in {".bhash", ".md"}
+                     and not path.name.endswith(".en.md"))
     for rank, path in paths:
         text = path.read_text(encoding="utf-8-sig")
         blocks = [text] if path.suffix == ".bhash" else re.findall(r"^\x60{3}bhash[^\n]*\n([\s\S]*?)^\x60{3}\s*$", text, re.M)
@@ -286,91 +342,98 @@ def type_link(page, name, label=None):
     return link(page, OUTPUT.relative_to(ROOT) / "types" / f"{name}.md", label or code(name))
 
 
-def render_type(page, api_type, types, meta, methods, descriptions, notes, examples):
+def render_type(page, api_type, types, meta, methods, descriptions, notes, examples, language="hi"):
     name = api_type["name"]
     english, introduction, *internal = meta[name]
     generic = "<" + ", ".join(api_type["typeParameters"]) + ">" if api_type["typeParameters"] else ""
     title = name + generic
     members = api_type["members"]
     ancestors = list(inherited(api_type, types))
-    out = [INTRO.rstrip(), "", f"# {code(title)} ({english})", "",
-           link(page, OUTPUT.relative_to(ROOT) / "README.md", "सभी प्रकार"), "",
-           introduction, "", f"**प्रकार** · {KINDS[api_type['kind']]} · {code('मानक.' + title)}", ""]
+    other = page.with_name(page.name.replace(".en.md", ".md") if language == "en" else page.stem + ".en.md")
+    intro = tx(language, INTRO.rstrip(), "<!-- Generated by scripts/build_library_reference.py. Edit reference-data instead. -->")
+    out = [intro, "", f"# {code(title)} ({english})", "",
+           link(page, other.relative_to(ROOT), tx(language, "English edition", "हिन्दी संस्करण"), True), "",
+           link(page, OUTPUT.relative_to(ROOT) / "README.md", tx(language, "सभी प्रकार", "All types")), "",
+           introduction, "", f"**{tx(language, 'प्रकार', 'Type')}** · {tx(language, KINDS[api_type['kind']], api_type['kind'])} · {code('मानक.' + title)}", ""]
     if internal:
-        out += ["**रनटाइम का सहायक प्रकार।** इसके सीधे उपयोग के लिए नीचे संहिता के कार्यान्वयन के अंश देखें।", ""]
+        out += [tx(language, "**रनटाइम का सहायक प्रकार।** इसके सीधे उपयोग के लिए नीचे संहिता के कार्यान्वयन के अंश देखें।", "**Runtime helper type.** For direct use, see the library implementation excerpts below."), ""]
     if api_type["parents"]:
         base_links = []
         for parent in api_type["parents"]:
             base = plain_type(parent)
             base_links.append(type_link(page, base, code(parent)) if base in types else link(page, "docs/exceptions.md", code(parent)))
-        out += ["**आधार प्रकार और अनुबंध** · " + ", ".join(base_links), ""]
+        out += [tx(language, "**आधार प्रकार और अनुबंध** · ", "**Base types and interfaces** · ") + ", ".join(base_links), ""]
     guide = GUIDES.get(name, GROUPS[api_type["source"]][1])
-    out += [link(page, guide, "व्यवहार, लक्ष्य और चलाने की तैयारी"), ""]
+    out += [link(page, guide, tx(language, "व्यवहार, लक्ष्य और चलाने की तैयारी", "Behavior, targets and execution setup")), ""]
     if name in notes:
-        out += ["**उपयोग का अनुबंध** · " + notes[name][0], ""]
-    out += ["## निर्माता (Constructors)", ""]
+        out += [tx(language, "**उपयोग का अनुबंध** · ", "**Usage contract** · ") + notes[name][0], ""]
+    out += [heading(2, "निर्माता (Constructors)", "Constructors", language), ""]
     constructors = [m for m in members if m["kind"] == "constructor"]
     if constructors:
-        out += ["| निर्माण | मापदंड (नाम और प्रकार) | बना मान |", "| --- | --- | --- |"]
+        out += [tx(language, "| निर्माण | मापदंड (नाम और प्रकार) | बना मान |", "| Construction | Parameters (names and types) | Created value |"), "| --- | --- | --- |"]
         for member in constructors:
             args = parameters(member)
             call = "नया " + title + "(" + ", ".join(p["name"] for p in member["parameters"]) + ")"
             out.append(f"| {code(call)} | {code(args) if args else '—'} | {code(title)} |")
         out.append("")
     elif api_type["kind"] == "interface":
-        out += ["इस अनुबंध को किसी वर्ग में लागू करें।", ""]
+        out += [tx(language, "इस अनुबंध को किसी वर्ग में लागू करें।", "Implement this interface in a class."), ""]
     else:
-        out += ["यहाँ कोई सार्वजनिक निर्माता उपलब्ध नहीं है। साझा फलन या संबंधित फ़ैक्टरी से शुरू करें।", ""]
-    out += ["## सार्वजनिक फलन (Methods)", ""]
+        out += [tx(language, "यहाँ कोई सार्वजनिक निर्माता उपलब्ध नहीं है। साझा फलन या संबंधित फ़ैक्टरी से शुरू करें।", "No public constructor is available here. Start with a static method or the appropriate factory."), ""]
+    out += [heading(2, "सार्वजनिक फलन (Methods)", "Public methods", language), ""]
     own_methods = [m for m in members if m["kind"] == "method"]
     inherited_methods = [(origin, m) for origin, m in ancestors if m["kind"] == "method"]
     if own_methods or inherited_methods:
-        out += ["| फलन | बुलाने का रूप | मापदंड (नाम और प्रकार) | फल (प्रकार) | व्यवहार |", "| --- | --- | --- | --- | --- |"]
-        out += [method_row(methods, name, m) for m in own_methods]
-        out += [method_row(methods, origin, m, type_link(page, origin)) for origin, m in inherited_methods]
+        out += [tx(language, "| फलन | बुलाने का रूप | मापदंड (नाम और प्रकार) | फल (प्रकार) | व्यवहार |", "| Method | Invocation | Parameters (names and types) | Result (type) | Behavior |"), "| --- | --- | --- | --- | --- |"]
+        out += [method_row(methods, name, m, language=language) for m in own_methods]
+        out += [method_row(methods, origin, m, type_link(page, origin), language) for origin, m in inherited_methods]
         out.append("")
         if any(m["result"] == "शून्य" for m in own_methods) or any(m["result"] == "शून्य" for _, m in inherited_methods):
-            out += [f"{code('शून्य')} वाले फलन कोई मान नहीं लौटाते।", ""]
+            out += [code('शून्य') + tx(language, " वाले फलन कोई मान नहीं लौटाते।", " methods do not return a value."), ""]
     else:
-        out += ["यह प्रकार कोई सार्वजनिक फलन घोषित या प्राप्त नहीं करता।", ""]
-    fields = [field_row(descriptions, name, m) for m in members if m["kind"] == "field"]
+        out += [tx(language, "यह प्रकार कोई सार्वजनिक फलन घोषित या प्राप्त नहीं करता।", "This type declares or inherits no public methods."), ""]
+    fields = [field_row(descriptions, name, m, language=language) for m in members if m["kind"] == "field"]
     fields += [field_row(descriptions, origin, m, " · " + (type_link(page, origin) if origin in types else
-               link(page, "docs/exceptions.md", code(origin)))) for origin, m in ancestors if m["kind"] == "field"]
+               link(page, "docs/exceptions.md", code(origin))), language) for origin, m in ancestors if m["kind"] == "field"]
     if fields:
-        out += ["## सार्वजनिक क्षेत्र (Fields)", "", "| क्षेत्र | प्रकार | रूप | पहुँच | अर्थ |",
+        out += [heading(2, "सार्वजनिक क्षेत्र (Fields)", "Public fields", language), "", tx(language, "| क्षेत्र | प्रकार | रूप | पहुँच | अर्थ |", "| Field | Type | Form | Access | Meaning |"),
                 "| --- | --- | --- | --- | --- |", *fields, ""]
-    out += ["## उपयोग के उदाहरण (Usage examples)", "",
-            "ये कोड अंश हैं। आयात, आरंभिक मान और चलाने की तैयारी के लिए जुड़ा स्रोत या मार्गदर्शिका खोलें।", ""]
+    out += [heading(2, "उपयोग के उदाहरण (Usage examples)", "Usage examples", language), "",
+            tx(language, "ये कोड अंश हैं। आयात, आरंभिक मान और चलाने की तैयारी के लिए जुड़ा स्रोत या मार्गदर्शिका खोलें।", "These are code excerpts. Open the linked source or guide for imports, initial values and execution setup."), ""]
     for index, example in enumerate(examples, 1):
-        role = "रनटाइम का अंश" if example.source_rank == 5 else "संबंधित पूरा स्रोत या ट्यूटोरियल"
+        role = tx(language, "रनटाइम का अंश", "Runtime excerpt") if example.source_rank == 5 else tx(language, "संबंधित पूरा स्रोत या ट्यूटोरियल", "Related complete source or tutorial")
         label = f"{role} · {Path(example.source).name}"
-        out += [f"### उदाहरण {index}", "", link(page, example.source, label), "",
+        out += [heading(3, f"उदाहरण {index}", f"Example {index}", language), "", link(page, example.source, label), "",
                 "\x60\x60\x60bhash", example.excerpt, "\x60\x60\x60", ""]
     return "\n".join(out)
 
 
-def render_index(page, types, meta):
+def render_index(page, types, meta, language="hi"):
     groups = defaultdict(list)
     for api_type in types:
         groups[api_type["source"]].append(api_type)
-    out = [INTRO.rstrip(), "", "# मानक संहिता की प्रकार सूची (Standard Library API)", "",
-           f"भाष संकलक के {code('मानक')} संकुल में {len(types)} सार्वजनिक प्रकार हैं। हर नाम से उसके निर्माता, फलन, मापदंड, फल, क्षेत्र और कोड उदाहरण खोलें।", "",
-           f"आम तौर पर {code('आयात मानक.प्रकार;')} से नाम आयात करें। साझा फलन के लिए प्रकार का नाम, और सदस्य फलन के लिए बनी वस्तु का नाम उपयोग करें।", "",
-           "यह सूची default legacy profile के हस्ताक्षर दिखाती है। Strict profile में अनुपस्थित परिणाम और सर्ववस्तु सीमा nullable होते हैं; JSON null का प्रकार सर्ववस्तु? है। " + link(page, "tutorial/null-safety/README.md", "रिक्त-सुरक्षा और migration के नियम") + " भी पढ़ें।", "",
-           "**रनटाइम** चिह्न वाले प्रकार संकलक या संहिता की अंदरूनी व्यवस्था के लिए हैं।", "",
-           "## विषय (Topics)", ""]
-    for index, (source, (name, _)) in enumerate(GROUPS.items(), 1):
+    intro = tx(language, INTRO.rstrip(), "<!-- Generated by scripts/build_library_reference.py. Edit reference-data instead. -->")
+    other = OUTPUT / ("README.en.md" if language == "hi" else "README.md")
+    group_names = [name for name, _ in GROUPS.values()] if language == "hi" else ENGLISH_GROUPS
+    out = [intro, "", heading(1, "मानक संहिता की प्रकार सूची (Standard Library API)", "Standard-library API", language), "",
+           link(page, other.relative_to(ROOT), tx(language, "English edition", "हिन्दी संस्करण"), True), "",
+           tx(language, f"भाष संकलक के {code('मानक')} संकुल में {len(types)} सार्वजनिक प्रकार हैं। हर नाम से उसके निर्माता, फलन, मापदंड, फल, क्षेत्र और कोड उदाहरण खोलें।", f"The Bhash compiler's {code('मानक')} package exports {len(types)} public types. Open each type for its constructors, methods, parameters, results, fields and code examples."), "",
+           tx(language, f"आम तौर पर {code('आयात मानक.प्रकार;')} से नाम आयात करें। साझा फलन के लिए प्रकार का नाम, और सदस्य फलन के लिए बनी वस्तु का नाम उपयोग करें।", f"Normally import names with {code('आयात मानक.प्रकार;')}. Use the type name for static methods and an object name for instance methods."), "",
+           tx(language, "यह सूची default legacy profile के हस्ताक्षर दिखाती है। Strict profile में अनुपस्थित परिणाम और सर्ववस्तु सीमा nullable होते हैं; JSON null का प्रकार सर्ववस्तु? है। ", "This list shows default legacy-profile signatures. In the strict profile, absent results and universal-value boundaries are nullable; JSON null has type सर्ववस्तु?. ") + link(page, "tutorial/null-safety/README.md", tx(language, "रिक्त-सुरक्षा और migration के नियम", "Null-safety and migration rules")) + tx(language, " भी पढ़ें।", " provide more detail."), "",
+           tx(language, "**रनटाइम** चिह्न वाले प्रकार संकलक या संहिता की अंदरूनी व्यवस्था के लिए हैं।", "Types marked **runtime** serve compiler or library internals."), "",
+           heading(2, "विषय (Topics)", "Topics", language), ""]
+    for index, name in enumerate(group_names, 1):
         out.append(f"- [{name}](#विषय-{index})")
-    out += ["", "## भाषा में पहले से मिले प्रकार (Built-in Types)", "",
-            link(page, "docs/collections.md", "सरणी, सूची, मानचित्र और बाइटबफ़र") + " · " + link(page, "docs/exceptions.md", "अपवाद"), ""]
+    out += ["", heading(2, "भाषा में पहले से मिले प्रकार (Built-in Types)", "Built-in types", language), "",
+            link(page, "docs/collections.md", tx(language, "सरणी, सूची, मानचित्र और बाइटबफ़र", "Arrays, lists, maps and byte buffers")) + " · " + link(page, "docs/exceptions.md", tx(language, "अपवाद", "Exceptions")), ""]
     for index, (source, (name, guide)) in enumerate(GROUPS.items(), 1):
-        out += [f'<a id="विषय-{index}"></a>', "", f"## {name}", "", link(page, guide, "विषय की मार्गदर्शिका"), "",
-                "| नाम (English) | रूप | काम |", "| --- | --- | --- |"]
+        out += [f'<a id="विषय-{index}"></a>', "", heading(2, name, ENGLISH_GROUPS[index - 1], language), "", link(page, guide, tx(language, "विषय की मार्गदर्शिका", "Topic guide")), "",
+                tx(language, "| नाम (English) | रूप | काम |", "| Name (English) | Kind | Purpose |"), "| --- | --- | --- |"]
         for api_type in groups[source]:
             name = api_type["name"]
             english, summary, *internal = meta[name]
             label = type_link(page, name, f"{code(name)} ({english})")
-            kind = KINDS[api_type["kind"]] + (" · रनटाइम" if internal else "")
+            kind = tx(language, KINDS[api_type["kind"]], api_type["kind"]) + (tx(language, " · रनटाइम", " · runtime") if internal else "")
             out.append(f"| {label} | {kind} | {summary} |")
         out.append("")
     return "\n".join(out)
@@ -387,10 +450,8 @@ def main():
     types = {t["name"]: t for t in api}
     if len(types) != len(api):
         raise ValueError("Duplicate exported types in compiler inventory")
-    meta = rows("types.txt", 3, 4)
-    methods = rows("methods.txt", 3, 3)
-    descriptions = rows("fields.txt", 2, 2)
-    notes = rows("notes.txt", 2, 2)
+    editions = {language: localized_data(language) for language in ("hi", "en")}
+    meta, methods, descriptions, notes = editions["hi"]
     if set(meta) != set(types):
         raise ValueError(f"Update types.txt: missing={set(types) - set(meta)} extra={set(meta) - set(types)}")
     for values in meta.values():
@@ -407,15 +468,19 @@ def main():
             if marker and marker not in (ROOT / path).read_text(encoding="utf-8-sig"):
                 raise ValueError(f"Missing example selector {marker!r} in {path}")
     sources = list(example_sources())
-    pages = {OUTPUT / "README.md": render_index(OUTPUT / "README.md", api, meta)}
+    pages = {}
+    for language, (metadata, _, _, _) in editions.items():
+        page = OUTPUT / ("README.md" if language == "hi" else "README.en.md")
+        pages[page] = render_index(page, api, metadata, language)
     missing = []
     for api_type in api:
         name = api_type["name"]
         examples = examples_for(name, sources, preferences.get(name, ()))
         if len(examples) != 2:
             missing.append(f"{name} ({len(examples)})")
-        page = OUTPUT / "types" / f"{name}.md"
-        pages[page] = render_type(page, api_type, types, meta, methods, descriptions, notes, examples)
+        for language, (metadata, method_data, field_data, note_data) in editions.items():
+            page = OUTPUT / "types" / (name + (".md" if language == "hi" else ".en.md"))
+            pages[page] = render_type(page, api_type, types, metadata, method_data, field_data, note_data, examples, language)
     if missing:
         raise ValueError("Two usage examples required per type: " + ", ".join(missing))
     existing = {p for p in OUTPUT.rglob("*.md")}
@@ -431,10 +496,34 @@ def main():
                 path.write_text(content, encoding="utf-8", newline="\n")
     if args.check and changed:
         raise SystemExit("Regenerate the API reference: " + ", ".join(str(p.relative_to(ROOT)) for p in changed))
+    register_generated_pairs(pages, args.check)
     members = sum(len(t["members"]) for t in api)
     print(f"Standard library reference: {len(types)} types, {members} declared public members, {len(types) * 2} usage excerpts.")
     for target in args.test_examples:
         test_examples(args.jar.resolve(), target)
+
+
+def register_generated_pairs(pages, check):
+    path = ROOT / "docs/i18n/pairs.json"
+    registry = json.loads(path.read_text(encoding="utf-8"))
+    indexed = {p for pair in registry["pairs"] for p in pair.values()}
+    additions = []
+    for page in sorted(pages):
+        if not page.name.endswith(".en.md"):
+            continue
+        en = page.relative_to(ROOT).as_posix()
+        hi = en[:-6] + ".md"
+        pair = {"en": en, "hi": hi}
+        if pair in registry["pairs"]:
+            continue
+        if en in indexed or hi in indexed:
+            raise ValueError(f"Conflicting API translation pair: {pair}")
+        additions.append(pair)
+    if additions and check:
+        raise ValueError("API translation pairs are missing; regenerate the reference")
+    if additions:
+        registry["pairs"].extend(additions)
+        path.write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
 def test_examples(jar, target):

@@ -1,0 +1,136 @@
+# API identifier | English introduction
+संपीड़न|Compress and decompress bounded byte buffers as zlib or gzip through one zlib 1.4 provider.
+संपीड़नदोष|A stable compression error code and a user-facing Hindi message.
+पाठ्य|Find, slice, split, join and convert Unicode text to UTF-8.
+गणित|Integer and decimal calculations, trigonometry and common mathematical constants.
+यादृच्छिक|Repeatable pseudorandom values from a seed. Use सुरक्षा for secret tokens.
+जेसन|Convert between JSON and Bhash lists, maps, text, numbers and null values.
+समय|Read and construct UTC time in milliseconds since the Unix epoch and extract date components.
+फ़ाइल|Read and write entire UTF-8 or binary files. For open handles, see प्रवाह.
+कार्यघड़ी|A clock and brief pause for the scheduler. Use कार्य for application delays.
+तंत्र|Low-level bindings for file handles, directories, environment, arguments and logs. Normally use प्रवाह, निर्देशिका, विन्यास and लेखा.
+जालतंत्र|Low-level bindings for HTTP transport requests, responses and cancellation.
+डाटातंत्र|Raw SQLite connection and statement handles. Start with डेटा or एसक्यूलाइट for ordinary use.
+पोस्टतंत्र|Raw PostgreSQL connection and statement handles. Start with डेटा or असमडेटा for ordinary use.
+सर्वरतंत्र|Low-level bindings for server sockets, ports and nonblocking byte operations.
+कूटशब्द|Create a secure password hash and verify a password later. Store the hash.
+सुरक्षा|Generate secret tokens and compare values while limiting timing information leakage.
+सुरक्षाघड़ी|Real time for sessions and login-rate calculations. Supply your own सत्रघड़ी implementation in tests.
+असमडाटातंत्र|Raw handles, results, cancellation and cleanup for background database operations.
+पाठस्वरूप|Insert list values into a template with placeholders, alignment and decimal precision.
+संग्रह|Sort, search, count and apply predicates to lists. Supply contracts matching the element type.
+रूपांतरण|Transform each list element or combine the entire list into one result with an accumulator.
+समूहन|Group list elements into a map of lists by a selected key.
+पूर्णांकक्रम|A comparator for integers in natural ascending order.
+प्रवाह|Read or write bytes repeatedly on one open file handle. Close it with a resource statement.
+पथ|Join path components, normalize paths and obtain filenames or parent paths.
+निर्देशिका|Create and list local directories and delete files or empty directories.
+विन्यास|Read application configuration from key-value options, environment and JSON. Use मुख्य's पाठ[] for direct command-line arguments.
+लेखा|Write logs with levels and structured fields. Avoid logging secret values.
+समुच्चय|Unique members of one type, insertion-order iteration, and union, intersection or difference.
+परीक्षण|Check expected values and conditions in tests. A failed condition raises an exception.
+बंदनीय|A resource whose बंदकरो can be called automatically by a resource statement.
+तुलनाकार|A contract comparing two values. Negative, zero and positive results indicate their ordering.
+चयनक|Indicate whether a value satisfies a search or counting condition.
+रूपांतरक|A contract taking a value of one type and returning a value of another type.
+संचायक|A contract combining the accumulated result and next element into a new accumulated result.
+एचटीटीपीअनुरोध|Prepare an HTTP client's method, URL, headers, body, timeout and redirect limit.
+एचटीटीपीउत्तर|Read a response's status, final URL, headers, bytes and UTF-8 text.
+जालउत्तरप्रवाह|Ownership and cleanup of a transport response handle. Applications normally receive एचटीटीपीउत्तर.
+जालनियम|Helpers for headers, request addresses and redirect validation rules.
+एचटीटीपी|Send synchronous and asynchronous HTTP or HTTPS requests.
+असमजालप्रवाह|Manage the lifecycle of an ongoing HTTP operation.
+असमजाल|Coordinate requests, results and cancellation between the HTTP client and task scheduler.
+असमजालप्रवेश|Retrieve an asynchronous HTTP result and clean up its transport resources.
+एसक्यूलाइट|Open local or in-memory SQLite databases and read the available runtime version.
+डेटाअवस्था|Share a SQLite connection identity and checks that it remains open.
+डेटाबेस|Prepare SQL, begin transactions and close a SQLite connection.
+कथन|Bind and execute parameterized SQLite statements and read result columns by type.
+लेनदेन|Commit or roll back SQLite changes together. Closing an unfinished transaction rolls it back.
+डेटानियम|Input validation for SQLite text, paths and statements.
+पोस्टग्रेसविन्यास|Configure PostgreSQL host, port, database, certificate, security and timeouts. Do not share or log passwords.
+माईएसक्यूएलविन्यास|Configure MySQL host, port, database, security and timeouts. Do not share or log passwords.
+डेटा|Open SQLite, PostgreSQL and MySQL connections through the same API.
+डेटासंबंध|Identify the provider, prepare SQL statements, begin transactions and close resources.
+डेटाकथन|Provider-independent parameterized SQL, typed bindings and row reading.
+डेटालेनदेन|Commit, rollback and scoped cleanup in the shared provider API.
+एसक्यूएलनियम|Helpers for parameter ordering and PostgreSQL placeholder translation.
+माइग्रेशन|An immutable migration record with a version, name and SQL statements.
+माइग्रेशनस्थिति|An immutable result with a migration's version, name, checksum and applied state.
+माइग्रेशनयोजना|Read migration status, validate a plan and apply pending versions in order.
+डेटाचेकसम|Create a SHA-256 text checksum identifying a migration.
+वेबत्रुटि|An exception with an HTTP status and optional response header that the web layer can turn into a response.
+वेबअनुरोध|Read a server request's method, path, query, headers, bytes and JSON.
+वेबउत्तर|Create a response with an HTTP status, headers and bytes, or change its headers.
+वेब|Create text, HTML and JSON responses, read request values and create HTTP errors.
+वेबमार्ग|The method, path segments and handler of a registered synchronous route. Normally register routes in वेबअनुप्रयोग.
+वेबअनुप्रयोग|Route requests to the correct synchronous handler by HTTP method and path.
+वेबशीर्षभाग|Hold a parsed request line, HTTP headers and body length.
+वेबसंबंध|Read and write request and response bytes on a connected HTTP socket.
+एचटीटीपीसर्वर|Start a local HTTP listener, read its port, process requests and close the listener.
+वेबचालक|A contract converting a synchronous web request into a web response.
+वास्तविकसत्रघड़ी|A सत्रघड़ी implementation using real time.
+कुकी|Read request cookies and create Set-Cookie headers with security attributes.
+सत्र|An authenticated user's session identifier, CSRF token and roles.
+सत्रप्रविष्टि|A storage record retaining session creation and last-use times.
+सत्रप्रबंधक|Create, find, rotate and end sessions; validate cookies, CSRF and roles.
+सुरक्षितवेब|Wrap a synchronous web handler with session and origin security checks.
+अधिकृतचालक|A wrapper that runs the underlying handler only when the session has the required role.
+प्रवेशप्रविष्टि|A rate-limit helper recording login-attempt times and counts.
+प्रवेशरक्षक|Limit repeated login attempts from one identity within a short period.
+सत्रघड़ी|A contract supplying milliseconds for sessions and rate limits. Supply a controlled clock in tests.
+निरस्तअपवाद|An exception indicating that a task or resource accepted cancellation.
+समयसीमाअपवाद|An exception raised when a task's deadline expires.
+कार्यशून्य|The result type of a task with no useful value.
+निरस्तीकरणचिह्न|Inspect cancellation state or check it to raise a cancellation exception.
+निरस्तीकरणस्रोत|Create tokens, add a deadline and request task cancellation.
+कार्यआधार|Internal state for task queuing, dependent tasks, completion and results.
+कार्यफल|The typed result of an asynchronous operation. Await it to obtain a value or exception.
+प्रतीक्षाकार्य|The scheduler's internal task for awaiting another task.
+कार्यतंत्र|The runtime scheduler for asynchronous functions and awaiting.
+कार्यसीमा|An internal boundary for structured tasks and resource cleanup.
+समूहकार्य|Internal coordination of a group's result and waiting children.
+कार्यसमूह|Start multiple tasks together and await their completion.
+विलंबकार्य|A scheduler task waiting until its time elapses.
+कार्य|Create completed tasks, inspect current cancellation, delay or yield to the scheduler.
+असमकालिकबंदनीय|A cleanup contract for resources whose बंदकरो result must be awaited.
+लेनदेनपरिणामअज्ञातअपवाद|Indicate that an outcome could not be confirmed after sending commit. Check the database state before retrying.
+असमडेटाक्रिया|The lifecycle of a raw database operation, cancellation and result cleanup.
+असमडेटा|Open asynchronous connections for SQLite or PostgreSQL.
+असमडेटाप्रवेश|An internal resource releasing a connection from a busy operation.
+असमडेटासंबंध|A provider connection for asynchronous SQL statements and transactions.
+असमडेटाप्रतीक्षा|Deliver a background database result to the task scheduler.
+असमडेटाकथन|Bind parameters, await execution or row advancement, then read columns.
+असमडेटालेनदेन|Await commit or rollback and release the connection safely.
+समवेबचालक|A wrapper using a synchronous web handler as an asynchronous handler.
+असमवेबमार्ग|The method, path segments and handler of an asynchronous route. Normally register routes in असमवेबअनुप्रयोग.
+असमवेबअनुप्रयोग|Register synchronous and asynchronous handlers and route requests to the correct handler.
+असमसुरक्षितवेब|Apply session, origin and CSRF protection with an asynchronous web handler.
+असमसॉकेटधारा|Run an accepted socket as an asynchronous bidirectional byte stream.
+असमवेबआगमन|Hold a parsed web request and bytes remaining in the stream after it.
+असमवेबधारा|Read requests from a bidirectional stream and write HTTP responses to it.
+असमएचटीटीपीसर्वर|A listener for asynchronous HTTP requests and optional protocol upgrades.
+असमवेबचालक|A contract converting a web request into an asynchronous response.
+द्विदिशधारा|An asynchronous stream of incoming and outgoing bytes. Close it after use.
+असमवेबउन्नयन|Decide from a request whether an upgraded protocol handler applies.
+असमवेबउन्नतचालक|Supply an upgrade's HTTP response, then run the new protocol on the same bidirectional stream.
+वेबसॉकेटत्रुटि|A protocol error with an RFC 6455 close code.
+वेबसॉकेटकूट|Create or validate WebSocket handshake accept values, frame bytes and close payloads.
+वेबसॉकेटफ़्रेम|A frame's opcode, final-frame flag and payload.
+वेबसॉकेटपाठक|Read RFC 6455 frames from a bidirectional stream and already-read bytes.
+वेबसॉकेटसंदेश|Represent the kind and content of a received text, binary or close message.
+वेबसॉकेटसंदर्भ|Check an upgraded connection's path parameters, subprotocol and session permissions.
+वेबसॉकेटसंबंध|Receive or send messages, supply cancellation and perform the closing handshake.
+वेबसॉकेटप्रेषणप्रवेश|A helper acquiring one WebSocket send slot and releasing it after use.
+वेबसॉकेटमार्गप्रविष्टि|Hold a route's path, session role, subprotocol and handler.
+वेबसॉकेटमार्ग|Register public or session-protected WebSocket routes in a web application.
+वेबसॉकेटउन्नयन|Run the WebSocket handshake and upgraded stream lifecycle for the selected route.
+वेबसॉकेटचालक|An asynchronous contract taking an authenticated context and WebSocket connection to handle message flow.
+परिणाम|Represent expected success or failure as distinct typed variants. Handle both states with matching.
+इकाई|An immutable value without a payload; use it when a Result has no useful success value.
+सांख्यिकी|CPython and NumPy statistical calculations from the local JVM.
+पाइथन|Call an original Python function with JSON arguments.
+पाइथनबंधन|Define Python function argument and result contracts through a JSON declaration.
+पाइथनवस्तु|A handle to an object in the local Python session.
+एक्सेल|Read Excel worksheets, calculate grouped totals and create new workbooks from the local JVM.
+चित्रण|Export a summary table's bar chart as a PNG from the local JVM.

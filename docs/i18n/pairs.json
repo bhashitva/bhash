@@ -264,6 +264,554 @@
     {
       "en": "docs/developer-experience.md",
       "hi": "docs/developer-experience-hi.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/README.en.md",
+      "hi": "tutorial/standard-library/reference/README.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/अधिकृतचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/अधिकृतचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमकालिकबंदनीय.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमकालिकबंदनीय.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमजाल.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमजाल.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमजालप्रवाह.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमजालप्रवाह.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमजालप्रवेश.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमजालप्रवेश.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडाटातंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडाटातंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटा.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटाकथन.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटाकथन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटाक्रिया.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटाक्रिया.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटाप्रवेश.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटाप्रवेश.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटालेनदेन.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटालेनदेन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमडेटासंबंध.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमडेटासंबंध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबआगमन.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबआगमन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबउन्नयन.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबउन्नयन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबधारा.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबधारा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमवेबमार्ग.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमवेबमार्ग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमसुरक्षितवेब.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमसुरक्षितवेब.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/असमसॉकेटधारा.en.md",
+      "hi": "tutorial/standard-library/reference/types/असमसॉकेटधारा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/इकाई.en.md",
+      "hi": "tutorial/standard-library/reference/types/इकाई.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एक्सेल.en.md",
+      "hi": "tutorial/standard-library/reference/types/एक्सेल.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एचटीटीपी.en.md",
+      "hi": "tutorial/standard-library/reference/types/एचटीटीपी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.en.md",
+      "hi": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.en.md",
+      "hi": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.en.md",
+      "hi": "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एसक्यूएलनियम.en.md",
+      "hi": "tutorial/standard-library/reference/types/एसक्यूएलनियम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/एसक्यूलाइट.en.md",
+      "hi": "tutorial/standard-library/reference/types/एसक्यूलाइट.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कथन.en.md",
+      "hi": "tutorial/standard-library/reference/types/कथन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यआधार.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यआधार.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यघड़ी.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यघड़ी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यतंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यतंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यफल.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यफल.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यशून्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यशून्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यसमूह.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यसमूह.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कार्यसीमा.en.md",
+      "hi": "tutorial/standard-library/reference/types/कार्यसीमा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कुकी.en.md",
+      "hi": "tutorial/standard-library/reference/types/कुकी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/कूटशब्द.en.md",
+      "hi": "tutorial/standard-library/reference/types/कूटशब्द.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/गणित.en.md",
+      "hi": "tutorial/standard-library/reference/types/गणित.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/चयनक.en.md",
+      "hi": "tutorial/standard-library/reference/types/चयनक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/चित्रण.en.md",
+      "hi": "tutorial/standard-library/reference/types/चित्रण.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.en.md",
+      "hi": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/जालतंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/जालतंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/जालनियम.en.md",
+      "hi": "tutorial/standard-library/reference/types/जालनियम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/जेसन.en.md",
+      "hi": "tutorial/standard-library/reference/types/जेसन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डाटातंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/डाटातंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटा.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटाअवस्था.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटाअवस्था.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटाकथन.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटाकथन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटाचेकसम.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटाचेकसम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटानियम.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटानियम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटाबेस.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटाबेस.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटालेनदेन.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटालेनदेन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/डेटासंबंध.en.md",
+      "hi": "tutorial/standard-library/reference/types/डेटासंबंध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/तंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/तंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/तुलनाकार.en.md",
+      "hi": "tutorial/standard-library/reference/types/तुलनाकार.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/द्विदिशधारा.en.md",
+      "hi": "tutorial/standard-library/reference/types/द्विदिशधारा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/निरस्तअपवाद.en.md",
+      "hi": "tutorial/standard-library/reference/types/निरस्तअपवाद.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.en.md",
+      "hi": "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.en.md",
+      "hi": "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/निर्देशिका.en.md",
+      "hi": "tutorial/standard-library/reference/types/निर्देशिका.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पथ.en.md",
+      "hi": "tutorial/standard-library/reference/types/पथ.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/परिणाम.en.md",
+      "hi": "tutorial/standard-library/reference/types/परिणाम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/परीक्षण.en.md",
+      "hi": "tutorial/standard-library/reference/types/परीक्षण.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पाइथन.en.md",
+      "hi": "tutorial/standard-library/reference/types/पाइथन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md",
+      "hi": "tutorial/standard-library/reference/types/पाइथनबंधन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पाइथनवस्तु.en.md",
+      "hi": "tutorial/standard-library/reference/types/पाइथनवस्तु.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पाठस्वरूप.en.md",
+      "hi": "tutorial/standard-library/reference/types/पाठस्वरूप.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पाठ्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/पाठ्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पूर्णांकक्रम.en.md",
+      "hi": "tutorial/standard-library/reference/types/पूर्णांकक्रम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.en.md",
+      "hi": "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/पोस्टतंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/पोस्टतंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/प्रवाह.en.md",
+      "hi": "tutorial/standard-library/reference/types/प्रवाह.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.en.md",
+      "hi": "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/प्रवेशरक्षक.en.md",
+      "hi": "tutorial/standard-library/reference/types/प्रवेशरक्षक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/फ़ाइल.en.md",
+      "hi": "tutorial/standard-library/reference/types/फ़ाइल.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/बंदनीय.en.md",
+      "hi": "tutorial/standard-library/reference/types/बंदनीय.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/माइग्रेशन.en.md",
+      "hi": "tutorial/standard-library/reference/types/माइग्रेशन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/माइग्रेशनयोजना.en.md",
+      "hi": "tutorial/standard-library/reference/types/माइग्रेशनयोजना.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.en.md",
+      "hi": "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.en.md",
+      "hi": "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/यादृच्छिक.en.md",
+      "hi": "tutorial/standard-library/reference/types/यादृच्छिक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/रूपांतरक.en.md",
+      "hi": "tutorial/standard-library/reference/types/रूपांतरक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/रूपांतरण.en.md",
+      "hi": "tutorial/standard-library/reference/types/रूपांतरण.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/लेखा.en.md",
+      "hi": "tutorial/standard-library/reference/types/लेखा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/लेनदेन.en.md",
+      "hi": "tutorial/standard-library/reference/types/लेनदेन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.en.md",
+      "hi": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.en.md",
+      "hi": "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/विन्यास.en.md",
+      "hi": "tutorial/standard-library/reference/types/विन्यास.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/विलंबकार्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/विलंबकार्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेब.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेब.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबअनुप्रयोग.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबअनुप्रयोग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबअनुरोध.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबअनुरोध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबउत्तर.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबउत्तर.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबत्रुटि.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबत्रुटि.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबमार्ग.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबमार्ग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबशीर्षभाग.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबशीर्षभाग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसंबंध.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसंबंध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.en.md",
+      "hi": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/संग्रह.en.md",
+      "hi": "tutorial/standard-library/reference/types/संग्रह.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/संचायक.en.md",
+      "hi": "tutorial/standard-library/reference/types/संचायक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/संपीड़न.en.md",
+      "hi": "tutorial/standard-library/reference/types/संपीड़न.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/संपीड़नदोष.en.md",
+      "hi": "tutorial/standard-library/reference/types/संपीड़नदोष.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/सत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सत्रघड़ी.en.md",
+      "hi": "tutorial/standard-library/reference/types/सत्रघड़ी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सत्रप्रबंधक.en.md",
+      "hi": "tutorial/standard-library/reference/types/सत्रप्रबंधक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सत्रप्रविष्टि.en.md",
+      "hi": "tutorial/standard-library/reference/types/सत्रप्रविष्टि.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समय.en.md",
+      "hi": "tutorial/standard-library/reference/types/समय.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समयसीमाअपवाद.en.md",
+      "hi": "tutorial/standard-library/reference/types/समयसीमाअपवाद.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समवेबचालक.en.md",
+      "hi": "tutorial/standard-library/reference/types/समवेबचालक.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समुच्चय.en.md",
+      "hi": "tutorial/standard-library/reference/types/समुच्चय.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समूहकार्य.en.md",
+      "hi": "tutorial/standard-library/reference/types/समूहकार्य.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/समूहन.en.md",
+      "hi": "tutorial/standard-library/reference/types/समूहन.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सर्वरतंत्र.en.md",
+      "hi": "tutorial/standard-library/reference/types/सर्वरतंत्र.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सांख्यिकी.en.md",
+      "hi": "tutorial/standard-library/reference/types/सांख्यिकी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सुरक्षा.en.md",
+      "hi": "tutorial/standard-library/reference/types/सुरक्षा.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सुरक्षाघड़ी.en.md",
+      "hi": "tutorial/standard-library/reference/types/सुरक्षाघड़ी.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference/types/सुरक्षितवेब.en.md",
+      "hi": "tutorial/standard-library/reference/types/सुरक्षितवेब.md"
+    },
+    {
+      "en": "tutorial/standard-library/reference-data/runtime-uses.en.md",
+      "hi": "tutorial/standard-library/reference-data/runtime-uses.md"
     }
   ],
   "shared": [

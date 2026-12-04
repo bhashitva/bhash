@@ -431,7 +431,7 @@ not a reserved keyword. `जोड़ो`, `हटाओ` and `है` return bo
 `प्रतिच्छेद` and `अंतर` produce new sets. `प्रत्येक` accepts one typed element
 binding. Equality/hashing follow the scalar, structural record/union and ordinary
 reference-identity rules. See the [Hindi Set guide](../tutorial/standard-library/09-sets.md)
-and [complete API](../tutorial/standard-library/reference/types/समुच्चय.md).
+and [complete API](../tutorial/standard-library/reference/types/समुच्चय.en.md).
 
 ```bhash
 आयात मानक.समुच्चय;
@@ -669,7 +669,7 @@ Asynchronous HTTP/database adapters are implemented; older task-core designs
 are not current availability lists. Use explicit asynchronous operations to avoid
 blocking the dispatcher. Browser networking obeys CORS/capability restrictions;
 database drivers and server APIs remain target-dependent. See [async I/O](../tutorial/async-io/README.md),
-[task semantics](task-core-implementation.md) and the [API reference](../tutorial/standard-library/reference/README.md).
+[task semantics](task-core-implementation.md) and the [API reference](../tutorial/standard-library/reference/README.en.md).
 
 ```bhash
 असमकालिक फलन मुख्य() -> शून्य {
@@ -714,7 +714,7 @@ text/formatting, math/random, JSON, dates/time, streams/files/paths,
 configuration/logging/testing, HTTP/TLS/WebSockets, authentication, database
 providers, ORM and migrations. Their APIs and installation/capability limits are
 library contracts, not new language keywords. Begin with the
-[complete Hindi API index](../tutorial/standard-library/reference/README.md),
+[complete Hindi API index](../tutorial/standard-library/reference/README.en.md),
 [Hindi book](../book/README.en.md) and [tutorial index](../tutorial/README.en.md).
 
 

@@ -37,6 +37,8 @@
 
 ## संकुल और अंतरसंचालन
 
+- [मानक संहिता का पूरा API](../tutorial/standard-library/reference/README.md)
+
 - [संकुल वितरण](package-distribution.md)
 - [प्रकारयुक्त C संहिता बंधन](typed-c-library-bindings.md)
 - [C अंतरसंचालन डिज़ाइन](typed-c-interop-design.md)

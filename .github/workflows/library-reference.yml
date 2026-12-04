@@ -1,10 +1,11 @@
-name: Hindi standard library reference
+name: Standard library reference editions
 
 on:
   pull_request:
     paths: &reference-paths
       - '.github/workflows/library-reference.yml'
       - 'scripts/build_library_reference.py'
+      - 'scripts/test_library_reference_languages.py'
       - 'scripts/StandardLibraryApi.java'
       - 'scripts/build_playground_library.py'
       - 'playground/public/library.json'
@@ -46,6 +47,8 @@ jobs:
           python-version: '3.12'
       - name: Build the compiler for API inspection
         run: mvn --batch-mode --no-transfer-progress -DskipTests package
+      - name: Check localization completeness and edition rendering
+        run: python -m unittest discover -s scripts -p "test_library_reference_languages.py"
       - name: Check public API coverage and run the reference examples
         run: python scripts/build_library_reference.py --check --test-examples jvm
       - name: Check the Playground catalog against the compiler and Hindi reference

@@ -1,0 +1,56 @@
+# API identifier | Target, bounds, resource lifetime and result contract
+पाठ्य|Positions count Unicode scalars. A conjunct may contain several scalars. Search and replacement are literal. Use यूटीएफ८पाठ to decode bytes received from files or HTTP.
+गणित|Integer and decimal overloads of निरपेक्ष, न्यूनतम and अधिकतम are distinct. फर्श, छत and निकटतम retain the decimal type. निकटतम chooses the even integral value on an equal-distance tie.
+यादृच्छिक|The same seed and sequence of operations produce the same sequence across targets. Use सुरक्षा.टोकन for random security tokens.
+जेसन|A JSON object becomes a text-keyed map and an array becomes a list. JSON null becomes Bhash रिक्त. In the strict null-safety profile, पढ़ो's result and पाठबनाओ's standard parameter are सर्ववस्तु?; signatures below use the default legacy profile. Use पाठबनाओ rather than concatenating text to construct JSON.
+समय|Months range from १ to १२ and days from १ to ३१. Use UTC's Z marker with पढ़ो and पाठबनाओ. Milliseconds mean elapsed time since the epoch.
+फ़ाइल|पाठलिखो and बाइटलिखो create or replace the file at the path. Check the target with समर्थित() first if needed. Playground does not permit opening host files.
+पाठस्वरूप|Placeholders use zero-based list indexes. {0,-6} requests left alignment, {0,6} right alignment and {1:F2} two decimal places. Double braces produce literal braces.
+संग्रह|क्रमित performs a stable sort. Before द्विआधारीखोज, sort the list using the same comparator. खोजो and द्विआधारीखोज signal no match with -१.
+रूपांतरण|बदलो and संचित process the original list in order. संचित's initial accumulator is the first accumulated value and is also the result for an empty list.
+समूहन|क is the input element type and ख the grouping key type. Elements within each group retain their original order.
+समुच्चय|प्रत्येक traverses a separate insertion-order list. Null members are rejected. संघ places the left set's members first. All three set operations create new sets.
+प्रवाह|Open a stream for reading or writing and use a resource statement. पढ़ो counts bytes. A zero-sized result indicates end of stream. पाठलिखो writes UTF-8 bytes.
+पथ|Normalizing a path does not check the file's existence or actual location. Path forms and separators can differ across operating systems.
+निर्देशिका|Use हटाओ to remove an empty directory. To delete a file inside a directory, pass its full path to फ़ाइलहटाओ.
+विन्यास|The fallback parameter is returned when the named value is absent. Give जेसनपढ़ो a JSON object whose values are text.
+लेखा|Do not put passwords, tokens, cookies or database secrets in production logs. घटनालिखो accepts a map of additional structured fields.
+परीक्षण|Pass the expected value first and actual value second to बराबर. Failure reaches the test runner as an exception.
+एचटीटीपी|Synchronous methods block until the response arrives. Asynchronous methods return tasks and also have overloads accepting cancellation tokens. Read HTTP error status separately from the response.
+एचटीटीपीअनुरोध|पता is a complete HTTP or HTTPS URL. समयसीमा is in milliseconds. शीर्षजोड़ो retains repeated headers; शीर्षरखो replaces older entries with the same name.
+एचटीटीपीउत्तर|Use स्थिति to determine the server's response. Use पाठ्यांश only for UTF-8 bodies; use सामग्री for binary responses.
+डेटाबेस|The underlying connection, statements created from it and transactions are separate resources. Nest resource statements so they close from inside to outside.
+कथन|SQL parameters are numbered from १ and result columns from ०. Read current-row values after अगला returns true. Close the statement after use.
+डेटासंबंध|Use a resource statement. Put ? placeholders for data values in तैयार's SQL and bind parameters. Avoid concatenating user text into SQL.
+डेटाकथन|Parameters are numbered from १ and result columns from ०. NULL and an absent row are different states. Before reading columns, check अगला and, when needed, रिक्तहै.
+डेटालेनदेन|Changes become permanent after सहेजो succeeds. Leaving or closing an unfinished transaction rolls it back.
+पोस्टग्रेसविन्यास|The provider guide explains सुरक्षा, प्रमाणपत्र, संबंधसमय and कथनसमय. विन्यासपाठ can contain a password. Do not print or log it.
+माइग्रेशनयोजना|Keep versions positive and ascending. Changing the name or statements of an applied version can cause history and checksum validation to fail.
+वेबअनुरोध|लक्ष्य can contain both path and query. पथमान maps the router's named segments. शीर्षमान and प्रश्नमान return lists for multiple values.
+वेबउत्तर|स्थिति is the HTTP status and सामग्री a byte buffer. वेब's prepared helpers also set content types for ordinary text, HTML and JSON.
+वेबअनुप्रयोग|Supply both HTTP method and path when registering routes. Read named path segments through the request's पथमान.
+एचटीटीपीसर्वर|Port ० lets the OS select an available port. Read the active port with पोर्ट(). Use a TLS-terminating reverse proxy for public deployment.
+कुकी|A cookie received in a request and Set-Cookie sent in a response are different. Use secure session cookies over HTTPS for public login.
+कूटशब्द|Store the hash instead of the original password. Give जाँचो the password and stored hash.
+सत्रप्रबंधक|Session idle age and total age are separate limits. Define a session-identifier rotation policy when granting or changing roles. Apply CSRF checks to HTTP writes.
+प्रवेशरक्षक|Derive attempt identities from a trusted source and bound their size and duration. Rate limiting does not replace password verification.
+निरस्तीकरणस्रोत|निरस्तकरो requests cancellation; the task must check the token. The deadline constructor takes milliseconds.
+निरस्तीकरणचिह्न|निरस्तहै reports request state. जाँचो raises the appropriate timeout or cancellation exception.
+कार्यफल|Await to obtain success or observe failure. A void task's surface type is कार्यफल<शून्य> and its runtime type is कार्यफल<कार्यशून्य>.
+कार्यसमूह|Give चलाओ a callback rather than a task list. Awaiting the group observes completion of dependent tasks started within its scope.
+असमकालिकबंदनीय|An asynchronous resource statement calls बंदकरो and awaits the cleanup task. The example's resource declares its asynchronous function with a शून्य result.
+असमडेटासंबंध|Follow the policy for active operations on one connection. Complete तैयार and लेनदेन tasks first, and complete the बंदकरो task too.
+असमडेटाकथन|Parameter-binding methods run directly. चलाओ and अगला are awaitable. Read columns after obtaining a row and perform async cleanup at the end.
+असमडेटालेनदेन|If an exception indicates an unknown commit outcome, verify database state. Resending the same change without checking can apply it twice.
+समवेबचालक|The contract returns an asynchronous task, but the wrapped synchronous handler can block just as a direct synchronous call does.
+द्विदिशधारा|A null पढ़ो result means bytes are not currently available. A zero-sized buffer means EOF. भेजो can report a partial send count.
+असमएचटीटीपीसर्वर|Address and port belong to the listener. Times are in milliseconds. Await the server task and arrange to stop or close it.
+वेबसॉकेटपाठक|Its constructor takes no arguments. Pass bytes left after HTTP upgrade to नया असमसॉकेटधारा(संबंध, बचाखंड), then call पाठक.पढ़ो(धारा) so the frame's beginning is retained.
+वेबसॉकेटसंबंध|Await receive, send and close tasks. Distinguish text from binary messages. A new HTTP request is not created for every message.
+वेबसॉकेटमार्ग|Supply a session manager and role for session-protected routes. For a public service, see deployment guidance for TLS and correct upgrade forwarding.
+सांख्यिकी|Set BHASH_PYTHON to a trusted CPython's full path on the local JVM. अंकगणितीयमाध्य and प्रसरण require NumPy.
+पाइथन|Set BHASH_PYTHON to a trusted CPython's full path on the local JVM. Supply the original Python name and JSON text for positional arguments.
+पाइथनबंधन|Call only on the local JVM. The argument declaration specifies the ordering of JSON and handles.
+पाइथनवस्तु|Close handles after use. All objects become unusable when their session closes.
+एक्सेल|Requires pandas and openpyxl on the local JVM. Close table handles after use. Writing fails if the file already exists.
+चित्रण|Use only on the local JVM with Matplotlib and a Devanagari font. Existing PNG files are preserved.

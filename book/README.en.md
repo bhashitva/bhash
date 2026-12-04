@@ -32,7 +32,7 @@ These published downloads are the Hindi edition. The PDF contains chapters and t
 | [7. Networking, databases, and asynchronous work](07-io-and-async.en.md) | HTTP, SQL, migrations, awaiting, timeouts, and cancellation |
 | [8. A complete web service and distribution](08-build-an-application.en.md) | Typed APIs, ORM, OpenAPI, authentication, testing, and publishing |
 
-To find a type's constructors, methods, parameters, and return values, open the [standard-library API reference](../tutorial/standard-library/reference/README.md). Choose a topic, open the type's page, and inspect its examples. For step-by-step learning, read the [topic tutorials](../tutorial/README.en.md). More introductory exercises are in the [classroom lessons](../lessons/README.en.md). Precise language rules are in the [language specification](../docs/language-spec.md).
+To find a type's constructors, methods, parameters, and return values, open the [standard-library API reference](../tutorial/standard-library/reference/README.en.md). Choose a topic, open the type's page, and inspect its examples. For step-by-step learning, read the [topic tutorials](../tutorial/README.en.md). More introductory exercises are in the [classroom lessons](../lessons/README.en.md). Precise language rules are in the [language specification](../docs/language-spec.md).
 
 Practice mean, median, and variance on decimal lists with [Python on a local JVM](../docs/python-interop.en.md).
 

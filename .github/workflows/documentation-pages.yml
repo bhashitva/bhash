@@ -9,6 +9,7 @@ on:
       - 'scripts/check_doc_languages.py'
       - 'scripts/test_doc_languages.py'
       - 'scripts/test_book_languages.py'
+      - 'scripts/test_library_reference_languages.py'
       - 'scripts/check_doc_layout.py'
       - 'scripts/sync_downloads_hi.py'
       - 'DOWNLOADS.md'

@@ -8,7 +8,7 @@
 
 A task title sometimes arrives with extra whitespace. Sending a task to an external service requires JSON. Some tasks are read from files. Bhash's standard library provides tools for all three. `आयात मानक.पाठ्य;` lets you use shorter names for text methods. Put imports at the beginning of the file.
 
-To find the exact method on a class or another public type, open its page in the [API reference](../tutorial/standard-library/reference/README.md). It lists constructors, parameters, return values, and usage examples.
+To find the exact method on a class or another public type, open its page in the [API reference](../tutorial/standard-library/reference/README.en.md). It lists constructors, parameters, return values, and usage examples.
 
 | Task | Read and run |
 | --- | --- |

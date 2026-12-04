@@ -1,0 +1,358 @@
+# API method identifier | English behavior
+लंबाई|Return the number of Unicode scalars in text.
+अंश|Return the slice from the start up to, but excluding, the end. Positions are zero-based.
+खोजो|Find the first suitable position. See the specific contract for an absent result.
+है|Check whether the supplied value is present.
+आरंभ|Check whether text starts with the supplied prefix.
+अंत|Check whether text ends with the supplied suffix.
+बदलो|Replace occurrences of the supplied old text with new text.
+बाँटो|Split text into a list using a literal separator. Empty segments are retained.
+जोड़ो|Join list text values with a separator.
+छाँटो|Remove leading and trailing whitespace.
+बड़ाअक्षर|Convert lowercase ASCII letters to uppercase.
+छोटाअक्षर|Convert uppercase ASCII letters to lowercase.
+दोहराओ|Repeat text the specified number of times.
+संख्यापाठ|Format a decimal as text with a fixed number of digits and an ASCII decimal separator.
+अंकदेवनागरी|Convert ASCII digits in text to Devanagari digits.
+यूटीएफ८|Encode text as a UTF-8 byte buffer.
+यूटीएफ८पाठ|Decode a byte buffer as UTF-8 text. Invalid encoding raises an exception.
+निरपेक्ष|Return a number's absolute value.
+न्यूनतम|Return the smaller of two numbers.
+अधिकतम|Return the larger of two numbers.
+वर्गमूल|Return the square root of a nonnegative number.
+घात|Raise the base to the supplied power.
+फर्श|Return the nearest integral value not greater than the input.
+छत|Return the nearest integral value not less than the input.
+निकटतम|Round a number to the nearest integral value.
+ज्या|Return the sine of an angle in radians.
+कोज्या|Return the cosine of an angle in radians.
+लघुगणक|Return the natural logarithm of a positive value.
+घातांक|Return e raised to the supplied power.
+पाई|Return the circle constant π.
+बीज|Initialize the sequence of subsequent pseudorandom values.
+पूर्णांकचुनो|Choose an integer uniformly from the inclusive lower bound to the exclusive upper bound.
+पढ़ो|Read a value from the supplied source.
+पाठबनाओ|Convert a value into its specified text representation.
+अभी|Return current UTC time in milliseconds since the Unix epoch.
+वर्ष|Extract the UTC year.
+माह|Extract the UTC month number.
+दिन|Extract the UTC day of the month.
+समर्थित|Report whether file operations are available on the current target.
+पाठपढ़ो|Read an entire file as UTF-8 text.
+पाठलिखो|Write text in UTF-8.
+बाइटपढ़ो|Read bytes from the source.
+बाइटलिखो|Write the supplied bytes.
+अब|Return the clock's current value.
+विश्राम|Pause the scheduler briefly.
+पठनखोलो|Open a file for reading and return its handle.
+लेखनखोलो|Open a file for writing and return its handle.
+भेजो|Send the supplied data or flush buffered contents.
+बंदकरो|Close the resource and release its associated handles or references.
+निर्देशिकाहै|Check whether the path identifies a directory.
+निर्देशिकाबनाओ|Create a directory at the path.
+नाम|Return names from the path or source.
+फ़ाइलहटाओ|Delete the specified file.
+निर्देशिकाहटाओ|Delete the specified empty directory.
+परिवेश|Read a named host environment option.
+अभिलेखलिखो|Write a prepared log record to the host.
+तर्क|Read execution arguments.
+स्थिति|Return the status of a response, plan or operation.
+शीर्ष|Read response or request headers.
+सामग्री|Return the relevant response's binary body.
+घड़ी|Read the transport's timing clock.
+आरम्भ|Start a runtime operation.
+पूराहै|Report whether a background operation has completed.
+निरस्त|Send cancellation to an ongoing operation.
+जीवित|Check the state of the relevant runtime resource or active operation.
+खोलो|Open a resource using the supplied path or configuration.
+तैयार|Prepare a reusable statement from parameterized SQL.
+कथनबंद|Close a low-level statement handle.
+पूर्णांकरखो|Bind an integer to a numbered SQL parameter.
+दशमलवरखो|Bind a decimal to a numbered SQL parameter.
+बाइटरखो|Bind binary data to a numbered SQL parameter.
+रिक्तरखो|Bind SQL NULL to a numbered SQL parameter.
+चलाओ|Run an operation or statement. For SQL, the result is the affected-row count.
+अगला|Advance to the source's next row or available request.
+रीसेट|Reset a statement's read or execution position to the beginning.
+मिटाओ|Clear old values from statement parameters.
+स्तंभ|Read current-result column details or count.
+प्रकार|Return a numbered column's type.
+पूर्णांकलो|Read a numbered column in the current row as an integer.
+दशमलवलो|Read a numbered column in the current row as a decimal.
+बाइटलो|Read bytes from a numbered column or stream.
+लेनदेन|Begin a transaction on the connection.
+संस्करण|Return the available database runtime version.
+बंधन|Read the statement's parameter count.
+बंधनसंख्या|Return the number of bindable statement parameters.
+तार्किकरखो|Bind a boolean to a numbered SQL parameter.
+पाठरखो|Put the supplied text at the designated location.
+बंधनमिटाओ|Clear all current bindings from statement parameters.
+स्तंभसंख्या|Return the current SQL result's column count.
+स्तंभनाम|Return a numbered result column's name.
+रिक्तहै|Check whether the current column's SQL value is NULL.
+तार्किकलो|Read a numbered column in the current row as a boolean.
+पाठलो|Read a numbered column in the current row as text.
+स्वीकारो|Accept the next incoming socket on the server.
+पोर्ट|Return the server's actual listening port.
+रोकचिह्न|Return a nonzero value if the server process has received a stop signal.
+तुरंतस्वीकारो|Try to accept an available socket without blocking.
+तुरंतपढ़ो|Try to read currently available bytes without blocking.
+तुरंतलिखो|Send bytes that can currently be written without blocking.
+हैशबनाओ|Create a secure, storable hash of the supplied password.
+जाँचो|Check the supplied rule, current state or proof.
+टोकन|Create a secret random token.
+समान|Compare secret values.
+मिलीसेकंड|Read real time in milliseconds.
+फल|Read a completed background operation's result.
+पंक्तियाँ|Read the count of affected or available result rows.
+प्रेषितहै|Report whether the background request has been dispatched to the provider.
+बनाओ|Create a result or resource from the supplied parameters.
+प्रतिलिपि|Create an independent shallow copy of the list in its original order.
+उलटो|Produce the reverse list order.
+कोई|Check whether any element satisfies the predicate.
+सभी|Check whether every element satisfies the predicate.
+गिनो|Count elements satisfying the predicate.
+द्विआधारीखोज|Find a value in a list already sorted by the comparator.
+क्रमित|Return a new list in comparator order. Equal elements retain their relative order.
+संचित|Combine a list into one result using an initial value and accumulator.
+समूहित|Group elements into separate lists by the selected key.
+तुलना|Return a negative, zero or positive value indicating the ordering of two values.
+पठन|Return a file stream open for reading.
+लेखन|Return a file stream open for writing.
+सामान्य|Normalize a path.
+जनक|Obtain the path of the parent directory.
+हटाओ|Remove the specified member, path or session.
+रखो|Store the supplied configuration value for a key.
+जेसनपढ़ो|Create text-valued configuration from a JSON object.
+तर्कपढ़ो|Create configuration from options in --नाम=मान form.
+स्तर|Set the minimum log level to write.
+घटनालिखो|Write a structured log at the specified level with a message and fields.
+सूचना|Write a message at info level.
+आकार|Return the current count in a collection, session or resource.
+खाली|Return true when there are no members.
+साफ़|Remove all members from the set.
+तत्व|Return a new insertion-order list of set members.
+संघ|Return all members of both sets in a new set.
+प्रतिच्छेद|Return members present in both sets in a new set.
+अंतर|Return members of the first set absent from the second in a new set.
+सत्यहै|Raise a test exception if the condition is false.
+बराबर|Raise a test exception if expected and actual values differ.
+चुनो|Select a value or choose a suitable handler.
+शीर्षजोड़ो|Add another header entry with the supplied name and value.
+शीर्षरखो|Replace old entries of the supplied header name with the new value.
+अंतिमपता|Return the final request URL after redirects.
+पाठ्यांश|Decode response or request bytes as UTF-8 text.
+शीर्षमान|Read values of headers with the supplied name.
+शीर्षजाँचो|Validate a header's name and value.
+शीर्षहै|Find a header entry with the supplied name.
+शीर्षलो|Read a header or cookie entry with the supplied name.
+शरीरशीर्षहटाओ|Remove body-related headers.
+खंडपथ|Normalize URL path segments.
+पता|Validate an HTTP request address or read its components.
+समाधान|Resolve a redirect address relative to the current address.
+कूटित|Percent-encode text for a URL component.
+पाओ|Obtain the relevant response, session or message.
+पाओअसमकालिक|Start HTTP GET and return an awaitable response.
+भेजोअसमकालिक|Start an HTTP request and return an awaitable response.
+सहेजो|Commit transaction changes.
+वापसलो|Roll back transaction changes not yet committed.
+पाठजाँचो|Validate text supplied to the database.
+पथजाँचो|Validate a SQLite file path.
+कथनजाँचो|Validate SQL text against accepted statement rules.
+विन्यासपाठ|Create provider connection-configuration text. It can contain a password.
+एसक्यूलाइट|Open a SQLite provider connection.
+पोस्टग्रेस|Apply PostgreSQL configuration or SQL conversion.
+प्रदाता|Return the name of the provider used by the connection.
+अंक|Extract a digit or parameter-index value.
+लागूकरो|Apply pending migrations in version order.
+शा२५६|Create a SHA-256 checksum of text.
+प्रश्नमान|Read a URL query value with the supplied name.
+जेसनलो|Parse the request body from JSON into a Bhash value.
+मानलो|Read a value from the supplied name or position.
+संख्या|Parse an integer from text.
+विकूटित|Decode URL percent encoding into ordinary text.
+पाठउत्तर|Create a UTF-8 text response with the supplied HTTP status.
+एचटीएमएल|Create an HTML response with the supplied HTTP status.
+जेसन|Create a JSON response with the supplied HTTP status.
+त्रुटि|Create an HTTP error from the supplied status and message.
+आंतरिकमार्गखंड|Split a route pattern into segments for the router.
+आंतरिकमार्गमान|Extract a route's named values from the request path for the router.
+संभालो|Handle a request or connection according to the handler's rules.
+अनुरोधबनाओ|Build a web request from the parsed HTTP head and body.
+आंतरिकखंडरखो|Store an already-read stream chunk in the connection.
+पंक्तिलो|Read one HTTP line from the connection.
+आंतरिकशीर्षलो|Read the HTTP request line and headers.
+अनुरोधलो|Read a complete web request from a stream or socket.
+उत्तरशीर्ष|Encode an HTTP response's head as bytes.
+उत्तरदो|Write an HTTP response to the connection.
+रोको|Signal the listener to stop accepting new requests.
+रुकाहै|Return the listener's stopped state.
+नामजाँचो|Check whether a cookie name is acceptable.
+मानजाँचो|Check a cookie value for unacceptable characters.
+सुरक्षितजोड़ो|Add a Set-Cookie header with secure attributes.
+पहचान|Return a session or runtime resource identifier.
+उपयोगकर्ता|Return the session's authenticated username or identity.
+सीएसआरएफ|Return the session's request-validation token.
+भूमिकाहै|Check whether the session has the required role.
+स्थानीय|Create a session manager in local memory.
+साफकरो|Remove expired session entries.
+मूलजाँचो|Compare the request origin with the permitted origin.
+आंतरिकजीवितहै|Check whether the session remains valid.
+उपयोगकर्ताहटाओ|Remove the supplied user's sessions.
+कुकीरखो|Write a session cookie into the response.
+कुकीमिटाओ|Supply a response header expiring the cookie.
+सीएसआरएफजाँचो|Compare the request's CSRF proof with the session.
+अधिकृत|Check the required permission in the session or context.
+समाप्त|End a session and remove its associated cookie.
+प्रयासकरो|Count an attempt for the supplied identity and check the rate limit.
+निरस्तहै|Report whether cancellation has been requested.
+चिह्नलो|Return the relevant cancellation token.
+समयसमाप्तहै|Check whether the designated deadline has expired.
+अनुरोधहै|Check whether the source has received a cancellation request.
+निरस्तकरो|Signal cancellation to tasks associated with the source.
+आगे|Advance this task to its next scheduler stage.
+आंतरिकमुक्तकरो|Release internal task resources and references after completion.
+समाप्तहै|Report whether the task is terminal.
+आंतरिकनिकालो|Remove the specified task from the child-task list.
+आंतरिकदेखो|Notify the scheduler that the result or exception was observed.
+आंतरिकसफल|Mark the task successful in the scheduler.
+आंतरिकअसफल|Fail the task with an exception in the scheduler.
+आंतरिकजोड़ो|Check dependent tasks and finalize the task when all have finished.
+आंतरिकनिर्भररखो|Set the next stage's task dependency.
+आंतरिकप्रतीक्षा|Register a task to wake when this task completes.
+आंतरिकपरिणामजाँचो|Raise the exception if the completed task failed.
+पूरा|Create a successfully completed task result.
+असफल|Create a task result failed with an exception.
+आंतरिकमूल्यलो|Extract the typed value if the completed task succeeded.
+साथप्रतीक्षा|Await a task with the supplied cancellation token.
+जीवितगिनती|Return the scheduler's active task count.
+मालिकलो|Read the current task scope's owner.
+मालिकरखो|Set the active scope for subsequent tasks.
+समापनगिनो|Record one completion among the scheduler's active tasks.
+समयरखो|Schedule a task to wake at the supplied time.
+समयजाँचो|Check expired timers in the scheduler.
+सीमाआरम्भ|Start an internal structured task scope.
+चरण|Run the next stage of a queued ready task.
+वर्तमानचिह्न|Return the current task's cancellation token.
+विलंब|Return a task completing after the supplied milliseconds.
+छोड़ो|Allow other ready tasks to run.
+ठहरो|Await a background database operation's result.
+आंतरिकलो|Extract the internal database connection's resource value.
+आंतरिकआदेश|Dispatch a provider command in the background.
+समजोड़ो|Register a synchronous handler in the asynchronous router.
+उन्नयनचलाओ|Run the server, allowing protocol upgrades on selected requests.
+उत्तरलो|Return the HTTP response to send before upgrading.
+स्वीकृतिलो|Create the accept header from the WebSocket handshake key.
+मान्यकोड|Check whether a WebSocket close code is acceptable.
+बंदसामग्री|Encode the close code and reason into a payload.
+फ़्रेम|Encode WebSocket frame bytes from an opcode and payload.
+जीवितहै|Check whether the WebSocket context's session is alive.
+पाठभेजो|Send a text message over WebSocket.
+बाइटभेजो|Send a binary message over WebSocket.
+आंतरिकप्रेषणछोड़ो|Release the internal slot for the next WebSocket send.
+आंतरिकछोड़ो|Release the active WebSocket route slot when the connection ends.
+यादृच्छिक.अंश|Return a pseudorandom decimal from zero inclusive to one exclusive.
+पाठ्य.खोजो|Return the first Unicode scalar position of the match, or -१ when the text is absent.
+पाठ्य.है|Check whether the search text is literally present.
+जेसन.पढ़ो|Parse JSON text into a Bhash value. Invalid JSON raises an exception.
+जेसन.पाठबनाओ|Serialize a Bhash value as JSON text. Cyclic collections fail.
+समय.पढ़ो|Parse a UTC date-time string into epoch milliseconds.
+समय.पाठबनाओ|Format epoch milliseconds as UTC date-time text.
+फ़ाइल.बाइटपढ़ो|Return all bytes of a binary file.
+फ़ाइल.बाइटलिखो|Create a file from the supplied bytes or replace its contents.
+फ़ाइल.पाठलिखो|Create a file from UTF-8 text or replace its contents.
+पाठस्वरूप.बनाओ|Insert indexed values into placeholders, applying the selected alignment and precision.
+संग्रह.छाँटो|Return a new list of elements satisfying the predicate.
+संग्रह.खोजो|Return the zero-based index of the first matching element or -१ when absent.
+रूपांतरण.बदलो|Create a new list by applying the mapper to every element.
+रूपांतरक.बदलो|Transform the supplied value of type क into a value of type ख.
+संचायक.जोड़ो|Combine the current accumulation and next element into the next accumulation.
+पथ.जोड़ो|Join two path components.
+पथ.नाम|Return the path's final name.
+निर्देशिका.नाम|Return names of the directory's immediate children.
+निर्देशिका.बनाओ|Create a directory at the supplied path.
+निर्देशिका.है|Check whether the supplied path identifies a directory.
+प्रवाह.पढ़ो|Read up to the supplied byte count from an open stream.
+प्रवाह.भेजो|Flush buffered writes into the open stream.
+प्रवाह.बंदकरो|Close the open file handle.
+विन्यास.पढ़ो|Read a key's text value, or the supplied fallback when the key is absent.
+समुच्चय.जोड़ो|Return true if a new member was added and false if it already existed.
+समुच्चय.हटाओ|Return true if an existing member was removed and false if absent.
+समुच्चय.है|Report whether the value is already a member.
+बंदनीय.बंदकरो|Release the resource. The implementation defines its concrete behavior.
+असमकालिकबंदनीय.बंदकरो|Start cleanup. Await the returned task to observe completion.
+एचटीटीपी.पाओ|Send a synchronous GET to the URL and return an HTTP response.
+एचटीटीपी.भेजो|Send the supplied request synchronously and return an HTTP response.
+एचटीटीपीअनुरोध.पाठरखो|Encode the supplied text as UTF-8 bytes and store it in the body.
+एचटीटीपीअनुरोध.बाइटरखो|Store the supplied byte buffer in the request body.
+जालतंत्र.भेजो|Send the transport request and return a low-level response handle.
+कूटशब्द.जाँचो|Check whether the supplied password matches the stored hash.
+डेटासंबंध.जाँचो|Check whether an operation can currently run on this connection.
+असमडेटासंबंध.जाँचो|Check that the connection is open and can accept the next operation.
+कथन.पाठरखो|Bind text to a numbered SQL parameter.
+डेटाकथन.पाठरखो|Bind text to a numbered SQL parameter.
+असमडेटाकथन.पाठरखो|Bind text to a numbered SQL parameter.
+कथन.अगला|Return true when another SQL row exists and make it readable.
+डेटाकथन.अगला|Return true when another SQL row exists and make it readable.
+असमडेटाकथन.अगला|Return a task reading the next row. Its result indicates whether a row is available.
+असमडेटाकथन.चलाओ|Execute SQL with bound values. The task result is the affected-row count.
+असमडेटालेनदेन.सहेजो|Start commit. Await the task to obtain the outcome or exception.
+असमडेटालेनदेन.वापसलो|Return a task rolling back changes.
+एसक्यूएलनियम.पोस्टग्रेस|Convert shared SQL parameters into PostgreSQL's $n form.
+माइग्रेशनयोजना.स्थिति|Return applied-state details for every version in the plan.
+माइग्रेशनयोजना.जाँचो|Compare database migration history and checksums with the plan.
+वेबअनुप्रयोग.जोड़ो|Register a handler for an HTTP method and path.
+असमवेबअनुप्रयोग.जोड़ो|Register an asynchronous handler for an HTTP method and path.
+एचटीटीपीसर्वर.चलाओ|Accept requests on the listener and send the handler's responses.
+एचटीटीपीसर्वर.अगला|Accept the next request and obtain its response from the handler.
+असमएचटीटीपीसर्वर.चलाओ|Return a task handling requests with a listener and asynchronous handler.
+कुकी.पढ़ो|Read the named cookie from a request.
+सत्रप्रबंधक.आरंभ|Create a new session for a user and roles.
+सत्रप्रबंधक.बदलो|Remove the old identifier and create a new session identifier and token.
+सत्रप्रबंधक.पाओ|Find the current session from the request cookie.
+सत्रप्रबंधक.हटाओ|Invalidate the session by removing its entry.
+निरस्तीकरणचिह्न.जाँचो|Throw समयसीमाअपवाद on deadline expiry or निरस्तअपवाद on ordinary cancellation.
+कार्यतंत्र.तैयार|Put a ready-to-run task in the scheduler queue.
+कार्यसमूह.चलाओ|Run the supplied function from the queue. The group task completes when its children finish.
+द्विदिशधारा.पढ़ो|Return available bytes without blocking. Null means no progress yet; an empty buffer means end of stream.
+द्विदिशधारा.भेजो|Return the byte count written without blocking. Send remaining bytes later.
+असमसॉकेटधारा.पढ़ो|Return remaining bytes first, then available socket bytes. Null means no progress yet.
+असमसॉकेटधारा.भेजो|Return the byte count written to the socket without blocking.
+असमवेबधारा.भेजो|Write bytes to the accepted socket identifier, checking time and cancellation tokens.
+असमवेबउन्नयन.चुनो|Return a suitable upgrade handler for the request or null.
+असमवेबउन्नतचालक.चलाओ|Run the protocol task on the same stream after the handshake.
+वेबसॉकेटपाठक.पढ़ो|Read the next RFC 6455 frame from available stream bytes. Return null for an incomplete frame.
+वेबसॉकेटसंबंध.पाओ|Return a task receiving the next complete text, binary or close message.
+वेबसॉकेटसंबंध.बंदकरो|Start the WebSocket closing handshake with the supplied code and reason.
+वेबसॉकेटसंबंध.चलाओ|Run the message handler with a connection and context.
+वेबसॉकेटमार्ग.जोड़ो|Register a WebSocket handler at the supplied path. Some forms also take a session and role.
+वेबसॉकेटमार्ग.चुनो|Find a WebSocket handler matching the upgrade request.
+वेबसॉकेटउन्नयन.चलाओ|Run a WebSocket session on the accepted stream after the handshake.
+एसक्यूएलनियम.अंक|Convert an integer to text using ASCII digits.
+लेनदेन.बंदकरो|Roll back and close an uncommitted SQLite transaction.
+डेटालेनदेन.बंदकरो|Roll back and close an uncommitted provider transaction.
+असमडेटालेनदेन.बंदकरो|Return a task rolling back an unfinished transaction and releasing its resource.
+वेब.त्रुटि|Create a standard error response for the supplied HTTP status code.
+माईएसक्यूएल|Open a MySQL connection from configuration. Install the appropriate driver for the compilation target.
+एसक्यूएलसर्वर|Open a SQL Server connection using the target's connection string on JVM, .NET or native Linux x64, Windows x64 and macOS Apple Silicon.
+सर्वरविन्यास|Validate and prepare a JDBC connection string for the SQL Server provider.
+परिणाम.सफल|Return a new Result containing the supplied success value.
+परिणाम.असफल|Return a new Result containing the supplied error.
+संपीड़ितकरो|Return a Result containing a successful buffer or संपीड़नदोष from an input buffer, zlib/gzip format and level 0..9.
+विसंपीड़ितकरो|Decompress exactly one compressed stream within the supplied 1..16 MiB bound, returning a successful buffer or संपीड़नदोष.
+सांख्यिकी.माध्य|Arithmetic mean of a decimal list.
+सांख्यिकी.माध्यिका|Median of ordered data.
+सांख्यिकी.मानकविचलन|Sample standard deviation.
+सांख्यिकी.अंकगणितीयमाध्य|Arithmetic mean using NumPy.
+सांख्यिकी.प्रसरण|Population variance using NumPy.
+पाइथन.आह्वान|Call the named function in a module with JSON-array arguments and return JSON text.
+पाइथनबंधन.घोषितकरो|Create a binding from a JSON declaration.
+पाइथनबंधन.वस्तुपाओ|Call the binding and return a result handle.
+पाइथनबंधन.पाठपाओ|Call the binding and return JSON text.
+पाइथनबंधन.दशमलवपाओ|Call the binding and return a finite decimal.
+पाइथनवस्तु.बंदकरो|Release an object handle in the session.
+एक्सेल.पत्रकपढ़ो|Return a Python table handle for a named sheet in a local .xlsx file.
+एक्सेल.समूहयोग|Sum the numbers in one column grouped by another column.
+एक्सेल.पुस्तिकालिखो|Write the table into a new .xlsx workbook with a named sheet.
+चित्रण.स्तंभपीएनजी|Create a PNG from two columns of categories and numeric values.
+चित्रण.स्तंभदिखाओ|Display the summary's bar chart below a Jupyter cell.

@@ -258,6 +258,10 @@ class Book:
             if name.startswith(EXAMPLE_TREES) and posixpath.basename(name) not in EXAMPLE_METADATA:
                 if name in self.language_pairs and self.language_pairs[name][0] != self.language:
                     continue
+                if self.language == "hi" and name.endswith(".en.txt"):
+                    continue
+                if self.language == "en" and name.endswith(".txt") and name[:-4] + ".en.txt" in self.files:
+                    continue
                 self.destination(name)
         rendered = {}
         while pending := sorted(self.references.keys() - rendered.keys()):

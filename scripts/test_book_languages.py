@@ -44,6 +44,17 @@ class BookLanguagesTest(unittest.TestCase):
             self.assertIn(b'lang="hi"', files['book/README.html'])
             self.assertIn(f'lang="{language}"'.encode(), files['index.html'])
 
+    def test_print_appendix_selects_localized_reference_data(self):
+        files = self.files() | {
+            'tutorial/data/notes.txt': b'HINDI_DATA_ONLY',
+            'tutorial/data/notes.en.txt': b'ENGLISH_DATA_ONLY',
+        }
+        for language, included, excluded in [('hi', b'HINDI_DATA_ONLY', b'ENGLISH_DATA_ONLY'),
+                                             ('en', b'ENGLISH_DATA_ONLY', b'HINDI_DATA_ONLY')]:
+            rendered = Book(files, 'abc123', '1.1.0', language).print_document()
+            self.assertIn(included, rendered)
+            self.assertNotIn(excluded, rendered)
+
 
 if __name__ == '__main__':
     unittest.main()
