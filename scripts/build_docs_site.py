@@ -12,6 +12,7 @@ from build_book import Book, HtmlLinks, ROOT, check_links, git, relative, snapsh
 
 
 ROOT_PAGES = {"README.md", "DOWNLOADS.md", "SUPPORT.md", "CONTRIBUTING.md", "LICENSING.md"}
+BHASH_ICON = "editors/vscode/images/bhash-icon.png"
 DOC_TREES = ("docs/", "book/", "tutorial/", "lessons/", "editors/jupyter/", "editors/vscode/")
 NAVIGATION = (
     ("सीखें / Learn", (
@@ -33,12 +34,14 @@ NAVIGATION = (
 )
 CSS = """
 :root{color-scheme:light dark;font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif}
-body{margin:0;background:light-dark(#f9f7f1,#141b18);color:light-dark(#24312a,#edf3e9);line-height:1.65}
-a{color:light-dark(#175942,#8fe1b8);text-underline-offset:.2em}
-header{border-bottom:1px solid #77889950;background:light-dark(#fffdf8,#19241e)}
+body{margin:0;background:light-dark(#fdf8de,#0e103b);color:light-dark(#1c1942,#fdf8de);line-height:1.65}
+a{color:light-dark(#15556d,#6beaf3);text-underline-offset:.2em}
+header{border-bottom:2px solid #0df7fd;background:#090756;color:#fdf8de}
 .header-inner{max-width:74rem;margin:auto;padding:.8rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem 1.5rem;flex-wrap:wrap}
-.brand{font-size:1.35rem;font-weight:750;text-decoration:none;color:inherit}
+.brand{font-size:1.35rem;font-weight:750;text-decoration:none;color:inherit;display:inline-flex;align-items:center;gap:.6rem}
+.brand img{width:2.15rem;height:2.15rem;border-radius:.35rem}
 header nav{display:flex;gap:.5rem 1.3rem;flex-wrap:wrap}
+header nav a{color:#0df7fd}
 main,footer{margin:auto;max-width:74rem;padding:1.25rem}
 .article-layout{display:grid;grid-template-columns:minmax(12rem,16rem) minmax(0,1fr);grid-template-areas:"topics article";gap:clamp(1.25rem,4vw,4rem)}
 .side-navigation{grid-area:topics;border-inline-end:1px solid #77889950;padding-inline-end:1rem}
@@ -47,15 +50,16 @@ main,footer{margin:auto;max-width:74rem;padding:1.25rem}
 article{grid-area:article;max-width:82ch}
 h1,h2,h3{line-height:1.25;text-wrap:balance}
 h1{font-size:clamp(1.85rem,4vw,3.3rem);margin-top:.5em}
-.welcome{background:light-dark(#e7efe3,#22362a);border-radius:1rem;padding:clamp(1.3rem,4vw,3.2rem);margin-bottom:2rem}
+.welcome{background:light-dark(#e5f6fb,#171950);border-radius:1rem;padding:clamp(1.3rem,4vw,3.2rem);margin-bottom:2rem}
 .welcome p{max-width:65ch}.welcome h1{margin:0}
 .actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.15rem;align-items:center}
 .primary,.secondary{padding:.6rem 1rem;border-radius:.45rem;font-weight:700}
-.primary{background:#245943;color:#fff}.secondary{border:1px solid currentColor}
+.primary{background:#090756;color:#fdf8de}.secondary{border:1px solid currentColor}
+@media(prefers-color-scheme:dark){.primary{background:#0df7fd;color:#090756}}
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin:1rem 0 2rem}
-.paths section{border:1px solid #77889950;border-radius:.65rem;padding:1rem 1.2rem;background:light-dark(#fffdf8,#1a2821)}
+.paths section{border:1px solid #6b77a560;border-radius:.65rem;padding:1rem 1.2rem;background:light-dark(#fffdf1,#161846)}
 .paths h3{margin-top:.2rem}.paths p{margin:.6rem 0}
-pre,table{display:block;overflow:auto;background:light-dark(#fff,#192820);border:1px solid #77889955}
+pre,table{display:block;overflow:auto;background:light-dark(#fffdf1,#161846);border:1px solid #77889955}
 pre{padding:1rem;border-radius:.45rem}td,th{padding:.4rem .65rem;border-bottom:1px solid #77889955}
 img{max-width:100%;height:auto}input{font:inherit;box-sizing:border-box;width:min(100%,38rem);padding:.5rem .7rem}
 details{margin:1rem 0}summary{cursor:pointer;font-weight:700}
@@ -137,14 +141,17 @@ class Site(Book):
     def document(self, body, output, title, source=None, language="hi"):
         home = relative(output, "index.html")
         css = relative(output, "assets/docs.css")
+        icon = relative(output, "assets/bhash-icon.png")
         source_link = f' · <a href="{self.repository_url(source)}">स्रोत / Source</a>' if source else ""
         layout = ' class="article-layout"' if source else ""
         sidebar = self.sidebar(output) if source else ""
         return (f'<!doctype html><html lang="{language}"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
-                f'<title>{escape(title)} · Bhash</title><link rel="stylesheet" href="{css}"></head><body>'
+                f'<title>{escape(title)} · Bhash</title><link rel="icon" href="{icon}">'
+                f'<link rel="stylesheet" href="{css}"></head><body>'
                 '<a class="skip" href="#content">सामग्री पर जाएँ / Skip to content</a>'
-                f'<header><div class="header-inner"><a class="brand" href="{home}">भाष · Bhash</a>'
+                f'<header><div class="header-inner"><a class="brand" href="{home}">'
+                f'<img src="{icon}" alt="" width="34" height="34">भाष · Bhash</a>'
                 '<nav aria-label="मुख्य मार्ग / Main navigation">'
                 '<a href="https://play.bhashitva.org/">ब्राउज़र में चलाएँ / Try online</a>'
                 f'<a href="{home}#search">खोजें / Search</a></nav></div></header>'
@@ -155,7 +162,8 @@ class Site(Book):
         rendered = {source: self.render(source, page_path(source)) for source in sorted(self.pages)}
         self.anchors = {source: HtmlLinks(body.encode()).ids for source, body in rendered.items()}
         titles = {}
-        result = {"assets/docs.css": CSS.encode(), "assets/search.js": SEARCH.encode(), ".nojekyll": b""}
+        result = {"assets/docs.css": CSS.encode(), "assets/search.js": SEARCH.encode(), ".nojekyll": b"",
+                  "assets/bhash-icon.png": self.files[BHASH_ICON]}
         for source, first_render in rendered.items():
             heading = re.search(r"<h1[^>]*>(.*?)</h1>", first_render, re.S)
             title = unescape(re.sub(r"<[^>]+>", "", heading[1])) if heading else PurePosixPath(source).stem

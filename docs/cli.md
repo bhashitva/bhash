@@ -1,7 +1,7 @@
 # Bhash command-line compiler / कमांड लाइन संकलक
 
-Download `bhash-compiler-0.30.0.jar` and its checksum from the
-[Bhash 0.30.0 release](https://github.com/bhashitva/bhash/releases/tag/bhash-0.30.0).
+Download the compiler JAR and its SHA-256 checksum from the first entry in
+[Standalone compiler downloads](../DOWNLOADS.md#standalone-compiler).
 Install a full JDK 17 or newer and make sure `java -version` reports that JDK.
 The JAR includes the compiler, standard library, and dependencies. Maven is
 needed only when building the compiler from source.
@@ -9,9 +9,16 @@ needed only when building the compiler from source.
 **हिन्दी:** रिलीज़ से संकलक JAR और उसका SHA-256 चेकसम लें। पूरा JDK 17 या नया
 संस्करण स्थापित करें। अपने भाष स्रोत को UTF-8 में सहेजें और नीचे का आदेश चलाएँ।
 
-Compare the published checksum with `sha256sum -c bhash-compiler-0.30.0.jar.sha256`
-on Linux, `shasum -a 256 -c bhash-compiler-0.30.0.jar.sha256` on macOS, or
-`Get-FileHash .\bhash-compiler-0.30.0.jar -Algorithm SHA256` in PowerShell.
+Verify the checksum using the original filenames. Replace `VERSION` with the
+version you downloaded.
+
+| Platform | Command |
+| --- | --- |
+| Linux | `sha256sum -c bhash-compiler-VERSION.jar.sha256` |
+| macOS | `shasum -a 256 -c bhash-compiler-VERSION.jar.sha256` |
+| Windows PowerShell | `Get-FileHash .\bhash-compiler-VERSION.jar -Algorithm SHA256` and compare the result with the published checksum |
+
+After verification, save the JAR as `bhash-compiler.jar` for the examples below.
 
 Save this as `hello.bhash`:
 
@@ -22,8 +29,8 @@ Save this as `hello.bhash`:
 ```
 
 ```sh
-java -jar bhash-compiler-0.30.0.jar run hello.bhash --target jvm
-java -jar bhash-compiler-0.30.0.jar compile hello.bhash --target jvm -o hello.jar
+java -jar bhash-compiler.jar run hello.bhash --target jvm
+java -jar bhash-compiler.jar compile hello.bhash --target jvm -o hello.jar
 java -jar hello.jar
 ```
 
@@ -32,9 +39,6 @@ targets. You can pass a project directory or `bhash.project` in place of
 the source file. The same compiler supports additional targets with their
 respective toolchains. See [.NET](clr-target.md),
 [native](managed-native-toolchain.md), and [browser WebAssembly](wasm-browser.md).
-
-This release includes command-line argument support from
-[PR #90](https://github.com/bhashitva/bhash/pull/90).
 
 ## Command-line arguments
 
@@ -63,8 +67,8 @@ Save the example as `args.bhash`. Place compiler options before `--`, and quote 
 उसके बाद क्रमानुदेश के तर्क दें। रिक्त स्थान वाला तर्क उद्धरण में रखें।
 
 ```sh
-java -jar bhash-compiler-0.30.0.jar run args.bhash --target jvm -- input.txt 'two words'
-java -jar bhash-compiler-0.30.0.jar compile args.bhash --target jvm -o args.jar
+java -jar bhash-compiler.jar run args.bhash --target jvm -- input.txt 'two words'
+java -jar bhash-compiler.jar compile args.bhash --target jvm -o args.jar
 java -jar args.jar input.txt 'two words'
 ```
 
@@ -87,6 +91,6 @@ Windows से यूनिकोड तर्क ले सकते हैं�
 
 ## Package workflow / संकुल कार्यप्रवाह
 
-`package search/info/add/update/pack/publish` is included in the 0.30.0 download above. See the [English guide](package-distribution.en.md) and [हिन्दी उदाहरण](../tutorial/package-distribution/README.md).
+`package search/info/add/update/pack/publish` is available in the current compiler. See the [English guide](package-distribution.en.md) and [हिन्दी उदाहरण](../tutorial/package-distribution/README.md).
 
-**हिन्दी:** ये commands ऊपर दिए 0.30.0 डाउनलोड में शामिल हैं। पैकेज प्रकाशित करने पर स्थानीय index और वितरण फ़ाइलें बनती हैं; उन्हें सार्वजनिक होस्ट पर चढ़ाना अलग चरण है।
+**हिन्दी:** ये आदेश वर्तमान संकलक में उपलब्ध हैं। पैकेज प्रकाशित करने पर स्थानीय सूची और वितरण फ़ाइलें बनती हैं; उन्हें सार्वजनिक होस्ट पर चढ़ाना अलग चरण है।
