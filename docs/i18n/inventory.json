@@ -819,8 +819,8 @@
     },
     {
       "path": "docs/python-excel.md",
-      "sha256": "6c52ba215f0f592c4802074394bad8424d84451d615d4334b87eb9cb879754e8",
-      "bytes": 3372,
+      "sha256": "f926b739f394892ed161c69b6d2c90db212b9aa63f1e41e1552801394cb2f0ff",
+      "bytes": 4635,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-excel.en.md"
@@ -835,8 +835,8 @@
     },
     {
       "path": "docs/python-interop.md",
-      "sha256": "da791c37d08103652d49f794accd8d497158510ae6e0d7f8f446a6e8546ec5db",
-      "bytes": 8660,
+      "sha256": "660e3f22c969d4d3932a0480bb42472cec6ee5248cdc68f5a403410263c59385",
+      "bytes": 9756,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-interop.en.md"
@@ -851,8 +851,8 @@
     },
     {
       "path": "docs/python-plot.md",
-      "sha256": "21f327c07e0c7a11aa0f6ac2b21fb73a6c9774f712f90e9192f2c94cd4fa33ae",
-      "bytes": 6442,
+      "sha256": "8a342a03a98bbce0cff117911cdbee59f31c0c92fc29768eaaeb2c1a3674d531",
+      "bytes": 6721,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-plot.en.md"
