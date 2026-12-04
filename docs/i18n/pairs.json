@@ -1040,6 +1040,10 @@
     {
       "hi": "tutorial/jupyter-library-lookup/README.md",
       "en": "tutorial/jupyter-library-lookup/README.en.md"
+    },
+    {
+      "en": "editors/jupyter/README.md",
+      "hi": "editors/jupyter/README-hi.md"
     }
   ],
   "shared": [
