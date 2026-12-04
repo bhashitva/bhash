@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](README.md)
 
-This exercise runs ordinary HTTP requests and multiple WebSockets over one HTTPS connection. The gateway handles TLS and HTTP/2. For each accepted WebSocket, it opens a separate HTTP/1.1 Upgrade connection to the Bhash server on the same machine. Bhash's existing `वेबसॉकेटमार्ग` checks cookie, Origin, role and subprotocol. Application handlers, message frames and session cleanup retain their existing behavior on all three compilation targets. [RFC 8441](https://www.rfc-editor.org/rfc/rfc8441.html) · [Bhash WebSocket guide](../../docs/websocket.md)
+This exercise runs ordinary HTTP requests and multiple WebSockets over one HTTPS connection. The gateway handles TLS and HTTP/2. For each accepted WebSocket, it opens a separate HTTP/1.1 Upgrade connection to the Bhash server on the same machine. Bhash's existing `वेबसॉकेटमार्ग` checks cookie, Origin, role and subprotocol. Application handlers, message frames and session cleanup retain their existing behavior on all three compilation targets. [RFC 8441](https://www.rfc-editor.org/rfc/rfc8441.html) · [Bhash WebSocket guide](../../docs/websocket.en.md)
 
 <a id="१-स्वचालित-अभ्यास"></a>
 

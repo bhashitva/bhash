@@ -12,7 +12,7 @@ Suppose the task list comes from another service and must remain readable withou
 
 ## HTTP and SQL
 
-In the [HTTP tutorial](../tutorial/networking/README.md), inspect the request method, status, headers, and body. A successful `200` does not mean the JSON matches your record's shape. Check both status and content.
+In the [HTTP tutorial](../tutorial/networking/README.en.md), inspect the request method, status, headers, and body. A successful `200` does not mean the JSON matches your record's shape. Check both status and content.
 
 Run the [HTTP and SQLite example](../examples/http-sqlite/README.en.md) in local-file mode first. Its [tutorial](../tutorial/http-sqlite/README.md) also shows online mode. Put `?` placeholders in SQL and bind values separately. This keeps a title as data even when it contains quotation marks. Group changes that must be saved together in a transaction. Call `सहेजो()` on success. Closing before committing rolls changes back. The [SQLite tutorial](../tutorial/sqlite/README.md) has separate examples of parameters, types, and rollback.
 

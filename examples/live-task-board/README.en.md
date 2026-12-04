@@ -46,7 +46,7 @@ board.example.org {
 }
 ```
 
-Pass `--origin=https://board.example.org --port=8080` to Bhash and remove `--local=true`. The proxy must preserve the browser's Host and Origin and forward WebSocket to Bhash as HTTP/1.1 Upgrade. HTTPS mode uses a `Secure`, `HttpOnly`, `SameSite=Lax` session cookie. Include neither passwords nor session cookies in request logs. The demo uses one Bhash process. Membership is fixed by the example and server restart ends login sessions. Tasks remain in the database. [Caddy reverse proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) · [Bhash WebSocket guide](../../docs/websocket.md)
+Pass `--origin=https://board.example.org --port=8080` to Bhash and remove `--local=true`. The proxy must preserve the browser's Host and Origin and forward WebSocket to Bhash as HTTP/1.1 Upgrade. HTTPS mode uses a `Secure`, `HttpOnly`, `SameSite=Lax` session cookie. Include neither passwords nor session cookies in request logs. The demo uses one Bhash process. Membership is fixed by the example and server restart ends login sessions. Tasks remain in the database. [Caddy reverse proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) · [Bhash WebSocket guide](../../docs/websocket.en.md)
 
 <a id="३-बदलाव-कैसे-पहुँचता-है"></a>
 

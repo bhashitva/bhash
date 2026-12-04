@@ -27,7 +27,7 @@ This folder contains topic reference examples and explanations. Open the relevan
 | [Typed databases: ORM](orm/README.md) | Generated records, async CRUD, student/grade-level relationships, transactions, and version conflicts |
 | [HTTP and SQLite together](http-sqlite/README.md) | Local storage from HTTP JSON, parameterized SQL, transactions, offline queries, and rollback |
 | [SQLite databases](sqlite/README.md) | Parameters, types, rows, transactions, cleanup, and distribution |
-| [HTTP / HTTPS networking](networking/README.md) | Requests, responses, headers, UTF-8 and binary bodies, timeouts, redirects, and TLS |
+| [HTTP / HTTPS networking](networking/README.en.md) | Requests, responses, headers, UTF-8 and binary bodies, timeouts, redirects, and TLS |
 | [Application foundations](application-foundations/README.md) | Collections, streams, paths, resource cleanup, configuration, logging, and tests |
 | [Standard library](standard-library/README.en.md) | Runnable examples of basic functions and expected output |
 | [Reusable packages](packages/README.en.md) | Local and Git dependencies, lockfiles, restore, and verification |

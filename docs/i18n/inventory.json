@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 592,
+  "markdown_documents": 594,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0-hi.md",
@@ -235,8 +235,8 @@
     },
     {
       "path": "book/07-io-and-async.en.md",
-      "sha256": "1424b594d5394bb42e09de289cfb59f0e93ae2a65f844580feced97dbdc30699",
-      "bytes": 3495,
+      "sha256": "adfd0c8fa62eeb7f6d788b771dea4dac023af07d3834a91402d9f8939f8ff8e7",
+      "bytes": 3498,
       "status": "paired",
       "language": "en",
       "counterpart": "book/07-io-and-async.md"
@@ -315,8 +315,8 @@
     },
     {
       "path": "deploy/http2-websocket/README.en.md",
-      "sha256": "114ece2621ed4df4f847c57a44422b70e93163e0fd4fe552f305f787bb839aba",
-      "bytes": 4580,
+      "sha256": "20e53f52af95c6d65f04fd22897ee1248788e067952c78502d08aa044c0200bc",
+      "bytes": 4583,
       "status": "paired",
       "language": "en",
       "counterpart": "deploy/http2-websocket/README.md"
@@ -1488,10 +1488,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/websocket.en.md",
+      "sha256": "f41146a34957773388227bcb8d66790c139a88ad9c739b72b71eeae94f4f3219",
+      "bytes": 6289,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/websocket.md"
+    },
+    {
       "path": "docs/websocket.md",
-      "sha256": "4245c921470e6c60d8e8c2ea7eae6ef04a6efdbb8648d3a57cfa01fa487ba09d",
-      "bytes": 10176,
-      "status": "pending"
+      "sha256": "b9faae714c2c0a5f40ad32a5004e7aad46920846f886cc25cf864ea20da50f44",
+      "bytes": 10212,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/websocket.en.md"
     },
     {
       "path": "editors/jupyter/README-hi.md",
@@ -1577,8 +1587,8 @@
     },
     {
       "path": "examples/live-task-board/README.en.md",
-      "sha256": "3c81982536ce9032a3f12eddef2f60b89f5df6f3d24f7064471cde1eb6fde8da",
-      "bytes": 6009,
+      "sha256": "2d58f806ca8d43f4644e48ffa2a658fde8672728056ab024a8cf5259bc511080",
+      "bytes": 6012,
       "status": "paired",
       "language": "en",
       "counterpart": "examples/live-task-board/README.md"
@@ -2009,8 +2019,8 @@
     },
     {
       "path": "tutorial/README.en.md",
-      "sha256": "9d7a591219844d314fdee6b5b09e304f40190f64f326451dd4b065064785aa1a",
-      "bytes": 4388,
+      "sha256": "b51f55ba5a1f727c8066a4f8137f3e231164d6491292c3beb157260d50e6ac14",
+      "bytes": 4391,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/README.md"
@@ -2168,10 +2178,20 @@
       "counterpart": "tutorial/jupyter-library-lookup/README.en.md"
     },
     {
+      "path": "tutorial/networking/README.en.md",
+      "sha256": "1d34110c70ff87576e17c05011df91efa95a164568cd9913bec15c8f54c7877c",
+      "bytes": 8765,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/networking/README.md"
+    },
+    {
       "path": "tutorial/networking/README.md",
-      "sha256": "1454739069950c4b54544f58a1c037206bb3af69b97ee29e11d9287b28d3d7cd",
-      "bytes": 12107,
-      "status": "pending"
+      "sha256": "185973b46f55e17a4a12b12c09e2f6856ce62615efc56a3ebd0e9f459b191fd9",
+      "bytes": 12140,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/networking/README.en.md"
     },
     {
       "path": "tutorial/null-safety/README.md",
@@ -2455,8 +2475,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/README.en.md",
-      "sha256": "6fec43d3c285f33ed65e55cbb13d4ee4670a2e8e4c489d5da5fc6538e0761156",
-      "bytes": 31454,
+      "sha256": "45caacb3c0eaba899b58dc9025e28c2abf8da562f9664038e0bdd0aecb8fe7d1",
+      "bytes": 31460,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/README.md"
@@ -2519,8 +2539,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/असमजाल.en.md",
-      "sha256": "e940886dbfc2f78c3715c07aa7b67013e53aa533db504993f27cf3dfa4309d51",
-      "bytes": 2414,
+      "sha256": "46cde982af07da5188dfbbb91ef971d32f55fb7fea38cbd00d1f886b861560c7",
+      "bytes": 2417,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/असमजाल.md"
@@ -2535,8 +2555,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/असमजालप्रवाह.en.md",
-      "sha256": "75c5c0b0255a59856f18c4b8303d38121adfb585a86ccd4a95dee936ac3584d4",
-      "bytes": 2325,
+      "sha256": "5478624e00c09968b38db38f0a56058ebc2e8bd6367e0e0e062c6e5533aeded7",
+      "bytes": 2328,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/असमजालप्रवाह.md"
@@ -2551,8 +2571,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/असमजालप्रवेश.en.md",
-      "sha256": "51fea3a32d4422db476519f1125d77b8bd150b05855911b637f2ba61c9a3f569",
-      "bytes": 2235,
+      "sha256": "59f4d406b5eb944cb02ed10e480ae45110b95a08833e009293b991c63d624dce",
+      "bytes": 2238,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/असमजालप्रवेश.md"
@@ -2871,8 +2891,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/एचटीटीपी.en.md",
-      "sha256": "18113d4eaae9689c35b672015e2bfdc1ded2fd34492c25175d577ad517aabd08",
-      "bytes": 3735,
+      "sha256": "cbb199fde3cf38a64711cbf22384cc42a42fa1f36d5f6be2c04ac1d5d0e32b4b",
+      "bytes": 3738,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/एचटीटीपी.md"
@@ -2887,8 +2907,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.en.md",
-      "sha256": "81c9e90c74c83800d279e0f793566d9db241aa571f0bd067e910ed62897dca99",
-      "bytes": 3831,
+      "sha256": "4784f7a152711dbe3591fc0f74301b0b864aa66fc5e3f72d900b943ad040b97a",
+      "bytes": 3837,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.md"
@@ -2903,8 +2923,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.en.md",
-      "sha256": "bc463f8850636f241bd9aae64f4c1b4548048e2b94a377b7584e3b58ffb9f772",
-      "bytes": 3221,
+      "sha256": "161f7aebed9060e5fd6ee00682e7f363d84e2fc1b034b523ffbe34591ea038c5",
+      "bytes": 3227,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md"
@@ -3191,8 +3211,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.en.md",
-      "sha256": "75185af6b16a8baba894afbeafdb3e22857c871ca50232ddaceba0322dc07fe4",
-      "bytes": 2695,
+      "sha256": "afa5e8b5b81b86863ad4b4ba47960792df77811568d9985444e6cd96f225049f",
+      "bytes": 2698,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.md"
@@ -3223,8 +3243,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/जालनियम.en.md",
-      "sha256": "76bd131bf886d64a21ca65f3ad60858b1aaa4188a4d285c03a3109582c86e2c6",
-      "bytes": 3388,
+      "sha256": "0068fac8b0d2f837dda2a92f99131aef1db58ee49be4ed07dba4b43bf57969b3",
+      "bytes": 3391,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/जालनियम.md"
@@ -3543,8 +3563,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/परीक्षण.en.md",
-      "sha256": "421befb78ace47962b6a7b352c7b296756c6fc4b8f6c724dcfe7a734f44f817f",
-      "bytes": 2620,
+      "sha256": "8773609a02dd74899cd6311faf9cf81ece5abc9fae36f62cd780d8653593b03c",
+      "bytes": 2623,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/परीक्षण.md"
@@ -4135,8 +4155,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.en.md",
-      "sha256": "a46d7570db24f8ce54d064ee188e81d1561297f96188ec4debba25f669a3668c",
-      "bytes": 3389,
+      "sha256": "e23cb37fe2d75e3beaff29b2cf6fd4f9c83cddd8f91ba5cb877ca32edb1fe276",
+      "bytes": 3392,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.md"
@@ -4151,8 +4171,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.en.md",
-      "sha256": "e713d020724b93704fe9c8e28e952e046456227d954363250bd75549410fd45a",
-      "bytes": 2820,
+      "sha256": "d4e170cd9e080d42c8c53eb444eefcbec72938b22bc77db09f388d1c19d04116",
+      "bytes": 2823,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.md"
@@ -4167,8 +4187,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.en.md",
-      "sha256": "15f26f4b935e5eade05cf8b267b019293f492cabfe03ca8c46dfb338f11ababa",
-      "bytes": 3897,
+      "sha256": "9889430e8e13387ff876335879383178492ad9a0894dc6ebcb13d129d7f28b53",
+      "bytes": 3900,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.md"
@@ -4183,8 +4203,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md",
-      "sha256": "c7ee69ac0eeaf81cb4a10e82bd2536b8e329910787f03f3ed6562ac46e9a300d",
-      "bytes": 2478,
+      "sha256": "6bb398ea64c72d3399327ded673eb040917c5115c2184678cad6ca79dd7229c1",
+      "bytes": 2481,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md"
@@ -4199,8 +4219,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.en.md",
-      "sha256": "ebe518ae2bc6562d417a5eabfc36dc01267a43d032f236a8f5f9844237cda0cc",
-      "bytes": 2161,
+      "sha256": "c7944a7d76a4f901ae52c3b10b3c63733038adc9659676a9345d48ea81fab839",
+      "bytes": 2164,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.md"
@@ -4215,8 +4235,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.en.md",
-      "sha256": "d387f62418b8913a306f934654afec7761f10e75d247de6587700b69290911e9",
-      "bytes": 2802,
+      "sha256": "cfeec8d168710f4c8c9320cbb86663e0edc961e6e31d2d623d379ed1724db69a",
+      "bytes": 2805,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.md"
@@ -4231,8 +4251,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.en.md",
-      "sha256": "0b2edad3d88cb25ee8ca41c8162646e03a0e196b8618c62034b9f8af773666e9",
-      "bytes": 2691,
+      "sha256": "769e41fe5876bce68777fdd2eea4b0ff3f64689df19e66c89cbc86e19d470279",
+      "bytes": 2694,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.md"
@@ -4247,8 +4267,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.en.md",
-      "sha256": "6075082ea3bab6979f18849e2b590e018335d621baa424e2626823d3ce8e813b",
-      "bytes": 3469,
+      "sha256": "f510b8d8afd4f3a226b4357846a9d60e9e07dc41d038ccd20747026dcd9ff726",
+      "bytes": 3472,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.md"
@@ -4263,8 +4283,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.en.md",
-      "sha256": "66af8412f7e505f730220f4c92ec0e1dcaa7740af8facac8b0f4c286e530a684",
-      "bytes": 3112,
+      "sha256": "b6a1b8ec7a9154b2eedda0afda014bc7ab9e39ec705691b9e38f4de36da775dc",
+      "bytes": 3115,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.md"
@@ -4279,8 +4299,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.en.md",
-      "sha256": "de0d56a4508497dd21fc0fb5857357a6ab3524efa262695dce4df7ee030e2b8a",
-      "bytes": 4379,
+      "sha256": "5575d68409bdb09a9781e19f670c6cf8945c6b7e1f45c6349cc9cae9295435af",
+      "bytes": 4382,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.md"
@@ -4295,8 +4315,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.en.md",
-      "sha256": "d5a2f0aa95618ad76bdd211456f1026e20fff4f7ca517d086ce094af61e2670d",
-      "bytes": 2781,
+      "sha256": "a1f43b25475d3ee5227ee244daceb54e2a269a3520217e6ac8a4ecb8219faa84",
+      "bytes": 2784,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.md"
@@ -4311,8 +4331,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.en.md",
-      "sha256": "b254cea02827fcadee520b649e720d75eaf66bba97fb224abf0d9fc0a409567a",
-      "bytes": 5294,
+      "sha256": "1b2018fc61add0838d753d0757334c4af80ebe62605a9949bf0ca3ecc9960eb8",
+      "bytes": 5297,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.md"
@@ -4654,8 +4674,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 275,
-  "paired_pages": 550,
+  "pairs": 277,
+  "paired_pages": 554,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4680,7 +4700,6 @@
     "docs/unicode-identifiers-design.md",
     "docs/unicode-identifiers-repertoire-review.md",
     "docs/web-applications.md",
-    "docs/websocket.md",
     "editors/vscode/CHANGELOG.md",
     "editors/vscode/README.md",
     "examples/android-offline-task-list/README.md",
@@ -4692,7 +4711,6 @@
     "tutorial/authentication/README.md",
     "tutorial/compression/README.md",
     "tutorial/http-sqlite/README.md",
-    "tutorial/networking/README.md",
     "tutorial/null-safety/README.md",
     "tutorial/orm/README.md",
     "tutorial/safer-everyday/README.md",
@@ -5001,10 +5019,6 @@
     ],
     [
       "book/07-io-and-async.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "book/07-io-and-async.en.md",
       "tutorial/sqlite/README.md"
     ],
     [
@@ -5021,10 +5035,6 @@
     ],
     [
       "book/07-io-and-async.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "book/07-io-and-async.md",
       "tutorial/sqlite/README.md"
     ],
     [
@@ -5074,14 +5084,6 @@
     [
       "book/08-build-an-application.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "deploy/http2-websocket/README.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "deploy/http2-websocket/README.md",
-      "docs/websocket.md"
     ],
     [
       "deploy/playground/README-hi.md",
@@ -5460,14 +5462,6 @@
       "tutorial/http-sqlite/README.md"
     ],
     [
-      "examples/live-task-board/README.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "examples/live-task-board/README.md",
-      "docs/websocket.md"
-    ],
-    [
       "examples/orm/README.en.md",
       "tutorial/orm/README.md"
     ],
@@ -5549,10 +5543,6 @@
     ],
     [
       "tutorial/README.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
       "tutorial/null-safety/README.md"
     ],
     [
@@ -5609,10 +5599,6 @@
     ],
     [
       "tutorial/README.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/README.md",
       "tutorial/null-safety/README.md"
     ],
     [
@@ -5652,6 +5638,22 @@
       "docs/async-io.md"
     ],
     [
+      "tutorial/networking/README.en.md",
+      "docs/networking.md"
+    ],
+    [
+      "tutorial/networking/README.en.md",
+      "tutorial/http-sqlite/README.md"
+    ],
+    [
+      "tutorial/networking/README.md",
+      "docs/networking.md"
+    ],
+    [
+      "tutorial/networking/README.md",
+      "tutorial/http-sqlite/README.md"
+    ],
+    [
       "tutorial/standard-library/08-formatting.en.md",
       "docs/standard-library.md"
     ],
@@ -5677,10 +5679,6 @@
     ],
     [
       "tutorial/standard-library/reference/README.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.en.md",
       "tutorial/application-foundations/README.md"
     ],
     [
@@ -5694,10 +5692,6 @@
     [
       "tutorial/standard-library/reference/README.en.md",
       "tutorial/compression/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.en.md",
-      "tutorial/networking/README.md"
     ],
     [
       "tutorial/standard-library/reference/README.en.md",
@@ -5717,10 +5711,6 @@
     ],
     [
       "tutorial/standard-library/reference/README.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.md",
       "tutorial/application-foundations/README.md"
     ],
     [
@@ -5734,10 +5724,6 @@
     [
       "tutorial/standard-library/reference/README.md",
       "tutorial/compression/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/README.md",
-      "tutorial/networking/README.md"
     ],
     [
       "tutorial/standard-library/reference/README.md",
@@ -5772,30 +5758,6 @@
       "tutorial/async/README.md"
     ],
     [
-      "tutorial/standard-library/reference/types/असमजाल.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/असमजाल.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/असमजालप्रवाह.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/असमजालप्रवाह.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/असमजालप्रवेश.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/असमजालप्रवेश.md",
-      "tutorial/networking/README.md"
-    ],
-    [
       "tutorial/standard-library/reference/types/असमडेटालेनदेन.en.md",
       "tutorial/orm/README.md"
     ],
@@ -5810,30 +5772,6 @@
     [
       "tutorial/standard-library/reference/types/इकाई.md",
       "tutorial/tagged-unions/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/एचटीटीपी.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/एचटीटीपी.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md",
-      "tutorial/networking/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.en.md",
@@ -5948,22 +5886,6 @@
       "tutorial/application-foundations/README.md"
     ],
     [
-      "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/जालनियम.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/जालनियम.md",
-      "tutorial/networking/README.md"
-    ],
-    [
       "tutorial/standard-library/reference/types/डेटाअवस्था.en.md",
       "tutorial/sqlite/README.md"
     ],
@@ -6048,16 +5970,8 @@
       "tutorial/application-foundations/README.md"
     ],
     [
-      "tutorial/standard-library/reference/types/परीक्षण.en.md",
-      "tutorial/networking/README.md"
-    ],
-    [
       "tutorial/standard-library/reference/types/परीक्षण.md",
       "tutorial/application-foundations/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/परीक्षण.md",
-      "tutorial/networking/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/पूर्णांकक्रम.en.md",
@@ -6234,102 +6148,6 @@
     [
       "tutorial/standard-library/reference/types/वेबसंबंध.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटकूट.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटकूट.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटचालक.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटचालक.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.en.md",
-      "docs/websocket.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.md",
-      "docs/websocket.md"
     ],
     [
       "tutorial/standard-library/reference/types/संग्रह.en.md",

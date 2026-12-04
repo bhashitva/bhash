@@ -1100,6 +1100,14 @@
     {
       "en": "docs/validation.md",
       "hi": "docs/validation-hi.md"
+    },
+    {
+      "hi": "docs/websocket.md",
+      "en": "docs/websocket.en.md"
+    },
+    {
+      "hi": "tutorial/networking/README.md",
+      "en": "tutorial/networking/README.en.md"
     }
   ],
   "shared": [

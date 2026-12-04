@@ -1,5 +1,7 @@
 # HTTP / HTTPS से संपर्क (Networking)
 
+[English edition](README.en.md)
+
 इस संदर्भ ट्यूटोरियल में HTTP अनुरोध (Request), उत्तर (Response), शीर्ष (Headers),
 सामग्री (Body), समयसीमा (Timeout), पुनर्निर्देशन (Redirect) और TLS प्रमाणपत्र की
 जाँच के उदाहरण हैं। JVM, CLR और native Linux/Windows/macOS पर एक ही Bhash API

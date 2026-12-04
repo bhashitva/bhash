@@ -107,7 +107,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## HTTP client
 
-[Topic guide](../../networking/README.md)
+[Topic guide](../../networking/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |
@@ -284,7 +284,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## WebSocket server and messages
 
-[Topic guide](../../../docs/websocket.md)
+[Topic guide](../../../docs/websocket.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |
