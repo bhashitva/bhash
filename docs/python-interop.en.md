@@ -26,6 +26,44 @@ Provide the positional arguments as a JSON array in a string. The return value
 is a JSON string. For example, `पाइथन.आह्वान("math", "sqrt", "[9]")` returns
 the text `3.0`.
 
+Run the examples with `bhash run उदाहरण.bhash --target jvm`. This first program computes the mean and median of a sample:
+
+```bhash
+आयात मानक.सांख्यिकी;
+फलन मुख्य() -> शून्य {
+    स्थिर नमूना: सूची<दशमलव> = नया सूची<दशमलव>{१.०, २.०, ६.०};
+    लिखो(सांख्यिकी.माध्य(नमूना));
+    लिखो(सांख्यिकी.माध्यिका(नमूना));
+}
+```
+
+Use `सांख्यिकी.मानकविचलन` for sample standard deviation. These functions compute the arithmetic mean and population variance using NumPy:
+
+```bhash
+आयात मानक.सांख्यिकी;
+फलन मुख्य() -> शून्य {
+    स्थिर नमूना: सूची<दशमलव> = नया सूची<दशमलव>{१.०, २.०, ६.०};
+    लिखो(सांख्यिकी.अंकगणितीयमाध्य(नमूना));
+    लिखो(सांख्यिकी.प्रसरण(नमूना));
+}
+```
+
+Calls by the original Python module and function names pass and return JSON text:
+
+```bhash
+आयात मानक.पाइथन;
+फलन मुख्य() -> शून्य {
+    लिखो(पाइथन.आह्वान("math", "sqrt", "[9]"));
+}
+```
+
+```bhash
+आयात मानक.पाइथन;
+फलन मुख्य() -> शून्य {
+    लिखो(पाइथन.आह्वान("statistics", "median", "[[1, 2, 6]]"));
+}
+```
+
 ## Execution model
 
 The worker uses isolated Python startup and a versioned, one-megabyte UTF-8

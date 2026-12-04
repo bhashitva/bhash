@@ -25,4 +25,6 @@ python scripts/build_docs_site.py
 
 The strict completion command is expected to fail during the migration because many legacy pages still lack registered translations. Automated checks do not establish translation accuracy; review terminology and semantic parity separately. The build publishes paired pages with language-specific navigation. The legacy full catalog remains accessible for documents still awaiting translation.
 
+The checker report inventories every tracked Markdown document with its path, byte count, SHA-256 content hash, status, and registered counterpart. It also reports missing source targets and section anchors using the publication renderer, and differences between paired fenced examples. Strict completion rejects any of these defects as well as unpaired pages. During migration, refresh `docs/i18n/inventory.json` with `--report docs/i18n/inventory.json` after staging new documents so Git includes them in the inventory. Code parity checks supplement a review of tables, inline identifiers, expected outputs, and technical meaning.
+
 See the [English documentation index](index.en.md) and the [publishing instructions](documentation-publishing.md).

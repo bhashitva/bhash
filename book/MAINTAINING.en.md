@@ -39,7 +39,7 @@ The first command checks local links and the expected-output fixture for each sm
 
 ## Build the offline edition
 
-Use Git, Python 3.12, and Node.js to build a PDF and offline ZIP from a committed Git revision. This example uses version `1.1.0`. The existing export command produces the Hindi edition.
+Use Git, Python 3.12, and Node.js to build a PDF and offline ZIP from a committed Git revision. This example uses version `1.1.0`. The default export language is Hindi; `--language en` selects English. Use separate output directories when building both editions so each retains its own `SHA256SUMS`.
 
 ```sh
 python -m pip install -r book/requirements.txt
@@ -47,10 +47,11 @@ python -m playwright install chromium
 npm pack @fontsource/noto-sans-devanagari@5.3.0
 python scripts/check_book.py
 python scripts/build_book.py --version 1.1.0 --font-package fontsource-noto-sans-devanagari-5.3.0.tgz
+python scripts/build_book.py --language en --version 1.1.0 --font-package fontsource-noto-sans-devanagari-5.3.0.tgz --output target/book-en
 ```
 
 On Linux, use `python -m playwright install --with-deps chromium` for Chromium's system dependencies. Pass `--revision` to read another committed revision. Results appear in `target/book/`. The PDF and ZIP identify their source revision. PDF build-time metadata can vary.
 
 In GitHub Actions, run **Hindi book exports** to obtain files for the same revision and version. Before publishing, inspect vowel marks, conjuncts, code, and page numbers in the PDF. Follow a contents link to a chapter, then a reference section, then a complete source example. The build checks every local PDF destination. External website links are marked as online.
 
-Extract the ZIP and open tutorials and examples from `index.html` with the internet disconnected. Create a GitHub release at the same revision using `book-hi-<version>` and attach the PDF, ZIP, and `SHA256SUMS`. Leave the option to mark it as the latest compiler release unselected. When a new book is published, update both download links in the contents.
+Extract the ZIP and open tutorials and examples from `index.html` with the internet disconnected. Check each page's language and reciprocal edition link. In a PDF, a switch to another edition opens that edition's online source instead of appending its text in the other language. English files use `bhash-book-<version>-en`; Hindi filenames retain `bhash-book-<version>-hi`. Create a GitHub release at the same revision using `book-hi-<version>` and attach the PDF, ZIP, and `SHA256SUMS`. Leave the option to mark it as the latest compiler release unselected. When a new book is published, update both download links in the contents.

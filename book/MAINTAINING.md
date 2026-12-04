@@ -59,7 +59,9 @@ python scripts/check_book.py --target clr --target native
 ## ऑफ़लाइन संस्करण बनाना
 
 Git, Python 3.12 और Node.js की मदद से किसी प्रतिबद्ध Git संशोधन से PDF और
-ऑफ़लाइन ZIP बनाएँ। उदाहरण में संस्करण `1.1.0` है।
+ऑफ़लाइन ZIP बनाएँ। उदाहरण में संस्करण `1.1.0` है। सामान्य निर्यात हिन्दी में है;
+`--language en` से अंग्रेज़ी चुनें। दोनों संस्करणों की अलग आउटपुट निर्देशिकाएँ
+रखें ताकि प्रत्येक की `SHA256SUMS` फ़ाइल सुरक्षित रहे।
 
 ```sh
 python -m pip install -r book/requirements.txt
@@ -67,6 +69,7 @@ python -m playwright install chromium
 npm pack @fontsource/noto-sans-devanagari@5.3.0
 python scripts/check_book.py
 python scripts/build_book.py --version 1.1.0 --font-package fontsource-noto-sans-devanagari-5.3.0.tgz
+python scripts/build_book.py --language en --version 1.1.0 --font-package fontsource-noto-sans-devanagari-5.3.0.tgz --output target/book-en
 ```
 
 Linux पर Chromium की सिस्टम निर्भरताओं के लिए `python -m playwright install --with-deps chromium`
@@ -80,6 +83,10 @@ GitHub Actions में **Hindi book exports** चलाकर उसी सं
 के अनुभाग और फिर पूरे स्रोत उदाहरण तक जाएँ। बिल्ड हर स्थानीय PDF लिंक
 की मंज़िल जाँचता है। बाहरी वेबसाइटों के लिंक ऑनलाइन चिह्नित होते हैं।
 ZIP निकालकर इंटरनेट बंद होने पर `index.html` से ट्यूटोरियल और उदाहरण खोलें।
+हर पृष्ठ की भाषा और परस्पर संस्करण लिंक जाँचें। PDF में दूसरी भाषा का लिंक
+उस संस्करण के ऑनलाइन स्रोत तक जाता है; उसके अनुच्छेद परिशिष्ट में नहीं जुड़ते।
+अंग्रेज़ी फ़ाइलनाम `bhash-book-<संस्करण>-en` हैं; हिन्दी के मौजूदा
+`bhash-book-<संस्करण>-hi` नाम यथावत हैं।
 उसी संशोधन पर `book-hi-<संस्करण>` टैग से GitHub रिलीज़ बनाएँ और PDF, ZIP तथा
 `SHA256SUMS` जोड़ें। इसे नवीनतम कंपाइलर रिलीज़ के रूप में चिह्नित करने का विकल्प
 खाली रखें। नई पुस्तक प्रकाशित होने पर विषय सूची के दोनों डाउनलोड लिंक अद्यतन करें।

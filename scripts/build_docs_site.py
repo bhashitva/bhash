@@ -38,6 +38,7 @@ LANGUAGE_NAVIGATION = {
     "en": (
         ("Start", (("Documentation index", "docs/index.en.md"),
                    ("Programming book", "book/README.en.md"),
+                   ("Classroom lessons", "lessons/README.en.md"),
                    ("Introduction", "README.md"), ("Downloads", "DOWNLOADS.md"),
                    ("Command-line compiler", "docs/cli.md"), ("Support", "SUPPORT.md"))),
         ("Reference", (("Language specification", "docs/language-spec.md"),
@@ -48,6 +49,7 @@ LANGUAGE_NAVIGATION = {
     "hi": (
         ("आरंभ", (("दस्तावेज़ सूची", "docs/index.hi.md"),
                     ("प्रोग्रामिंग पुस्तक", "book/README.md"),
+                    ("कक्षा के पाठ", "lessons/README.md"),
                     ("परिचय", "README-hi.md"), ("डाउनलोड", "DOWNLOADS-hi.md"),
                     ("कमांड लाइन संकलक", "docs/cli-hi.md"), ("सहायता", "SUPPORT-hi.md"))),
         ("संदर्भ", (("भाषा विनिर्देश", "docs/language-spec-hi.md"),
@@ -72,7 +74,7 @@ main,footer{margin:auto;max-width:74rem;padding:1.25rem}
 .side-navigation{grid-area:topics;border-inline-end:1px solid #77889950;padding-inline-end:1rem}
 .side-navigation h2{font-size:1rem;margin:1.3rem 0 .35rem}.side-navigation ul{padding:0;margin:0;list-style:none}
 .side-navigation li{margin:.4rem 0}.side-navigation a[aria-current=page]{font-weight:750}
-article{grid-area:article;max-width:82ch}
+article{grid-area:article;max-width:82ch;min-width:0;overflow-wrap:anywhere}
 h1,h2,h3{line-height:1.25;text-wrap:balance}
 h1{font-size:clamp(1.85rem,4vw,3.3rem);margin-top:.5em}
 .welcome{background:light-dark(#e5f6fb,#171950);border-radius:1rem;padding:clamp(1.3rem,4vw,3.2rem);margin-bottom:2rem}
@@ -84,7 +86,7 @@ h1{font-size:clamp(1.85rem,4vw,3.3rem);margin-top:.5em}
 .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;margin:1rem 0 2rem}
 .paths section{border:1px solid #6b77a560;border-radius:.65rem;padding:1rem 1.2rem;background:light-dark(#fffdf1,#161846)}
 .paths h3{margin-top:.2rem}.paths p{margin:.6rem 0}
-pre,table{display:block;overflow:auto;background:light-dark(#fffdf1,#161846);border:1px solid #77889955}
+pre,table{display:block;max-width:100%;box-sizing:border-box;overflow:auto;background:light-dark(#fffdf1,#161846);border:1px solid #77889955}
 pre{padding:1rem;border-radius:.45rem}td,th{padding:.4rem .65rem;border-bottom:1px solid #77889955}
 img{max-width:100%;height:auto}input{font:inherit;box-sizing:border-box;width:min(100%,38rem);padding:.5rem .7rem}
 details{margin:1rem 0}summary{cursor:pointer;font-weight:700}

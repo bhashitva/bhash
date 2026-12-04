@@ -14,6 +14,9 @@
 ## भाषा और निष्पादन
 
 - [भाष में प्रोग्रामिंग: सभी आठ अध्याय](../book/README.md)
+- [कक्षा का पाठ्यक्रम: सभी बारह पाठ](../lessons/README.md)
+- [शिक्षक मार्गदर्शिका](../lessons/teacher-guide.md)
+- [प्रोग्रामिंग अवधारणा सेतु](../lessons/concept-map-hi.md)
 
 - [भाषा विनिर्देश](language-spec-hi.md)
 - [चयन कथन](switch-hi.md)

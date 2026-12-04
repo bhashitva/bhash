@@ -62,7 +62,7 @@ Functions now use `फलन`, and iteration uses `प्रत्येक (स
 See the [syntax update and source migration guide](docs/hindi-syntax.md) when
 rebuilding programs written with earlier compiler releases.
 
-The [12-lesson classroom course](lessons/README.md) includes Hindi lesson plans,
+The [12-lesson classroom course](lessons/README.en.md) includes Hindi lesson plans,
 Bhash-only examples, challenge starters and reference solutions. Teachers can use
 the [Bhash-to-English concept map](lessons/concept-map.md) to connect `यदि`/`लौटाओ`
 to `if`/`return` and prepare learners for Java/C# concepts.

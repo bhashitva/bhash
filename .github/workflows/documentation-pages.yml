@@ -7,6 +7,7 @@ on:
       - '*-hi.md'
       - 'scripts/check_doc_languages.py'
       - 'scripts/test_doc_languages.py'
+      - 'scripts/test_book_languages.py'
       - 'scripts/sync_downloads_hi.py'
       - 'DOWNLOADS.md'
       - 'SUPPORT.md'
@@ -60,7 +61,7 @@ jobs:
         run: python -m pip install "$(sed -n '/^mistune==/p' book/requirements.txt)"
       - name: Check documentation language pairs and release catalog
         run: |
-          python -m unittest discover -s scripts -p "test_doc_languages.py"
+          python -m unittest discover -s scripts -p "test_*languages.py"
           python scripts/sync_downloads_hi.py --check
           python scripts/check_doc_languages.py --report target/documentation-language-report.json
       - name: Build and check documentation

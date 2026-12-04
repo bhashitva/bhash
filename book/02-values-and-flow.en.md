@@ -29,6 +29,6 @@ Test `शेषकार्य == ०` in `यदि`. `==` tests equality, whil
 
 ## Console input
 
-First use `लिखो` to explain what input is needed. Then choose `पढ़ो()` for an integer or `पाठपढ़ो()` for a line of text. Fill in **इनपुट** before running in the Playground. Run the [input and decisions lesson](../lessons/03-decisions/README.md), supplying `४`, a boundary value, and an out-of-range value separately.
+First use `लिखो` to explain what input is needed. Then choose `पढ़ो()` for an integer or `पाठपढ़ो()` for a line of text. Fill in **इनपुट** before running in the Playground. Run the [input and decisions lesson](../lessons/03-decisions/README.en.md), supplying `४`, a boundary value, and an out-of-range value separately.
 
-**Try it yourself.** Set the total to `०` in `count-tasks.bhash`. Which lines will print? Then decrease `शेषकार्य` when one task is completed and predict the new result. For more practice, see the [loops lesson](../lessons/04-loops/README.md); for bits, see [bitwise operations](../docs/bitwise.md).
+**Try it yourself.** Set the total to `०` in `count-tasks.bhash`. Which lines will print? Then decrease `शेषकार्य` when one task is completed and predict the new result. For more practice, see the [loops lesson](../lessons/04-loops/README.en.md); for bits, see [bitwise operations](../docs/bitwise.md).

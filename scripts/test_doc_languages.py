@@ -66,5 +66,24 @@ class DocumentationLanguageTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             check(files)
 
+    def test_source_anchor_and_image_validation(self):
+        files = self.files()
+        files["docs/guide.en.md"] += '\n\n## Repeated\n\n## Repeated\n\n<a id="stable"></a>\n'
+        files["README.md"] += '\n\n[One](docs/guide.en.md#repeated-1)\n\n[Stable](docs/guide.en.md#stable)\n'
+        self.assertEqual(check(files)["link_errors"], [])
+        files["README.md"] += '\n\n[Missing](docs/guide.en.md#gone)\n\n![Image](missing.png)\n'
+        errors = check(files)["link_errors"]
+        self.assertEqual(len(errors), 2, errors)
+        self.assertTrue(any("missing anchor" in error for error in errors))
+        self.assertTrue(any("missing target" in error for error in errors))
+
+    def test_code_parity_ignores_prose_and_preserves_output(self):
+        files = self.files()
+        files["README.md"] += '\n\n```text\n४२\n```\n'
+        files["README-hi.md"] += '\n\n```text\n४२\n```\n'
+        self.assertEqual(check(files)["code_errors"], [])
+        files["README-hi.md"] = files["README-hi.md"].replace('४२', '42')
+        self.assertEqual(len(check(files)["code_errors"]), 1)
+
 if __name__ == "__main__":
     unittest.main()

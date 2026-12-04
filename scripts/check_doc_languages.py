@@ -6,10 +6,12 @@ import json
 import hashlib
 from pathlib import Path
 import posixpath
+import re
 import subprocess
 from urllib.parse import unquote, urlsplit
 
 import mistune
+from build_book import Book, HtmlLinks
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = "docs/i18n/pairs.json"
@@ -67,6 +69,46 @@ def links(nodes):
             yield node["attrs"]["url"]
         yield from links(node.get("children", []))
 
+
+class AnchorDocument(Book):
+    """Use the publication renderer without requiring a book contents fixture."""
+    def __init__(self, files):
+        self.files = {p: read_text(value).encode("utf-8") for p, value in files.items()
+                      if p.endswith(".md")}
+
+    def link(self, source, output, url, pdf=False):
+        return url
+
+
+def destinations(nodes):
+    for node in nodes:
+        if node["type"] in {"link", "image"}:
+            yield node["attrs"]["url"]
+        yield from destinations(node.get("children", []))
+
+
+def audit_links(files, markdown):
+    """Report source defects instead of silently dropping stale fragments."""
+    renderer = AnchorDocument(files)
+    anchors = {}
+    errors = []
+    directories = {posixpath.dirname(p) for p in files}
+    for source in sorted(p for p in files if p.endswith(".md")):
+        for url in destinations(markdown(read_text(files[source]))):
+            target, fragment = resolve(source, url, files)
+            if target is None:
+                continue
+            if target not in files:
+                if target not in directories:
+                    errors.append(f"{source}: missing target {url}")
+                continue
+            if fragment and target.endswith(".md"):
+                if target not in anchors:
+                    anchors[target] = HtmlLinks(renderer.render(target, "").encode("utf-8")).ids
+                if fragment not in anchors[target]:
+                    errors.append(f"{source}: missing anchor {url}")
+    return sorted(set(errors))
+
 def check(files):
     index, shared = load_registry(files)
     markdown = mistune.create_markdown(renderer="ast", plugins=["table", "strikethrough"])
@@ -91,6 +133,15 @@ def check(files):
         if not has_switch:
             errors.append(f"{source}: missing reciprocal language switch to {counterpart}")
     unpaired = sorted(p for p in files if p.endswith(".md") and p not in index and p not in shared)
+    link_errors = audit_links(files, markdown)
+    code_errors = []
+    for source, (lang, counterpart) in sorted(index.items()):
+        if lang != "en":
+            continue
+        fences = lambda p: re.findall(r"^(`{3,}|~{3,})[^\n]*\n(.*?)^\1\s*$",
+                                      read_text(files[p]).replace("\r\n", "\n"), re.M | re.S)
+        if fences(source) != fences(counterpart):
+            code_errors.append(f"{source}: fenced examples differ from {counterpart}")
     inventory = []
     for path in sorted(p for p in files if p.endswith('.md')):
         raw = files[path]
@@ -103,7 +154,8 @@ def check(files):
         inventory.append(entry)
     return {"markdown_documents": len(inventory), "inventory": inventory,
             "pairs": len(index) // 2, "paired_pages": len(index), "shared": sorted(shared),
-            "unpaired": unpaired, "pending_edges": sorted(pending_edges), "errors": errors}
+            "unpaired": unpaired, "pending_edges": sorted(pending_edges), "errors": errors,
+            "link_errors": link_errors, "code_errors": code_errors}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -113,20 +165,24 @@ def main():
                         help="Write a machine-readable full inventory, including pending links")
     args = parser.parse_args()
     paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
-    files = {path: (ROOT / path).read_bytes() for path in paths
-             if path and (path.endswith(".md") or path == REGISTRY)}
+    files = {path: ((ROOT / path).read_bytes() if path.endswith(".md") or path == REGISTRY else b"")
+             for path in paths if path}
     report = check(files)
     print(f"{report['pairs']} registered translation pairs; {len(report['unpaired'])} unpaired Markdown documents")
     print(f"{len(report['pending_edges'])} links from registered documents to unpaired Markdown pages")
+    print(f"{len(report['link_errors'])} source link/anchor defects; {len(report['code_errors'])} pairs with differing fenced examples")
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for error in report["errors"]:
         print(error)
-    if args.require_complete and report["unpaired"]:
+    if args.require_complete:
         for path in report["unpaired"]:
             print(f"Unpaired: {path}")
-        raise SystemExit(1)
+        for error in report["link_errors"] + report["code_errors"]:
+            print(error)
+        if report["unpaired"] or report["link_errors"] or report["code_errors"]:
+            raise SystemExit(1)
     if report["errors"]:
         raise SystemExit(1)
 

@@ -14,6 +14,9 @@ This index lists English editions with a registered Hindi counterpart. During th
 ## Language and execution
 
 - [Programming with Bhash: all eight chapters](../book/README.en.md)
+- [Classroom course: all twelve lessons](../lessons/README.en.md)
+- [Teacher guide](../lessons/teacher-guide.en.md)
+- [Programming concept bridge](../lessons/concept-map.md)
 
 - [Language specification](language-spec.md)
 - [Selection statements](switch.md)

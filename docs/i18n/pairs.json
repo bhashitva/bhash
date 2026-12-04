@@ -132,6 +132,66 @@
     {
       "en": "book/README.en.md",
       "hi": "book/README.md"
+    },
+    {
+      "hi": "lessons/01-output/README.md",
+      "en": "lessons/01-output/README.en.md"
+    },
+    {
+      "hi": "lessons/02-values/README.md",
+      "en": "lessons/02-values/README.en.md"
+    },
+    {
+      "hi": "lessons/03-decisions/README.md",
+      "en": "lessons/03-decisions/README.en.md"
+    },
+    {
+      "hi": "lessons/04-loops/README.md",
+      "en": "lessons/04-loops/README.en.md"
+    },
+    {
+      "hi": "lessons/05-functions/README.md",
+      "en": "lessons/05-functions/README.en.md"
+    },
+    {
+      "hi": "lessons/06-recursion/README.md",
+      "en": "lessons/06-recursion/README.en.md"
+    },
+    {
+      "hi": "lessons/07-arrays/README.md",
+      "en": "lessons/07-arrays/README.en.md"
+    },
+    {
+      "hi": "lessons/08-collections/README.md",
+      "en": "lessons/08-collections/README.en.md"
+    },
+    {
+      "hi": "lessons/09-selection/README.md",
+      "en": "lessons/09-selection/README.en.md"
+    },
+    {
+      "hi": "lessons/10-objects/README.md",
+      "en": "lessons/10-objects/README.en.md"
+    },
+    {
+      "hi": "lessons/11-exceptions/README.md",
+      "en": "lessons/11-exceptions/README.en.md"
+    },
+    {
+      "hi": "lessons/12-packages/README.md",
+      "en": "lessons/12-packages/README.en.md"
+    },
+    {
+      "hi": "lessons/README.md",
+      "en": "lessons/README.en.md"
+    },
+    {
+      "hi": "lessons/teacher-guide.md",
+      "en": "lessons/teacher-guide.en.md"
+    },
+    {
+      "en": "lessons/concept-map.md",
+      "hi": "lessons/concept-map-hi.md"
     }
   ],
   "shared": [

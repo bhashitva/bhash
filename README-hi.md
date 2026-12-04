@@ -49,7 +49,7 @@ java -jar bhash-compiler.jar compile hello.bhash --target jvm -o hello.jar
 
 [भाष में प्रोग्रामिंग](book/README.md) हिन्दी पुस्तक पहले प्रोग्राम से परीक्षणयुक्त वेब API तक कार्यसूची का निर्माण सिखाती है। फलन `फलन` से और संग्रह पुनरावृत्ति `प्रत्येक (संग्रह में तत्व: प्रकार)` से लिखें। पुराने स्रोत के लिए [वाक्यरचना परिवर्तन](docs/hindi-syntax.md) देखें।
 
-[12 कक्षा पाठ](lessons/README.md) हिन्दी पाठयोजनाएँ, भाष उदाहरण, अभ्यास और उत्तर देते हैं। [अवधारणा मानचित्र](lessons/concept-map.md) से शिक्षक `यदि` और `लौटाओ` को `if` और `return` से जोड़कर Java/C# के लिए तैयारी करा सकते हैं।
+[12 कक्षा पाठ](lessons/README.md) हिन्दी पाठयोजनाएँ, भाष उदाहरण, अभ्यास और उत्तर देते हैं। [अवधारणा मानचित्र](lessons/concept-map-hi.md) से शिक्षक `यदि` और `लौटाओ` को `if` और `return` से जोड़कर Java/C# के लिए तैयारी करा सकते हैं।
 
 [विषयवार अभ्यास](tutorial/README.md) में परिचित अंग्रेज़ी नाम, चलने वाले उदाहरण, अपेक्षित आउटपुट और API सीमाएँ हैं। [मानक संहिता संदर्भ](tutorial/standard-library/reference/README.md) अथवा [मानक संहिता अभ्यास](tutorial/standard-library/README.md) देखें। [हिन्दी टंकण और पहचानकर्ता](tutorial/unicode-identifiers/README.md), [डिज़ाइन](docs/unicode-identifiers-design.md), [निर्णय](docs/unicode-identifiers-decisions.md) और [वर्ण सूची समीक्षा](docs/unicode-identifiers-repertoire-review.md) यूनिकोड, नुक़्ता, संयोजक तथा संपादक निदान बताते हैं। सटीक भाषा नियमों के लिए [भाषा विनिर्देश](docs/language-spec-hi.md) देखें।
 
