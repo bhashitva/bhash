@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Validate explicit Hindi/English documentation pairs and report migration coverage."""
+import argparse
+import json
+from pathlib import Path
+import posixpath
+import subprocess
+from urllib.parse import unquote, urlsplit
+
+import mistune
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = "docs/i18n/pairs.json"
+
+def read_text(value):
+    return value.decode("utf-8") if isinstance(value, bytes) else value
+
+def load_registry(files):
+    config = json.loads(read_text(files[REGISTRY]))
+    if config.get("version") != 1:
+        raise ValueError("Unsupported documentation language registry version")
+    index = {}
+    for pair in config["pairs"]:
+        if set(pair) != {"en", "hi"} or pair["en"] == pair["hi"]:
+            raise ValueError(f"Invalid translation pair: {pair}")
+        for lang, other_lang in (("en", "hi"), ("hi", "en")):
+            path = pair[lang]
+            if (not isinstance(path, str) or not path.endswith(".md")
+                    or path.startswith("/") or posixpath.normpath(path) != path
+                    or path.startswith("../") or path not in files or path in index):
+                raise ValueError(f"Missing, invalid or duplicate paired document: {path}")
+            index[path] = (lang, pair[other_lang])
+    shared = set(config.get("shared", []))
+    if any(p not in files or p in index or not p.endswith(".md") for p in shared):
+        raise ValueError("Invalid shared documentation registry entry")
+    return index, shared
+
+def resolve(source, url, files):
+    parsed = urlsplit(url)
+    path = unquote(parsed.path)
+    if parsed.scheme or parsed.netloc:
+        if parsed.scheme != "https":
+            return None, ""
+        if parsed.netloc == "github.com" and path.startswith("/bhashitva/bhash/blob/main/"):
+            path = path[len("/bhashitva/bhash/blob/main/"):]
+        elif parsed.netloc == "bhashitva.github.io" and path.startswith("/bhash/") and path.endswith(".html"):
+            path = path[len("/bhash/"):-5] + ".md"
+        else:
+            return None, ""
+    else:
+        if not path:
+            return source, unquote(parsed.fragment)
+        if path.startswith("/"):
+            return None, ""
+        path = posixpath.normpath(posixpath.join(posixpath.dirname(source), path))
+    if path == ".." or path.startswith("../"):
+        return None, ""
+    if path not in files and posixpath.join(path, "README.md") in files:
+        path = posixpath.join(path, "README.md")
+    return path, unquote(parsed.fragment)
+
+def links(nodes):
+    for node in nodes:
+        if node["type"] == "link":
+            yield node["attrs"]["url"]
+        yield from links(node.get("children", []))
+
+def check(files):
+    index, shared = load_registry(files)
+    markdown = mistune.create_markdown(renderer="ast", plugins=["table", "strikethrough"])
+    errors = []
+    pending_edges = set()
+    for source, (lang, counterpart) in sorted(index.items()):
+        text = read_text(files[source])
+        if not text.strip():
+            errors.append(f"{source}: empty translation")
+        has_switch = False
+        for url in links(markdown(text)):
+            target, fragment = resolve(source, url, files)
+            if target is None or target == source:
+                continue
+            if target == counterpart and not fragment:
+                has_switch = True
+                continue
+            if target in index and index[target][0] != lang:
+                errors.append(f"{source}: wrong-language link {url}; use {index[target][1]}")
+            elif target.endswith(".md") and target in files and target not in index and target not in shared:
+                pending_edges.add((source, target))
+        if not has_switch:
+            errors.append(f"{source}: missing reciprocal language switch to {counterpart}")
+    unpaired = sorted(p for p in files if p.endswith(".md") and p not in index and p not in shared)
+    return {"pairs": len(index) // 2, "paired_pages": len(index), "shared": sorted(shared),
+            "unpaired": unpaired, "pending_edges": sorted(pending_edges), "errors": errors}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--require-complete", action="store_true",
+                        help="Fail if any tracked Markdown file is not paired or explicitly shared")
+    parser.add_argument("--report", type=Path,
+                        help="Write a machine-readable full inventory, including pending links")
+    args = parser.parse_args()
+    paths = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode("utf-8").split("\0")
+    files = {path: (ROOT / path).read_bytes() for path in paths
+             if path and (path.endswith(".md") or path == REGISTRY)}
+    report = check(files)
+    print(f"{report['pairs']} registered translation pairs; {len(report['unpaired'])} unpaired Markdown documents")
+    print(f"{len(report['pending_edges'])} links from registered documents to unpaired Markdown pages")
+    if args.report:
+        args.report.parent.mkdir(parents=True, exist_ok=True)
+        args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for error in report["errors"]:
+        print(error)
+    if args.require_complete and report["unpaired"]:
+        for path in report["unpaired"]:
+            print(f"Unpaired: {path}")
+        raise SystemExit(1)
+    if report["errors"]:
+        raise SystemExit(1)
+
+if __name__ == "__main__":
+    main()

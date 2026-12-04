@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'README.md'
+      - '*-hi.md'
+      - 'scripts/check_doc_languages.py'
+      - 'scripts/test_doc_languages.py'
+      - 'scripts/sync_downloads_hi.py'
       - 'DOWNLOADS.md'
       - 'SUPPORT.md'
       - 'CONTRIBUTING.md'
@@ -54,8 +58,17 @@ jobs:
           python-version: '3.12'
       - name: Install the project's pinned Markdown renderer
         run: python -m pip install "$(sed -n '/^mistune==/p' book/requirements.txt)"
+      - name: Check documentation language pairs and release catalog
+        run: |
+          python -m unittest discover -s scripts -p "test_doc_languages.py"
+          python scripts/sync_downloads_hi.py --check
+          python scripts/check_doc_languages.py --report target/documentation-language-report.json
       - name: Build and check documentation
         run: python scripts/build_docs_site.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation-language-report
+          path: target/documentation-language-report.json
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

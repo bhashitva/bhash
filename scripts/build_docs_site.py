@@ -9,6 +9,7 @@ import re
 from urllib.parse import quote, unquote, urlsplit
 
 from build_book import Book, HtmlLinks, ROOT, check_links, git, relative, snapshot
+from check_doc_languages import load_registry
 
 
 ROOT_PAGES = {"README.md", "DOWNLOADS.md", "SUPPORT.md", "CONTRIBUTING.md", "LICENSING.md"}
@@ -33,6 +34,27 @@ NAVIGATION = (
         ("पाइथन / Python", "docs/python-interop.md"),
     )),
 )
+LANGUAGE_NAVIGATION = {
+    "en": (
+        ("Start", (("Documentation index", "docs/index.en.md"),
+                   ("Introduction", "README.md"), ("Downloads", "DOWNLOADS.md"),
+                   ("Command-line compiler", "docs/cli.md"), ("Support", "SUPPORT.md"))),
+        ("Reference", (("Language specification", "docs/language-spec.md"),
+                       ("Package distribution", "docs/package-distribution.en.md"),
+                       ("Typed C bindings", "docs/typed-c-library-bindings.en.md"),
+                       ("Python interoperability", "docs/python-interop.en.md"))),
+    ),
+    "hi": (
+        ("आरंभ", (("दस्तावेज़ सूची", "docs/index.hi.md"),
+                    ("परिचय", "README-hi.md"), ("डाउनलोड", "DOWNLOADS-hi.md"),
+                    ("कमांड लाइन संकलक", "docs/cli-hi.md"), ("सहायता", "SUPPORT-hi.md"))),
+        ("संदर्भ", (("भाषा विनिर्देश", "docs/language-spec-hi.md"),
+                     ("संकुल वितरण", "docs/package-distribution.md"),
+                     ("प्रकारयुक्त C बंधन", "docs/typed-c-library-bindings.md"),
+                     ("पाइथन अंतरसंचालन", "docs/python-interop.md"))),
+    ),
+}
+
 CSS = """
 :root{color-scheme:light dark;font-family:system-ui,"Noto Sans Devanagari","Nirmala UI",sans-serif}
 body{margin:0;background:light-dark(#fdf8de,#0e103b);color:light-dark(#1c1942,#fdf8de);line-height:1.65}
@@ -98,8 +120,9 @@ def page_path(source):
 class Site(Book):
     def __init__(self, files, revision):
         super().__init__(files, revision, "")
+        self.language_pairs, _ = load_registry(files)
         self.pages = {name for name in files if name.endswith(".md")
-                      and (name in ROOT_PAGES or name.startswith(DOC_TREES))}
+                      and (name in ROOT_PAGES or name in self.language_pairs or name.startswith(DOC_TREES))}
         self.media = {name for name in files if name.startswith(DOC_TREES)
                       and PurePosixPath(name).suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"}}
         self.anchors = {}
@@ -127,37 +150,54 @@ class Site(Book):
             return relative(output, target)
         return self.repository_url(target, "#" + quote(fragment) if fragment else "")
 
-    def sidebar(self, output):
+    def sidebar(self, output, source=None):
         groups = []
-        for heading, links in NAVIGATION:
+        lang = self.language_pairs[source][0] if source in self.language_pairs else None
+        navigation = LANGUAGE_NAVIGATION[lang] if lang else NAVIGATION
+        for heading, links in navigation:
             items = []
             for label, path in links:
                 url = relative(output, page_path(path))
                 current = ' aria-current="page"' if output == page_path(path) else ""
                 items.append(f'<li><a href="{url}"{current}>{escape(label)}</a></li>')
             groups.append(f"<h2>{escape(heading)}</h2><ul>{''.join(items)}</ul>")
-        return ('<nav class="side-navigation" aria-label="दस्तावेज़ / Documentation">'
-                f'<details open><summary>विषय / Topics</summary>{"".join(groups)}</details></nav>')
+        label = "दस्तावेज़" if lang == "hi" else "Documentation" if lang == "en" else "दस्तावेज़ / Documentation"
+        summary = "विषय" if lang == "hi" else "Topics" if lang == "en" else "विषय / Topics"
+        return (f'<nav class="side-navigation" aria-label="{label}">'
+                f'<details open><summary>{summary}</summary>{"".join(groups)}</details></nav>')
 
     def document(self, body, output, title, source=None, language="hi"):
-        home = relative(output, "index.html")
+        paired = source in self.language_pairs
+        home_page = ("docs/index.hi.html" if language == "hi" else "docs/index.en.html") if paired else "index.html"
+        home = relative(output, home_page)
+        legacy = relative(output, "index.html")
+        localized = {
+            "hi": ("स्रोत", "सामग्री पर जाएँ", "मुख्य मार्ग", "ब्राउज़र में चलाएँ", "पूरी सूची (दोनों भाषाएँ)", "दस्तावेज़", "प्रकाशन"),
+            "en": ("Source", "Skip to content", "Main navigation", "Try online", "Full catalog (both languages)", "Documentation", "Releases"),
+        }
+        labels = localized[language] if paired else ("स्रोत / Source", "सामग्री पर जाएँ / Skip to content", "मुख्य मार्ग / Main navigation", "ब्राउज़र में चलाएँ / Try online", "खोजें / Search", "दस्तावेज़ / Documentation", "Releases")
+        alternate = ""
+        if paired:
+            other = self.language_pairs[source][1]
+            other_lang = self.language_pairs[other][0]
+            alternate = f'<link rel="alternate" hreflang="{other_lang}" href="{relative(output, page_path(other))}">'
         css = relative(output, "assets/docs.css")
         icon = relative(output, "assets/bhash-icon.png")
-        source_link = f' · <a href="{self.repository_url(source)}">स्रोत / Source</a>' if source else ""
+        source_link = f' · <a href="{self.repository_url(source)}">{labels[0]}</a>' if source else ""
         layout = ' class="article-layout"' if source else ""
-        sidebar = self.sidebar(output) if source else ""
+        sidebar = self.sidebar(output, source) if source else ""
         return (f'<!doctype html><html lang="{language}"><head><meta charset="utf-8">'
                 '<meta name="viewport" content="width=device-width, initial-scale=1">'
                 f'<title>{escape(title)} · Bhash</title><link rel="icon" href="{icon}">'
-                f'<link rel="stylesheet" href="{css}"></head><body>'
-                '<a class="skip" href="#content">सामग्री पर जाएँ / Skip to content</a>'
+                f'<link rel="stylesheet" href="{css}">{alternate}</head><body>'
+                f'<a class="skip" href="#content">{labels[1]}</a>'
                 f'<header><div class="header-inner"><a class="brand" href="{home}">'
                 f'<img src="{icon}" alt="" width="34" height="34">भाष · Bhash</a>'
-                '<nav aria-label="मुख्य मार्ग / Main navigation">'
-                '<a href="https://play.bhashitva.org/">ब्राउज़र में चलाएँ / Try online</a>'
-                f'<a href="{home}#search">खोजें / Search</a></nav></div></header>'
-                f'<main id="content"{layout}>{body}{sidebar}</main><footer><a href="{home}">दस्तावेज़ / Documentation</a>'
-                f' · <a href="https://github.com/bhashitva/bhash/releases">Releases</a>{source_link}</footer></body></html>\n').encode()
+                f'<nav aria-label="{labels[2]}">'
+                f'<a href="https://play.bhashitva.org/">{labels[3]}</a>'
+                f'<a href="{legacy}#search">{labels[4]}</a></nav></div></header>'
+                f'<main id="content"{layout}>{body}{sidebar}</main><footer><a href="{home}">{labels[5]}</a>'
+                f' · <a href="https://github.com/bhashitva/bhash/releases">{labels[6]}</a>{source_link}</footer></body></html>\n').encode()
 
     def build(self):
         rendered = {source: self.render(source, page_path(source)) for source in sorted(self.pages)}
@@ -171,16 +211,14 @@ class Site(Book):
             titles[source] = title
             output = page_path(source)
             body = f"<article>{self.render(source, output)}</article>"
-            language = "hi" if re.search(r"[\u0900-\u097f]", title) and not source.endswith(".en.md") else "en"
+            language = self.language_pairs[source][0] if source in self.language_pairs else ("hi" if re.search(r"[\u0900-\u097f]", title) and not source.endswith(".en.md") else "en")
             result[output] = self.document(body, output, title, source, language)
         listings = "".join(f'<li data-path="{escape(source)}"><a href="{quote(page_path(source))}">'
                            f'{escape(title)}</a></li>' for source, title in sorted(titles.items(), key=lambda pair: pair[1].casefold()))
         result["index.html"] = self.document(
-            '<section class="welcome"><h1>भाष में प्रोग्रामिंग सीखें</h1>'
-            '<p lang="hi">देवनागरी में अपना पहला प्रोग्राम लिखें। सीधे ब्राउज़र में चलाएँ या हिन्दी पुस्तक के साथ कदम-दर-कदम सीखें।</p>'
-            '<p lang="en">Write your first program in Devanagari. Try Bhash in your browser or follow the Hindi book one chapter at a time.</p>'
-            '<div class="actions"><a class="primary" href="https://play.bhashitva.org/">ब्राउज़र में चलाएँ / Try online</a>'
-            '<a class="secondary" href="book/01-start.html">पहला पाठ / First lesson</a></div></section>'
+            '<section class="welcome"><h1>भाष दस्तावेज़ / Bhash documentation</h1>'
+            '<div class="actions"><a class="primary" lang="hi" href="docs/index.hi.html">हिन्दी दस्तावेज़</a>'
+            '<a class="secondary" lang="en" href="docs/index.en.html">English documentation</a></div></section>'
             '<h2>अपना रास्ता चुनें / Choose where to start</h2><div class="paths">'
             '<section><h3>सीखें / Learn</h3><p lang="en">Start with a short lesson, then practice at your own pace.</p>'
             '<p><a href="book/README.html">हिन्दी पुस्तक / Hindi book</a></p>'

@@ -18,8 +18,8 @@
 
 ## विकास
 
-JDK 17+ और Maven से निर्माण और प्रतिगमन परीक्षण (regression tests) चलाएँ: `mvn verify`। CLR परीक्षणों को .NET 10 SDK चाहिए। ब्राउज़र जाँच को .NET WebAssembly workload और Chromium चाहिए; [ब्राउज़र परीक्षण](docs/wasm-browser.md) देखें। वाक्यरचना या अर्थविज्ञान बदलने पर भाषा दस्तावेज़ और उदाहरण बदलें। उपयोगकर्ता-संबंधी सुविधा बदलने पर [पुस्तक रखरखाव मार्गदर्शिका](book/MAINTAINING.md) के अनुसार सीखने का क्रम अद्यतन करें और `python scripts/check_book.py` चलाएँ।
+JDK 17+ और Maven से निर्माण और प्रतिगमन परीक्षण (regression tests) चलाएँ: `mvn verify`। CLR परीक्षणों को .NET 10 SDK चाहिए। ब्राउज़र जाँच को .NET WebAssembly workload और Chromium चाहिए; [ब्राउज़र परीक्षण](docs/wasm-browser-hi.md) देखें। वाक्यरचना या अर्थविज्ञान बदलने पर भाषा दस्तावेज़ और उदाहरण बदलें। उपयोगकर्ता-संबंधी सुविधा बदलने पर [पुस्तक रखरखाव मार्गदर्शिका](book/MAINTAINING.md) के अनुसार सीखने का क्रम अद्यतन करें और `python scripts/check_book.py` चलाएँ।
 
-संकलक संकुल बनाने के बाद सभी उदाहरण `python scripts/build_examples.py` से बनाएँ। लक्ष्य-विशिष्ट आउटपुट और नेटिव उपलब्धता के लिए [उदाहरण निर्माण](docs/building-examples.md) देखें। निर्माण स्क्रिप्ट के प्रतिगमन परीक्षण `python -m unittest discover -s scripts -p "test_build_examples.py"` से चलाएँ।
+संकलक संकुल बनाने के बाद सभी उदाहरण `python scripts/build_examples.py` से बनाएँ। लक्ष्य-विशिष्ट आउटपुट और नेटिव उपलब्धता के लिए [उदाहरण निर्माण](docs/building-examples-hi.md) देखें। निर्माण स्क्रिप्ट के प्रतिगमन परीक्षण `python -m unittest discover -s scripts -p "test_build_examples.py"` से चलाएँ।
 
 भाषा-युग्म और लिंक नियमों के लिए [दस्तावेज़ लेखन नियम](docs/i18n-policy-hi.md) देखें।

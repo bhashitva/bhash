@@ -54,4 +54,4 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/switch-console.b
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/switch-console.bhash --target wasm-browser -o target/switch-web
 ```
 
-[ब्राउज़र लक्ष्य](wasm-browser.md) के अनुसार आउटपुट HTTP से उपलब्ध कराएँ। v0.4 से `चयन`, `विकल्प` और `शेष` आरक्षित शब्द हैं। इन वर्तनियों वाले पुराने पहचानकर्ता बदलें। `शेषराशि` जैसे लंबे नाम मान्य हैं।
+[ब्राउज़र लक्ष्य](wasm-browser-hi.md) के अनुसार आउटपुट HTTP से उपलब्ध कराएँ। v0.4 से `चयन`, `विकल्प` और `शेष` आरक्षित शब्द हैं। इन वर्तनियों वाले पुराने पहचानकर्ता बदलें। `शेषराशि` जैसे लंबे नाम मान्य हैं।
