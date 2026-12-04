@@ -1,6 +1,11 @@
 # पाठ के साथ काम (Text and Strings)
 
-Native Linux x86-64 पर split/join और JSON अब उपलब्ध हैं। [Native scope, limits और GC व्यवहार](../../docs/native-json-text.md) देखें; byte buffers अभी native profile के बाहर हैं।
+[English edition](01-text.en.md)
+
+नेटिव Linux x86-64 पर पाठ विभाजन/संयोजन (Split/join) और JSON उपलब्ध हैं।
+[नेटिव दायरा, सीमाएँ और GC व्यवहार](../../docs/native-json-text.md) देखें। बाइट बफ़र मूल
+नेटिव JSON चरण के प्रोफ़ाइल से बाहर थे; उनका बाद का कार्यान्वयन अलग
+[नेटिव बाइट मार्गदर्शिका](../../docs/native-bytes.md) में है।
 
 पाठ केवल अक्षरों की दिखाई देने वाली संख्या नहीं है। भाष यहाँ Unicode scalar values के अनुसार लंबाई और स्थान गिनती है। स्थान शून्य से शुरू होते हैं; मात्राएँ अलग scalar हो सकती हैं। खोज अक्षरशः होती है; अपने-आप Unicode normalization या नियमित अभिव्यक्ति लागू नहीं होती।
 

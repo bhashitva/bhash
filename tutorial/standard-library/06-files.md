@@ -1,5 +1,7 @@
 # फ़ाइलों के साथ काम (File I/O)
 
+[English edition](06-files.en.md)
+
 इन उदाहरणों को खाली अभ्यास फ़ोल्डर में चलाएँ। वे target/tutorial-files के भीतर निश्चित नामों की फ़ाइलें बनाते या बदलते हैं; उसी नाम की पुरानी फ़ाइल overwrite होगी। parent directory अपने-आप नहीं बनती। JVM/CLR और native Linux text operations पर OS permissions और साधारण path/symlink व्यवहार लागू हैं। Browser WASM में समर्थित() असत्य है और हर दूसरी फ़ाइल operation फ़ाइल तक पहुँचने से पहले अपवाद देती है।
 
 [मानक संहिता का सूचकांक](README.md) · [पूरा चलाने योग्य उदाहरण](examples/06-files.bhash) · [पूरे उदाहरण का अपेक्षित आउटपुट](examples/06-files.expected.txt)

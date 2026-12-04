@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 532,
+  "markdown_documents": 535,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -193,8 +193,8 @@
     },
     {
       "path": "book/05-libraries-and-resources.en.md",
-      "sha256": "44006883a863219e4ad7a12146927fe74e8c5381d1ad1296b561c46dab5f86ad",
-      "bytes": 4023,
+      "sha256": "ddf076b0052cc24493478e7f59db5701e730cb8894d4b7d6a2298593ca07296f",
+      "bytes": 4032,
       "status": "paired",
       "language": "en",
       "counterpart": "book/05-libraries-and-resources.md"
@@ -663,16 +663,16 @@
     },
     {
       "path": "docs/native-files.en.md",
-      "sha256": "2992c402d92086cf74cf55193b305996ebca26e477b8d278a0cd210bc6c05050",
-      "bytes": 4321,
+      "sha256": "e63ea3e10c781b7db9655e98ab9cd0656f0c21607168c19d4ff9ed6186e01ad3",
+      "bytes": 4396,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-files.md"
     },
     {
       "path": "docs/native-files.md",
-      "sha256": "a97054a33fa855e424def0c6cb86e0633f4cef1dd8f52a1ee4d1d4c60c98e38c",
-      "bytes": 5707,
+      "sha256": "8155cb1f547d663c512b1f364d4561111d0f1e23ed6c4641c7981ded0168f501",
+      "bytes": 8315,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-files.en.md"
@@ -769,8 +769,8 @@
     },
     {
       "path": "docs/native-time.md",
-      "sha256": "809f435bd62ef16039efc157f781140c26be29ed10743d114ca651cf634bcc31",
-      "bytes": 6266,
+      "sha256": "2661dd559d1fa0d4198e95bb837a112345be87d7dd3740fc97b7c8c915f8d27b",
+      "bytes": 8709,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-time.en.md"
@@ -1660,16 +1660,36 @@
       "status": "pending"
     },
     {
+      "path": "tutorial/standard-library/01-text.en.md",
+      "sha256": "e4ee4921eb5c1f48a348cf2a3349e82a8bc1c7caa0279bdfd493c952c8b10f8b",
+      "bytes": 12405,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/01-text.md"
+    },
+    {
       "path": "tutorial/standard-library/01-text.md",
-      "sha256": "b42dbcfc231cbbbb3d7bfd47e5a56558bac32110d72e6ef70a1e43bd09147751",
-      "bytes": 18352,
-      "status": "pending"
+      "sha256": "62343439cf7714f92bc0415a95d06c568de599d92c6ca15192a46bdd8a688862",
+      "bytes": 18720,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/01-text.en.md"
+    },
+    {
+      "path": "tutorial/standard-library/02-math.en.md",
+      "sha256": "bb1f0a6bf12a31ff424a48b0dc48fd6868ab28dc1503bce192be306c167e30d0",
+      "bytes": 9591,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/02-math.md"
     },
     {
       "path": "tutorial/standard-library/02-math.md",
-      "sha256": "79c29634448f618a3a22de066d35cf3b2fa81069d897bfee37ed005f99366ff3",
-      "bytes": 14418,
-      "status": "pending"
+      "sha256": "397791bcab82c93da70d4b060b63f3163b9a2b6b4aad5e1c6891ac9f8aaa7403",
+      "bytes": 14452,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/02-math.en.md"
     },
     {
       "path": "tutorial/standard-library/03-random.en.md",
@@ -1720,10 +1740,20 @@
       "counterpart": "tutorial/standard-library/05-time.en.md"
     },
     {
+      "path": "tutorial/standard-library/06-files.en.md",
+      "sha256": "b8e667b917b145dcf1bfd32296fd99e971c66873876370973ef03f8da08ff69c",
+      "bytes": 6658,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/standard-library/06-files.md"
+    },
+    {
       "path": "tutorial/standard-library/06-files.md",
-      "sha256": "d631742ebe58ef53ffe3f18b266c6514e9a8df6dd57d1fdd8e9440ae834fac84",
-      "bytes": 9654,
-      "status": "pending"
+      "sha256": "69a5658c19e0b7419e7564ad4a1af13ee709a34026de75bc7197f76410efb1da",
+      "bytes": 9689,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/standard-library/06-files.en.md"
     },
     {
       "path": "tutorial/standard-library/07-errors-and-recipes.en.md",
@@ -1791,16 +1821,16 @@
     },
     {
       "path": "tutorial/standard-library/README.en.md",
-      "sha256": "80d89647836b877926c0625bd6979840b9ca16b39023a2cf23ea1563b7075069",
-      "bytes": 12610,
+      "sha256": "50960116b20b3a4956216f6ff85b5b3cf1fd8d7d9efd263bc71b2cc31b6fe5a6",
+      "bytes": 14136,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/README.md"
     },
     {
       "path": "tutorial/standard-library/README.md",
-      "sha256": "a0d5790ecfcc51562a1373dbe76a256080ef81d2b397b1b3a238b3407a111029",
-      "bytes": 15337,
+      "sha256": "0451d8102e670bc26d877d3820eb2a846b4150d6e719d345543067a1d4b92080",
+      "bytes": 15686,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/README.en.md"
@@ -3151,8 +3181,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/फ़ाइल.en.md",
-      "sha256": "8c10d83b6db0ad2260cddddfdc09e41edd531f5553bf674f014d8ce231bd056e",
-      "bytes": 2898,
+      "sha256": "290ec945989c1077194a099b0901c98a46684286b8a6bce9bc42db7551d92b4f",
+      "bytes": 2901,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/फ़ाइल.md"
@@ -4054,8 +4084,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 215,
-  "paired_pages": 430,
+  "pairs": 218,
+  "paired_pages": 436,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4154,9 +4184,6 @@
     "tutorial/packages/README.md",
     "tutorial/safer-everyday/README.md",
     "tutorial/sqlite/README.md",
-    "tutorial/standard-library/01-text.md",
-    "tutorial/standard-library/02-math.md",
-    "tutorial/standard-library/06-files.md",
     "tutorial/tagged-unions/README.md",
     "tutorial/typed-api/README.md",
     "tutorial/unicode-identifiers/README.md",
@@ -4744,18 +4771,6 @@
       "tutorial/compression/README.md"
     ],
     [
-      "book/05-libraries-and-resources.en.md",
-      "tutorial/standard-library/01-text.md"
-    ],
-    [
-      "book/05-libraries-and-resources.en.md",
-      "tutorial/standard-library/02-math.md"
-    ],
-    [
-      "book/05-libraries-and-resources.en.md",
-      "tutorial/standard-library/06-files.md"
-    ],
-    [
       "book/05-libraries-and-resources.md",
       "docs/exceptions.md"
     ],
@@ -4766,18 +4781,6 @@
     [
       "book/05-libraries-and-resources.md",
       "tutorial/compression/README.md"
-    ],
-    [
-      "book/05-libraries-and-resources.md",
-      "tutorial/standard-library/01-text.md"
-    ],
-    [
-      "book/05-libraries-and-resources.md",
-      "tutorial/standard-library/02-math.md"
-    ],
-    [
-      "book/05-libraries-and-resources.md",
-      "tutorial/standard-library/06-files.md"
     ],
     [
       "book/06-projects-and-testing.en.md",
@@ -5704,6 +5707,30 @@
       "tutorial/web-applications/README.md"
     ],
     [
+      "tutorial/standard-library/01-text.en.md",
+      "docs/native-bytes.md"
+    ],
+    [
+      "tutorial/standard-library/01-text.en.md",
+      "docs/native-json-text.md"
+    ],
+    [
+      "tutorial/standard-library/01-text.md",
+      "docs/native-bytes.md"
+    ],
+    [
+      "tutorial/standard-library/01-text.md",
+      "docs/native-json-text.md"
+    ],
+    [
+      "tutorial/standard-library/02-math.en.md",
+      "docs/native-math-random.md"
+    ],
+    [
+      "tutorial/standard-library/02-math.md",
+      "docs/native-math-random.md"
+    ],
+    [
       "tutorial/standard-library/03-random.en.md",
       "docs/native-math-random.md"
     ],
@@ -5728,6 +5755,14 @@
       "docs/native-json-text.md"
     ],
     [
+      "tutorial/standard-library/06-files.en.md",
+      "docs/native-bytes.md"
+    ],
+    [
+      "tutorial/standard-library/06-files.md",
+      "docs/native-bytes.md"
+    ],
+    [
       "tutorial/standard-library/08-formatting.en.md",
       "docs/standard-library.md"
     ],
@@ -5748,32 +5783,8 @@
       "docs/standard-library.md"
     ],
     [
-      "tutorial/standard-library/README.en.md",
-      "tutorial/standard-library/01-text.md"
-    ],
-    [
-      "tutorial/standard-library/README.en.md",
-      "tutorial/standard-library/02-math.md"
-    ],
-    [
-      "tutorial/standard-library/README.en.md",
-      "tutorial/standard-library/06-files.md"
-    ],
-    [
       "tutorial/standard-library/README.md",
       "docs/standard-library.md"
-    ],
-    [
-      "tutorial/standard-library/README.md",
-      "tutorial/standard-library/01-text.md"
-    ],
-    [
-      "tutorial/standard-library/README.md",
-      "tutorial/standard-library/02-math.md"
-    ],
-    [
-      "tutorial/standard-library/README.md",
-      "tutorial/standard-library/06-files.md"
     ],
     [
       "tutorial/standard-library/reference-data/runtime-uses.en.md",
@@ -6510,14 +6521,6 @@
     [
       "tutorial/standard-library/reference/types/प्रवेशरक्षक.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/फ़ाइल.en.md",
-      "tutorial/standard-library/06-files.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/फ़ाइल.md",
-      "tutorial/standard-library/06-files.md"
     ],
     [
       "tutorial/standard-library/reference/types/बंदनीय.en.md",

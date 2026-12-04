@@ -42,6 +42,8 @@ OS-specific permissions, special files and concurrent changes can affect outcome
 
 <a id="स्मृति-और-handles-memory-and-handles"></a>
 
+<a id="स्मृति-और-हैंडल-memory-and-handles"></a>
+
 ## Memory and handles
 
 Read buffers and path copies are GC-managed and protected by precise writable roots. A read handle is registered on the exception-cleanup stack and closes on limit/validation failures and unwinding. For writes, validation/allocation completes before open; no GC allocation occurs between write and close. Handles close on success and failure. User code never receives these handles and needs no manual close/free.

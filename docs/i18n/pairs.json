@@ -860,6 +860,18 @@
     {
       "en": "tutorial/standard-library/09-sets.en.md",
       "hi": "tutorial/standard-library/09-sets.md"
+    },
+    {
+      "en": "tutorial/standard-library/01-text.en.md",
+      "hi": "tutorial/standard-library/01-text.md"
+    },
+    {
+      "en": "tutorial/standard-library/02-math.en.md",
+      "hi": "tutorial/standard-library/02-math.md"
+    },
+    {
+      "en": "tutorial/standard-library/06-files.en.md",
+      "hi": "tutorial/standard-library/06-files.md"
     }
   ],
   "shared": [

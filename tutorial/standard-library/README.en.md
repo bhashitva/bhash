@@ -14,17 +14,17 @@ Bhash's standard library ships with the compiler in the मानक package. No
 
 | Topic | Distinct functions |
 | --- | --- |
-| [Text and strings](01-text.md) | 17 |
+| [Text and strings](01-text.en.md) | 17 |
 | [String formatting](08-formatting.en.md) | 1 |
-| [Mathematics](02-math.md) | 13 |
+| [Mathematics](02-math.en.md) | 13 |
 | [Python and statistics](10-python.en.md) | 6 |
 | [Pseudorandom numbers](03-random.en.md) | 3 |
 | [JSON parsing and serialization](04-json.en.md) | 2 |
 | [UTC date and time](05-time.en.md) | 6 |
-| [File I/O](06-files.md) | 6 |
+| [File I/O](06-files.en.md) | 6 |
 | [Errors and recipes](07-errors-and-recipes.en.md) | Common mistakes and combined use |
 
-These chapters cover **५३ distinct functions and ५६ signatures**. निरपेक्ष, न्यूनतम and अधिकतम each have integer and decimal overloads. The index below links directly to every function.
+The original library catalog covers **५३ distinct functions and ५६ signatures**. Including the separately added पाठस्वरूप.बनाओ gives **५४ functions and ५७ signatures** across these chapters. निरपेक्ष, न्यूनतम and अधिकतम each have integer and decimal overloads. The index below links directly to every function.
 
 [Sets](09-sets.en.md) demonstrates membership, iteration and set operations with `मानक.समुच्चय<त>`.
 
@@ -90,7 +90,7 @@ Then open http://localhost:8000 and press Run on the generated page. Module work
 
 ## Verification
 
-Use Node.js to check the catalog and snippets, or build the compiler and compare output from the seven example programs and six complete narrative programs. The runner writes files in a separate temporary sandbox without changing real user files.
+Use Node.js to check the catalog and snippets, or build the compiler and compare output from the seven example programs and eight complete narrative programs. The runner writes files in a separate temporary sandbox without changing real user files.
 
 ```sh
 node tutorial/standard-library/verify.mjs --coverage-only
@@ -112,37 +112,37 @@ The default compiler path is target/bhash-compiler-0.1.0-SNAPSHOT.jar. Override 
 | मानक.सांख्यिकी | [अंकगणितीयमाध्य (NumPy Mean)](10-python.en.md#numpy-mean) |
 | मानक.सांख्यिकी | [प्रसरण (Population Variance)](10-python.en.md#population-variance) |
 | मानक.पाइथन | [आह्वान (Python Call)](10-python.en.md#python-call) |
-| मानक.पाठ्य | [लंबाई (Length)](01-text.md#लंबाई-length) |
-| मानक.पाठ्य | [अंश (Substring / Slice)](01-text.md#अंश-substring--slice) |
-| मानक.पाठ्य | [खोजो (Index Of / Find)](01-text.md#खोजो-index-of--find) |
-| मानक.पाठ्य | [है (Contains)](01-text.md#है-contains) |
-| मानक.पाठ्य | [आरंभ (Starts With)](01-text.md#आरंभ-starts-with) |
-| मानक.पाठ्य | [अंत (Ends With)](01-text.md#अंत-ends-with) |
-| मानक.पाठ्य | [बदलो (Replace)](01-text.md#बदलो-replace) |
-| मानक.पाठ्य | [बाँटो (Split)](01-text.md#बाँटो-split) |
-| मानक.पाठ्य | [जोड़ो (Join)](01-text.md#जोड़ो-join) |
-| मानक.पाठ्य | [छाँटो (Trim)](01-text.md#छाँटो-trim) |
-| मानक.पाठ्य | [बड़ाअक्षर (To Upper Case)](01-text.md#बड़ाअक्षर-to-upper-case) |
-| मानक.पाठ्य | [छोटाअक्षर (To Lower Case)](01-text.md#छोटाअक्षर-to-lower-case) |
-| मानक.पाठ्य | [दोहराओ (Repeat)](01-text.md#दोहराओ-repeat) |
-| मानक.पाठ्य | [संख्यापाठ (Fixed Decimal Formatting / To Fixed)](01-text.md#संख्यापाठ-fixed-decimal-formatting--to-fixed) |
+| मानक.पाठ्य | [लंबाई (Length)](01-text.en.md#%E0%A4%B2%E0%A4%82%E0%A4%AC%E0%A4%BE%E0%A4%88-length) |
+| मानक.पाठ्य | [अंश (Substring / Slice)](01-text.en.md#%E0%A4%85%E0%A4%82%E0%A4%B6-substring--slice) |
+| मानक.पाठ्य | [खोजो (Index Of / Find)](01-text.en.md#%E0%A4%96%E0%A5%8B%E0%A4%9C%E0%A5%8B-index-of--find) |
+| मानक.पाठ्य | [है (Contains)](01-text.en.md#%E0%A4%B9%E0%A5%88-contains) |
+| मानक.पाठ्य | [आरंभ (Starts With)](01-text.en.md#%E0%A4%86%E0%A4%B0%E0%A4%82%E0%A4%AD-starts-with) |
+| मानक.पाठ्य | [अंत (Ends With)](01-text.en.md#%E0%A4%85%E0%A4%82%E0%A4%A4-ends-with) |
+| मानक.पाठ्य | [बदलो (Replace)](01-text.en.md#%E0%A4%AC%E0%A4%A6%E0%A4%B2%E0%A5%8B-replace) |
+| मानक.पाठ्य | [बाँटो (Split)](01-text.en.md#%E0%A4%AC%E0%A4%BE%E0%A4%81%E0%A4%9F%E0%A5%8B-split) |
+| मानक.पाठ्य | [जोड़ो (Join)](01-text.en.md#%E0%A4%9C%E0%A5%8B%E0%A4%A1%E0%A4%BC%E0%A5%8B-join) |
+| मानक.पाठ्य | [छाँटो (Trim)](01-text.en.md#%E0%A4%9B%E0%A4%BE%E0%A4%81%E0%A4%9F%E0%A5%8B-trim) |
+| मानक.पाठ्य | [बड़ाअक्षर (To Upper Case)](01-text.en.md#%E0%A4%AC%E0%A4%A1%E0%A4%BC%E0%A4%BE%E0%A4%85%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%B0-to-upper-case) |
+| मानक.पाठ्य | [छोटाअक्षर (To Lower Case)](01-text.en.md#%E0%A4%9B%E0%A5%8B%E0%A4%9F%E0%A4%BE%E0%A4%85%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%B0-to-lower-case) |
+| मानक.पाठ्य | [दोहराओ (Repeat)](01-text.en.md#%E0%A4%A6%E0%A5%8B%E0%A4%B9%E0%A4%B0%E0%A4%BE%E0%A4%93-repeat) |
+| मानक.पाठ्य | [संख्यापाठ (Fixed Decimal Formatting / To Fixed)](01-text.en.md#%E0%A4%B8%E0%A4%82%E0%A4%96%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AA%E0%A4%BE%E0%A4%A0-fixed-decimal-formatting--to-fixed) |
 | मानक.पाठस्वरूप | [बनाओ (Format)](08-formatting.en.md) |
-| मानक.पाठ्य | [अंकदेवनागरी (Convert Digits to Devanagari)](01-text.md#अंकदेवनागरी-convert-digits-to-devanagari) |
-| मानक.पाठ्य | [यूटीएफ८ (Encode UTF-8)](01-text.md#यूटीएफ८-encode-utf-8) |
-| मानक.पाठ्य | [यूटीएफ८पाठ (Decode UTF-8)](01-text.md#यूटीएफ८पाठ-decode-utf-8) |
-| मानक.गणित | [निरपेक्ष (Absolute Value / Abs)](02-math.md#निरपेक्ष-absolute-value--abs) |
-| मानक.गणित | [न्यूनतम (Minimum / Min)](02-math.md#न्यूनतम-minimum--min) |
-| मानक.गणित | [अधिकतम (Maximum / Max)](02-math.md#अधिकतम-maximum--max) |
-| मानक.गणित | [वर्गमूल (Square Root / Sqrt)](02-math.md#वर्गमूल-square-root--sqrt) |
-| मानक.गणित | [घात (Power / Pow)](02-math.md#घात-power--pow) |
-| मानक.गणित | [फर्श (Floor)](02-math.md#फर्श-floor) |
-| मानक.गणित | [छत (Ceiling / Ceil)](02-math.md#छत-ceiling--ceil) |
-| मानक.गणित | [निकटतम (Round to Nearest / Ties to Even)](02-math.md#निकटतम-round-to-nearest--ties-to-even) |
-| मानक.गणित | [ज्या (Sine / Sin)](02-math.md#ज्या-sine--sin) |
-| मानक.गणित | [कोज्या (Cosine / Cos)](02-math.md#कोज्या-cosine--cos) |
-| मानक.गणित | [लघुगणक (Natural Logarithm / Log)](02-math.md#लघुगणक-natural-logarithm--log) |
-| मानक.गणित | [घातांक (Exponential / Exp)](02-math.md#घातांक-exponential--exp) |
-| मानक.गणित | [पाई (Pi)](02-math.md#पाई-pi) |
+| मानक.पाठ्य | [अंकदेवनागरी (Convert Digits to Devanagari)](01-text.en.md#%E0%A4%85%E0%A4%82%E0%A4%95%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%B0%E0%A5%80-convert-digits-to-devanagari) |
+| मानक.पाठ्य | [यूटीएफ८ (Encode UTF-8)](01-text.en.md#%E0%A4%AF%E0%A5%82%E0%A4%9F%E0%A5%80%E0%A4%8F%E0%A4%AB%E0%A5%AE-encode-utf-8) |
+| मानक.पाठ्य | [यूटीएफ८पाठ (Decode UTF-8)](01-text.en.md#%E0%A4%AF%E0%A5%82%E0%A4%9F%E0%A5%80%E0%A4%8F%E0%A4%AB%E0%A5%AE%E0%A4%AA%E0%A4%BE%E0%A4%A0-decode-utf-8) |
+| मानक.गणित | [निरपेक्ष (Absolute Value / Abs)](02-math.en.md#%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A4%AA%E0%A5%87%E0%A4%95%E0%A5%8D%E0%A4%B7-absolute-value--abs) |
+| मानक.गणित | [न्यूनतम (Minimum / Min)](02-math.en.md#%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%A8%E0%A4%A4%E0%A4%AE-minimum--min) |
+| मानक.गणित | [अधिकतम (Maximum / Max)](02-math.en.md#%E0%A4%85%E0%A4%A7%E0%A4%BF%E0%A4%95%E0%A4%A4%E0%A4%AE-maximum--max) |
+| मानक.गणित | [वर्गमूल (Square Root / Sqrt)](02-math.en.md#%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%AE%E0%A5%82%E0%A4%B2-square-root--sqrt) |
+| मानक.गणित | [घात (Power / Pow)](02-math.en.md#%E0%A4%98%E0%A4%BE%E0%A4%A4-power--pow) |
+| मानक.गणित | [फर्श (Floor)](02-math.en.md#%E0%A4%AB%E0%A4%B0%E0%A5%8D%E0%A4%B6-floor) |
+| मानक.गणित | [छत (Ceiling / Ceil)](02-math.en.md#%E0%A4%9B%E0%A4%A4-ceiling--ceil) |
+| मानक.गणित | [निकटतम (Round to Nearest / Ties to Even)](02-math.en.md#%E0%A4%A8%E0%A4%BF%E0%A4%95%E0%A4%9F%E0%A4%A4%E0%A4%AE-round-to-nearest--ties-to-even) |
+| मानक.गणित | [ज्या (Sine / Sin)](02-math.en.md#%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A4%BE-sine--sin) |
+| मानक.गणित | [कोज्या (Cosine / Cos)](02-math.en.md#%E0%A4%95%E0%A5%8B%E0%A4%9C%E0%A5%8D%E0%A4%AF%E0%A4%BE-cosine--cos) |
+| मानक.गणित | [लघुगणक (Natural Logarithm / Log)](02-math.en.md#%E0%A4%B2%E0%A4%98%E0%A5%81%E0%A4%97%E0%A4%A3%E0%A4%95-natural-logarithm--log) |
+| मानक.गणित | [घातांक (Exponential / Exp)](02-math.en.md#%E0%A4%98%E0%A4%BE%E0%A4%A4%E0%A4%BE%E0%A4%82%E0%A4%95-exponential--exp) |
+| मानक.गणित | [पाई (Pi)](02-math.en.md#%E0%A4%AA%E0%A4%BE%E0%A4%88-pi) |
 | मानक.यादृच्छिक | [बीज (Seed)](03-random.en.md#%E0%A4%AC%E0%A5%80%E0%A4%9C-seed) |
 | मानक.यादृच्छिक | [पूर्णांकचुनो (Random Integer / Next Int)](03-random.en.md#%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3%E0%A4%BE%E0%A4%82%E0%A4%95%E0%A4%9A%E0%A5%81%E0%A4%A8%E0%A5%8B-random-integer--next-int) |
 | मानक.यादृच्छिक | [अंश (Random Fraction / Next Double)](03-random.en.md#%E0%A4%85%E0%A4%82%E0%A4%B6-random-fraction--next-double) |
@@ -154,11 +154,11 @@ The default compiler path is target/bhash-compiler-0.1.0-SNAPSHOT.jar. Override 
 | मानक.समय | [वर्ष (Year)](05-time.en.md#%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7-year) |
 | मानक.समय | [माह (Month)](05-time.en.md#%E0%A4%AE%E0%A4%BE%E0%A4%B9-month) |
 | मानक.समय | [दिन (Day of Month)](05-time.en.md#%E0%A4%A6%E0%A4%BF%E0%A4%A8-day-of-month) |
-| मानक.फ़ाइल | [समर्थित (File Capability / Is Supported)](06-files.md#समर्थित-file-capability--is-supported) |
-| मानक.फ़ाइल | [है (File Exists / Is Regular File)](06-files.md#है-file-exists--is-regular-file) |
-| मानक.फ़ाइल | [पाठपढ़ो (Read Text File)](06-files.md#पाठपढ़ो-read-text-file) |
-| मानक.फ़ाइल | [पाठलिखो (Write Text File)](06-files.md#पाठलिखो-write-text-file) |
-| मानक.फ़ाइल | [बाइटपढ़ो (Read Bytes)](06-files.md#बाइटपढ़ो-read-bytes) |
-| मानक.फ़ाइल | [बाइटलिखो (Write Bytes)](06-files.md#बाइटलिखो-write-bytes) |
+| मानक.फ़ाइल | [समर्थित (File Capability / Is Supported)](06-files.en.md#%E0%A4%B8%E0%A4%AE%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%BF%E0%A4%A4-file-capability--is-supported) |
+| मानक.फ़ाइल | [है (File Exists / Is Regular File)](06-files.en.md#%E0%A4%B9%E0%A5%88-file-exists--is-regular-file) |
+| मानक.फ़ाइल | [पाठपढ़ो (Read Text File)](06-files.en.md#%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A4%AA%E0%A4%A2%E0%A4%BC%E0%A5%8B-read-text-file) |
+| मानक.फ़ाइल | [पाठलिखो (Write Text File)](06-files.en.md#%E0%A4%AA%E0%A4%BE%E0%A4%A0%E0%A4%B2%E0%A4%BF%E0%A4%96%E0%A5%8B-write-text-file) |
+| मानक.फ़ाइल | [बाइटपढ़ो (Read Bytes)](06-files.en.md#%E0%A4%AC%E0%A4%BE%E0%A4%87%E0%A4%9F%E0%A4%AA%E0%A4%A2%E0%A4%BC%E0%A5%8B-read-bytes) |
+| मानक.फ़ाइल | [बाइटलिखो (Write Bytes)](06-files.en.md#%E0%A4%AC%E0%A4%BE%E0%A4%87%E0%A4%9F%E0%A4%B2%E0%A4%BF%E0%A4%96%E0%A5%8B-write-bytes) |
 
 See the [technical reference](../../docs/standard-library.md) for detailed machine-level contracts and the original catalog. These tutorials are language-specific, example-based companions to that reference.
