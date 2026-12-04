@@ -650,7 +650,7 @@ statements, structural equality, explicit Result handling और प्रति
 - [सुरक्षित दैनिक प्रोग्रामिंग का हिन्दी ट्यूटोरियल](../tutorial/safer-everyday/README.md)
 - [सामान्य प्रकार/अनुबंध](contracts-generics.md) और [native specialization](native-generics.md)
 - [Native records और equality/GC अनुबंध](native-records.md)
-- [Native selection/control flow](native-control-flow.md) और [exception root cleanup](native-exceptions.md)
+- [Native selection/control flow](native-control-flow.md) और [exception root cleanup](native-exceptions-hi.md)
 - [Task core और suspended frames](task-core-implementation-hi.md)
 - [Native debugger inspection](native-vscode-debug.md) और [Jupyter design](jupyter-notebook-design.md)
 - [वर्तमान native runtime header](../src/main/resources/dev/bhash/backend/native/bhash_runtime.h)

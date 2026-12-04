@@ -912,6 +912,18 @@
     {
       "en": "docs/native-collections.md",
       "hi": "docs/native-collections-hi.md"
+    },
+    {
+      "hi": "docs/native-control-flow.md",
+      "en": "docs/native-control-flow.en.md"
+    },
+    {
+      "hi": "docs/native-diagnostics.md",
+      "en": "docs/native-diagnostics.en.md"
+    },
+    {
+      "en": "docs/native-exceptions.md",
+      "hi": "docs/native-exceptions-hi.md"
     }
   ],
   "shared": [
