@@ -98,7 +98,7 @@ java -jar bhash-compiler.jar run examples/safer-everyday.bhash --target native
 ```
 
 Browser output के लिए `compile ... --target wasm-browser -o target/safer-web`
-करें और [browser guide](../../docs/wasm-browser.md) के अनुसार serve करें। Playground
+करें और [browser guide](../../docs/wasm-browser-hi.md) के अनुसार serve करें। Playground
 में deployment update के बाद पूरा उदाहरण Full Program mode में चल सकता है।
 
 ```text

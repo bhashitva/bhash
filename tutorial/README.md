@@ -41,4 +41,4 @@ See the [shared database providers and migration guide](database-providers/READM
 
 ## Package publishing and reuse / संकुल प्रकाशन और पुनः उपयोग
 
-[हिन्दी उदाहरण](package-distribution/README.md) · [English guide](../docs/package-distribution.en.md): खोज, निश्चित संस्करण, प्रकाशन, निजी HTTPS स्रोत और offline restore।
+[हिन्दी उदाहरण](package-distribution/README.md) · [हिन्दी मार्गदर्शिका](../docs/package-distribution.md): खोज, निश्चित संस्करण, प्रकाशन, निजी HTTPS स्रोत और offline restore।

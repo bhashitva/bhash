@@ -1,6 +1,6 @@
 # संकुल प्रकाशन, वितरण और पुनः उपयोग (Package publishing, distribution and reuse)
 
-[English guide](../../docs/package-distribution.en.md)
+[हिन्दी मार्गदर्शिका](../../docs/package-distribution.md)
 
 संकुल (Package) संस्करण वाला Bhash स्रोत संहिता है। उसके साथ प्रकारयुक्त C
 binding भी हो सकती है। नई `package` commands नाम खोजना, विवरण देखना, जोड़ना,

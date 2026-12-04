@@ -33,7 +33,7 @@ java -jar bhash-compiler-0.22.0.jar run hello.bhash --target jvm
 
 जब क्रमानुदेश को चलाते समय फ़ाइल का नाम या दूसरा तर्क देना हो, तो
 `फलन मुख्य(तर्क: पाठ[]) -> शून्य` लिखें। तर्क सरणी में उसी क्रम से मिलते हैं
-जिस क्रम में आप उन्हें देते हैं। [कमांड लाइन तर्क का उदाहरण](../docs/cli.md#command-line-arguments)
+जिस क्रम में आप उन्हें देते हैं। [कमांड लाइन तर्क का उदाहरण](../docs/cli-hi.md#command-line-arguments)
 में पूरा क्रमानुदेश और चलाने के आदेश हैं।
 
 ## लक्ष्य का चुनाव (Compilation targets)
@@ -41,9 +41,9 @@ java -jar bhash-compiler-0.22.0.jar run hello.bhash --target jvm
 | लक्ष्य | कब चुनें |
 | --- | --- |
 | JVM | शुरू करने और कंसोल क्रमानुदेश चलाने के लिए। निर्माण हेतु पूरा JDK और बने JAR के लिए Java चाहिए। |
-| .NET CLR | .NET वातावरण में चलाने के लिए। [स्थापना और लक्ष्य](../docs/clr-target.md) देखें। |
+| .NET CLR | .NET वातावरण में चलाने के लिए। [स्थापना और लक्ष्य](../docs/clr-target-hi.md) देखें। |
 | Native | Linux x64, Windows x64 या Apple Silicon macOS के लिए मशीन कोड बनाने हेतु। [SDK निर्देश](../docs/managed-native-toolchain.md) देखें। |
-| Browser WebAssembly | ब्राउज़र में चलने वाले उदाहरणों के लिए। [ब्राउज़र निर्माण](../docs/wasm-browser.md) देखें। स्थानीय फ़ाइल और डेटाबेस वाले उदाहरणों के लिए desktop लक्ष्य चुनें। |
+| Browser WebAssembly | ब्राउज़र में चलने वाले उदाहरणों के लिए। [ब्राउज़र निर्माण](../docs/wasm-browser-hi.md) देखें। स्थानीय फ़ाइल और डेटाबेस वाले उदाहरणों के लिए desktop लक्ष्य चुनें। |
 
 ## पहली त्रुटि पढ़ें (Diagnostics)
 
