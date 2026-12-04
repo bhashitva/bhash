@@ -15,6 +15,7 @@ This index lists English editions with a registered Hindi counterpart. During th
 
 - [Programming with Bhash: all eight chapters](../book/README.en.md)
 - [Classroom course: all twelve lessons](../lessons/README.en.md)
+- [Topic tutorials](../tutorial/README.en.md)
 - [Teacher guide](../lessons/teacher-guide.en.md)
 - [Programming concept bridge](../lessons/concept-map.md)
 
@@ -25,6 +26,10 @@ This index lists English editions with a registered Hindi counterpart. During th
 - [Browser WebAssembly target](wasm-browser.md)
 - [Build all examples](building-examples.md)
 - [Tagged unions and pattern matching](tagged-unions-pattern-matching-design.en.md)
+- [Function values and closure conversion](function-values.md)
+- [Asynchronous task core](task-core-implementation.md)
+- [Text operations](text-operations.md)
+- [Native primitive array access](native-array-access.md)
 
 ## Packages and interoperability
 
@@ -43,5 +48,8 @@ This index lists English editions with a registered Hindi counterpart. During th
 - [Documentation publication](documentation-publishing.md)
 - [Documentation language policy](i18n-policy.md)
 - [Maintaining the programming book](../book/MAINTAINING.en.md)
+- [Tutorial authoring](../tutorial/CONTRIBUTING.en.md)
+- [API reference maintenance](../tutorial/standard-library/reference-data/README.en.md)
+- [GitHub repository setup](setup-github.md)
 
 [Legacy full catalog (both languages)](https://bhashitva.github.io/bhash/#search) · [Repository documentation tree](https://github.com/bhashitva/bhash/tree/main/docs)

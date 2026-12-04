@@ -67,7 +67,7 @@ Bhash-only examples, challenge starters and reference solutions. Teachers can us
 the [Bhash-to-English concept map](lessons/concept-map.md) to connect `यदि`/`लौटाओ`
 to `if`/`return` and prepare learners for Java/C# concepts.
 
-The separate [tutorial references](tutorial/README.md) explain individual topics in Hindi,
+The separate [tutorial references](tutorial/README.en.md) explain individual topics in Hindi,
 with familiar English names, runnable examples, expected output and API limits.
 Browse the [complete Hindi class and API reference](tutorial/standard-library/reference/README.md)
 or work through the [standard-library tutorials](tutorial/standard-library/README.md).

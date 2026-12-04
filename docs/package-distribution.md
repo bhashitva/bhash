@@ -76,7 +76,7 @@ java -jar bhash-compiler.jar deps verify my-app --offline
 
 ## 4. संहिता बनाएँ और उसका वितरण संग्रह तैयार करें
 
-[पूरी उदाहरण संहिता](../packages/examples/text-utils/) और [उपभोक्ता](../examples/package-reuse/) देखें। संहिता घोषणापत्र:
+[पूरी उदाहरण संहिता](../packages/examples/text-utils/README-hi.md) और [उपभोक्ता](../examples/package-reuse/) देखें। संहिता घोषणापत्र:
 
 ```properties
 name=bhash-text-utils

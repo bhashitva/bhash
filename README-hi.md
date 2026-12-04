@@ -129,7 +129,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/multi-file --tar
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/multi-file --target wasm-browser -o target/multi-file-web
 ```
 
-[ब्राउज़र निर्देश](docs/wasm-browser-hi.md) के अनुसार HTTP से आउटपुट उपलब्ध कराएँ। [परियोजना और संकुल नियम](docs/projects-packages.md) देखें। संस्करणयुक्त स्रोत संहिताओं में स्थानीय निर्भरताएँ, निश्चित Git commits और सत्यापित तालाबंदी फ़ाइलें हैं। [निर्भरता प्रबंधन](docs/source-packages.md), [तीन संकुल उदाहरण](examples/packages/README.md) और [अभ्यास](tutorial/packages/README.md) देखें। एकल फ़ाइल के आदेश पहले जैसे हैं। सामान्य Java/.NET संहिता अंतरसंचालन और विस्तृत बाहरी वितरण भावी सुविधाएँ हैं।
+[ब्राउज़र निर्देश](docs/wasm-browser-hi.md) के अनुसार HTTP से आउटपुट उपलब्ध कराएँ। [परियोजना और संकुल नियम](docs/projects-packages.md) देखें। संस्करणयुक्त स्रोत संहिताओं में स्थानीय निर्भरताएँ, निश्चित Git commits और सत्यापित तालाबंदी फ़ाइलें हैं। [निर्भरता प्रबंधन](docs/source-packages.md), [तीन संकुल उदाहरण](examples/packages/README-hi.md) और [अभ्यास](tutorial/packages/README.md) देखें। एकल फ़ाइल के आदेश पहले जैसे हैं। सामान्य Java/.NET संहिता अंतरसंचालन और विस्तृत बाहरी वितरण भावी सुविधाएँ हैं।
 
 <a id="publishing-and-reusing-packages"></a>
 
@@ -246,7 +246,7 @@ JVM, CLR और ब्राउज़र WASM पर संकलक `मान�
 
 ### SQLite डेटाबेस
 
-`मानक.एसक्यूलाइट`, `डेटाबेस`, `कथन` और `लेनदेन` से मापदंडयुक्त SQL, सख्त रूपांतरण, पंक्ति पुनरावृत्ति और दायरे में लेनदेन JVM, CLR, नेटिव Linux/Windows x64 और macOS ARM64 पर करें। SQLite संकलित डेटाबेस अनुप्रयोग में है; अलग डेटाबेस सर्वर या SQLite स्थापना नहीं चाहिए। [SQLite अनुबंध](docs/sqlite.md), [अभ्यास](tutorial/sqlite/README.md) और [उदाहरण](examples/sqlite) देखें। ब्राउज़र डेटाबेस पहुँच उपलब्ध नहीं है।
+`मानक.एसक्यूलाइट`, `डेटाबेस`, `कथन` और `लेनदेन` से मापदंडयुक्त SQL, सख्त रूपांतरण, पंक्ति पुनरावृत्ति और दायरे में लेनदेन JVM, CLR, नेटिव Linux/Windows x64 और macOS ARM64 पर करें। SQLite संकलित डेटाबेस अनुप्रयोग में है; अलग डेटाबेस सर्वर या SQLite स्थापना नहीं चाहिए। [SQLite अनुबंध](docs/sqlite.md), [अभ्यास](tutorial/sqlite/README.md) और [उदाहरण](examples/sqlite/README-hi.md) देखें। ब्राउज़र डेटाबेस पहुँच उपलब्ध नहीं है।
 
 <a id="types-conversions-and-binary-data"></a>
 
@@ -324,7 +324,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/factorial-object
 - देवनागरी आरक्षित शब्द और NFC सामान्यीकृत पहचानकर्ता; ASCII/देवनागरी अंक।
 - चिह्नित 64-बिट पूर्णांक, द्विआधारी64 दशमलव, तार्किक, अचल यूनिकोड पाठ और वर्ग संदर्भ।
 - प्रकारयुक्त फलन, आगे के आह्वान, पुनरावर्तन, परिवर्तनीय/अचल स्थानीय बंधन और शब्दगत दायरा।
-- [फलन मान, लैम्ब्डा और संवृति](docs/function-values.md): JVM, CLR/WASM और नेटिव पर साझा परिवर्तनीय ग्रहण; [अभ्यास](tutorial/functions/README.md)।
+- [फलन मान, लैम्ब्डा और संवृति](docs/function-values-hi.md): JVM, CLR/WASM और नेटिव पर साझा परिवर्तनीय ग्रहण; [अभ्यास](tutorial/functions/README.md)।
 - शर्त, चक्र, विराम/जारी, वापसी, लघुपथ संक्रियाएँ और पाठ समानता।
 - प्रवेश बिंदु, नाम, प्रकार, वापसी-पथ, शाब्दिक सीमा और नियंत्रण प्रवाह जाँच।
 - UTF-8 कंसोल निवेश-निर्गम, JVM और .NET 10 CLR पश्चभाग।

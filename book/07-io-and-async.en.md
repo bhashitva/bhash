@@ -14,7 +14,7 @@ Suppose the task list comes from another service and must remain readable withou
 
 In the [HTTP tutorial](../tutorial/networking/README.md), inspect the request method, status, headers, and body. A successful `200` does not mean the JSON matches your record's shape. Check both status and content.
 
-Run the [HTTP and SQLite example](../examples/http-sqlite/README.md) in local-file mode first. Its [tutorial](../tutorial/http-sqlite/README.md) also shows online mode. Put `?` placeholders in SQL and bind values separately. This keeps a title as data even when it contains quotation marks. Group changes that must be saved together in a transaction. Call `सहेजो()` on success. Closing before committing rolls changes back. The [SQLite tutorial](../tutorial/sqlite/README.md) has separate examples of parameters, types, and rollback.
+Run the [HTTP and SQLite example](../examples/http-sqlite/README.en.md) in local-file mode first. Its [tutorial](../tutorial/http-sqlite/README.md) also shows online mode. Put `?` placeholders in SQL and bind values separately. This keeps a title as data even when it contains quotation marks. Group changes that must be saved together in a transaction. Call `सहेजो()` on success. Closing before committing rolls changes back. The [SQLite tutorial](../tutorial/sqlite/README.md) has separate examples of parameters, types, and rollback.
 
 When adding a priority column to a table, existing tasks must survive. Number migrations, and add a new change rather than editing an already applied one. The [shared providers and migrations tutorial](../tutorial/database-providers/README.md) demonstrates this with SQLite and PostgreSQL. Use tests to establish whether SQL and types behave the same on another provider.
 

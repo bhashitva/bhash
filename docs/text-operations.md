@@ -1,5 +1,7 @@
 # Text operations for the chess showcase
 
+[हिन्दी संस्करण](text-operations-hi.md)
+
 This additive extension to Bhash v0.4 implements the operations required by the
 native chess port. There are no new keywords or grammar productions.
 

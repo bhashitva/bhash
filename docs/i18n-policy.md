@@ -21,10 +21,13 @@ python scripts/sync_downloads_hi.py --check
 python scripts/check_doc_languages.py
 python scripts/check_doc_languages.py --require-complete
 python scripts/build_docs_site.py
+python scripts/check_doc_layout.py
 ```
 
 The strict completion command is expected to fail during the migration because many legacy pages still lack registered translations. Automated checks do not establish translation accuracy; review terminology and semantic parity separately. The build publishes paired pages with language-specific navigation. The legacy full catalog remains accessible for documents still awaiting translation.
 
 The checker report inventories every tracked Markdown document with its path, byte count, SHA-256 content hash, status, and registered counterpart. It also reports missing source targets and section anchors using the publication renderer, and differences between paired fenced examples. Strict completion rejects any of these defects as well as unpaired pages. During migration, refresh `docs/i18n/inventory.json` with `--report docs/i18n/inventory.json` after staging new documents so Git includes them in the inventory. Code parity checks supplement a review of tables, inline identifiers, expected outputs, and technical meaning.
+
+The layout checker opens every registered edition at widths of 320, 375, 768, and 1280 pixels. It rejects page-level horizontal overflow, an incorrect HTML language, or a missing rendered reciprocal switch/alternate. Install the pinned Playwright browser with `python -m playwright install --only-shell chromium`; alternatively, use `--browser-channel msedge` with an installed Microsoft Edge. Review rendered screenshots as well as these automated checks.
 
 See the [English documentation index](index.en.md) and the [publishing instructions](documentation-publishing.md).

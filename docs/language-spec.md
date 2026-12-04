@@ -715,7 +715,7 @@ configuration/logging/testing, HTTP/TLS/WebSockets, authentication, database
 providers, ORM and migrations. Their APIs and installation/capability limits are
 library contracts, not new language keywords. Begin with the
 [complete Hindi API index](../tutorial/standard-library/reference/README.md),
-[Hindi book](../book/README.en.md) and [tutorial index](../tutorial/README.md).
+[Hindi book](../book/README.en.md) and [tutorial index](../tutorial/README.en.md).
 
 
 <a id="section-22"></a>

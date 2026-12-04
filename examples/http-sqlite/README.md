@@ -1,5 +1,7 @@
 # HTTP और SQLite का साझा उदाहरण (HTTP + SQLite)
 
+[English edition](README.en.md)
+
 `main.bhash` HTTP से JSON लेख पढ़ता है, parameterized SQL और एक transaction से
 स्थानीय SQLite संग्रह बदलता है, फिर SQL query का परिणाम दिखाता है। `--offline=true`
 देने पर HTTP अनुरोध किए बिना वही संग्रह पढ़ता है।

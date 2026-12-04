@@ -1,5 +1,7 @@
 # Function values and closure conversion
 
+[हिन्दी संस्करण](function-values-hi.md)
+
 Function types use `फलन(T1, T2) -> R`; lambdas use `फलन(a: T1, b: T2) -> R { ... }`. Parameters and return types are explicit. Function signatures are structural and invariant. A function can be passed, returned, stored in collections/fields, invoked with normal parentheses, and converted through the existing object/interface facilities. Parenthesize the entire function type for an array of functions. Null and identity comparison follow ordinary reference semantics.
 
 Unambiguous global functions, including explicit generic specializations and imported functions, can be used as values. Overloaded function groups require a typed lambda selecting an overload. Method callbacks use explicit lambdas; there is no implicit conversion to existing single-method interfaces. This milestone adds synchronous callbacks, not tasks, asynchronous I/O, or threads.

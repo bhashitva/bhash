@@ -1,5 +1,7 @@
 # Three-package application
 
+[हिन्दी संस्करण](README-hi.md)
+
 `app` consumes `greetings` version 1.0.0, which consumes `core` version 1.0.0.
 All dependencies are sibling local directories; the app's committed lockfile
 covers both libraries. From the compiler repository root:

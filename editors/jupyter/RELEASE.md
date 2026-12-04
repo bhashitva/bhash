@@ -1,8 +1,10 @@
 # Bhash Jupyter kernel 0.1.18
 
+[हिन्दी संस्करण](RELEASE-hi.md)
+
 The Hindi standard-library lookup now uses **संहिता**. This release bundles Bhash compiler **0.30.1**, which uses the same terminology in its diagnostics.
 
-**हिन्दी:** मानक संहिता खोज के लिए नोटबुक की टूलबार में **📚 संहिता** चुनें। इस रिलीज़ में भाष संकलक **0.30.1** शामिल है।
+Select **📚 संहिता** in the notebook toolbar to open the standard-library lookup.
 
 ```sh
 python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/bhash_jupyter-0.1.18-py3-none-any.whl"

@@ -1,5 +1,7 @@
 # Native primitive array access
 
+[हिन्दी संस्करण](native-array-access-hi.md)
+
 Successful `BH_GET` and `BH_SET` operations on primitive arrays now use compiler-selected `bh_primitive_array_get` / `bh_primitive_array_set` entry points, bypassing general collection dispatch and temporary root frame setup. This applies to integer, boolean, decimal, byte, int32 and enum carriers, both bracket indexing and equivalent collection methods. Values retain their original 64-bit carrier representation, including decimal signed zero and NaN payload bits.
 
 The checked core records whether the static receiver type is an array with non-reference elements. Only those accesses select the new entry points; the runtime success path requires an unsigned index strictly below the array size. Negative signed indices are represented as large unsigned values and fail that comparison. Invalid accesses continue into the existing rooted `checked_index` exception path, retaining its message, source location and safe unwinding. Null checks stay at the existing entry point.

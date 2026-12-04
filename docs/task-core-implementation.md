@@ -1,5 +1,7 @@
 # Asynchronous task core
 
+[हिन्दी संस्करण](task-core-implementation-hi.md)
+
 The [approved design](async-await-design.md) is saved for future reference.
 This milestone implements language integration, scheduling and hosting.
 HTTP/database transports remain synchronous; async adapters follow separately.

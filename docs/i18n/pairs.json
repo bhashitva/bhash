@@ -192,6 +192,66 @@
     {
       "en": "lessons/concept-map.md",
       "hi": "lessons/concept-map-hi.md"
+    },
+    {
+      "en": "CHESS_EXTENSION.md",
+      "hi": "CHESS_EXTENSION-hi.md"
+    },
+    {
+      "en": "docs/setup-github.md",
+      "hi": "docs/setup-github-hi.md"
+    },
+    {
+      "en": "docs/function-values.md",
+      "hi": "docs/function-values-hi.md"
+    },
+    {
+      "en": "docs/native-array-access.md",
+      "hi": "docs/native-array-access-hi.md"
+    },
+    {
+      "en": "docs/text-operations.md",
+      "hi": "docs/text-operations-hi.md"
+    },
+    {
+      "en": "docs/task-core-implementation.md",
+      "hi": "docs/task-core-implementation-hi.md"
+    },
+    {
+      "hi": "tutorial/README.md",
+      "en": "tutorial/README.en.md"
+    },
+    {
+      "hi": "tutorial/CONTRIBUTING.md",
+      "en": "tutorial/CONTRIBUTING.en.md"
+    },
+    {
+      "hi": "tutorial/standard-library/reference-data/README.md",
+      "en": "tutorial/standard-library/reference-data/README.en.md"
+    },
+    {
+      "hi": "tutorial/standard-library/examples/README.md",
+      "en": "tutorial/standard-library/examples/README.en.md"
+    },
+    {
+      "hi": "examples/http-sqlite/README.md",
+      "en": "examples/http-sqlite/README.en.md"
+    },
+    {
+      "en": "examples/sqlite/README.md",
+      "hi": "examples/sqlite/README-hi.md"
+    },
+    {
+      "en": "packages/examples/text-utils/README.md",
+      "hi": "packages/examples/text-utils/README-hi.md"
+    },
+    {
+      "en": "examples/packages/README.md",
+      "hi": "examples/packages/README-hi.md"
+    },
+    {
+      "en": "editors/jupyter/RELEASE.md",
+      "hi": "editors/jupyter/RELEASE-hi.md"
     }
   ],
   "shared": [
