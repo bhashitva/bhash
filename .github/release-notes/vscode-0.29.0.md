@@ -1,5 +1,7 @@
 # VS Code extension 0.29.0
 
+[हिन्दी संस्करण](vscode-0.29.0-hi.md)
+
 Open **Bhash: Standard Library Lookup** from the Command Palette, the editor's book icon, or **Bhash Library** in the status bar.
 
 Search 131 standard-library types and 940 declared/inherited members in Hindi or English. Browse constructors, overloads, parameters, return types, Hindi descriptions and examples; insert qualified calls/types with editable Tab placeholders and isolated Undo.
@@ -8,12 +10,8 @@ The reference shares its catalog and renderer with the Playground, follows VS Co
 
 This extension retains the verified **Bhash compiler 0.28.0**, including its bundled compression providers. Compiler, SDK and Jupyter releases are unchanged.
 
-## हिन्दी
+<a id="हिन्दी"></a>
 
-कमांड पैलेट में **Bhash: Standard Library Lookup** चलाएँ, संपादक के ऊपर पुस्तक चिह्न दबाएँ या नीचे **Bhash Library** चुनें।
+## Usage details
 
-`split`, `गणित` या पूरा `मानक.पाठ्य.बाँटो` नाम खोजें। निर्माता, ओवरलोड, मापदंड, फल का प्रकार, हिन्दी विवरण और उदाहरण पढ़ें। **कॉल / नाम डालें** से कोड में पूरा नाम डालें; चुने तर्क भरें और **Tab** से आगे जाएँ। **Undo** से परिवर्तन वापस लें।
-
-संहिता संदर्भ एक्सटेंशन के साथ आता है और offline तथा Restricted Mode में भी उपलब्ध है। संकलन और विश्लेषण के लिए Java की आवश्यकता बनी रहती है। पूरे मार्गदर्शक के लिंक के लिए इंटरनेट चाहिए। यदि lookup खोलने के बाद स्रोत बदल गया हो तो संपादक में नया स्थान चुनकर फिर डालें।
-
-एक्सटेंशन का संस्करण **0.29.0** है; bundled संकलक **0.28.0** बना रहता है।
+Search `split`, `गणित` or the full `मानक.पाठ्य.बाँटो` name. **कॉल / नाम डालें** inserts the full name into code; fill selected arguments and use **Tab** to advance. **Undo** reverses the edit. Java remains necessary for compilation and analysis. If the source changed after opening lookup, choose a fresh position in the editor before inserting again.

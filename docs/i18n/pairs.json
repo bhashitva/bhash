@@ -1056,6 +1056,18 @@
     {
       "en": "docs/source-packages.md",
       "hi": "docs/source-packages-hi.md"
+    },
+    {
+      "en": ".github/release-notes/vscode-0.29.0.md",
+      "hi": ".github/release-notes/vscode-0.29.0-hi.md"
+    },
+    {
+      "hi": "docs/tagged-unions-validation.md",
+      "en": "docs/tagged-unions-validation.en.md"
+    },
+    {
+      "en": "docs/typed-c-interop-validation.md",
+      "hi": "docs/typed-c-interop-validation-hi.md"
     }
   ],
   "shared": [

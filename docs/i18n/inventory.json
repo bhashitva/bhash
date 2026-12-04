@@ -1,11 +1,21 @@
 {
-  "markdown_documents": 581,
+  "markdown_documents": 584,
   "inventory": [
     {
+      "path": ".github/release-notes/vscode-0.29.0-hi.md",
+      "sha256": "f818953e6b4da5b1c9deb112e2cca29addc45c9f3af95d19b43463c3fdef9c8f",
+      "bytes": 2728,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": ".github/release-notes/vscode-0.29.0.md"
+    },
+    {
       "path": ".github/release-notes/vscode-0.29.0.md",
-      "sha256": "5ec544dcf081a92e41ed270daa93318455fb86f27cabe06db830b030201135b2",
-      "bytes": 2487,
-      "status": "pending"
+      "sha256": "f21b6120e4df734b440c43016add39c00cfe5b69f33982e49ba949ca4d5bc512",
+      "bytes": 1398,
+      "status": "paired",
+      "language": "en",
+      "counterpart": ".github/release-notes/vscode-0.29.0-hi.md"
     },
     {
       "path": "CHESS_EXTENSION-hi.md",
@@ -1290,10 +1300,20 @@
       "counterpart": "docs/tagged-unions-pattern-matching-design.en.md"
     },
     {
+      "path": "docs/tagged-unions-validation.en.md",
+      "sha256": "44b65b4768ea0e52ce1b81f687ca5e82e9454d8428758a6a6401fda058bd2693",
+      "bytes": 7427,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/tagged-unions-validation.md"
+    },
+    {
       "path": "docs/tagged-unions-validation.md",
-      "sha256": "4b3297cea54a2f450347f60067f4a7e3f1f8a8bae8084d963894ccb4f84d49c2",
-      "bytes": 9932,
-      "status": "pending"
+      "sha256": "d017053f0ca9d4a3b4a73bd2d006928b9f3263b6b7a549d446de57852be7818f",
+      "bytes": 10073,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/tagged-unions-validation.en.md"
     },
     {
       "path": "docs/task-core-implementation-hi.md",
@@ -1344,10 +1364,20 @@
       "counterpart": "docs/typed-c-interop-design.en.md"
     },
     {
+      "path": "docs/typed-c-interop-validation-hi.md",
+      "sha256": "9536d4878b9d0a88c09d22cad06bbbb5060b16dd1512478cb883851a977e680a",
+      "bytes": 15253,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/typed-c-interop-validation.md"
+    },
+    {
       "path": "docs/typed-c-interop-validation.md",
-      "sha256": "708051624b6fcfe36a9920626dfcd911891a4de4bf2e2f8fe778682fbba3036f",
-      "bytes": 6872,
-      "status": "pending"
+      "sha256": "2a6162109ae7ad0d7c3951f3383ab60665693fe293e518ed64dbce3657d22afc",
+      "bytes": 6975,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/typed-c-interop-validation-hi.md"
     },
     {
       "path": "docs/typed-c-library-bindings.en.md",
@@ -4544,13 +4574,12 @@
       "status": "pending"
     }
   ],
-  "pairs": 264,
-  "paired_pages": 528,
+  "pairs": 267,
+  "paired_pages": 534,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
   "unpaired": [
-    ".github/release-notes/vscode-0.29.0.md",
     "benchmarks/README.md",
     "benchmarks/playground-profiling/after-prebuilt/report.md",
     "benchmarks/playground-profiling/report.md",
@@ -4569,8 +4598,6 @@
     "docs/roadmap.md",
     "docs/sqlite.md",
     "docs/standard-library.md",
-    "docs/tagged-unions-validation.md",
-    "docs/typed-c-interop-validation.md",
     "docs/types-conversions.md",
     "docs/unicode-identifiers-decisions.md",
     "docs/unicode-identifiers-design.md",
@@ -5258,6 +5285,14 @@
     ],
     [
       "docs/tagged-unions-pattern-matching-design.md",
+      "tutorial/tagged-unions/README.md"
+    ],
+    [
+      "docs/tagged-unions-validation.en.md",
+      "tutorial/tagged-unions/README.md"
+    ],
+    [
+      "docs/tagged-unions-validation.md",
       "tutorial/tagged-unions/README.md"
     ],
     [
