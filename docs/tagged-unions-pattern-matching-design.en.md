@@ -704,7 +704,7 @@ Compiler, runtime and editor implementation starts only after approval.
 - [Null-safety design and implemented decisions](null-safety-design.md)
 - [Safer everyday programming Hindi tutorial](../tutorial/safer-everyday/README.md)
 - [Generics/contracts](contracts-generics.md) and [native specialization](native-generics.en.md)
-- [Native records and equality/GC contracts](native-records.md)
+- [Native records and equality/GC contracts](native-records.en.md)
 - [Native selection/control flow](native-control-flow.md) and [exception root cleanup](native-exceptions.md)
 - [Task core and suspended frames](task-core-implementation.md)
 - [Native debugger inspection](native-vscode-debug.md) and [Jupyter design](jupyter-notebook-design.md)

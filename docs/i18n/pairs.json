@@ -872,6 +872,22 @@
     {
       "en": "tutorial/standard-library/06-files.en.md",
       "hi": "tutorial/standard-library/06-files.md"
+    },
+    {
+      "en": "docs/native-int32.en.md",
+      "hi": "docs/native-int32.md"
+    },
+    {
+      "en": "docs/native-enums.en.md",
+      "hi": "docs/native-enums.md"
+    },
+    {
+      "en": "docs/native-records.en.md",
+      "hi": "docs/native-records.md"
+    },
+    {
+      "en": "docs/native-static-members.en.md",
+      "hi": "docs/native-static-members.md"
     }
   ],
   "shared": [

@@ -1,5 +1,7 @@
 # मूल-मशीन परिगणना (Native Enums)
 
+[English edition](native-enums.en.md)
+
 Linux x86-64 / LLVM 18 पर `परिगणना` उपलब्ध है। Generated executable को JVM/.NET नहीं
 चाहिए। [पूरा forced-GC उदाहरण](../examples/native/enums.bhash) देखें।
 
@@ -82,4 +84,6 @@ range, implicit numbering, conversions/failures, nulls, nominal casts, collectio
 selection, side effects और finally unwinding cover करते हैं। 256-member initializer तथा
 cyclic containers/failed conversions वाला stress example हर allocation पर forced GC से
 चलता है। Linux CI LLVM 18 verification, ASan/UBSan, all-example builds और clean-container
-execution भी करती है। Native records अब [record guide](native-records.md) में वर्णित हैं; user-defined generics अभी अगले milestone हैं।
+execution भी करती है। नेटिव अभिलेख [अभिलेख मार्गदर्शिका](native-records.md) में वर्णित हैं।
+उपयोगकर्ता-परिभाषित सामान्य प्रकार इसके बाद के चरण में जुड़े; अब
+[नेटिव सामान्य-प्रकार मार्गदर्शिका](native-generics.md) में उपलब्ध हैं।

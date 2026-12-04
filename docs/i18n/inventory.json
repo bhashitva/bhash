@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 535,
+  "markdown_documents": 539,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -81,8 +81,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "11c86ff2e1cf9ccf9ac1b2639b6171c44f630f9158e69b9aee2cfc854b378e01",
-      "bytes": 32755,
+      "sha256": "ae922e14e7aad4b9389a3f7a1df8f63494ef28172cba8307194cfc2435d2875e",
+      "bytes": 32767,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -650,10 +650,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-enums.en.md",
+      "sha256": "bb3684d44769348e5744b550f368ca426399298d0509ce2df3e2c43c9abcc0bd",
+      "bytes": 5733,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-enums.md"
+    },
+    {
       "path": "docs/native-enums.md",
-      "sha256": "67bcdf27083e49aad4f6b7e5bd0bf0806be6e55e583d1f8548ce8866d97edeba",
-      "bytes": 7464,
-      "status": "pending"
+      "sha256": "361f6c8f65a903ff6218bacd755b22c68536f60995dd46cb07f44069941db133",
+      "bytes": 7822,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-enums.en.md"
     },
     {
       "path": "docs/native-exceptions.md",
@@ -679,8 +689,8 @@
     },
     {
       "path": "docs/native-generics.en.md",
-      "sha256": "7dbbb9b2054b4fb8ff1c1f6586842c51a82ab59699bcf0808d7451807d34e680",
-      "bytes": 5307,
+      "sha256": "e887afd442c5062a22a327cfe2481f94b962ed18984ba9a6af380e0a3dae4ae5",
+      "bytes": 5310,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-generics.md"
@@ -700,10 +710,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-int32.en.md",
+      "sha256": "61e77438b971b244479a9d56940d04d21f06cbc9d13a9e03f0e7b850cb270d00",
+      "bytes": 7069,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-int32.md"
+    },
+    {
       "path": "docs/native-int32.md",
-      "sha256": "7720c57fd0fc1ecd6a6886225d33303b3e3060513ee39e7ed0947c66540438be",
-      "bytes": 8945,
-      "status": "pending"
+      "sha256": "063303a70b8bd11cf36d7feb37c9839222c46583033bc6695279941074e7627d",
+      "bytes": 8984,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-int32.en.md"
     },
     {
       "path": "docs/native-interfaces.md",
@@ -736,10 +756,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-records.en.md",
+      "sha256": "0d6c044591fdb24e9a827bc0a76e30906b98fae314fabf3a5dd3c6c2be2d22a1",
+      "bytes": 6109,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-records.md"
+    },
+    {
       "path": "docs/native-records.md",
-      "sha256": "4f849d3896aa1e88b769115c8ab306979c824fadb40ed481d2e89f2738ae22ea",
-      "bytes": 7979,
-      "status": "pending"
+      "sha256": "51a24d18af4151b25b273c0b54a0dd98ccf66f7a66ecef0a9417cfae2e366fd9",
+      "bytes": 8020,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-records.en.md"
     },
     {
       "path": "docs/native-releases.md",
@@ -748,10 +778,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-static-members.en.md",
+      "sha256": "078bdf3162a5c84087f32e5dd36a595ee8a6dba96aa48293c6e1a9f582a2a4c8",
+      "bytes": 6129,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-static-members.md"
+    },
+    {
       "path": "docs/native-static-members.md",
-      "sha256": "fbf5a4b3fdf3ad1fb5fe0e351769d524f364860ca87c36ed3cbc935e5763096e",
-      "bytes": 8065,
-      "status": "pending"
+      "sha256": "fd2b5b9229769c8a8c86234e69a0686c26d61c4c2896ad076be24b648511d3a7",
+      "bytes": 8113,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-static-members.en.md"
     },
     {
       "path": "docs/native-text.md",
@@ -955,8 +995,8 @@
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.en.md",
-      "sha256": "332a3ac822ed0e3137dd7d98358c6ec2ae548060f31590ceaad3ff89a50d3bf6",
-      "bytes": 43294,
+      "sha256": "20bb8c466d32c76c8d9ac7f6c5d9ae22c36455c4e2a488ab024848401d00d442",
+      "bytes": 43297,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/tagged-unions-pattern-matching-design.md"
@@ -4084,8 +4124,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 218,
-  "paired_pages": 436,
+  "pairs": 222,
+  "paired_pages": 444,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4117,18 +4157,14 @@
     "docs/native-control-flow.md",
     "docs/native-decimals.md",
     "docs/native-diagnostics.md",
-    "docs/native-enums.md",
     "docs/native-exceptions.md",
     "docs/native-inheritance.md",
-    "docs/native-int32.md",
     "docs/native-interfaces.md",
     "docs/native-json-text.md",
     "docs/native-macos.md",
     "docs/native-math-random.md",
     "docs/native-objects.md",
-    "docs/native-records.md",
     "docs/native-releases.md",
-    "docs/native-static-members.md",
     "docs/native-text.md",
     "docs/native-vscode-debug.md",
     "docs/native-windows.md",
@@ -4284,15 +4320,7 @@
     ],
     [
       "README-hi.md",
-      "docs/native-enums.md"
-    ],
-    [
-      "README-hi.md",
       "docs/native-exceptions.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-int32.md"
     ],
     [
       "README-hi.md",
@@ -4308,15 +4336,7 @@
     ],
     [
       "README-hi.md",
-      "docs/native-records.md"
-    ],
-    [
-      "README-hi.md",
       "docs/native-releases.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-static-members.md"
     ],
     [
       "README-hi.md",
@@ -4500,15 +4520,7 @@
     ],
     [
       "README.md",
-      "docs/native-enums.md"
-    ],
-    [
-      "README.md",
       "docs/native-exceptions.md"
-    ],
-    [
-      "README.md",
-      "docs/native-int32.md"
     ],
     [
       "README.md",
@@ -4524,15 +4536,7 @@
     ],
     [
       "README.md",
-      "docs/native-records.md"
-    ],
-    [
-      "README.md",
       "docs/native-releases.md"
-    ],
-    [
-      "README.md",
-      "docs/native-static-members.md"
     ],
     [
       "README.md",
@@ -5296,15 +5300,7 @@
     ],
     [
       "docs/native-generics.en.md",
-      "docs/native-records.md"
-    ],
-    [
-      "docs/native-generics.en.md",
       "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "docs/native-generics.md",
-      "docs/native-records.md"
     ],
     [
       "docs/native-generics.md",
@@ -5337,10 +5333,6 @@
     [
       "docs/tagged-unions-pattern-matching-design.en.md",
       "docs/native-exceptions.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.en.md",
-      "docs/native-records.md"
     ],
     [
       "docs/tagged-unions-pattern-matching-design.en.md",
@@ -5377,10 +5369,6 @@
     [
       "docs/tagged-unions-pattern-matching-design.md",
       "docs/native-exceptions.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.md",
-      "docs/native-records.md"
     ],
     [
       "docs/tagged-unions-pattern-matching-design.md",

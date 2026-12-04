@@ -1,5 +1,7 @@
 # मूल-मशीन लघुपूर्णांक (Native Signed 32-bit Integer)
 
+[English edition](native-int32.en.md)
+
 Linux x86-64 / LLVM 18 पर `लघुपूर्णांक` उपलब्ध है। उसकी inclusive range
 **−2,147,483,648 से 2,147,483,647** है। यह `पूर्णांक` (signed 64-bit) और `बाइट`
 (unsigned 8-bit) से अलग logical type है। Generated executables को JVM/.NET नहीं चाहिए।

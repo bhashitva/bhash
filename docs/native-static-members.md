@@ -1,5 +1,7 @@
 # मूल-मशीन साझा सदस्य और वर्ग आरंभीकरण (Native Static Members and Class Initialization)
 
+[English edition](native-static-members.en.md)
+
 Linux x86-64 / LLVM 18 पर `साझा` fields और methods उपलब्ध हैं। Generated executable
 को JVM या .NET की आवश्यकता नहीं है। [पूरा GC उदाहरण](../examples/native/static-members.bhash)
 shared references का lifetime, replacement, exception unwinding और clearing दिखाता है।

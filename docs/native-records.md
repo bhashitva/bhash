@@ -1,5 +1,7 @@
 # मूल-मशीन अपरिवर्तनीय अभिलेख (Native Immutable Records)
 
+[English edition](native-records.en.md)
+
 Linux x86-64 / LLVM 18 पर `अभिलेख` उपलब्ध हैं, [generic records](native-generics.md) सहित। Generated executables
 को JVM/.NET नहीं चाहिए। [पूरा GC उदाहरण](../examples/native/records.bhash) देखें।
 

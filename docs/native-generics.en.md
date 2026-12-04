@@ -32,7 +32,7 @@ Output: `७ भारत😀`. The shared generic expander creates a concrete d
 - Primitive types, text, enums, objects/interfaces, records, arrays, buffers and built-in collections can be arguments; `शून्य` and `रिक्त` cannot be type arguments.
 - Generic types are invariant: `पात्र<पाठ>` and `पात्र<सर्ववस्तु>` are different nominal types. Casts, type tests, safe casts and collection element-type checks retain that distinction.
 - Generic base classes, interface inheritance/implementation, overloads and virtual overrides follow existing managed rules. Generic member methods now use shared specialization and constraint rules.
-- Record equality/hash is structural over the fields of the same closed record type. Records with different closed arguments are unequal even if their field values appear equal. The [existing shallow-immutability contract](native-records.md) applies.
+- Record equality/hash is structural over the fields of the same closed record type. Records with different closed arguments are unequal even if their field values appear equal. The [existing shallow-immutability contract](native-records.en.md) applies.
 - Packages, qualified names and file-local import aliases resolve before specialization. Diagnostics and runtime failure locations retain original source files/lines.
 
 <a id="स्मृति-और-स्थिर-क्षेत्र-memory-and-static-fields"></a>
