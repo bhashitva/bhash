@@ -301,7 +301,16 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         String lowered=resolution.names().entrySet().stream().filter(e->e.getValue().equals(storage)).map(Map.Entry::getKey).findFirst().orElse(storage);
         var tree=GenericExpander.expand("notebook-inference.bhash",UnionExpander.expand("notebook-inference.bhash",resolution.tree()),lowered);var types=new LinkedHashMap<String,String>();
         for(var f:tree.functionDecl())if(resolution.names().getOrDefault(f.IDENTIFIER().getText(),f.IDENTIFIER().getText()).equals("मुख्य")&&f.block()!=null)
-            for(var statement:f.block().statement())if(statement.variableDecl()!=null){var v=statement.variableDecl();types.put(Identifiers.key(v.IDENTIFIER().getText()),v.valueType().getText());}
+            for (var statement : f.block().statement()) if (statement.variableDecl() != null) {
+                var variable = statement.variableDecl();
+                String type = variable.valueType().getText();
+                boolean nullable = type.endsWith("?");
+                String base = nullable ? type.substring(0, type.length() - 1) : type;
+                String qualified = resolution.names().get(base);
+                if (qualified != null && (qualified.equals("मानक.पाइथनवस्तु") || qualified.equals("मानक.पाइथनबंधन")))
+                    type = qualified + (nullable ? "?" : "");
+                types.put(Identifiers.key(variable.IDENTIFIER().getText()), type);
+            }
         return types;
     }
 
@@ -438,6 +447,10 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
 
     private String pythonCall(Function method, List<Expr> arguments) {
         String name = method.intrinsic;
+        if (name.equals("pythonBarInline")) {
+            return "BhashPython.pythonBarInline(" + pythonValue(arguments.get(0)) + ","
+                + join(arguments.subList(1, arguments.size())) + ")";
+        }
         if (name.equals("pythonBarPng")) {
             return "BhashPython.pythonBarPng(" + pythonValue(arguments.get(0)) + ","
                 + join(arguments.subList(1, arguments.size())) + ")";
@@ -1927,8 +1940,10 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         }
         if(method.intrinsic!=null){
             boolean python=method.intrinsic.startsWith("python");
-            if(python && (target!=Target.JVM || notebook!=null))
+            if(python && target!=Target.JVM)
                 throw error(at,"पाइथन बंधन स्थानीय JVM लक्ष्य पर उपलब्ध हैं। — Python bindings require the local JVM target.");
+            if ("pythonBarInline".equals(method.intrinsic) && notebook == null)
+                throw error(at, "Inline charts require the Bhash notebook kernel. Use स्तंभपीएनजी for file export.");
             usesPythonRuntime |= python;
             if (python) return tagged(new Expr(method.result, pythonCall(method, arguments), true));
             return tagged(new Expr(method.result,"BhashStandard."+method.intrinsic+"("+join(arguments)+")",true));

@@ -19,12 +19,13 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
 
-/** Process-local notebook session. Only portable scalar values cross cell class loaders. */
+/** Process-local notebook session. Python tokens cross cell loaders without their Bhash wrappers. */
 public final class NotebookWorker {
     private static final String PREFIX = "भाषकक्ष";
     private static final String STORAGE = PREFIX + "संग्रह";
     private static final List<String> TYPES = List.of("पूर्णांक", "दशमलव", "तार्किक", "पाठ", "बाइट", "लघुपूर्णांक");
     private static final int MAX_FRAME = 1024 * 1024;
+    private static final Set<String> PYTHON_TYPES = Set.of("मानक.पाइथनवस्तु", "मानक.पाइथनबंधन");
     private final ClassLoader cellParent;
     private final Gson json = new Gson();
     private final DataInputStream input = new DataInputStream(System.in);
@@ -35,6 +36,7 @@ public final class NotebookWorker {
     private final Set<String> imports = new LinkedHashSet<>();
     private int cellNumber;
     private boolean strictNulls;
+    private volatile dev.bhash.python.PythonSession python;
 
     private record Slot(String name, String type, boolean mutable, Object value) {}
     private record Definition(String name, String result, boolean async, String source) {}
@@ -44,8 +46,6 @@ public final class NotebookWorker {
     }
 
     public static void main(String[] args) throws IOException {
-        ProcessHandle.current().parent().ifPresent(parent ->
-                parent.onExit().thenRun(() -> Runtime.getRuntime().halt(0)));
         URL[] driverUrls = new URL[args.length];
         for (int i = 0; i < args.length; i++) {
             Path path = Path.of(args[i]).toRealPath();
@@ -59,12 +59,22 @@ public final class NotebookWorker {
         try (var drivers = driverUrls.length == 0 ? null : new URLClassLoader(driverUrls, platform)) {
             ClassLoader nativeRuntime=new ClassLoader(drivers == null ? platform : drivers){
                 @Override protected Class<?> loadClass(String name,boolean resolve)throws ClassNotFoundException{
-                    if(name.equals("dev.bhash.ffi.NativeModules") || name.startsWith("dev.bhash.ffi.NativeModules$"))return NotebookWorker.class.getClassLoader().loadClass(name);
+                    if(name.equals("dev.bhash.ffi.NativeModules") || name.startsWith("dev.bhash.ffi.NativeModules$")
+                            || name.startsWith("dev.bhash.python.") || name.startsWith("com.google.gson."))
+                        return NotebookWorker.class.getClassLoader().loadClass(name);
                     return super.loadClass(name,resolve);
                 }
             };
-            try{new NotebookWorker(nativeRuntime).serve();}
-            finally{dev.bhash.ffi.NativeModules.shutdownCurrent();}
+            var worker = new NotebookWorker(nativeRuntime);
+            ProcessHandle.current().parent().ifPresent(parent -> parent.onExit().thenRun(() -> {
+                worker.closePython();
+                Runtime.getRuntime().halt(0);
+            }));
+            try { worker.serve(); }
+            finally {
+                worker.closePython();
+                dev.bhash.ffi.NativeModules.shutdownCurrent();
+            }
         }
     }
 
@@ -215,7 +225,14 @@ public final class NotebookWorker {
         var statements = new ArrayList<ParserRuleContext>(cell.variableDecl());
         statements.addAll(cell.statement());
         var inferred=Map.<String,String>of();
-        if(statements.stream().anyMatch(item->{var v=item instanceof BhashParser.VariableDeclContext d?d:((BhashParser.StatementContext)item).variableDecl();return v!=null&&v.valueType()==null;})) {
+        if (statements.stream().anyMatch(item -> {
+            var variable = item instanceof BhashParser.VariableDeclContext declaration
+                    ? declaration : ((BhashParser.StatementContext) item).variableDecl();
+            if (variable == null) return false;
+            if (variable.valueType() == null) return true;
+            String type = baseType(variable.valueType().getText());
+            return PYTHON_TYPES.contains(type) || PYTHON_TYPES.contains("मानक." + type);
+        })) {
             var probe=new StringBuilder();nextImports.forEach(x->probe.append(x).append('\n'));
             nextTypes.values().forEach(x->probe.append(x).append('\n'));nextFunctions.values().forEach(x->probe.append(x.source).append('\n'));
             probe.append("वर्ग ").append(STORAGE).append(" { ");
@@ -233,10 +250,13 @@ public final class NotebookWorker {
             }
             String name = declaration.IDENTIFIER().getText();
             String key = Identifiers.key(name);
-            String type = declaration.valueType()==null?inferred.get(key):Identifiers.key(declaration.valueType().getText());
+            String inferredType = inferred.getOrDefault(key, "");
+            String type = declaration.valueType() == null || PYTHON_TYPES.contains(baseType(inferredType))
+                    ? inferredType : Identifiers.key(declaration.valueType().getText());
             boolean mutable = declaration.LET() != null;
             if (!declared.add(key)) throw new IllegalArgumentException("Duplicate binding: " + name);
-            if (!TYPES.contains(type.endsWith("?")?type.substring(0,type.length()-1):type)) {
+            String base = baseType(type);
+            if (!TYPES.contains(base) && !PYTHON_TYPES.contains(base)) {
                 body.append(source(declaration)).append('\n');
                 continue;
             }
@@ -277,6 +297,47 @@ public final class NotebookWorker {
         compileAndRun(program.toString(),
                 new ManagedEmitter.NotebookCell(STORAGE, initializers),
                 nextSlots, nextFunctions, nextTypes, nextImports, allowStdin);
+    }
+
+    private synchronized dev.bhash.python.PythonSession pythonSession() throws IOException {
+        if (python == null) python = dev.bhash.python.PythonSession.openConfigured();
+        return python;
+    }
+
+    private void closePython() {
+        var session = python;
+        if (session != null) session.close();
+    }
+
+    private void displayPng(String png) {
+        System.out.flush();
+        System.err.flush();
+        try {
+            send(Map.of("kind", "image", "png", png));
+        } catch (IOException error) {
+            throw new UncheckedIOException(error);
+        }
+    }
+
+    private static Object pythonSlot(java.lang.reflect.Field field, Object value, boolean wrap)
+            throws ReflectiveOperationException {
+        if (value == null) return null;
+        if (wrap) {
+            var constructor = field.getType().getDeclaredConstructor(Object.class);
+            constructor.setAccessible(true);
+            return constructor.newInstance(value);
+        }
+        var token = field.getType().getDeclaredField("pythonValue");
+        token.setAccessible(true);
+        return token.get(value);
+    }
+
+    private static boolean pythonSlot(Slot slot) {
+        return PYTHON_TYPES.contains(baseType(slot.type));
+    }
+
+    private static String baseType(String type) {
+        return type.endsWith("?") ? type.substring(0, type.length() - 1) : type;
     }
 
     private void compileAndRun(String program, ManagedEmitter.NotebookCell configuration,
@@ -336,6 +397,17 @@ public final class NotebookWorker {
                 }
             });
             var entry = loader.loadClass("BhashProgram");
+            try {
+                var helper = loader.loadClass("BhashPython");
+                var sessionField = helper.getDeclaredField("notebookSession");
+                sessionField.setAccessible(true);
+                sessionField.set(null, (java.util.concurrent.Callable<dev.bhash.python.PythonSession>) this::pythonSession);
+                var pngField = helper.getDeclaredField("notebookPng");
+                pngField.setAccessible(true);
+                pngField.set(null, (java.util.function.Consumer<String>) this::displayPng);
+            } catch (ClassNotFoundException ignored) {
+                // This cell does not invoke Python.
+            }
             var storage = (Class<?>) entry.getMethod("notebookStorage").invoke(null);
             var names = (String[]) entry.getMethod("notebookFields").invoke(null);
             @SuppressWarnings("unchecked")
@@ -347,7 +419,8 @@ public final class NotebookWorker {
                 field.setAccessible(true);
                 fields.put(key, field);
                 if (slots.containsKey(key)) {
-                    field.set(null, slots.get(key).value);
+                    var slot = slots.get(key);
+                    field.set(null, pythonSlot(slot) ? pythonSlot(field, slot.value, true) : slot.value);
                     initialized.add(field.getName());
                 }
             }
@@ -361,7 +434,8 @@ public final class NotebookWorker {
                     var slot = item.getValue();
                     var field = fields.get(item.getKey());
                     if (initialized.contains(field.getName()))
-                        slots.put(item.getKey(), new Slot(slot.name, slot.type, slot.mutable, field.get(null)));
+                        slots.put(item.getKey(), new Slot(slot.name, slot.type, slot.mutable,
+                                pythonSlot(slot) ? pythonSlot(field, field.get(null), false) : field.get(null)));
                 }
             }
             functions.putAll(nextFunctions);
@@ -400,6 +474,8 @@ public final class NotebookWorker {
 
     private static String render(Object value) {
         if (value == null) return "रिक्त";
+        if (value instanceof dev.bhash.python.PythonSession.Handle) return "<पाइथनवस्तु>";
+        if (value instanceof dev.bhash.python.PythonSession.Binding) return "<पाइथनबंधन>";
         if (value instanceof Boolean flag) return flag ? "सत्य" : "असत्य";
         if (!(value instanceof Number)) return value.toString();
         var result = new StringBuilder();

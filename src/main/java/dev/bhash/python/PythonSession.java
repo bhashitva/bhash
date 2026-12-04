@@ -80,6 +80,14 @@ public final class PythonSession implements AutoCloseable {
     private final long timeoutMillis;
     private volatile boolean closed;
 
+    public static PythonSession openConfigured() throws IOException {
+        String interpreter = System.getenv("BHASH_PYTHON");
+        if (interpreter == null || interpreter.isBlank())
+            throw new IOException("Set BHASH_PYTHON to the absolute path of a trusted CPython interpreter.");
+        long timeout = Long.parseLong(System.getProperty("bhash.python.timeoutMillis", "30000"));
+        return new PythonSession(Path.of(interpreter), Duration.ofMillis(timeout));
+    }
+
     public PythonSession(Path executable, Duration timeout) throws IOException {
         timeoutMillis = timeout.toMillis();
         if (timeoutMillis < 1) throw new IllegalArgumentException("Expected a positive timeout");

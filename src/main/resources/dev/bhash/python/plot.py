@@ -1,10 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
 """Optional headless Matplotlib export for grouped worksheet data."""
 
+from base64 import b64encode
+from contextlib import contextmanager
+from io import BytesIO
 from pathlib import Path
 
 
-def _bar_png(value, path, title, font_path):
+@contextmanager
+def _bar_figure(value, title, font_path):
     from matplotlib import rc_context
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
@@ -13,9 +17,6 @@ def _bar_png(value, path, title, font_path):
     from numpy import isfinite
     from pandas import to_numeric
 
-    destination = Path(path)
-    if destination.suffix.lower() != ".png":
-        raise ValueError("Expected a local .png output path")
     frame = _dataframe(value)
     if len(frame.columns) != 2:
         raise ValueError("Expected a summary with a group column and a numeric column")
@@ -44,9 +45,26 @@ def _bar_png(value, path, title, font_path):
             axes.set_title(title, **text)
             axes.set_xlabel(group, **text)
             axes.set_ylabel(amount, **text)
-            _publish_file(destination, ".bhash-chart-", lambda file: figure.savefig(file, format="png"))
+            yield figure
         finally:
             figure.clear()
 
 
-PLOT_BINDINGS = {"bar_png": _bar_png}
+def _bar_png(value, path, title, font_path):
+    destination = Path(path)
+    if destination.suffix.lower() != ".png":
+        raise ValueError("Expected a local .png output path")
+    with _bar_figure(value, title, font_path) as figure:
+        _publish_file(destination, ".bhash-chart-", lambda file: figure.savefig(file, format="png"))
+
+
+def _bar_inline(value, title, font_path):
+    with _bar_figure(value, title, font_path) as figure, BytesIO() as output:
+        figure.savefig(output, format="png")
+        # Leave room for base64 and protocol fields in each 1 MiB frame.
+        if output.tell() > 750 * 1024:
+            raise ValueError("Inline PNG exceeds the notebook limit")
+        return b64encode(output.getbuffer()).decode("ascii")
+
+
+PLOT_BINDINGS = {"bar_png": _bar_png, "bar_inline": _bar_inline}

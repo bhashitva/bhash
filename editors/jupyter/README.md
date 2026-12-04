@@ -111,6 +111,14 @@ kernelspec. To use a terminal, run `jupyter console --kernel bhash`.
 लिखो("तैयार");
 ```
 
+## Inline Matplotlib charts / प्रकोष्ठ में Matplotlib आलेख
+
+Install the optional plotting environment and set `BHASH_PYTHON` before
+starting Jupyter. Load the sales workbook in a Bhash cell and use
+`चित्रण.स्तंभदिखाओ` to display the grouped summary in a later cell.
+[English guide](../../docs/python-plot.en.md#inline-charts-in-jupyter) ·
+[हिन्दी मार्गदर्शिका](../../docs/python-plot.md#जुपिटर-में-आलेख-दिखाएँ)
+
 ## Cell behavior
 
 Place imports first, then named functions and type declarations. After those,
@@ -126,8 +134,9 @@ Top-level scalar bindings persist across cells, including declarations after
 statements and declarations with awaited initializers. Initializers execute in
 source order. An early return skips any later declarations and preserves the
 previous value of any skipped redeclaration. Declarations inside blocks follow
-normal block scope. Object, array, collection, and function-value bindings
-remain cell-local. Compatible scalar redeclarations reinitialize a slot.
+normal block scope. Top-level Python object handles and declarative Python
+bindings also persist. Other object, array, collection, and function-value
+bindings are cell-local. Compatible scalar redeclarations reinitialize a slot.
 Replacing a function with the same parameter and return types affects calls
 in later cells.
 
@@ -145,12 +154,12 @@ from that cell are discarded. Earlier executable cells never replay.
 
 **हिन्दी:** संकलन त्रुटि पर कक्ष का कोई हिस्सा नहीं चलता। रनटाइम त्रुटि से पहले मौजूदा अदिश बंधन और बाहरी संसाधनों में हुए बदलाव बने रहते हैं। उस कक्ष की नई घोषणाएँ और आयात हट जाते हैं। पुराने निष्पादन कक्ष फिर नहीं चलते।
 
-The kernel recompiles declarations for each cell and copies scalar state into
-a fresh class loader. Class static state starts fresh in each cell. Persistent
-objects, collections, closures, and provider handles require the shared runtime
-described in the design. Diagnostics currently refer to generated cell source
-lines. Interrupting the worker clears the session. Completion and inspection
-cover committed session names and scalar values.
+The kernel recompiles declarations for each cell and copies scalar state and
+opaque Python tokens into a fresh class loader. Class static state starts fresh
+in each cell. The optional Python session owns its handles until they are
+explicitly released or the session ends. Diagnostics currently refer to
+generated cell source lines. Interrupting the worker clears the session.
+Completion and inspection cover committed session names and scalar values.
 
 **हिन्दी:** हर कक्ष के लिए कर्नेल घोषणाएँ फिर संकलित करता है और अदिश अवस्था नए class loader में देता है। वर्ग के साझा सदस्यों की अवस्था नए कक्ष में फिर शुरू होती है। वस्तु, संग्रह, संवृति और प्रदाता हैंडल को स्थायी रखने के लिए साझा रनटाइम चाहिए। निदान अभी निर्मित कक्ष स्रोत की पंक्तियाँ बताते हैं। worker को रोकने पर सत्र साफ़ होता है। सुझाव और निरीक्षण स्वीकृत सत्र नाम और अदिश मान दिखाते हैं।
 

@@ -13,12 +13,12 @@ import com.google.gson.Strictness;
 import com.google.gson.stream.JsonToken;
 import java.io.IOException;
 import java.io.StringReader;
-import java.nio.file.Path;
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.regex.Pattern;
 
@@ -35,18 +35,26 @@ final class BhashPython {
         "_bhash_excel", "write_sheet", List.of(HANDLE, VALUE, VALUE), PythonSession.Result.JSON);
     private static final PythonSession.Binding BAR_PNG = new PythonSession.Binding(
         "_bhash_plot", "bar_png", List.of(HANDLE, VALUE, VALUE, VALUE), PythonSession.Result.JSON);
+    private static final PythonSession.Binding BAR_INLINE = new PythonSession.Binding(
+        "_bhash_plot", "bar_inline", List.of(HANDLE, VALUE, VALUE), PythonSession.Result.JSON);
     private static PythonSession session;
+    static Callable<PythonSession> notebookSession;
+    static Consumer<String> notebookPng;
 
     private BhashPython() {}
 
     private static synchronized PythonSession session() throws IOException {
-        if (session == null) {
-            String interpreter = System.getenv("BHASH_PYTHON");
-            if (interpreter == null || interpreter.isBlank()) {
-                throw new IOException("Set BHASH_PYTHON to the absolute path of a trusted CPython interpreter.");
+        if (notebookSession != null) {
+            try {
+                return notebookSession.call();
+            } catch (IOException | RuntimeException error) {
+                throw error;
+            } catch (Exception error) {
+                throw new IOException(error);
             }
-            long timeout = Long.parseLong(System.getProperty("bhash.python.timeoutMillis", "30000"));
-            var worker = new PythonSession(Path.of(interpreter), Duration.ofMillis(timeout));
+        }
+        if (session == null) {
+            var worker = PythonSession.openConfigured();
             try {
                 Runtime.getRuntime().addShutdownHook(new Thread(worker::close, "bhash-python-shutdown"));
                 session = worker;
@@ -228,6 +236,11 @@ final class BhashPython {
 
     static void pythonBarPng(Object frame, String path, String title, String fontPath) {
         dataCall(BAR_PNG, frame, textValue(path), textValue(title), textValue(fontPath));
+    }
+
+    static void pythonBarInline(Object frame, String title, String fontPath) {
+        var png = (JsonElement) dataCall(BAR_INLINE, frame, textValue(title), textValue(fontPath));
+        notebookPng.accept(png.getAsString());
     }
 
     private static JsonPrimitive textValue(String value) {
