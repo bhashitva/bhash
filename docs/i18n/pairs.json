@@ -1016,6 +1016,10 @@
     {
       "en": "deploy/analytics/README.md",
       "hi": "deploy/analytics/README-hi.md"
+    },
+    {
+      "en": "deploy/playground/README.md",
+      "hi": "deploy/playground/README-hi.md"
     }
   ],
   "shared": [

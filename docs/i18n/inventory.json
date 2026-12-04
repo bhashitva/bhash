@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 571,
+  "markdown_documents": 572,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -73,8 +73,8 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "2a260b437eacab1d5095d264d015ff6cebf03b981e885cf242b2536592b7e2f4",
-      "bytes": 51685,
+      "sha256": "a1ac471565f042410bf8af16fddd3020d17d22d3e4e3c9f2ff596b8378ea93f7",
+      "bytes": 51688,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
@@ -320,10 +320,20 @@
       "counterpart": "deploy/http2-websocket/README.en.md"
     },
     {
+      "path": "deploy/playground/README-hi.md",
+      "sha256": "46f4948f6c2253f2370405056b1da20133ab254c4b8d8ad6b95f237cad232089",
+      "bytes": 24947,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "deploy/playground/README.md"
+    },
+    {
       "path": "deploy/playground/README.md",
-      "sha256": "03822568d5eb4ca00756b8ca71685ed3be18109bb6eabb00bd5ec41ac077a74f",
-      "bytes": 14852,
-      "status": "pending"
+      "sha256": "35cf263f848819443886864e704acfb6eecf7fcaa5d2502ffb1c6787eea23177",
+      "bytes": 12743,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "deploy/playground/README-hi.md"
     },
     {
       "path": "docs/android-native-mobile-design.md",
@@ -1347,8 +1357,8 @@
     },
     {
       "path": "docs/wasm-browser-hi.md",
-      "sha256": "3c955da98b3004d9cc5fbe97ce5c2958edafc8f8890c02b7984faca0a38bd2c2",
-      "bytes": 10892,
+      "sha256": "a8d62e6f96339cd03bbc0b166bfd768c555a422f6cf71ef3bdf9d1dfd39d1a6e",
+      "bytes": 10895,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/wasm-browser.md"
@@ -4444,8 +4454,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 254,
-  "paired_pages": 508,
+  "pairs": 255,
+  "paired_pages": 510,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4454,7 +4464,6 @@
     "benchmarks/README.md",
     "benchmarks/playground-profiling/after-prebuilt/report.md",
     "benchmarks/playground-profiling/report.md",
-    "deploy/playground/README.md",
     "docs/android-native-mobile-design.md",
     "docs/application-foundations.md",
     "docs/async-await-design.md",
@@ -4545,10 +4554,6 @@
     [
       "DOWNLOADS.md",
       "tutorial/jupyter-library-lookup/README.md"
-    ],
-    [
-      "README-hi.md",
-      "deploy/playground/README.md"
     ],
     [
       "README-hi.md",
@@ -4669,10 +4674,6 @@
     [
       "README-hi.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "README.md",
-      "deploy/playground/README.md"
     ],
     [
       "README.md",
@@ -5043,6 +5044,14 @@
       "docs/websocket.md"
     ],
     [
+      "deploy/playground/README-hi.md",
+      "benchmarks/playground-profiling/after-prebuilt/report.md"
+    ],
+    [
+      "deploy/playground/README.md",
+      "benchmarks/playground-profiling/after-prebuilt/report.md"
+    ],
+    [
       "docs/architecture-hi.md",
       "docs/contracts-generics.md"
     ],
@@ -5389,14 +5398,6 @@
     [
       "docs/typed-c-library-bindings.md",
       "tutorial/compression/README.md"
-    ],
-    [
-      "docs/wasm-browser-hi.md",
-      "deploy/playground/README.md"
-    ],
-    [
-      "docs/wasm-browser.md",
-      "deploy/playground/README.md"
     ],
     [
       "examples/auth-sessions/README.en.md",
