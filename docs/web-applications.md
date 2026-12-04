@@ -10,6 +10,27 @@ routing, response validation, JSON policy and exception boundaries are shared.
 
 - `वेबचालक.संभालो(वेबअनुरोध) -> वेबउत्तर`: an interface implemented by ordinary Bhash classes.
 
+- `वेबअनुप्रयोग.जोड़ो(method, path, handler)`: up to 128 ordered routes. `:name` captures
+  one nonempty segment. The first matching route/method wins; HEAD can use GET.
+
+- `वेबअनुरोध`: method, raw origin-form target, raw path, ordered header pairs, byte body,
+  decoded `पथमान`; `प्रश्नमान` and `शीर्षमान` retain duplicate values. `पाठ्यांश` decodes
+  strict UTF-8; `जेसनलो` requires application/json and maps parsing failures to 400.
+
+- `वेबउत्तर(status, bytes)` and `शीर्षरखो`: validated response headers. `वेब.पाठउत्तर`,
+  `.एचटीएमएल`, `.जेसन` produce UTF-8 responses; `.त्रुटि` produces a generic JSON error.
+
+- `वेबत्रुटि(status, message)`: expected application failure. The HTTP body exposes only
+  a generic message and status; arbitrary internal exception messages are never sent.
+
+- `एचटीटीपीसर्वर(host, port)` implements `बंदनीय`. `पोर्ट()` reports the bound port.
+  `चलाओ(handler)` runs until stopped. `अगला(handler)` serves at most one accepted
+  connection, returning false on an idle poll. `रोको()` requests cooperative shutdown;
+  `रुकाहै()` also observes OS stop signals; `बंदकरो()` is idempotent.
+
+- Helpers `वेब.विकूटित(text, formPlus)`, `.अंक`, `.संख्या`, `.मानलो` implement explicit
+  percent decoding, ASCII protocol numbers and ordered pair lookup.
+
 ## Protocol and resource contract
 
 | Item | Initial contract |

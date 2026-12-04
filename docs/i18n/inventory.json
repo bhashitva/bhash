@@ -91,8 +91,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "79360a0bcdc51116184f195435fd214ce5685e4a7e3cf0cecdab7e1ae618b306",
-      "bytes": 32851,
+      "sha256": "2a374d04e9abe696654d69164184f182f8c65b9e1fc4c0177a7b33f006e33c2c",
+      "bytes": 32854,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -465,8 +465,8 @@
     },
     {
       "path": "docs/async-io.md",
-      "sha256": "644452ba82d2c7d99fb33c9b0c59a566fb409fe71532589580ed7032410b32e0",
-      "bytes": 5842,
+      "sha256": "66e741516726ed8fcadd8f4738afac53092416b2a7df2f26f8186db0b3b093b2",
+      "bytes": 7284,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/async-io-hi.md"
@@ -577,8 +577,8 @@
     },
     {
       "path": "docs/collections.md",
-      "sha256": "b118053638aa307aa33ae73e034b8507051825d5632721b1f3a3f3f35016cc61",
-      "bytes": 12310,
+      "sha256": "1b7469934dc457a949978d88f7e5d3465b9d552214ff58d63620babdfa8fbc0e",
+      "bytes": 12737,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/collections-hi.md"
@@ -745,8 +745,8 @@
     },
     {
       "path": "docs/language-spec-hi.md",
-      "sha256": "7ed8b2d5f3fae755016810a1609a1374569b8d3901d90950f6df312803063f7e",
-      "bytes": 70240,
+      "sha256": "cccdcede2b1faebf50c1fb2c35f74680b345af26325ec77069daf9c67eff087c",
+      "bytes": 70909,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/language-spec.md"
@@ -1249,8 +1249,8 @@
     },
     {
       "path": "docs/objects.md",
-      "sha256": "d416420862bfbcaf6b9fab2492ed952e8c8833e02b285e312a7659041216a9df",
-      "bytes": 5062,
+      "sha256": "9c0674ed693ceb2615e7ee674d00752cae91a973561877c3a8b52934b06f9f10",
+      "bytes": 8067,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/objects-hi.md"
@@ -1473,8 +1473,8 @@
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.md",
-      "sha256": "eb4fe9b7e71223a32b18ca3be1622a5a1815721445d73c97979dcf10c1447401",
-      "bytes": 62373,
+      "sha256": "5d8c360f8fb24451aafc714e5d92a651e7643dde6c3f6141217b355b04d9078a",
+      "bytes": 63461,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/tagged-unions-pattern-matching-design.en.md"
@@ -1681,8 +1681,8 @@
     },
     {
       "path": "docs/web-applications.md",
-      "sha256": "bc8c8a736d865f933ef1a889d24cf6751387e7b38abc0a6a4f9148ad0826bb49",
-      "bytes": 5744,
+      "sha256": "0be58b5ba1c800394da5a9d3e0f1a573813d250d93a1e99999edb0868c5e225d",
+      "bytes": 7393,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/web-applications-hi.md"
@@ -1761,8 +1761,8 @@
     },
     {
       "path": "editors/vscode/README.md",
-      "sha256": "dfd71634a6e4785c32db9b8ab569751ad521340061ac16f27e35feabc4537332",
-      "bytes": 32433,
+      "sha256": "2bf77857ed6af832022b902cd2ab86809217e35a5adf9f9e09300673a150f76b",
+      "bytes": 36342,
       "status": "paired",
       "language": "en",
       "counterpart": "editors/vscode/README-hi.md"

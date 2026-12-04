@@ -136,6 +136,11 @@ same equality policy is used for map keys and array/list membership:
 
 
 - Integers and booleans compare by value; text compares ordinally, without normalization.
+- Floating-point positive and negative zero are equal, and all NaNs are equal to
+  each other for collection membership/key lookup. Ordinary numeric `==` keeps its
+  existing IEEE behavior, so NaN is still unequal to itself in a numeric expression.
+- Class/interface and collection references compare by identity, not by their contents.
+  Mutating an object's fields or a collection used as a key does not change its identity.
 
 
 

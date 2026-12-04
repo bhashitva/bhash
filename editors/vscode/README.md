@@ -152,6 +152,15 @@ In VS Code, run **Bhash: Community & Support (Discord)** from the Command Palett
 
 1. Install **Bhash (भाष)** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash).
 
+2. For offline installation, get a `.vsix` from [Bhash Downloads](https://github.com/bhashitva/bhash/blob/main/DOWNLOADS.md#vs-code-extension) and choose **Extensions → … → Install from VSIX…**.
+
+3. Install **Java 17 or later** on the computer running the extension host.
+   A full JDK is needed for JVM build/run. In WSL, SSH, or Codespaces, install Java
+   on that remote host and install the extension there.
+
+4. Open a folder containing `bhash.project`, or open a standalone `.bhash` file.
+   Trust the workspace to enable analysis and compiler tasks.
+
 No Maven or Node installation is needed to use the packaged extension. The extension is
 available on the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash).
 A locally packaged or Actions-built version can be installed before its Marketplace update is published.
@@ -188,6 +197,45 @@ for launch configurations, limits, GC safety and troubleshooting.
 - Highlighting generated from the current ANTLR keyword definitions, with
   Devanagari-aware word boundaries, comments, strings, and both numeric scripts.
 
+- Brackets, indentation, comment toggling, folding, and English/Devanagari snippets:
+  `main`, `class`, `interface`, `record`, `enum`, `foreach`, `try`, `switch`, etc.
+
+- Keyword completion with English search aliases, built-ins, lexical declarations,
+  same-package types/functions, and explicitly imported names/aliases.
+
+- Whole-project syntax and semantic diagnostics in Problems, including unsaved
+  source/manifest buffers and newly created source buffers. Imports and types are
+  checked using the same semantic checker as all three managed/browser targets.
+
+- Typed member completion for declared receivers, inherited and generic members,
+  records, enums, lists/maps/arrays and byte buffers. Private/protected visibility
+  and instance/static receiver rules filter suggestions.
+
+- Signature help on `(` and `,` for functions, overloads, methods and constructors,
+  including parameter types and the active argument. Nested calls are tracked.
+
+- Completion of an unimported public type/function adds a file-local `आयात`.
+  Existing aliases and name conflicts are respected; unresolved names also offer
+  an import Quick Fix when a matching public declaration exists in the project.
+
+- Hover and F12 for lexical, top-level and resolved receiver members. Overloaded
+  navigation lists declarations rather than choosing a call's resolved overload.
+  Outline and workspace symbols include types, records, enums, interfaces, functions and members.
+
+- Coded diagnostics with Hindi guidance and English detail. Independent body errors
+  are collected in one pass (up to 50); declaration/import/type-graph failures stop
+  the semantic pass to avoid misleading follow-on errors.
+
+- Independent manifests and multi-root workspaces remain separate compilation
+  units. Discovery ignores `.bhash`, `.git`, `node_modules`, `target`, `build`, and `dist`.
+
+- Build JVM, CLR, Native, or browser WebAssembly; run JVM/CLR/Native in an integrated terminal
+  with console input. File paths are passed as process arguments, never a shell
+  command. Builds use saved files and prompt for the target.
+
+- **Bhash: New Project**, **Bhash: Restart Language Server**, and
+  **Bhash: Open Browser Playground** commands.
+
 `स्थिर` means a constant binding. Static class members use **`साझा`**.
 
 ## Native on Windows, Linux and WSL
@@ -207,6 +255,9 @@ Supported hosts:
   [Windows SDK](https://github.com/bhashitva/bhash/releases/tag/native-sdk-windows-1.0.0)
   (71 MiB) and produces `.exe` applications using Windows UCRT.
 
+- **Linux x86-64, glibc 2.35+**, including Ubuntu 22.04+ in WSL. Install Bhash and
+  Java inside WSL when using a WSL workspace; its SDK runs inside that distribution.
+
 - **macOS 14+ Apple Silicon ARM64**: use ARM64 VS Code, ARM64 Java 17+, and Apple’s
   Command Line Tools (`xcode-select --install`). Bhash downloads a pinned LLVM 18
   SDK; Apple’s SDK and linker are not redistributed. See [macOS setup and distribution](https://github.com/bhashitva/bhash/blob/main/docs/native-macos.en.md).
@@ -216,6 +267,22 @@ for its own host; this release does not add cross compilation. Generated applica
 need neither Java nor .NET nor LLVM. The compiler continues to require Java 17+.
 
 - **Bhash: Set Up Native Tools** installs tools before the first build.
+
+- **Bhash: Check Native Setup** diagnoses the current installation without downloading.
+
+- **Bhash: Repair Native Tools** downloads and verifies a fresh copy; failed setup
+  preserves the previously active SDK. Cancel through the task terminal.
+
+- `bhash.native.toolchainHome` optionally chooses an absolute cache path on the extension host.
+  Empty shares the CLI cache (`BHASH_TOOLCHAIN_HOME`, otherwise
+  `%LOCALAPPDATA%\Bhash\toolchains` on Windows;
+    `$XDG_CACHE_HOME/bhash/toolchains` or `~/.cache/bhash/toolchains` on Linux). Allow about
+  1 GB of free disk space during installation; repairs retain previous generations.
+
+- `bhash.native.toolchainMode = system` opts into an existing LLVM 18 toolchain.
+  On Windows, system mode requires LLVM-MinGW 18/UCRT, not an MSVC-only LLVM installation.
+    In managed mode, ambient `BHASH_CLANG`, `BHASH_LLVM_OPT`, and `BHASH_READELF`
+  overrides are ignored for these tasks so they cannot mix incompatible tools.
 
 Native tasks support console input (`पाठपढ़ो()` and `पढ़ो()`) in the integrated
 terminal. No SDK download occurs while editing, discovering tasks, or in

@@ -27,9 +27,22 @@ Import `मानक.असमडेटा`, `असमडेटासंबं�
 - `प्रतीक्षा connection.तैयार(sql[, token])` prepares one parameterized statement.
 
 
+- Existing typed binding names are retained: `पूर्णांकरखो`, `दशमलवरखो`, `तार्किकरखो`, `पाठरखो`, `बाइटरखो`, `रिक्तरखो`. Bindings use one-based indices. Byte buffers are copied.
 
 
+- `प्रतीक्षा statement.चलाओ([token])` executes a non-row statement and returns the affected-row count.
 
+
+- `प्रतीक्षा statement.अगला([token])` reads a bounded result on the first call, then advances buffered rows. Column indices are zero-based. `स्तंभसंख्या`/`स्तंभनाम` describe the loaded result, so inspect them after the first await, including an empty result.
+
+
+- Row getters are synchronous and never perform I/O: `प्रकार`, `रिक्तहै`, `पूर्णांकलो`, `दशमलवलो`, `तार्किकलो`, `पाठलो`, `बाइटलो`. Returned buffers are copies.
+
+
+- `प्रतीक्षा statement.रीसेट()` releases buffered rows and permits another execution; bindings remain until `बंधनमिटाओ()`.
+
+
+- `प्रतीक्षा connection.लेनदेन([token])` creates a scope-owned transaction. Await `सहेजो()` to commit or `वापसलो()` to roll back. Closing an uncommitted transaction rolls back. Migrations remain synchronous in this milestone.
 
 
 

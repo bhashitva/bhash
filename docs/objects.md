@@ -69,11 +69,57 @@ mutation, base calls and inheritance with a small account model.
 
 - Members and constructors are public by default; access modifiers are optional.
 
+- Classes may overload constructors by parameter types. Without any declaration, a public zero-argument
+  constructor is synthesized. Constructors are not inherited.
+
+- A derived constructor can write `निर्माता(...) : आधार(...) { ... }`. If omitted,
+  the base initializer is `आधार()`; its argument count and access must be valid.
+
+- The base constructor finishes first, then the current class's fields initialize
+  in declaration order, then its constructor body runs. This order is enforced on
+  both backends rather than relying on their different host-language defaults.
+
+- Mutable fields without an initializer default to `०`, `०.०`, `असत्य`, empty text,
+  or `रिक्त`, according to type. Immutable instance fields have either a declaration
+  initializer or exactly one assignment on every successful constructor path. Reading before initialization or assigning again is invalid.
+
+- Field initializers support constant expressions, not names, calls, `यह`, `आधार`
+  or `नया`. Put object construction and parameter-dependent initialization in the
+  constructor using mutable fields or constructor-assigned immutable fields. See [safer everyday programming](../tutorial/safer-everyday/README.en.md) for flow rules.
+
+- Constructor parameters are immutable locals, just like function parameters.
+  They may shadow field names; `यह.नाम = नाम;` disambiguates them.
+
+- During construction, `यह` may be used only as a direct field receiver. Calling
+  instance methods on `यह`/`आधार` or passing/returning the incomplete object is
+  rejected. This avoids virtual dispatch and object escape during initialization.
+  Base-initializer arguments cannot access the current instance.
+
 ## Methods, inheritance and visibility
 
 - Methods use `फलन नाम(...) -> प्रकार { ... }`; `शून्य` remains valid for
   methods returning no value. Inside a method, fields and other methods can be
   named implicitly or through `यह`.
+
+- Public/protected methods dispatch virtually. An inherited method must be
+  overridden explicitly with `अधिलेखन`, preserving parameter and return types
+  exactly and without reducing visibility. Additional parameter signatures may overload a method.
+
+- `आधार.कार्यनाम(...)` directly invokes the parent implementation; `यह.कार्यनाम(...)`
+  uses normal virtual dispatch. Both can access inherited members when permitted.
+
+- Private members are accessible only within their declaring class. Protected
+  members are accessible there and in subclasses; subclass access through another
+  instance requires a receiver of that subclass type (or a further subtype).
+
+- Private constructors can be used only inside their declaring class; protected
+  constructors can additionally be invoked by a derived base initializer.
+
+- Fields cannot hide inherited members. Methods may add overloads, but inherited
+  signatures require explicit overrides. Private methods cannot be overridden. Cycles, unknown parents, duplicate classes and invalid signatures
+  produce Bhash source-located diagnostics.
+
+- Member names and class names follow the existing NFC identifier normalization.
 
 ## References, access and lifetime
 

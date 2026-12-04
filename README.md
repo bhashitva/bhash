@@ -394,8 +394,8 @@ rules, visibility, reference types and current scope.
 | --- | --- |
 | `check file.bhash` | Syntax validation only |
 | `parse file.bhash` | Print the ANTLR parse tree |
-| `compile file.bhash [-o output] [--target jvm|clr|wasm-browser]` | Validate semantics and emit a JVM JAR, CLR folder or browser bundle |
-| `run file.bhash [--target jvm|clr]` | Compile temporary output, run with console I/O, then clean up |
+| `compile file.bhash [-o output] [--target jvm\|clr\|wasm-browser]` | Validate semantics and emit a JVM JAR, CLR folder or browser bundle |
+| `run file.bhash [--target jvm\|clr]` | Compile temporary output, run with console I/O, then clean up |
 | `targets` | List implemented and planned targets |
 
 Without `-o`, JVM compilation writes `<source-stem>.jar` beside the source; CLR
