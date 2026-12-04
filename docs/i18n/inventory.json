@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 566,
+  "markdown_documents": 569,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -81,8 +81,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "83644c767a708800aacaf0bae326ad897a6c7e386066f8dc9b7e773394f7d9e2",
-      "bytes": 32806,
+      "sha256": "0bc7a31c5927e3a6309539d6e206b4804b09666bcb7b75e953309eeeb847d0be",
+      "bytes": 32809,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -241,8 +241,8 @@
     },
     {
       "path": "book/08-build-an-application.en.md",
-      "sha256": "1f22814bb13c1cda8ed4583dbdaa8ee7d75680cdedca395eb5a9a409b2376bab",
-      "bytes": 8715,
+      "sha256": "8542401567c1740dc82bbfa25bbff11c2c4ceff7767c888d52116c86b85b029e",
+      "bytes": 8718,
       "status": "paired",
       "language": "en",
       "counterpart": "book/08-build-an-application.md"
@@ -1394,10 +1394,20 @@
       "status": "pending"
     },
     {
+      "path": "examples/auth-sessions/README.en.md",
+      "sha256": "88275e0aafc85d704e205ee76ea1e147d233f47096d649aaa2fca05bbb89e401",
+      "bytes": 6001,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "examples/auth-sessions/README.md"
+    },
+    {
       "path": "examples/auth-sessions/README.md",
-      "sha256": "d10c41452ca93210ce2afa94d4257b2e385cb10b586dc7cd54b01499ed69a0b3",
-      "bytes": 8719,
-      "status": "pending"
+      "sha256": "a281593a7b0c2a8da887ea6ee0a55dcabec8c2eead20a4239c01b704a3e1fbe9",
+      "bytes": 8755,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "examples/auth-sessions/README.en.md"
     },
     {
       "path": "examples/http-sqlite/README.en.md",
@@ -1416,16 +1426,36 @@
       "counterpart": "examples/http-sqlite/README.en.md"
     },
     {
+      "path": "examples/live-task-board/README.en.md",
+      "sha256": "3c81982536ce9032a3f12eddef2f60b89f5df6f3d24f7064471cde1eb6fde8da",
+      "bytes": 6009,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "examples/live-task-board/README.md"
+    },
+    {
       "path": "examples/live-task-board/README.md",
-      "sha256": "e437c791e96bfcda3317775e600c8d895631d593ca0ac5b564821e518ea203be",
-      "bytes": 10586,
-      "status": "pending"
+      "sha256": "4494cfb86740252be5995d74629e6ff8301e3d8872fc1dbdbddc722e504bada5",
+      "bytes": 10619,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "examples/live-task-board/README.en.md"
     },
     {
       "path": "examples/live-task-board/deployment-hi.md",
-      "sha256": "75d4cc9a9cd5637cffe6198f7baaa645dffc8401777576ba1e5e746754231a60",
-      "bytes": 7689,
-      "status": "pending"
+      "sha256": "84b35dbf007981a755c32ba0935435717ea985956878595455d0d3359e3675a0",
+      "bytes": 7726,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "examples/live-task-board/deployment.en.md"
+    },
+    {
+      "path": "examples/live-task-board/deployment.en.md",
+      "sha256": "427266a0418acaafbbb8ae58675e4e0303fb72186ddc611870904aaf0acc9a70",
+      "bytes": 5267,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "examples/live-task-board/deployment-hi.md"
     },
     {
       "path": "examples/orm/README.en.md",
@@ -4394,8 +4424,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 249,
-  "paired_pages": 498,
+  "pairs": 252,
+  "paired_pages": 504,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4439,9 +4469,6 @@
     "editors/vscode/CHANGELOG.md",
     "editors/vscode/README.md",
     "examples/android-offline-task-list/README.md",
-    "examples/auth-sessions/README.md",
-    "examples/live-task-board/README.md",
-    "examples/live-task-board/deployment-hi.md",
     "tutorial/android/README.md",
     "tutorial/android/release.md",
     "tutorial/android/task-list.md",
@@ -4571,10 +4598,6 @@
     ],
     [
       "README-hi.md",
-      "examples/auth-sessions/README.md"
-    ],
-    [
-      "README-hi.md",
       "tutorial/android/README.md"
     ],
     [
@@ -4696,10 +4719,6 @@
     [
       "README.md",
       "editors/vscode/README.md"
-    ],
-    [
-      "README.md",
-      "examples/auth-sessions/README.md"
     ],
     [
       "README.md",
@@ -4959,10 +4978,6 @@
     ],
     [
       "book/08-build-an-application.en.md",
-      "examples/auth-sessions/README.md"
-    ],
-    [
-      "book/08-build-an-application.en.md",
       "tutorial/authentication/README.md"
     ],
     [
@@ -4984,10 +4999,6 @@
     [
       "book/08-build-an-application.md",
       "docs/web-applications.md"
-    ],
-    [
-      "book/08-build-an-application.md",
-      "examples/auth-sessions/README.md"
     ],
     [
       "book/08-build-an-application.md",
@@ -5362,12 +5373,36 @@
       "deploy/playground/README.md"
     ],
     [
+      "examples/auth-sessions/README.en.md",
+      "docs/authentication.md"
+    ],
+    [
+      "examples/auth-sessions/README.en.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
+      "examples/auth-sessions/README.md",
+      "docs/authentication.md"
+    ],
+    [
+      "examples/auth-sessions/README.md",
+      "tutorial/authentication/README.md"
+    ],
+    [
       "examples/http-sqlite/README.en.md",
       "tutorial/http-sqlite/README.md"
     ],
     [
       "examples/http-sqlite/README.md",
       "tutorial/http-sqlite/README.md"
+    ],
+    [
+      "examples/live-task-board/README.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "examples/live-task-board/README.md",
+      "docs/websocket.md"
     ],
     [
       "examples/orm/README.en.md",

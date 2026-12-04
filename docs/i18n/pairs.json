@@ -996,6 +996,18 @@
     {
       "en": "examples/web-tasks/README.md",
       "hi": "examples/web-tasks/README-hi.md"
+    },
+    {
+      "hi": "examples/auth-sessions/README.md",
+      "en": "examples/auth-sessions/README.en.md"
+    },
+    {
+      "hi": "examples/live-task-board/README.md",
+      "en": "examples/live-task-board/README.en.md"
+    },
+    {
+      "hi": "examples/live-task-board/deployment-hi.md",
+      "en": "examples/live-task-board/deployment.en.md"
     }
   ],
   "shared": [
