@@ -1,5 +1,7 @@
 # Bhashitva GA4
 
+[हिन्दी संस्करण](README-hi.md)
+
 Shared web-stream Measurement ID: `G-J31MR361WE` (public identifier, not a secret).
 
 `bhash-analytics.js` is the canonical tag for bhashitva.org, play.bhashitva.org,

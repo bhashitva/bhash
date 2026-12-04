@@ -1008,6 +1008,14 @@
     {
       "hi": "examples/live-task-board/deployment-hi.md",
       "en": "examples/live-task-board/deployment.en.md"
+    },
+    {
+      "hi": "deploy/http2-websocket/README.md",
+      "en": "deploy/http2-websocket/README.en.md"
+    },
+    {
+      "en": "deploy/analytics/README.md",
+      "hi": "deploy/analytics/README-hi.md"
     }
   ],
   "shared": [

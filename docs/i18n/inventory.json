@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 569,
+  "markdown_documents": 571,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -288,16 +288,36 @@
       "counterpart": "book/README.en.md"
     },
     {
+      "path": "deploy/analytics/README-hi.md",
+      "sha256": "0fd09f9b9e6139eb753d07258b0d2915e8e66518435721e0629849badd442e7f",
+      "bytes": 11215,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "deploy/analytics/README.md"
+    },
+    {
       "path": "deploy/analytics/README.md",
-      "sha256": "6691534d56e64dd12c0731a9e6a79694c629361a75ebb120c5df548c3d3f9358",
-      "bytes": 5924,
-      "status": "pending"
+      "sha256": "7d751a535caffd553da66ec27451e1979073a0b19862b24ab67b2f5697570b09",
+      "bytes": 5982,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "deploy/analytics/README-hi.md"
+    },
+    {
+      "path": "deploy/http2-websocket/README.en.md",
+      "sha256": "114ece2621ed4df4f847c57a44422b70e93163e0fd4fe552f305f787bb839aba",
+      "bytes": 4580,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "deploy/http2-websocket/README.md"
     },
     {
       "path": "deploy/http2-websocket/README.md",
-      "sha256": "83ee61efcdc3a2b7a847bb4782ce4b2e3226efcbc582bbbec218fe00a804ee57",
-      "bytes": 7543,
-      "status": "pending"
+      "sha256": "e00efbef7f5dd9fc63a420cca8eb768d77843f8a201629041439a8d9b331afd7",
+      "bytes": 7576,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "deploy/http2-websocket/README.en.md"
     },
     {
       "path": "deploy/playground/README.md",
@@ -4424,8 +4444,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 252,
-  "paired_pages": 504,
+  "pairs": 254,
+  "paired_pages": 508,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4434,8 +4454,6 @@
     "benchmarks/README.md",
     "benchmarks/playground-profiling/after-prebuilt/report.md",
     "benchmarks/playground-profiling/report.md",
-    "deploy/analytics/README.md",
-    "deploy/http2-websocket/README.md",
     "deploy/playground/README.md",
     "docs/android-native-mobile-design.md",
     "docs/application-foundations.md",
@@ -5015,6 +5033,14 @@
     [
       "book/08-build-an-application.md",
       "tutorial/web-applications/README.md"
+    ],
+    [
+      "deploy/http2-websocket/README.en.md",
+      "docs/websocket.md"
+    ],
+    [
+      "deploy/http2-websocket/README.md",
+      "docs/websocket.md"
     ],
     [
       "docs/architecture-hi.md",
