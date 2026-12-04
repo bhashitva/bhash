@@ -21,7 +21,6 @@
 | `wasm-browser` | .NET WebAssembly; पूर्वनिर्धारित निवेश और होस्ट सीमाएँ |
 | `native` | Linux x86-64/glibc, Windows x64/UCRT, macOS Apple Silicon ARM64; LLVM आधारित निर्माण |
 
-
 <a id="section-1"></a>
 
 ## 1. स्रोत और शब्दविन्यास
@@ -29,55 +28,24 @@
 फलन के लिए `फलन` और संग्रह के लिए `प्रत्येक (संग्रह में तत्व: प्रकार[, मान: प्रकार])` लिखें। पुराना `कार्य` और पहले बंधन वाला क्रम अस्वीकार हैं। [वाक्यरचना और माइग्रेशन](hindi-syntax.md) देखें।
 
 UTF-8 `.bhash` फ़ाइल उपयोग करें। शुरुआत में एक वैकल्पिक BOM स्वीकार है।
-- Keywords and identifiers are case-sensitive and use Devanagari. No English आरक्षित शब्द (keyword) aliases.
 
 कीवर्ड और नाम देवनागरी में हैं। अंग्रेज़ी कीवर्ड उपनाम उपलब्ध नहीं हैं।
-- Identifiers use the pinned Unicode 18.0.0 `bhash-devanagari-1` profile with
-  102 starting characters, 205 unconditional continuation characters, and two
-  contextual joiners. ASCII digits, Devanagari digits and underscore continue
-  names. U+0953/U+0954 remain explicit continuation exceptions.
 
 पिन किए Unicode 18.0.0 `bhash-devanagari-1` में १०२ प्रारंभ, २०५ सामान्य अनुवर्ती वर्ण और दो संदर्भाधीन जोड़-चिह्न हैं। ASCII/देवनागरी अंक और `_` नाम में आगे आ सकते हैं। U+0953/U+0954 स्पष्ट अनुवर्ती अपवाद हैं।
-- ZWJ/ZWNJ are valid only after a virama preceded by an accepted letter and
-  optional nukta, and immediately before an accepted letter. Valid joiners are
-  removed from identifier comparison spelling before NFC. Bidi controls and
-  other default-ignorables are rejected in names. Canonical आरक्षित शब्द spellings
-  retain their आरक्षित शब्द शब्दचिह्न (token) type and original source spelling.
-  See the [identifier decisions](unicode-identifiers-decisions.md),
-  [exact generated ranges](identifier-profile.json), and
-  [Hindi guide](../tutorial/unicode-identifiers/README.md).
 
 ZWJ/ZWNJ से पहले मान्य अक्षर, वैकल्पिक नुक़्ता और हलन्त हों तथा तुरंत बाद मान्य अक्षर हो। वैध जोड़-चिह्न पहचान तुलना से NFC से पहले हटते हैं। bidi controls और अन्य अदृश्य default-ignorable वर्ण अस्वीकार हैं। कीवर्ड का प्रकार और मूल वर्तनी बचती है। [हिन्दी मार्गदर्शिका](../tutorial/unicode-identifiers/README.md) और [सटीक सूची](identifier-profile.json) देखें।
-- Symbol tables must use NFC-normalized identifier keys via `Identifiers.key`.
-  Canonically equivalent names refer to the same symbol and duplicate definitions
-  are rejected. The वाक्यविश्लेषक (parser) preserves original शब्दचिह्न spelling;
-  strings and comments are not normalized as a side effect of name handling.
 
 प्रतीक सारणी (symbol table) `Identifiers.key` से NFC नाम रखती है। समतुल्य वर्तनी एक ही नाम है और दोहरी घोषणा अस्वीकार है। वाक्यविश्लेषक मूल शब्दचिह्न वर्तनी रखता है। पाठ literals और टिप्पणियाँ नहीं बदलतीं।
-- Numeric literals use ASCII digits (`123`) or Devanagari digits (`१२३`).
-  A single शाब्दिक मान (literal) cannot mix scripts. Different literals in one file may use either.
 
 एक संख्या में या तो ASCII `123` या देवनागरी `१२३` लिखें। अलग संख्याएँ अलग लिपि में हो सकती हैं।
-- Integers are decimal digits. Real literals require digits on both sides of `.`:
-  `१२.५`, `12.5`. No exponent, radix prefix or digit separator is accepted.
 
 पूर्णांक दशाधार अंक हैं। भिन्न में `.` के दोनों ओर अंक दें। शाब्दिक मान में exponent, radix prefix और अंक विभाजक नहीं हैं।
-- String literals use double quotes and allow arbitrary Unicode text. Escapes:
-  `\"`, `\\`, `\n`, `\r`, `\t`, and `\uXXXX` with four hexadecimal digits.
-  शाब्दिक मान newlines in strings are forbidden. The semantic शाब्दिक मान decoder
-  rejects unpaired surrogate escapes; supplementary characters can be typed
-  directly or represented with a valid escaped surrogate pair.
 
-पाठ दोहरे उद्धरणों में है। ऊपर दिए escapes मान्य हैं। सीधी नई पंक्ति और अकेला surrogate escape अमान्य हैं। पूरक Unicode वर्ण सीधे या वैध surrogate जोड़े से लिखें।
-- Whitespace is insignificant. `//` begins a line comment; `/* ... */` is a
-  non-nesting block comment. Unterminated comments and invalid tokens are errors.
+पाठ दोहरे उद्धरणों में है। मान्य पलायन अनुक्रम (escape sequences): `\"`, `\\`, `\n`, `\r`, `\t` और चार षोडशाधारी अंकों वाला `\uXXXX`। सीधी नई पंक्ति और अकेला surrogate escape अमान्य हैं। पूरक Unicode वर्ण सीधे या वैध surrogate जोड़े से लिखें।
 
 खाली जगह महत्वहीन है। `//` पंक्ति टिप्पणी और `/* ... */` बिना nesting की टिप्पणी है। अधूरी टिप्पणी और अमान्य शब्दचिह्न त्रुटि हैं।
-- Braces delimit blocks; semicolons terminate simple statements. Danda `।`
-  does not substitute for a semicolon.
 
 ब्रेस ब्लॉक बनाते हैं। सरल कथन अर्धविराम से समाप्त हों। दंड `।` उसका विकल्प नहीं है।
-
 
 <a id="section-2"></a>
 
@@ -131,12 +99,11 @@ ZWJ/ZWNJ से पहले मान्य अक्षर, वैकल्प
 `पाठपढ़ो`, `अपवाद` और संग्रह के नाम सामान्य reserved शब्दचिह्न नहीं हैं।
 `विकल्पसमूह`/`मिलान` विशेष संदर्भ में पहचाने जाते हैं। `_` प्रतिरूप का wildcard है।
 
-
 <a id="section-3"></a>
 
 ## 3. फलन और प्रोग्राम संरचना
 
-```text
+```bhash
 फलन जोड़(पहला: पूर्णांक, दूसरा: पूर्णांक) -> पूर्णांक {
     लौटाओ पहला + दूसरा;
 }
@@ -148,7 +115,6 @@ ZWJ/ZWNJ से पहले मान्य अक्षर, वैकल्प
 में चले हुए ऊपरी अदिश (scalar) बंधन अगले cells में रहते हैं, भले वे कथन के बाद हों।
 ब्लॉक का दायरा रहता है और जल्दी वापसी से छूटी घोषणा उपलब्ध नहीं होती। गैर-अदिश
 सीमाएँ kernel मार्गदर्शिका में हैं।
-
 
 <a id="section-4"></a>
 
@@ -176,7 +142,6 @@ ZWJ/ZWNJ से पहले मान्य अक्षर, वैकल्प
 }
 ```
 
-
 <a id="section-5"></a>
 
 ## 5. संक्रियाएँ और सुवाह्य व्यवहार
@@ -200,46 +165,22 @@ ZWJ/ZWNJ से पहले मान्य अक्षर, वैकल्प
 | 13 | `??` | आलसी रिक्त-संयोजन |
 
 पूर्णांक और दशमलव मिलाने से पहले `परिवर्तित<T>` दें। गणना में `बाइट` और `लघुपूर्णांक` `पूर्णांक` बनते हैं, लेकिन मान-निर्धारण और तर्क के लिए स्पष्ट रूपांतरण चाहिए।
-- Integer range: −2^63 through 2^63−1. Out-of-range literals are compile-time
-  errors. The constant checker handles unary minus before range validation
-  so that the minimum signed integer can be expressed.
 
 सीमा −2^63 से 2^63−1 तक है। बाहर के शाब्दिक मान संकलन त्रुटि हैं। न्यूनतम मान लिखने के लिए unary minus सीमा से पहले जाँचा जाता है।
-- Integer arithmetic wraps in two's complement. Integer division truncates
-  toward zero; remainder has the dividend's sign. Division/remainder by zero
-  raises a catchable `अपवाद`; an uncaught failure terminates execution. MIN / −1 yields MIN; MIN % −1 yields zero.
 
 पूर्णांक two's complement में wrap होते हैं। भाग शून्य की ओर कटता है और शेष का चिह्न भाज्य जैसा है। शून्य से भाग/शेष त्रुटि है। MIN / −1 = MIN और MIN % −1 = 0 है।
-- `&`, `|`, `^`, `~`, `<<`, `>>` and `>>>` accept integers only. Bitwise results
-  preserve 64-bit two's-complement representation. Shift distance is `count & 63`,
-  including negative and wide counts. `>>` sign-extends; `>>>` zero-fills, while
-  retaining a signed result (a zero-distance shift preserves its input).
-  Shift characters must be adjacent. Nested सामान्य प्रकार (generic) closers remain supported.
-  See [bitwise rules and the bitboard example](bitwise.md).
 
 ऊपर की bitwise संक्रियाएँ पूर्णांक पर हैं। 64-bit बिट क्रम रहता है। shift दूरी `count & 63` है। `>>` चिह्न बढ़ाता और `>>>` शून्य भरता है। परिणाम signed है। shift चिह्न साथ लिखें। सामान्य प्रकार के समापन मान्य हैं। [विस्तार](bitwise.md) देखें।
-- Real operations use binary64; division by zero and NaN follow IEEE 754.
-  `%` is integer-only. Native backends must avoid unsafe fast-math assumptions.
 
 दशमलव binary64 और IEEE 754 का पालन करता है। `%` पूर्णांक के लिए है। नेटिव में असुरक्षित fast-math नहीं मानते।
-- `&&` and `||` evaluate the right संकार्य (operand) only when needed. Other operands
-  evaluate left to right. `!` accepts booleans only; unary signs accept numbers.
 
 `&&` और `||` दायाँ संकार्य केवल जरूरत पर चलाते हैं। बाकी operands बाएँ से दाएँ हैं। `!` तार्किक और unary चिह्न संख्या पर हैं।
-- Ordering comparisons require numbers. Equality accepts matching numeric,
-  boolean or text types. Text equality compares Unicode अदिश sequences with
-  no normalization. `पाठ + पाठ` concatenates text; other values are not implicitly
-  converted to text. Records/unions have structural equality; ordinary class and
-  collection references use identity. Boxing preserves exact अदिश kinds.
 
 पाठ की समानता Unicode क्रम से, बिना सामान्यीकरण है। `पाठ + पाठ` जोड़ता है; संख्या अपने आप पाठ नहीं बनती। अभिलेख/विकल्पसमूह संरचनात्मक और सामान्य वर्ग/संग्रह पहचान से मिलते हैं। Boxing में अदिश का अपना प्रकार बचता है।
-- Chained comparisons such as `१ < २ < ३` parse, but fail type checking because
-  the first comparison produces a boolean. Use `१ < २ && २ < ३`.
 
 `१ < २ < ३` में पहली तुलना तार्किक बनाती है। `१ < २ && २ < ३` लिखें।
 
 साझा व्यवहार backend परीक्षण से जाँचें। होस्ट के डिफ़ॉल्ट से नेटिव overflow और WASM signed division overflow जैसे नियम अपने आप तय नहीं होते।
-
 
 <a id="section-6"></a>
 
@@ -259,7 +200,6 @@ EOF और गलत UTF-8 त्रुटि हैं। Browser में इ
 
 पाठ Unicode अदिश का अचल क्रम है। अलग character प्रकार या सीधा पाठ अनुक्रमांक नहीं है। Managed लक्ष्य host GC और native सटीक nonmoving mark-and-sweep उपयोग करता है। बाहरी संसाधन की निश्चित सफ़ाई GC से अलग है; close या संसाधन दायरा (scope) उपयोग करें।
 
-
 <a id="section-7"></a>
 
 ## 7. वस्तु प्रतिमान
@@ -271,7 +211,6 @@ EOF और गलत UTF-8 त्रुटि हैं। Browser में इ
 कठोर (strict) रिक्त-सुरक्षा में संदर्भ और अनिवार्य क्षेत्र-आरंभ के नियम बदलते
 हैं। पुराने उदाहरणों के null defaults वहाँ न मानें। Abstract वर्ग, user-defined
 final/sealed चिह्न, properties/indexers और operator अतिभारण (overload) अभी नहीं हैं।
-
 
 <a id="section-8"></a>
 
@@ -303,13 +242,11 @@ wildcards और default arguments नहीं हैं। `&` से जो�
 दें। साझा विधि virtual नहीं है और उसका अधिलेखन नहीं होता। साझा आरंभक स्थिर
 व्यंजक हैं; user-defined साझा निर्माता नहीं है। Native साझा संदर्भ GC roots हैं।
 
-
 <a id="section-9"></a>
 
 ## 9. चयन कथन
 
 `चयन` में पूर्णांक, पाठ, तार्किक या परिगणना selector एक बार चलता है। परिगणना के लेबल उसी प्रकार के सदस्य हों; सीधे अंक उनका विकल्प नहीं हैं। खंड के अपने दायरे हैं। अगला खंड अपने आप नहीं चलता। पास-पास लेबल शरीर साझा करते हैं। `विराम` निकटतम चक्र या चयन और `जारी` निकटतम चक्र पर लागू है।
-
 
 <a id="section-10"></a>
 
@@ -332,13 +269,11 @@ wildcards और default arguments नहीं हैं। `&` से जो�
 }
 ```
 
-
 <a id="section-11"></a>
 
 ## 11. अपवाद प्रबंधन
 
 `प्रयास`, प्रकारयुक्त `पकड़ो` और वैकल्पिक `अंततः` उपलब्ध हैं। बिना `पकड़ो` का प्रयास/अंततः मान्य है। `अपवाद.संदेश` अचल है। `फेंको;` handler का वही अपवाद फिर भेजता है। रनटाइम विफलता पकड़ सकते हैं। अपवाद हस्ताक्षर में घोषित करना जरूरी नहीं। `अंततः` सामान्य और अचानक समापन पर चलता है। उससे बाहर jump या return नहीं है।
-
 
 <a id="section-12"></a>
 
@@ -348,7 +283,6 @@ wildcards और default arguments नहीं हैं। `&` से जो�
 
 `परिगणना` नामित मान, code और typed चयन देती है। `अभिलेख` sealed अचल प्रकार, सामान्य मापदंड और संरचनात्मक समानता/हैश देता है। `बाइटबफ़र` packed bytes, अनुक्रमण, चक्र, byte order वाले 64-bit reads/writes, प्रतियाँ और सख्त UTF-8 देता है। [प्रकार नियम](types-conversions.md) देखें।
 
-
 <a id="section-13"></a>
 
 ## 13. संसाधन दायरे
@@ -356,7 +290,6 @@ wildcards और default arguments नहीं हैं। `&` से जो�
 `संसाधन (नाम: प्रकार = व्यंजक) { ... }` स्थानीय अचल बंधन है। आरंभक एक बार चले, प्रकार संगत और परिणाम non-null हो। पहुँच योग्य दृष्टांत `बंदकरो() -> शून्य` चाहिए। `मानक.बंदनीय` सामान्य अनुबंध है। नाम केवल शरीर में है।
 
 सामान्य समापन, वापसी, विराम, जारी और अपवाद पर बंद करें। विफल आरंभक का संसाधन नहीं है। अंदर से बाहर उलटे क्रम में सफ़ाई है। `अंततः` की तरह सफ़ाई का अपवाद लंबित वापसी या अपवाद बदल देता है। fatal host failure में गारंटी नहीं है।
-
 
 <a id="section-14"></a>
 
@@ -371,7 +304,6 @@ registry अभी नहीं हैं। Native से मनमाना ho
 
 सामान्य member methods, अभिलेख/case प्रतिरूप, असमकालिक I/O और प्रकारयुक्त
 C bindings लागू हैं; पुराने डिज़ाइन का भविष्य काल उनकी वर्तमान अनुपलब्धता नहीं है।
-
 
 <a id="section-15"></a>
 
@@ -397,7 +329,6 @@ local के लिए साझा heap cell होता है। घोष�
     लिखो(अगला(), अगला());
 }
 ```
-
 
 <a id="section-16"></a>
 
@@ -434,13 +365,11 @@ nullability से अतिभारण अलग नहीं होता।
 }
 ```
 
-
 <a id="section-17"></a>
 
 ## 17. असमकालिक फलन और कार्यफल
 
 `असमकालिक फलन` के शरीर से T और कॉल से `कार्यफल<T>` मिलता है। `प्रतीक्षा` असमकालिक शरीर रोकती और बाद में आगे बढ़ाती है। असमकालिक `मुख्य` कार्यों का समापन चलाता है। `असमकालिक संसाधन` `बंदकरो()->कार्यफल<शून्य>` की प्रतीक्षा करता है। दोनों तरह के संसाधन सफ़ाई से पहले अपने बाल कार्य पूरे करते हैं। [हिन्दी अभ्यास](../tutorial/async/README.md) देखें।
-
 
 <a id="section-18"></a>
 
@@ -489,7 +418,6 @@ nullability से अतिभारण अलग नहीं होता।
 }
 ```
 
-
 <a id="section-19"></a>
 
 ## 19. कार्य अनुसूचन, निरस्तीकरण और असमकालिक निवेश-निर्गम
@@ -516,7 +444,6 @@ call रखने से वह nonblocking नहीं होती। स्�
 }
 ```
 
-
 <a id="section-20"></a>
 
 ## 20. प्रकारयुक्त C संहिता अंतरसंचालन और संसाधन स्वामित्व
@@ -540,7 +467,6 @@ Browser असमर्थ provider capability अस्वीकार कर�
 lockfile हैं। Restore स्पष्ट चरण है; compilation/editor lookup अपने आप artifact
 download नहीं करता।
 
-
 <a id="section-21"></a>
 
 ## 21. मानक संहिता और संदर्भ
@@ -550,7 +476,6 @@ download नहीं करता।
 HTTP/TLS/WebSocket, authentication, database, ORM और migrations हैं। ये नए
 कीवर्ड नहीं हैं; API की लक्ष्य और स्थापना शर्तें लागू हैं। पूरी हिन्दी सूची,
 पुस्तक और ट्यूटोरियल के लिंक ऊपर हैं।
-
 
 <a id="section-22"></a>
 
