@@ -85,5 +85,17 @@ class DocumentationLanguageTest(unittest.TestCase):
         files["README-hi.md"] = files["README-hi.md"].replace('४२', '42')
         self.assertEqual(len(check(files)["code_errors"]), 1)
 
+    def test_inventory_and_code_parity_are_stable_on_windows(self):
+        files = self.files()
+        files["README.md"] += '\n\n> ```text\n> ४२\n> ```\n'
+        files["README-hi.md"] += '\n\n> ```text\n> ४२\n> ```\n'
+        before = check(files)
+        windows = {p: value.replace('\n', '\r\n').encode('utf-8') for p, value in files.items()}
+        after = check(windows)
+        self.assertEqual(before['inventory'], after['inventory'])
+        self.assertEqual(after['code_errors'], [])
+        windows['README-hi.md'] = windows['README-hi.md'].replace('४२'.encode('utf-8'), b'42')
+        self.assertEqual(len(check(windows)['code_errors']), 1)
+
 if __name__ == "__main__":
     unittest.main()

@@ -4,9 +4,8 @@
 import argparse
 import json
 import hashlib
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import posixpath
-import re
 import subprocess
 from urllib.parse import unquote, urlsplit
 
@@ -87,12 +86,19 @@ def destinations(nodes):
         yield from destinations(node.get("children", []))
 
 
+def code_examples(nodes):
+    for node in nodes:
+        if node["type"] == "block_code":
+            yield node.get("attrs", {}).get("info", ""), node["raw"]
+        yield from code_examples(node.get("children", []))
+
+
 def audit_links(files, markdown):
     """Report source defects instead of silently dropping stale fragments."""
     renderer = AnchorDocument(files)
     anchors = {}
     errors = []
-    directories = {posixpath.dirname(p) for p in files}
+    directories = {str(parent) for p in files for parent in PurePosixPath(p).parents}
     for source in sorted(p for p in files if p.endswith(".md")):
         for url in destinations(markdown(read_text(files[source]))):
             target, fragment = resolve(source, url, files)
@@ -138,14 +144,13 @@ def check(files):
     for source, (lang, counterpart) in sorted(index.items()):
         if lang != "en":
             continue
-        fences = lambda p: re.findall(r"^(`{3,}|~{3,})[^\n]*\n(.*?)^\1\s*$",
-                                      read_text(files[p]).replace("\r\n", "\n"), re.M | re.S)
-        if fences(source) != fences(counterpart):
-            code_errors.append(f"{source}: fenced examples differ from {counterpart}")
+        examples = lambda p: list(code_examples(markdown(read_text(files[p]).replace("\r\n", "\n"))))
+        if examples(source) != examples(counterpart):
+            code_errors.append(f"{source}: code examples differ from {counterpart}")
     inventory = []
     for path in sorted(p for p in files if p.endswith('.md')):
-        raw = files[path]
-        raw = raw.encode('utf-8') if isinstance(raw, str) else raw
+        # Canonical LF content keeps the inventory stable across Git's Windows checkouts.
+        raw = read_text(files[path]).replace("\r\n", "\n").encode('utf-8')
         entry = {"path": path, "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
         if path in index:
             entry.update(status="paired", language=index[path][0], counterpart=index[path][1])
@@ -170,7 +175,7 @@ def main():
     report = check(files)
     print(f"{report['pairs']} registered translation pairs; {len(report['unpaired'])} unpaired Markdown documents")
     print(f"{len(report['pending_edges'])} links from registered documents to unpaired Markdown pages")
-    print(f"{len(report['link_errors'])} source link/anchor defects; {len(report['code_errors'])} pairs with differing fenced examples")
+    print(f"{len(report['link_errors'])} source link/anchor defects; {len(report['code_errors'])} pairs with differing code examples")
     if args.report:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

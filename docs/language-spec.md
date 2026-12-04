@@ -168,7 +168,7 @@ keywords. `_` is a pattern wildcard, not a declaration name.
 
 ## 3. Functions and program structure
 
-```text
+```bhash
 फलन जोड़(पहला: पूर्णांक, दूसरा: पूर्णांक) -> पूर्णांक {
     लौटाओ पहला + दूसरा;
 }

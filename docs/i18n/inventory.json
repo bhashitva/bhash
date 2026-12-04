@@ -3,912 +3,912 @@
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
-      "sha256": "a2bbf159743c0b204579a8c5d068aea0d50cb9aabb5d2bab68b25ed3cd148458",
-      "bytes": 2506,
+      "sha256": "5ec544dcf081a92e41ed270daa93318455fb86f27cabe06db830b030201135b2",
+      "bytes": 2487,
       "status": "pending"
     },
     {
       "path": "CHESS_EXTENSION-hi.md",
-      "sha256": "c24cc156e3e73019e8e9e3e96d2afbcb3c924b7e6d250142302576744fe3be47",
-      "bytes": 1987,
+      "sha256": "fca268da41d982f9df02584dbf28e08329ceeecd895e799ddb38743e667335cb",
+      "bytes": 1974,
       "status": "paired",
       "language": "hi",
       "counterpart": "CHESS_EXTENSION.md"
     },
     {
       "path": "CHESS_EXTENSION.md",
-      "sha256": "cdaf462f15222e1121052712675893d88191ad52fb130f24caa1eca9aa03da47",
-      "bytes": 1022,
+      "sha256": "a86cc581c7e2ace5b95c6c7c582107ef7d535678cd4274c32181546b36f59eac",
+      "bytes": 1002,
       "status": "paired",
       "language": "en",
       "counterpart": "CHESS_EXTENSION-hi.md"
     },
     {
       "path": "CONTRIBUTING-hi.md",
-      "sha256": "624f573a750df4d670f8fbe141f53e4c0f566f6afb09f93a6475c1e921dd1141",
-      "bytes": 3678,
+      "sha256": "56589823df5a606c269615db35f218356a6db54896065ac59229b44a8819146b",
+      "bytes": 3653,
       "status": "paired",
       "language": "hi",
       "counterpart": "CONTRIBUTING.md"
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "062a8073b40ac0b522506fe7daa335543acdd0151c7e89ca8adece6b37978096",
-      "bytes": 1887,
+      "sha256": "67148a704b5fbe2f33d038ded1d6463c60b521cfa1ccdf218a1aec12fc4d8d46",
+      "bytes": 1852,
       "status": "paired",
       "language": "en",
       "counterpart": "CONTRIBUTING-hi.md"
     },
     {
       "path": "DOWNLOADS-hi.md",
-      "sha256": "5ca7fcbc9cc0117af059a533a6f7adfc7f7b4c9080465246beaa687c322b153c",
-      "bytes": 31410,
+      "sha256": "2cc066fd7733d01a273b811a51c4aa52208e40e2d498c3f3eb4e96086b868dc9",
+      "bytes": 31268,
       "status": "paired",
       "language": "hi",
       "counterpart": "DOWNLOADS.md"
     },
     {
       "path": "DOWNLOADS.md",
-      "sha256": "cc35060ea6f4d0e49e1b1f6f541e9a95c40a77e93a3c706e7ccd6ae215fd4b66",
-      "bytes": 28755,
+      "sha256": "b48229692d17827c17c93b4d78f91612a11f4c04c951f908b1d1e6f68a8fa40c",
+      "bytes": 28631,
       "status": "paired",
       "language": "en",
       "counterpart": "DOWNLOADS-hi.md"
     },
     {
       "path": "LICENSING-hi.md",
-      "sha256": "cacd3bbf3cee5f01e930ee071244f2abef56e2d1b510df0311f624ff22959925",
-      "bytes": 8402,
+      "sha256": "112fddb7df311e050d5c2cde1c5a6d6641b8dfa55dce216dd44397975cf29baf",
+      "bytes": 8361,
       "status": "paired",
       "language": "hi",
       "counterpart": "LICENSING.md"
     },
     {
       "path": "LICENSING.md",
-      "sha256": "3793162b2e62baca3e0bfb85f1db8427ef87cdc5c84645d67241d49890210ffb",
-      "bytes": 4372,
+      "sha256": "c409ffb7457e8274bf5a8d1f0471e553e6f78011aa7caa6b31f24f27a5967cf9",
+      "bytes": 4306,
       "status": "paired",
       "language": "en",
       "counterpart": "LICENSING-hi.md"
     },
     {
       "path": "README-hi.md",
-      "sha256": "811e44f0ecb1c82d4fbbef3bd6769d4b02195ad30a2899dea6971a06dc9d0514",
-      "bytes": 52120,
+      "sha256": "c2d017f8c5621e7d6a35dce02ceee46aad060d44f02f27bb39d1f45b80314796",
+      "bytes": 51661,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
     },
     {
       "path": "README.md",
-      "sha256": "9582b97ad91998ab477aa61ece275be77c4a7b039e43d032ca7872c4092f4417",
-      "bytes": 33307,
+      "sha256": "754f59a7d18ecdbbd27ded254ecb6b665fd55247728548fe9885b35a3f66a6e4",
+      "bytes": 32737,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
     },
     {
       "path": "SUPPORT-hi.md",
-      "sha256": "68ff748b5a996a6a3f85f2a8c6722e8fc842570b733f566ebf52c819fdd9a92f",
-      "bytes": 1127,
+      "sha256": "02d4337192f69ce73c75e67856b03a12f030ddf315180596f675be3aa1be7528",
+      "bytes": 1118,
       "status": "paired",
       "language": "hi",
       "counterpart": "SUPPORT.md"
     },
     {
       "path": "SUPPORT.md",
-      "sha256": "74f16c7fed0cf15f2cc54a1573a4cffc242b0f394222221d42f942554bcbf4fe",
-      "bytes": 567,
+      "sha256": "374bda94808e63504a7de42e3e26c90dca6bce03ce3d777b8b7ff7e76e62e569",
+      "bytes": 555,
       "status": "paired",
       "language": "en",
       "counterpart": "SUPPORT-hi.md"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "eef47167e3a904ee002dcf27c16570e271466ab95c9c6e2830d41c7431463a5a",
-      "bytes": 30433,
+      "sha256": "d091153a5f602fb26f69432a6e92af2215876cbf91a02f0f46ac4a6bd0964199",
+      "bytes": 29850,
       "status": "shared"
     },
     {
       "path": "benchmarks/README.md",
-      "sha256": "ac492a44a860a2d647c08911cb3fb5c84c561744e70d96a5dee0647405ca815a",
-      "bytes": 7991,
+      "sha256": "3ef373c4ac7a366b15c1cf2baa7a9b4f03110e1652d5ceb24fcfb38a3be5c951",
+      "bytes": 7884,
       "status": "pending"
     },
     {
       "path": "benchmarks/playground-profiling/after-prebuilt/report.md",
-      "sha256": "4b9e46f5ed1198ddfd0282489d61b4428ca2bc118116b975160146578864d20c",
-      "bytes": 10633,
+      "sha256": "1f89269010c8c13013ce0d52f6bc065a9280a8a959ce6b47b78ca7a91009963f",
+      "bytes": 10454,
       "status": "pending"
     },
     {
       "path": "benchmarks/playground-profiling/report.md",
-      "sha256": "4d6cc4c3dbec727d81cc2b3c1b1d51e21e2b018ba05da35b628c892cb2244cb0",
-      "bytes": 14450,
+      "sha256": "2b351d07aebee7b684cfd73276d0bdcad89be3ea616126051ecf744871115a39",
+      "bytes": 14220,
       "status": "pending"
     },
     {
       "path": "book/01-start.en.md",
-      "sha256": "52ffceaba41fef558a527f93407524ff5a54ca57f74d462d7eaea2f98c83aa8e",
-      "bytes": 3971,
+      "sha256": "98681e636be5a8b587e0a9c5dc657796ac74c9af920b5be1030aa5ebd3e2a2c9",
+      "bytes": 3919,
       "status": "paired",
       "language": "en",
       "counterpart": "book/01-start.md"
     },
     {
       "path": "book/01-start.md",
-      "sha256": "a3c1c803e9bbc140e455e80762ec7c6ba4a6670e317de8d848fdc27b3d30b7dd",
-      "bytes": 6675,
+      "sha256": "7a139781b72eec9d3056f4ff863ba5bd6cd320dd2a96688015b5493c2b5bf798",
+      "bytes": 6615,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/01-start.en.md"
     },
     {
       "path": "book/02-values-and-flow.en.md",
-      "sha256": "bcb098041286899d2f3e74ce4ad078babea970f3c8c2a1aa101c879ec4844f92",
-      "bytes": 3164,
+      "sha256": "c0d0393622128590cafd79be3be3501abe4fc62594f9a6d30053c14945da0579",
+      "bytes": 3130,
       "status": "paired",
       "language": "en",
       "counterpart": "book/02-values-and-flow.md"
     },
     {
       "path": "book/02-values-and-flow.md",
-      "sha256": "a0f20d7cc6aff5ac03700f4404cb5b69569217fb12f1431b285f190c93b31c11",
-      "bytes": 4967,
+      "sha256": "dd2928a844af53f9a3afc697f4ef6e66db818645a72a7965e5246fd37559b234",
+      "bytes": 4916,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/02-values-and-flow.en.md"
     },
     {
       "path": "book/03-functions-and-collections.en.md",
-      "sha256": "b4e5e2919b629facddaca41430bf09fe587cba962b793c048ca6ce210819fb20",
-      "bytes": 3277,
+      "sha256": "2a8502128e988f58da28f4eeff3f8261ec61986604c6280b50ed01ab8c8b2f81",
+      "bytes": 3237,
       "status": "paired",
       "language": "en",
       "counterpart": "book/03-functions-and-collections.md"
     },
     {
       "path": "book/03-functions-and-collections.md",
-      "sha256": "382a08bb1704b1fb74d5520c3d16ae90635fda5bc82d15e0afb6791f4277b0f6",
-      "bytes": 5530,
+      "sha256": "2a08067f4697445649b58147bb7e8776a83ac36944a1cb45790816345e8a43bf",
+      "bytes": 5474,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/03-functions-and-collections.en.md"
     },
     {
       "path": "book/04-modeling.en.md",
-      "sha256": "5350aad50786ea47a8c14d407c9fe187c17a91e1340250e063c95917240ae13e",
-      "bytes": 5601,
+      "sha256": "fe62effe9f54909100f2b678ac7c46b010bc27db02ef0d61358e437a974b3e54",
+      "bytes": 5547,
       "status": "paired",
       "language": "en",
       "counterpart": "book/04-modeling.md"
     },
     {
       "path": "book/04-modeling.md",
-      "sha256": "436c7e787beb8c4c41c49f8414398436245f04d6de93a04799a998ba6dc4ff68",
-      "bytes": 9051,
+      "sha256": "d21ab054967da9aa02e39baa288e93847514bdac3a9e271a0ccab9750fdf27ad",
+      "bytes": 8971,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/04-modeling.en.md"
     },
     {
       "path": "book/05-libraries-and-resources.en.md",
-      "sha256": "81c32d72233b4c1dfc86f765244e16d0f908806cfd1fafbf57a166e82cfd2532",
-      "bytes": 4049,
+      "sha256": "a37c25a17675656de4bfb3dbed4330938f870ba3752dacab1c855267b4fc1f24",
+      "bytes": 4011,
       "status": "paired",
       "language": "en",
       "counterpart": "book/05-libraries-and-resources.md"
     },
     {
       "path": "book/05-libraries-and-resources.md",
-      "sha256": "12820083b091482afab736454aa88ad43c903252e7684ef72a04a47545458afa",
-      "bytes": 6879,
+      "sha256": "4f540215578cf2740c052fe4fd750df5ff8eeffde4abbdd43798e62bfeebf08c",
+      "bytes": 6821,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/05-libraries-and-resources.en.md"
     },
     {
       "path": "book/06-projects-and-testing.en.md",
-      "sha256": "5ebbfb18d7e8d623674bb03767592a51598b5af23d64eab8b30fc82df8e2b312",
-      "bytes": 3230,
+      "sha256": "e633d44d2c7b34b5d7ebf1b845492db24a63f3c7e87c324e5f93e05c815905d2",
+      "bytes": 3193,
       "status": "paired",
       "language": "en",
       "counterpart": "book/06-projects-and-testing.md"
     },
     {
       "path": "book/06-projects-and-testing.md",
-      "sha256": "4e20c3f833de605aaa153016c1342d39c260b875ad51ce7de999a1142788fe69",
-      "bytes": 5316,
+      "sha256": "b51597274b90ef064e1e9776b75a7cad4c2f58af05eea9f61082d8ccccd96474",
+      "bytes": 5258,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/06-projects-and-testing.en.md"
     },
     {
       "path": "book/07-io-and-async.en.md",
-      "sha256": "3ac119ce6409fd7bda9beffc46b9eab50692b4d5533774d53830644ad26a7bf6",
-      "bytes": 3517,
+      "sha256": "862cec25e3c3c10e39d25f19eba4d19629ae3d77b1ad7687139060f7f995f20e",
+      "bytes": 3486,
       "status": "paired",
       "language": "en",
       "counterpart": "book/07-io-and-async.md"
     },
     {
       "path": "book/07-io-and-async.md",
-      "sha256": "d9a5924b3758363f15dbadc12682850a7d87620808c880b9cc6cb6b3c3d223a8",
-      "bytes": 6327,
+      "sha256": "a8c9bf2aeafd57790e35980431d07f1b51ce1a1fd040f235a2e1ca13df769d11",
+      "bytes": 6271,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/07-io-and-async.en.md"
     },
     {
       "path": "book/08-build-an-application.en.md",
-      "sha256": "41d2679b1e59de1eca5251ffe0967b4fa2fec17faae48730b652804813f5e1e5",
-      "bytes": 8793,
+      "sha256": "285ccf6c4c030489e65ed7dfbdd1fee67c809aa7f060e57f72a641a77c27269c",
+      "bytes": 8700,
       "status": "paired",
       "language": "en",
       "counterpart": "book/08-build-an-application.md"
     },
     {
       "path": "book/08-build-an-application.md",
-      "sha256": "df2b24257d7b77c1d6a7161e24306100283244da82387afd13da83e58bcc0e84",
-      "bytes": 14292,
+      "sha256": "773ca151a18c4083b1e6b735cb87432f12183a0b5e59fbf917cd145a86ffa3d8",
+      "bytes": 14146,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/08-build-an-application.en.md"
     },
     {
       "path": "book/MAINTAINING.en.md",
-      "sha256": "56ea03a13d8af902cc3d35cef6eb4385932dac667fa3428a6544fbaf216efc88",
-      "bytes": 5266,
+      "sha256": "f832379cdb5cd21fe9086579b1046aae54f7a027b86180418a034bc2c625c22b",
+      "bytes": 5209,
       "status": "paired",
       "language": "en",
       "counterpart": "book/MAINTAINING.md"
     },
     {
       "path": "book/MAINTAINING.md",
-      "sha256": "44ad076aaf48af5110734fd336de7578694c1ac147e4880fc978b4741bd25d2b",
-      "bytes": 10169,
+      "sha256": "0a82cfab06b229db7c07ceb30df0053225a93434793382062e4a703ffbfafd8a",
+      "bytes": 10077,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/MAINTAINING.en.md"
     },
     {
       "path": "book/README.en.md",
-      "sha256": "5dd833defc64f7774075416fff0ea3d64fedde0ed4918c5e5ee224350feec6b5",
-      "bytes": 3496,
+      "sha256": "d777863a159ad8cea0576fdd59ef8b7c4f7b8520d91b00a91b427759fe7866e8",
+      "bytes": 3455,
       "status": "paired",
       "language": "en",
       "counterpart": "book/README.md"
     },
     {
       "path": "book/README.md",
-      "sha256": "98ead8eed30dcee17b0949e4b2d24d6f311fffb50bd7393c8d5adf0297c19dd1",
-      "bytes": 6330,
+      "sha256": "077e92b8043d71eea5681181f6ba0b9cc583320848698c619d4a670899c97357",
+      "bytes": 6279,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/README.en.md"
     },
     {
       "path": "deploy/analytics/README.md",
-      "sha256": "6c06fc7432067e44d52d5256e2b8c90110f1f68ce3c36471b1e400bdeb36bd1e",
-      "bytes": 6023,
+      "sha256": "6691534d56e64dd12c0731a9e6a79694c629361a75ebb120c5df548c3d3f9358",
+      "bytes": 5924,
       "status": "pending"
     },
     {
       "path": "deploy/http2-websocket/README.md",
-      "sha256": "0437f5627a26ea0551f6cd32ce8f5390d2193ea07c0043dd8aecb72c31f78080",
-      "bytes": 7585,
+      "sha256": "83ee61efcdc3a2b7a847bb4782ce4b2e3226efcbc582bbbec218fe00a804ee57",
+      "bytes": 7543,
       "status": "pending"
     },
     {
       "path": "deploy/playground/README.md",
-      "sha256": "75a882daf48f4f9401990f573732cb8a72c5704dfa51f071a4c44e0c34b3bafd",
-      "bytes": 15085,
+      "sha256": "03822568d5eb4ca00756b8ca71685ed3be18109bb6eabb00bd5ec41ac077a74f",
+      "bytes": 14852,
       "status": "pending"
     },
     {
       "path": "docs/android-native-mobile-design.md",
-      "sha256": "0f2504edf787167efc9602358162d1d4de1de6ac764e4dbe75283d2aadfca36c",
-      "bytes": 18491,
+      "sha256": "c781effdc08c6ff9303a3795184baa33b77dc7a70dd6a0657e7146b7d4508071",
+      "bytes": 18373,
       "status": "pending"
     },
     {
       "path": "docs/application-foundations.md",
-      "sha256": "8dc549dd6b0aa584cbe8a87c5e68a757bf14aac72f6c9f36de77f9d14dd5dcd3",
-      "bytes": 23613,
+      "sha256": "834c7cc0b45aafaa9ea90edc436a7bcce20ee965c03af8dde9b5aa076f6e7073",
+      "bytes": 23385,
       "status": "pending"
     },
     {
       "path": "docs/architecture.md",
-      "sha256": "b77f73730745d03d495226bcf14fa83f2b8e7d7d38d3ac667afac9eb85427f8a",
-      "bytes": 19177,
+      "sha256": "e6ce4387e8df179f54ddbbee908968797e0970d3d3f6aaf066d9eae138d2a021",
+      "bytes": 18882,
       "status": "pending"
     },
     {
       "path": "docs/async-await-design.md",
-      "sha256": "9be266e53fed242ea364f2cacbc581e3388a67ceda5e0c1563f13a15f12ef861",
-      "bytes": 32267,
+      "sha256": "49ae09ea11049a80aa91dcfefde84f7d78ec88d8e899fbef186c6eeb53ed385f",
+      "bytes": 32016,
       "status": "pending"
     },
     {
       "path": "docs/async-http-server.md",
-      "sha256": "9fe3f3966e858f08a14c850cbbab82e2a446c7e000920f07142f64e0c398ea7e",
-      "bytes": 6264,
+      "sha256": "848edea1e00cb0b4205086824ea8f5b30a1b5c3905bd6af2d5357bbb65f3ac99",
+      "bytes": 6242,
       "status": "pending"
     },
     {
       "path": "docs/async-io.md",
-      "sha256": "518b1f74a13f439e323b7cde0b21e3421b7d2fc2e1b1d25c9389ddb9cabe3519",
-      "bytes": 18095,
+      "sha256": "4881b2c256b1f4614e53792b5415c926730c196d8073682a2e189b0b4904807f",
+      "bytes": 18012,
       "status": "pending"
     },
     {
       "path": "docs/authentication.md",
-      "sha256": "b8dea88694a935fc190ea643b484feaa433f0b7a6e5c86233a0db18b645ac96c",
-      "bytes": 10895,
+      "sha256": "d39a341477281e6bded89c1137186333fdf88e4cfe17f8773b2e19ec6c37e32c",
+      "bytes": 10735,
       "status": "pending"
     },
     {
       "path": "docs/bitwise-hi.md",
-      "sha256": "bedbe7be991deae12fe4bd17cb7cc393f82c348d7791571e65e0e7c19874979f",
-      "bytes": 9582,
+      "sha256": "183c99cede1e20cadcdc2f7fc255cc052a08b11baedebbacd09b09a1a5e396cf",
+      "bytes": 9500,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/bitwise.md"
     },
     {
       "path": "docs/bitwise.md",
-      "sha256": "5dba32fa1a9828dcad78ae575a7eba521c1c6b2a69f3398b12f12fb70247c479",
-      "bytes": 5366,
+      "sha256": "e980f9679abdb1e5fbf0b76f7790e315288c007e93434ed31cbef79044a03d75",
+      "bytes": 5262,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/bitwise-hi.md"
     },
     {
       "path": "docs/browser-host.md",
-      "sha256": "7277ab75c4608bef79a1cdfd32dfc1e3e2f83b582bfebc533ae7f82a29210873",
-      "bytes": 5491,
+      "sha256": "6ec3f021aaea98663369b6e1b97bf164caa0d57bc185694a019e52a082c08c44",
+      "bytes": 5397,
       "status": "pending"
     },
     {
       "path": "docs/building-examples-hi.md",
-      "sha256": "633d045cd5aceaec961a883a584427ff0f4534a3ae358007581f0296470f2214",
-      "bytes": 8427,
+      "sha256": "b585480b7b487f2fd9e73c428590df44478deb7caa80f6df2fa8a6ba3f2fdcd3",
+      "bytes": 8343,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/building-examples.md"
     },
     {
       "path": "docs/building-examples.md",
-      "sha256": "a364af97ee3470f5d4bf7ea51d77f8781b0b867c3fdc89d0e3b83cbf9d9d4f92",
-      "bytes": 4699,
+      "sha256": "94e6487131d349075abe58152b2e31f3dd72fd836eb5bb719abd2f8655296d0e",
+      "bytes": 4593,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/building-examples-hi.md"
     },
     {
       "path": "docs/cli-hi.md",
-      "sha256": "d09e5ab860fea8a986cf8eb3a9761146bcc8eb06b7eb5b0a899e4c085e77766b",
-      "bytes": 5822,
+      "sha256": "32ebaaf36609f4c04525bd661eddc22e9b9fa892d5f85bd19d684afde5957481",
+      "bytes": 5763,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/cli.md"
     },
     {
       "path": "docs/cli.md",
-      "sha256": "62c8cb1787c390a0615ad33f8bd51b242cc7577e993f9ab641b6559c4684c1d8",
-      "bytes": 3538,
+      "sha256": "bc1482c270e704fd991486f5766645eb1c55f61c874c85d39686207ca72a53c5",
+      "bytes": 3460,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/cli-hi.md"
     },
     {
       "path": "docs/clr-target-hi.md",
-      "sha256": "468c548e1426faaf6c3c06acb7769f759b5a2049576c316d77217286b52d183b",
-      "bytes": 7350,
+      "sha256": "03ceab316cde75a1d8f050e2dc7cff982f2c9e803f85f8f2515f8f0a794a7ac4",
+      "bytes": 7299,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/clr-target.md"
     },
     {
       "path": "docs/clr-target.md",
-      "sha256": "f9651e0740d73d4e9e8cbb5d75534d56964f2087612809be7402596677e2dc49",
-      "bytes": 3729,
+      "sha256": "edfc5b716a3f02f110453d1e2022ed8703983bac6263957b209d72f730553771",
+      "bytes": 3654,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/clr-target-hi.md"
     },
     {
       "path": "docs/collections.md",
-      "sha256": "7fd535129ed3fab30ff1194f1166283e4ba33ec98e2f5f7d12bfb36695d20b3b",
-      "bytes": 25155,
+      "sha256": "b5fb4bea80009156d39dcf8bcdafeea3fcb09c10355e6204ef155ad01a7b1a52",
+      "bytes": 24872,
       "status": "pending"
     },
     {
       "path": "docs/contracts-generics.md",
-      "sha256": "815789cdee99fdfe0abcb67f7d74e491e9a1912e8a90e1d3bc43621123943bc9",
-      "bytes": 17850,
+      "sha256": "f13cbe3018dd8072607d0f5be7001daa87be7df72002192965e4b714f43486fd",
+      "bytes": 17688,
       "status": "pending"
     },
     {
       "path": "docs/database-providers.md",
-      "sha256": "be963465fadfd1b86440b7f04f40b6660a68ef0055a01d9ebf8bce946d320afb",
-      "bytes": 5541,
+      "sha256": "c38861685299ab06c5f26b1d4c60f0e634e3d881d787468f68e6adf85b284420",
+      "bytes": 5503,
       "status": "pending"
     },
     {
       "path": "docs/developer-experience.md",
-      "sha256": "16f740b7b4f64fbd9297dc463d700aef9233fe617b3f33f8789583fa2832f0a1",
-      "bytes": 5935,
+      "sha256": "29b8134dad49f1a1c260bcd284b73b3631e36def23029ec5afbba095726af62f",
+      "bytes": 5819,
       "status": "pending"
     },
     {
       "path": "docs/documentation-publishing-hi.md",
-      "sha256": "245722cb97462cb376162203026b1654cdaaa1e2041ff0e5194feddf89bcebf6",
-      "bytes": 3966,
+      "sha256": "c96715181c2c257ab817a77c8bfdae1c715ca5c1d3423ffae9cb007f439ebb48",
+      "bytes": 3945,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/documentation-publishing.md"
     },
     {
       "path": "docs/documentation-publishing.md",
-      "sha256": "bb308eee67962cb922c7ee1b5ef66591ce68b347dbf0654efb3fd6d2e7685ef4",
-      "bytes": 2127,
+      "sha256": "4dfb2180a4198a755cf84fdeef5ca183fdfad0af43d557093ba223d0d7341ae3",
+      "bytes": 2089,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/documentation-publishing-hi.md"
     },
     {
       "path": "docs/exceptions.md",
-      "sha256": "3a1ab722c0363d6a5f9a0d081e12ff50aa4d17ada34cd3f77bf020bb3089bcb4",
-      "bytes": 13379,
+      "sha256": "90d13c7fc62a128f6a7674ee8c93b46a84f2851e030a04439a6b3ff90261a8b9",
+      "bytes": 13253,
       "status": "pending"
     },
     {
       "path": "docs/function-values-hi.md",
-      "sha256": "6ecc9f1b512c921a39a297a8585a88cec3cfb27ffa3e7877f9a10e1621d4d42e",
-      "bytes": 9986,
+      "sha256": "cf06165b599e0a92def5b641c0ba3011ba74b3dcd06a4257fc98562620aaadef",
+      "bytes": 9955,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/function-values.md"
     },
     {
       "path": "docs/function-values.md",
-      "sha256": "70b350bf50f53e0ea8cf221aa4634cc4e7fcf4141b997b98085c094a80af2dde",
-      "bytes": 3834,
+      "sha256": "9e6e088abcfe19e219be72b1cd8d58f456e45c881cd49d3c72308b9db64c64c4",
+      "bytes": 3811,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/function-values-hi.md"
     },
     {
       "path": "docs/hindi-syntax.md",
-      "sha256": "4645ce5c502cf869bdaed628dfb61ada58f7c781b6c154651718332047cb40e0",
-      "bytes": 6988,
+      "sha256": "26a766903540435913bb119b6e10cf10a9ed7403672e02a8f84236a7e5e56964",
+      "bytes": 6927,
       "status": "pending"
     },
     {
       "path": "docs/i18n-policy-hi.md",
-      "sha256": "15d3150315e682ec70416f4ef2601abd8485b24cb790833084a70be3bd626c8f",
-      "bytes": 8438,
+      "sha256": "5c554bc76bbacc9935ee8d7493ca11eb2b5f4814706d6c3577fb92705bcd2da4",
+      "bytes": 8405,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/i18n-policy.md"
     },
     {
       "path": "docs/i18n-policy.md",
-      "sha256": "c6d48b65cacbc811980ec4c496baa4b83d978d1f804722336a7b4e3f2fe11ae0",
-      "bytes": 4142,
+      "sha256": "c27a87982e51be31511556f35d00c56aa1cf1d838ae9411cdcc1f9ed0f22fa36",
+      "bytes": 4109,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/i18n-policy-hi.md"
     },
     {
       "path": "docs/index.en.md",
-      "sha256": "e01ebf79906ec2e28847b8b8cb710b48e6d67c3df9e4d8ce11e7eb98cda122bc",
-      "bytes": 2402,
+      "sha256": "86f3ea19e06e8b34e193a8bf5d5f3947338b5d27afba275935ded9dca1b113f8",
+      "bytes": 2347,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/index.hi.md"
     },
     {
       "path": "docs/index.hi.md",
-      "sha256": "d790cd5c35bb29fa95416eb3c70b80e534a49d9ba78f8c2e2f0379dbc512e069",
-      "bytes": 3921,
+      "sha256": "14df186e02f15fb9bf4d127f052877ed64e23c24b1062e52abeada2872ad12da",
+      "bytes": 3866,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/index.en.md"
     },
     {
       "path": "docs/jupyter-notebook-design.md",
-      "sha256": "71223b15723869fecc39bed102888c3bed70c1816f2b76d0998e3349871dd947",
-      "bytes": 10445,
+      "sha256": "da8a6deb41194d7ec7185cfd24a69c6d750ff84bbf55b78612a91a64592c2553",
+      "bytes": 10381,
       "status": "pending"
     },
     {
       "path": "docs/language-spec-hi.md",
-      "sha256": "2311e423df73a39cd6f145ecb6ae85da9e6f7a58b415080752e05145cab61b59",
-      "bytes": 70781,
+      "sha256": "88996fb343d3518f21b9617d922618468a3ecd6ff03ca891153452ef571f89f6",
+      "bytes": 70204,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/language-spec.md"
     },
     {
       "path": "docs/language-spec.md",
-      "sha256": "2a342624f46c0e670fbe028ea7a94b7d2fec13e4db2d3b2319932f53c0a4ba40",
-      "bytes": 47725,
+      "sha256": "f6ae6c5f47b70de125b11c01d1897fa7a382f91e85449799cf11878a1ff2290c",
+      "bytes": 46975,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/language-spec-hi.md"
     },
     {
       "path": "docs/managed-native-toolchain.md",
-      "sha256": "bf1ca2d0c301ff76f0361d32298a44aaf8263ec5e2c6718798c02043fce591fa",
-      "bytes": 18023,
+      "sha256": "1a269b8a05d7a4a2ae53931cd43e389172e44210c30068ab5a6665c88f402365",
+      "bytes": 17880,
       "status": "pending"
     },
     {
       "path": "docs/native-array-access-hi.md",
-      "sha256": "3d31f60b222d3d2a5a2148d7f15d8be220e03bd384c8043f9cf015fce4554f5a",
-      "bytes": 7727,
+      "sha256": "d3e72cb81b52ce6de5d3dd75c8c502ee59a269107353a22815683f882b2da763",
+      "bytes": 7700,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-array-access.md"
     },
     {
       "path": "docs/native-array-access.md",
-      "sha256": "69c8c9c79582b20ac249deda2a1b8cdc091453648761a7f9d6b1e865eb0b1e71",
-      "bytes": 3338,
+      "sha256": "088e7edb5695ac50c4ee4e6f4b27b8edadba1dd8258491e726a3604db047890a",
+      "bytes": 3315,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-array-access-hi.md"
     },
     {
       "path": "docs/native-boxing.md",
-      "sha256": "f33f0b7b6b9c3f5d88ad8c11fd1e4189ecc1f51b70723a8537b996db71c69b04",
-      "bytes": 10482,
+      "sha256": "0e47a7d79fa3dac1bf64c83e50d49b984a3d2f9782a5adbe4b01062ddf1330c6",
+      "bytes": 10326,
       "status": "pending"
     },
     {
       "path": "docs/native-bytes.md",
-      "sha256": "e12803e7cd825202554565718b0a625eaa13601eb74f33c389eaa88562695f69",
-      "bytes": 8602,
+      "sha256": "64be401fc11636fcce727df70e7b38cfb642c4531797016d21ddf61fadbb8632",
+      "bytes": 8503,
       "status": "pending"
     },
     {
       "path": "docs/native-collections.md",
-      "sha256": "fd910a694fe30eae1ec72ca3582d265a11e386105e34faef9207d8a43d0754f2",
-      "bytes": 13194,
+      "sha256": "b2d6ecec4e8a68062cfca86a0b122b83719d2c255ce3ac49ab902f7c4175e7d4",
+      "bytes": 13001,
       "status": "pending"
     },
     {
       "path": "docs/native-compilation-design.md",
-      "sha256": "286823265c7812d152c04b5c9ccd33c7e53f2ec7e2be67a9999cf2898ba9daff",
-      "bytes": 16149,
+      "sha256": "ea45b3fc1f92c4badf20960f1ee43b9794f157e33eba0af513d2ad0988c86d3e",
+      "bytes": 15900,
       "status": "pending"
     },
     {
       "path": "docs/native-console.md",
-      "sha256": "ca88f6603d1bf1e5c15584bbe55550c2d7280e7016f333fc96d107927fbca5c6",
-      "bytes": 6691,
+      "sha256": "0e33c6d9b39b3468473036ebc4b5236b393ccc03bfa8e8e091bb1bc06409eb00",
+      "bytes": 6690,
       "status": "pending"
     },
     {
       "path": "docs/native-control-flow.md",
-      "sha256": "f1aa468c22760d9ac58cf09e7f3a68cae647229b446704d5c02d9a7f268042c1",
-      "bytes": 7356,
+      "sha256": "59f86883cded2a4f178f69326083a0f217dd3cfd3e4615e60b260f34140f20ae",
+      "bytes": 7264,
       "status": "pending"
     },
     {
       "path": "docs/native-decimals.md",
-      "sha256": "3115dfcc5a1c5c30af45fb970a559d5b8008326db8c1c18f5a9d21cb5ba0303a",
-      "bytes": 12233,
+      "sha256": "3c9dee4a6ee467d38cf0687336cac92ab547c818f8e1e25cb3f36ab50ba402dd",
+      "bytes": 12088,
       "status": "pending"
     },
     {
       "path": "docs/native-diagnostics.md",
-      "sha256": "43037d85aa45a1b3e5afbfd59875219ef0456e028f5677bfc748ec7115977c9e",
-      "bytes": 7714,
+      "sha256": "42cf7cba0193e1194ce542a5deae7554b89da11bf7d474981f3971a594b0d2e9",
+      "bytes": 7619,
       "status": "pending"
     },
     {
       "path": "docs/native-enums.md",
-      "sha256": "6b8563a1c7f434af78d84ce7cd33553669897fa7be2da70fceda107931f272d5",
-      "bytes": 7549,
+      "sha256": "67bcdf27083e49aad4f6b7e5bd0bf0806be6e55e583d1f8548ce8866d97edeba",
+      "bytes": 7464,
       "status": "pending"
     },
     {
       "path": "docs/native-exceptions.md",
-      "sha256": "7e8152f78eaf97cfc0c03bf376237f692af7603689f95b8944c8dfe42e313c39",
-      "bytes": 11778,
+      "sha256": "b2af3ee425b08fbd52ebf42dae3eda468e670131ccc420b0b96d829e115cc18d",
+      "bytes": 11585,
       "status": "pending"
     },
     {
       "path": "docs/native-files.md",
-      "sha256": "6fe7ac73d36082c6e722db7634249123128b9cf1b68bdb4df63930b7a8740319",
-      "bytes": 5737,
+      "sha256": "c9d712c33c48fde998cf3059f67024f7b7c8a87e0da11f661cfbd848d7678e90",
+      "bytes": 5668,
       "status": "pending"
     },
     {
       "path": "docs/native-generics.md",
-      "sha256": "fd85ab85faa0487f83a85f9dfc8661fc954868e921eda014a09ec97bf7eaf4b7",
-      "bytes": 6234,
+      "sha256": "8c83c0aec52fb60a0e22b1058749b43829d9527f66c867915dbf423ec0dc464d",
+      "bytes": 6166,
       "status": "pending"
     },
     {
       "path": "docs/native-inheritance.md",
-      "sha256": "4b3c78c55c731ec84dd06feee94c587db98c0cbd665fdaa120a4207ae39b73c5",
-      "bytes": 8638,
+      "sha256": "c1be4f7ea2bb13b62aff856b1dcc527b8ea8610273e4169e0a85aa4481f99f47",
+      "bytes": 8503,
       "status": "pending"
     },
     {
       "path": "docs/native-int32.md",
-      "sha256": "a9d549d4446f567659aaf0ced0d333bd409cc4868cad76273308744e1bdee3b6",
-      "bytes": 9049,
+      "sha256": "7720c57fd0fc1ecd6a6886225d33303b3e3060513ee39e7ed0947c66540438be",
+      "bytes": 8945,
       "status": "pending"
     },
     {
       "path": "docs/native-interfaces.md",
-      "sha256": "510c64a46263eedfae4de2d834348c46186a3007405024ad38b72f43f25a52d4",
-      "bytes": 8790,
+      "sha256": "0e404faaab4bb08e198a6bf8a3728e76eb966cb609b9e5a37a909e11d870a38d",
+      "bytes": 8647,
       "status": "pending"
     },
     {
       "path": "docs/native-json-text.md",
-      "sha256": "6a689a88f4ad295ef80738d41f0ba248e6d8335ad2c488ca3d3afc791b38f776",
-      "bytes": 12772,
+      "sha256": "49fd63ab6b5d00929113d131c05d0995f3ab68fc8da42983279f1aa756254aa6",
+      "bytes": 12609,
       "status": "pending"
     },
     {
       "path": "docs/native-macos.md",
-      "sha256": "7da51a1ec4549ea8a294fd67154b8a882c1b729a3f4725a01170c09c42ace7e4",
-      "bytes": 8075,
+      "sha256": "4adccd6ebf4594cfcb7da0bfd4f2f01c53a98ff9f8a809a01d6c3d2789614ed0",
+      "bytes": 7955,
       "status": "pending"
     },
     {
       "path": "docs/native-math-random.md",
-      "sha256": "3ca5f2ce14681d3976aa63f88d63fb47eb8bc0c4c995f315fc54bea2e06b0650",
-      "bytes": 13308,
+      "sha256": "77b13d1a66b0f04f6aa07e833d452990a73d123cf53e5b7b34937e6439f6b2b8",
+      "bytes": 13157,
       "status": "pending"
     },
     {
       "path": "docs/native-objects.md",
-      "sha256": "5c80c1a5ac4df298ffd482d8108edf7bf9f1b6b3c9dca086638ccbe34cccacc0",
-      "bytes": 8617,
+      "sha256": "97cc2fa458559b67cd24ca4e4a34256738aab496ea7ccdc337c1862867bb50e2",
+      "bytes": 8478,
       "status": "pending"
     },
     {
       "path": "docs/native-records.md",
-      "sha256": "72691db4099044d9884de5c20c39b3f2f97c95e2c87d8d3731b156fb54d457bf",
-      "bytes": 8069,
+      "sha256": "4f849d3896aa1e88b769115c8ab306979c824fadb40ed481d2e89f2738ae22ea",
+      "bytes": 7979,
       "status": "pending"
     },
     {
       "path": "docs/native-releases.md",
-      "sha256": "06b998cfe43300bdaa54d678254ce16610d91532d604b723c90be452e5cf1e6d",
-      "bytes": 11072,
+      "sha256": "49d10438693625325ac6dd79bea4bd9f7cc1a5dea05aff04901fd68e44bac6ba",
+      "bytes": 10978,
       "status": "pending"
     },
     {
       "path": "docs/native-static-members.md",
-      "sha256": "b41bd00e321f87a2f023cd563e1b48aa9b438b57ef8705d4d2d9297fafc9f6a5",
-      "bytes": 8158,
+      "sha256": "fbf5a4b3fdf3ad1fb5fe0e351769d524f364860ca87c36ed3cbc935e5763096e",
+      "bytes": 8065,
       "status": "pending"
     },
     {
       "path": "docs/native-text.md",
-      "sha256": "5bc64ff6715a4ea356ba1c144257413360d5fda8b848122d93a1cbcbf3ca2b57",
-      "bytes": 8374,
+      "sha256": "fa2d9bba889e4ad70c3651c85b07430518fcefb623c9cee234ea55306cb7e704",
+      "bytes": 8234,
       "status": "pending"
     },
     {
       "path": "docs/native-time.md",
-      "sha256": "9e2f6e3d1863d1635cdb1eef2b4d1a98fc2c33c0ad5f8d50482c11c6ae737f5b",
-      "bytes": 6306,
+      "sha256": "0d0cf4a76387cc17b59da0e8c602cc9dede88472effcb51b0e37779d3ec24a21",
+      "bytes": 6228,
       "status": "pending"
     },
     {
       "path": "docs/native-vscode-debug.md",
-      "sha256": "0d25f7c85c2f65b1049fcd77b2921a1c5eec980e9d893e2184af5e9d679de600",
-      "bytes": 21498,
+      "sha256": "fcbc9a3b6e8d6adc5602222bde26a4ed50e47a2c7c666797d5df066167f95613",
+      "bytes": 21260,
       "status": "pending"
     },
     {
       "path": "docs/native-windows.md",
-      "sha256": "282d8b07d1b4077bd3f75df80f1316d6df42f25fa259cc4f1ea94bf1faf42e51",
-      "bytes": 8398,
+      "sha256": "f449551a7b871be4f8ed89763897719d1ef10929c3bf2fb71ca88573f5cdaba2",
+      "bytes": 8301,
       "status": "pending"
     },
     {
       "path": "docs/networking.md",
-      "sha256": "801b201f48e6d86ad8ff57174d697f9a93d57671309d6191f2aa01fdf093a453",
-      "bytes": 10796,
+      "sha256": "234303d6fcfcf19d46fa1e696949211e3f32e4335b4940842a906f7bca80ddc9",
+      "bytes": 10635,
       "status": "pending"
     },
     {
       "path": "docs/null-safety-design.md",
-      "sha256": "897e84d7f0d701b89768854607e22c81ad9c432f693e410e23143bfb256ec40d",
-      "bytes": 14083,
+      "sha256": "9f1924a086ea7b278b737b27f209be8ba40ddcc83ea988d9ee6718b9b3fb284c",
+      "bytes": 13933,
       "status": "pending"
     },
     {
       "path": "docs/objects.md",
-      "sha256": "817b3c31f9f2273cff864dc1abcb859917e71f13d9a7988ff378c4e1860e8069",
-      "bytes": 17345,
+      "sha256": "c2ee856a6bd1c0aeb441a79cd5180cae9726137e4531b02c9aad70c7d484e142",
+      "bytes": 17163,
       "status": "pending"
     },
     {
       "path": "docs/orm.md",
-      "sha256": "06d65c4a283478fbe1ae94ed1ac1768fe94e183a152876be2ffdae017a01267a",
-      "bytes": 16016,
+      "sha256": "af63979e340b18bd038a10dd488d2a9cdc1eba8321e5c63913822f6153b30d6b",
+      "bytes": 15833,
       "status": "pending"
     },
     {
       "path": "docs/package-distribution.en.md",
-      "sha256": "64f5ae5fbad40664b9837b0b0e703cc72c0521f34f47a0a6861c3cad460a3cec",
-      "bytes": 11091,
+      "sha256": "956b4bab89dbd391cf50ff9b69d3dce5a73d4eb6c2c488bab129695b99afc0da",
+      "bytes": 10875,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/package-distribution.md"
     },
     {
       "path": "docs/package-distribution.md",
-      "sha256": "a6cf59c0c2afe6902a8faebf0adbe471dc8d428c56031cadaee0ec590748ee05",
-      "bytes": 21361,
+      "sha256": "504c875335c6caf4041b37fac7c4a0098c4d085f083511c58eccf7dcca5b8bda",
+      "bytes": 21221,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/package-distribution.en.md"
     },
     {
       "path": "docs/projects-packages.md",
-      "sha256": "c3ea85acdffebbaa71125700f302e45e9ea1b8ab62f12ff905f688562f6c7a3b",
-      "bytes": 9826,
+      "sha256": "ad3e2d3dd66a0f85572264efbe25b3d7455da700518c708b0b532ada1959774f",
+      "bytes": 9644,
       "status": "pending"
     },
     {
       "path": "docs/python-bindings.en.md",
-      "sha256": "e131219671ebcf5a10050f8de39592cd58cee666a2da6480ed22876404b5d2fa",
-      "bytes": 2313,
+      "sha256": "21a382fca455d5ebdd0b5b2eb9dced3973bb670fdb78842d75f35f6f695d939c",
+      "bytes": 2272,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-bindings.md"
     },
     {
       "path": "docs/python-bindings.md",
-      "sha256": "c3518a2703ce1d9f9653df244666d49d590be18eecf9e14796a2835daf428f6e",
-      "bytes": 3928,
+      "sha256": "3c04fa25f42caee2272d7e727f6dcd4d2a1be2fdc7f1277ddd1a5db5755b8009",
+      "bytes": 3892,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-bindings.en.md"
     },
     {
       "path": "docs/python-excel.en.md",
-      "sha256": "edf3a4a0ff15de55876feae06006fdbeb9bcec5340bf74278f59a6031619dcbb",
-      "bytes": 2685,
+      "sha256": "16d9641a3cc79ecf10127ef0e784ede740cd5a1e1d9117e579b16206ae0ffb8f",
+      "bytes": 2640,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-excel.md"
     },
     {
       "path": "docs/python-excel.md",
-      "sha256": "45881134f91611251b6c749077e40ebecb0c060e8b3f008e193e8f13192ba9a9",
-      "bytes": 3408,
+      "sha256": "6c52ba215f0f592c4802074394bad8424d84451d615d4334b87eb9cb879754e8",
+      "bytes": 3372,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-excel.en.md"
     },
     {
       "path": "docs/python-interop.en.md",
-      "sha256": "573b31b51b26458d4ce4413abd500cb1cac38588374c46ae5097755c5516dd9a",
-      "bytes": 6116,
+      "sha256": "64939e63a42b7508643a909b44548596b1492ad00c30eb1ca88e8218cec6f38e",
+      "bytes": 5993,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-interop.md"
     },
     {
       "path": "docs/python-interop.md",
-      "sha256": "d90992d6d1fbf43b209cd6372a8ed19b5a3b72cc4eee1dfab851faa404c6920e",
-      "bytes": 8749,
+      "sha256": "da791c37d08103652d49f794accd8d497158510ae6e0d7f8f446a6e8546ec5db",
+      "bytes": 8660,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-interop.en.md"
     },
     {
       "path": "docs/python-plot.en.md",
-      "sha256": "5c73366180333d4df9f8a7dc7e97560e221eb0c764bb54daa862f4411923a647",
-      "bytes": 3852,
+      "sha256": "fa4b99157c6a8329858684218275ac8ea897d21013718958926196aaf0dfabf5",
+      "bytes": 3777,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-plot.md"
     },
     {
       "path": "docs/python-plot.md",
-      "sha256": "a9ef744257b93247a08c72fe325f4cdf7a64ff1efd1e3ac0a4d1036799cad579",
-      "bytes": 6513,
+      "sha256": "21f327c07e0c7a11aa0f6ac2b21fb73a6c9774f712f90e9192f2c94cd4fa33ae",
+      "bytes": 6442,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-plot.en.md"
     },
     {
       "path": "docs/roadmap.md",
-      "sha256": "9e1dc5e614783793d6018a4dc487d57e760beac8e2e5d235dfe8c68c1cca58ca",
-      "bytes": 9475,
+      "sha256": "f095af7e9aa1e1edc51acca5c66fb594b58aa61c2d2dbea395bdf61bb16d96e4",
+      "bytes": 9347,
       "status": "pending"
     },
     {
       "path": "docs/setup-github-hi.md",
-      "sha256": "420fa59b0b257e04ae4acea3e60b4dcb5f5ffbdd2b1294f88a1b632b9b779bec",
-      "bytes": 975,
+      "sha256": "d5ba332c5d2f8acb1fd138d4f82beef047f1c539c21cd94d9b96588d0b4f83b6",
+      "bytes": 959,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/setup-github.md"
     },
     {
       "path": "docs/setup-github.md",
-      "sha256": "fcd4ad856d53ee694ade6e8eaee9b01d10cb82aa6709002fbc4117f5f4791faa",
-      "bytes": 574,
+      "sha256": "79868f0909b455ac185267c7fc592dfc6459af48d2354877d38e7bd3a299fee5",
+      "bytes": 558,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/setup-github-hi.md"
     },
     {
       "path": "docs/source-packages.md",
-      "sha256": "87376f693ef39b7ea2e47d1d8896995dcbc4e60b62b47eb3b41acd708b969f44",
-      "bytes": 11884,
+      "sha256": "2ad3a7ce3e94384dbfc4a228c4f5e0cf16ca6291f54b7d7a1426d5b262dd1142",
+      "bytes": 11674,
       "status": "pending"
     },
     {
       "path": "docs/sqlite.md",
-      "sha256": "39e645ec063f41b23d0c2e306338d52283f8278ca9b181c00ef1b0ab4a740486",
-      "bytes": 9563,
+      "sha256": "9a680a0a99aab35637b1eacbee118117ed43f95024d56fc313dd4eb18fd13ac6",
+      "bytes": 9429,
       "status": "pending"
     },
     {
       "path": "docs/standard-library.md",
-      "sha256": "0b045caddefb53bfaae7482130134673718ddb26c6f68854a3ec8080a78ee3e9",
-      "bytes": 18690,
+      "sha256": "a5275e47917fd0c7f83474fa72304bcd643ca494186c1a59be583e849fc0d872",
+      "bytes": 18396,
       "status": "pending"
     },
     {
       "path": "docs/switch-hi.md",
-      "sha256": "bf5b7beda308959a783efdb9a8bc74c344acf88b95963dc53b941dea5cb10de8",
-      "bytes": 7674,
+      "sha256": "93c07fa9810f4f619a2afc53b3e15b3b89f2406d3fa10468e4f15c6fdc6b657c",
+      "bytes": 7617,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/switch.md"
     },
     {
       "path": "docs/switch.md",
-      "sha256": "17c3eea52bdcb249580c7135bea525e8bf6055ed1710800a95ef12a928e88e11",
-      "bytes": 4474,
+      "sha256": "459568c1a97ce2c25083292e3685a268ff0fc2ebdb867577510dcf41f5259be9",
+      "bytes": 4392,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/switch-hi.md"
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.en.md",
-      "sha256": "d981cbb61e755533ef6a9e90ab4f69473856eedfb4d8998ef303336ac7eddb7e",
-      "bytes": 44003,
+      "sha256": "491d4188b7b2558ae7420d513f17cb6fe22b9c1b5e3997a71361d8c667f79c0f",
+      "bytes": 43291,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/tagged-unions-pattern-matching-design.md"
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.md",
-      "sha256": "fcc24087050066fc144e5e35439e2bd08fbf217e126ccba6667f1127a0492a88",
-      "bytes": 62816,
+      "sha256": "1cfa94c31af8c9234c98c12473b295b0c0445754723bfe5a0b81a72c8de55320",
+      "bytes": 62159,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/tagged-unions-pattern-matching-design.en.md"
     },
     {
       "path": "docs/tagged-unions-validation.md",
-      "sha256": "141c8211db48540271b414fe89043a718c05bc56a9ddfc93181ab698b90dee4c",
-      "bytes": 9984,
+      "sha256": "4b3297cea54a2f450347f60067f4a7e3f1f8a8bae8084d963894ccb4f84d49c2",
+      "bytes": 9932,
       "status": "pending"
     },
     {
       "path": "docs/task-core-implementation-hi.md",
-      "sha256": "5284dde114f69f49ddcdc8e657a7945689826bbad368dabe7e44dce7341f2c49",
-      "bytes": 13782,
+      "sha256": "913276a848637575079b998baa852a71b2bc001b064d503ad8d1c4ab01437109",
+      "bytes": 13737,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/task-core-implementation.md"
@@ -923,1614 +923,1614 @@
     },
     {
       "path": "docs/text-operations-hi.md",
-      "sha256": "0204426fdd6102633d3184e162cb08afa9d2fd6649a7342a25e24aba2e68bb86",
-      "bytes": 6692,
+      "sha256": "42f09556ca0ffa345e3afbb7bb2af8bc75c81bbb2c9a6c627e35e3b01f3a8a20",
+      "bytes": 6660,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/text-operations.md"
     },
     {
       "path": "docs/text-operations.md",
-      "sha256": "c73407be59326d61c6ffec6241bcef7e1ae38bbdc473c158c9c2b6bf3678333e",
-      "bytes": 3471,
+      "sha256": "468f9ce4c8eebfa6ae91141eee2d3ec82f6239587d39ec7bd78ccbb7eae79db6",
+      "bytes": 3426,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/text-operations-hi.md"
     },
     {
       "path": "docs/typed-c-interop-design.en.md",
-      "sha256": "dedfd3b4ae02b49b3d4099630a4751bda362518d1bfb9cb29f5d59739b415558",
-      "bytes": 30608,
+      "sha256": "9c8896d1934db554ee67923c4c9bd9b0097113013ad9738c800955e37b950fa6",
+      "bytes": 30139,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/typed-c-interop-design.md"
     },
     {
       "path": "docs/typed-c-interop-design.md",
-      "sha256": "7a2020a13fcef0a5b2007e430aec04d3073e1ee24cc2c1bbf85774a73acd9f37",
-      "bytes": 45382,
+      "sha256": "2925952c4727fbc45c1eac4991c97d18148abfc862de948bfed8458e13973ea3",
+      "bytes": 44922,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/typed-c-interop-design.en.md"
     },
     {
       "path": "docs/typed-c-interop-validation.md",
-      "sha256": "3ea699d500b31785895d71caf396e413d210a311fcdf94de1978ac59763ab1f5",
-      "bytes": 6970,
+      "sha256": "708051624b6fcfe36a9920626dfcd911891a4de4bf2e2f8fe778682fbba3036f",
+      "bytes": 6872,
       "status": "pending"
     },
     {
       "path": "docs/typed-c-library-bindings.en.md",
-      "sha256": "7cd5ee46bfbb48e99bc10ce6c3e00ff09d0a16dcd3cafc817fc16f0ae5417639",
-      "bytes": 6908,
+      "sha256": "50f60c65b928bda98c195bb546f7fc23ff6e389e1d1e34464a13c13064923e0c",
+      "bytes": 6794,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/typed-c-library-bindings.md"
     },
     {
       "path": "docs/typed-c-library-bindings.md",
-      "sha256": "b7db9f62ef3d8d97056c247f83a96ce2ae6aec80c3678716fa075c7eb8c37105",
-      "bytes": 9911,
+      "sha256": "d2715c08f0e8905284456daa3267de450145eee5f3595c42f50a0a84138adf6a",
+      "bytes": 9802,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/typed-c-library-bindings.en.md"
     },
     {
       "path": "docs/types-conversions.md",
-      "sha256": "f33510883710c7e005714d5d043f076c993ba549410835370d211332eea5f477",
-      "bytes": 25672,
+      "sha256": "296e1c73d65a120e8b440306dec5b2b554ff47516c712b24116da9b55b54c712",
+      "bytes": 25396,
       "status": "pending"
     },
     {
       "path": "docs/unicode-identifiers-decisions.md",
-      "sha256": "f602b985a7f4be7fab82fd69d25e6648a69e9a8ac4d01fb53fc33507aa462dbc",
-      "bytes": 3821,
+      "sha256": "2e5eb93831ee4aa979bcaf62c6199e54a1236123d65230ec2f5a709e94ce8bde",
+      "bytes": 3788,
       "status": "pending"
     },
     {
       "path": "docs/unicode-identifiers-design.md",
-      "sha256": "12a7b260fb1fe73d6d29b91ff87981cc088b42fb80de5e400fd73ca09b85bf06",
-      "bytes": 19781,
+      "sha256": "a602c102f187d378b0f7bd6587daff7a71011bc19c0ee2bcf3a75629ae977443",
+      "bytes": 19606,
       "status": "pending"
     },
     {
       "path": "docs/unicode-identifiers-repertoire-review.md",
-      "sha256": "ed7c56a6b819652c2ba3696123cd7e6b0515c59489814464ca3a3db52ce13a1f",
-      "bytes": 22996,
+      "sha256": "8b47e00acdb5ec456de608fd3f2f5b59cbf8740fb7c18edd8a58e404b058ce4b",
+      "bytes": 22812,
       "status": "pending"
     },
     {
       "path": "docs/validation.md",
-      "sha256": "02f37d00dbd0a52a3dd4690c9865784d4b9cbfaa8521e1bcd26ac8728fedcfc8",
-      "bytes": 6323,
+      "sha256": "14306b58019e2401a890cc8ee11d6dfb50e26df4daad3766a7a53c7ce4d9a8ff",
+      "bytes": 6237,
       "status": "pending"
     },
     {
       "path": "docs/wasm-browser-hi.md",
-      "sha256": "0d57a7910fb94da0eb62cca100d2c831f4e2a9a7ffc2d54c5a86973b53493cd1",
-      "bytes": 10962,
+      "sha256": "3c955da98b3004d9cc5fbe97ce5c2958edafc8f8890c02b7984faca0a38bd2c2",
+      "bytes": 10892,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/wasm-browser.md"
     },
     {
       "path": "docs/wasm-browser.md",
-      "sha256": "6ad44bee0fa010ecd045df609b84ef83a0fc35ce3852ee95adcb377c86aa6cac",
-      "bytes": 5671,
+      "sha256": "cb9563dbe3fe41c0e683dc3f33a7e3dd0fe1f8dec0dc50865b38f92725ea3705",
+      "bytes": 5590,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/wasm-browser-hi.md"
     },
     {
       "path": "docs/web-applications.md",
-      "sha256": "bdf97801cd354fa0e1a1099f17f05379aad00ee37fcd171febc768463598abcd",
-      "bytes": 16365,
+      "sha256": "eda453635bf52b240db7f2e77cb695ba4e7c91db999c2ea51116d4dccbc73ea0",
+      "bytes": 16233,
       "status": "pending"
     },
     {
       "path": "docs/websocket.md",
-      "sha256": "8eaab9a7e991cb2b4ecdb6b2326a4e97c7364a168e7c9548973008494d1b3d9f",
-      "bytes": 10243,
+      "sha256": "4245c921470e6c60d8e8c2ea7eae6ef04a6efdbb8648d3a57cfa01fa487ba09d",
+      "bytes": 10176,
       "status": "pending"
     },
     {
       "path": "editors/jupyter/README.md",
-      "sha256": "7417d32089617cc28e7b541bd39566e0f83c42bf6226b4be3a879f4897e3d515",
-      "bytes": 28568,
+      "sha256": "a40add673eba2e9e2c0a97f9dc9078de012245c092781b9e3a1536f4d1c8efcd",
+      "bytes": 28295,
       "status": "pending"
     },
     {
       "path": "editors/jupyter/RELEASE-hi.md",
-      "sha256": "e2a9528ed1808094f9219000da6986c54f959438ea5deca3fccf14a61624db49",
-      "bytes": 1499,
+      "sha256": "f3871c8861004960a74dd2c23e90353564c54131393e8aa6c7ee73601f83e30a",
+      "bytes": 1485,
       "status": "paired",
       "language": "hi",
       "counterpart": "editors/jupyter/RELEASE.md"
     },
     {
       "path": "editors/jupyter/RELEASE.md",
-      "sha256": "bcad0ec186d03d8a47c26a0c86021ea9c3566f793bb27ae55981890194f33724",
-      "bytes": 918,
+      "sha256": "d77ebb11fbc5029f816f3d863b50266bbb572c87c8e2c0b0cffb1dde3d0eca91",
+      "bytes": 904,
       "status": "paired",
       "language": "en",
       "counterpart": "editors/jupyter/RELEASE-hi.md"
     },
     {
       "path": "editors/vscode/CHANGELOG.md",
-      "sha256": "77ba6299b5c9d4afb69389785d7254875f5edcad8e183120a31cdbe863de165f",
-      "bytes": 20145,
+      "sha256": "8e3f8f0ba6f96264fbcba3afc5e3a826080dfe16bc4d27d7090d966039462bcb",
+      "bytes": 19801,
       "status": "pending"
     },
     {
       "path": "editors/vscode/README.md",
-      "sha256": "9bd3c52f645d4d9fdb9a6bd051683b9a6467f1ba2c625a05fc0223d89be3bd79",
-      "bytes": 74857,
+      "sha256": "82dd3561e173ec7c66f7a6d1ed2b14ab1443cbbc6a68de6e3b8b6dfffed9f6e2",
+      "bytes": 74159,
       "status": "pending"
     },
     {
       "path": "examples/android-offline-task-list/README.md",
-      "sha256": "e3ddfb6a2c987a4e6703f02b05eb48be774a2468e067569dddcb5577db36a1dc",
-      "bytes": 8980,
+      "sha256": "bd9da9d44ad1d3468ef9f6a291f18f3ba632817ac8445a67e08695df87d3ee2f",
+      "bytes": 8923,
       "status": "pending"
     },
     {
       "path": "examples/auth-sessions/README.md",
-      "sha256": "81777407bc44620e136bca13acba9ec10f85c53d3a7c6f34a779dae2363d70ce",
-      "bytes": 8830,
+      "sha256": "d10c41452ca93210ce2afa94d4257b2e385cb10b586dc7cd54b01499ed69a0b3",
+      "bytes": 8719,
       "status": "pending"
     },
     {
       "path": "examples/http-sqlite/README.en.md",
-      "sha256": "b377c69998d4342c6ffc689eb0e80137f8a9460c01bb96f77c1eeae29ad345f8",
-      "bytes": 1361,
+      "sha256": "ef65caa68101f3289692a72e84bc80fb2574f73b20e3b2c485eb6f3bfef93df7",
+      "bytes": 1336,
       "status": "paired",
       "language": "en",
       "counterpart": "examples/http-sqlite/README.md"
     },
     {
       "path": "examples/http-sqlite/README.md",
-      "sha256": "f0d4599933855ad17f6e54a25986e77499ef3f859c9a2cca762d4398db7aa7be",
-      "bytes": 1880,
+      "sha256": "519e5b5f78a9837eef65558f0a0ef59f28ae87770de6fd02dfc0498109c7c233",
+      "bytes": 1851,
       "status": "paired",
       "language": "hi",
       "counterpart": "examples/http-sqlite/README.en.md"
     },
     {
       "path": "examples/live-task-board/README.md",
-      "sha256": "f6864e92b3fbfc7f737d742d0d5beffc1bd769b004158e7dbc25234f55a8060f",
-      "bytes": 10647,
+      "sha256": "e437c791e96bfcda3317775e600c8d895631d593ca0ac5b564821e518ea203be",
+      "bytes": 10586,
       "status": "pending"
     },
     {
       "path": "examples/live-task-board/deployment-hi.md",
-      "sha256": "609d2b24db9df3156f6b6f34079247f84fac0d5e06f06900da2a749e959b205b",
-      "bytes": 7793,
+      "sha256": "75d4cc9a9cd5637cffe6198f7baaa645dffc8401777576ba1e5e746754231a60",
+      "bytes": 7689,
       "status": "pending"
     },
     {
       "path": "examples/orm/README.md",
-      "sha256": "b8f6a29f3bda8e9d084e5ef2498f6ec97497d8d530713fc7e40d1188e448ca36",
-      "bytes": 3939,
+      "sha256": "9d48e3f5aa1046298f5a9bcb9382d5d23825a4375e6d14d4f9b7097a431a665b",
+      "bytes": 3878,
       "status": "pending"
     },
     {
       "path": "examples/packages/README-hi.md",
-      "sha256": "5ea3fc2e2776356e18e03b95e095b9a3da5b7544906d96babcc24e393e54f9a2",
-      "bytes": 2240,
+      "sha256": "3be6c4974848af52373fd92e509b74d8689f4f4c3116ab2a1457decd2488e4e2",
+      "bytes": 2210,
       "status": "paired",
       "language": "hi",
       "counterpart": "examples/packages/README.md"
     },
     {
       "path": "examples/packages/README.md",
-      "sha256": "d6494c5213877902bbb6fc324437d6934e52c8e51e3d8885f94bc841b7cb0dd2",
-      "bytes": 1384,
+      "sha256": "f3d310e0a06e97a3393bb4b4bbde351ad739fc271e4fe738ff49cdbe0b6505a8",
+      "bytes": 1350,
       "status": "paired",
       "language": "en",
       "counterpart": "examples/packages/README-hi.md"
     },
     {
       "path": "examples/sqlite/README-hi.md",
-      "sha256": "61970fb92215e823572a7481bb2e1e666dbd676e805b230268d39fb987ffe3d0",
-      "bytes": 1377,
+      "sha256": "b60f3116a5d9b990e76155226e33f9a697897120cbfe45ad0633cb1e248ae943",
+      "bytes": 1368,
       "status": "paired",
       "language": "hi",
       "counterpart": "examples/sqlite/README.md"
     },
     {
       "path": "examples/sqlite/README.md",
-      "sha256": "91eba05baa45bf94abf35347e664c7d813d0fc2571a65209853d645a4cc97134",
-      "bytes": 699,
+      "sha256": "2077e9c6620ece2da8588df199dd3d191e4c0b9fcc4c5fb86a14225beef15c4d",
+      "bytes": 688,
       "status": "paired",
       "language": "en",
       "counterpart": "examples/sqlite/README-hi.md"
     },
     {
       "path": "examples/typed-api/README.md",
-      "sha256": "969e388c9541a49f7697cd701a1cfc025df89e4b72220c7490d9f8742e18f138",
-      "bytes": 2120,
+      "sha256": "c2455a4c8a6069a390da67f4000632388de685f339982a1356702faacf9aeb66",
+      "bytes": 2099,
       "status": "pending"
     },
     {
       "path": "examples/web-tasks/README.md",
-      "sha256": "b28849565bcf7cd7f76291fa8bf389867a3f11093fd6897a0bab00d8a5b84d16",
-      "bytes": 6171,
+      "sha256": "138d3bf4f641f59ac000ad6a7e705090dd521ce6d06e883e89f08743e7897483",
+      "bytes": 6103,
       "status": "pending"
     },
     {
       "path": "lessons/01-output/README.en.md",
-      "sha256": "9421774f3cb2f1405b7f7b2d99aed5b865853522741ee89a3754beb1f0871cac",
-      "bytes": 2744,
+      "sha256": "1df0c7182c404f2f7ccf7638b654b3533d96acb3c92fd8a84ccd9a2b2f8f2024",
+      "bytes": 2681,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/01-output/README.md"
     },
     {
       "path": "lessons/01-output/README.md",
-      "sha256": "58850406ea480cc1bafba4495a2632134480a785f074627286634be7a580cdaf",
-      "bytes": 4420,
+      "sha256": "edc1b54827d5f1e4e26df6d0b01f9628c17f2af3c91ebb8bc6dff6fed6f1795e",
+      "bytes": 4370,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/01-output/README.en.md"
     },
     {
       "path": "lessons/02-values/README.en.md",
-      "sha256": "f0da9c8b110ed849b368b9500e49ab4158966f0308e4238eeafe8b0d397ab283",
-      "bytes": 2540,
+      "sha256": "362e94024268b2a98694555d83499e8d42c5602fb655616eeffd1308d76e5a28",
+      "bytes": 2477,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/02-values/README.md"
     },
     {
       "path": "lessons/02-values/README.md",
-      "sha256": "05cb51f359ebc153f40f6dfa1aaeaae560cb34c8c095afe48129a88acccc95f3",
-      "bytes": 4189,
+      "sha256": "084141bfe93dad435d0b188699dfdc9cd02981557874bbeb33abc3ba6a32d586",
+      "bytes": 4139,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/02-values/README.en.md"
     },
     {
       "path": "lessons/03-decisions/README.en.md",
-      "sha256": "b00375c366f62a7e5e97fed73bebe47635bc129415bcddab970fbf947676c272",
-      "bytes": 2507,
+      "sha256": "2b3cdc05d93356deee034a6c33993aa8bf92cf7d810b2bb2502027d1e80f657a",
+      "bytes": 2441,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/03-decisions/README.md"
     },
     {
       "path": "lessons/03-decisions/README.md",
-      "sha256": "8388af80e91fffdf5e19844a7c1c4170bc31d926544f83e59bdff11bd90e717f",
-      "bytes": 4134,
+      "sha256": "9cbc997269815af6a92b6a225e8a5d5126e7b881418165ff4e00b3a1f2eeb27d",
+      "bytes": 4081,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/03-decisions/README.en.md"
     },
     {
       "path": "lessons/04-loops/README.en.md",
-      "sha256": "7e084fd300f2bc36746286cf084de446636d3f4dfaee534f56bb40b88634d0ca",
-      "bytes": 2575,
+      "sha256": "80e4b4783e2b92c1e3c1c4c4a4c08d9f346bdcdb3f8f21e9152a0f0ea31bb936",
+      "bytes": 2510,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/04-loops/README.md"
     },
     {
       "path": "lessons/04-loops/README.md",
-      "sha256": "e20727793f77730ee217e9a140bfce40628fb55421e8cd17ac8ca3f1a940b380",
-      "bytes": 4276,
+      "sha256": "76fbabdbffdbfe8d5ea027d575cf19205b603ef60724bbfa183c56e1a004d38a",
+      "bytes": 4224,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/04-loops/README.en.md"
     },
     {
       "path": "lessons/05-functions/README.en.md",
-      "sha256": "fcd0d6a8e77547ec3816c3e33e0741fd0aec81915d5018ab651d2030fbddd3a0",
-      "bytes": 3435,
+      "sha256": "01bbdcce24c6b2a8ec3c090bdc0e72dfb269f3085b1a16e4955fb6ceb96b57c7",
+      "bytes": 3358,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/05-functions/README.md"
     },
     {
       "path": "lessons/05-functions/README.md",
-      "sha256": "23b89567c4dd4a589f8cbad3f78bb41c096847893870bac9152326874e6c90b8",
-      "bytes": 5885,
+      "sha256": "e09a8e94036a01d699d577cf3373d0b9fe4d8d1e6aabb9b314e43a546d95da6d",
+      "bytes": 5823,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/05-functions/README.en.md"
     },
     {
       "path": "lessons/06-recursion/README.en.md",
-      "sha256": "122a048f7ac4e15a51f8ef5ee0fb38f23ca6d793aa994d7e5908e7f70d55a856",
-      "bytes": 2818,
+      "sha256": "c1a13bc7b665e84cd0ea0fd293bd9ef74903453ce022967efa882aad40c8510e",
+      "bytes": 2751,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/06-recursion/README.md"
     },
     {
       "path": "lessons/06-recursion/README.md",
-      "sha256": "56c41dc30f8973a34fd2f0b5bbec7eac140cd8839e10a145e314e1449a04d3f3",
-      "bytes": 4617,
+      "sha256": "6f1e1395e41b38ef69af1873c5e8086bec7d417f4f3d01d9823dc2f820067e16",
+      "bytes": 4563,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/06-recursion/README.en.md"
     },
     {
       "path": "lessons/07-arrays/README.en.md",
-      "sha256": "8ea5ff44b836e691c56b9da403731fff175d5fdcbecd0e18f9112975837d9f5f",
-      "bytes": 2487,
+      "sha256": "a4c1dad858771f790b754a2e28ea2ecdad429cbe6e90b500a3fc83bdbcde61c0",
+      "bytes": 2424,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/07-arrays/README.md"
     },
     {
       "path": "lessons/07-arrays/README.md",
-      "sha256": "4bfad7f30721807953255d5af7b5fd4c168405719bcec32485c28db5a3b651b0",
-      "bytes": 4227,
+      "sha256": "a02a80c2799ee4923ebb5462cf09cd4b19ba79b98b1f885227bbf6cf5b8b1fd3",
+      "bytes": 4177,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/07-arrays/README.en.md"
     },
     {
       "path": "lessons/08-collections/README.en.md",
-      "sha256": "fde75453d6c3f63f11f99fb6416ab427d1b988ed4abec077271ee0bc23391c4c",
-      "bytes": 2478,
+      "sha256": "34f8955fa20406780f4f7c49ea2378df26237e11b11122578e4fd07a70412714",
+      "bytes": 2415,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/08-collections/README.md"
     },
     {
       "path": "lessons/08-collections/README.md",
-      "sha256": "0194e93aa9c4c7d22dc0a6ff74c9f6a6a96a0a0074437610f1efcf66a65a434f",
-      "bytes": 4280,
+      "sha256": "1568d21caad5b7ba702b6e859d1e8a639fe315e4a7a2de41dad6dff207142908",
+      "bytes": 4230,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/08-collections/README.en.md"
     },
     {
       "path": "lessons/09-selection/README.en.md",
-      "sha256": "72d97fd7776981537021b32fe1d76865611b15d3fea25a7f358ef6c800fbef40",
-      "bytes": 2548,
+      "sha256": "4475cb82dcf88466b6787d20b4413773d327457d5bc0397a8d5fb4be347c8691",
+      "bytes": 2483,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/09-selection/README.md"
     },
     {
       "path": "lessons/09-selection/README.md",
-      "sha256": "bc5ab6f9c0a2a25fbc2338302b4270db98250b669482e31fc30d3421d67fb2b1",
-      "bytes": 4178,
+      "sha256": "41796d1e6cafc8c9e403dfd4a53d5753c6730644175103ef146c273007d502bf",
+      "bytes": 4126,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/09-selection/README.en.md"
     },
     {
       "path": "lessons/10-objects/README.en.md",
-      "sha256": "3684c02b51858e4b3706de28386e05d6a6336a09a30dfaa36ba5912559e2252e",
-      "bytes": 2654,
+      "sha256": "70f1d7cfbec549c3d0d4621fb517fa6be085ea0ee1908ffa17514dba0c3bea19",
+      "bytes": 2591,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/10-objects/README.md"
     },
     {
       "path": "lessons/10-objects/README.md",
-      "sha256": "b86e59747700067154b5e2c0738fa31269591f1c2f304aace895fc511cfb4a7a",
-      "bytes": 4525,
+      "sha256": "b72dc307feaa66edfe140411380cfd93170cdaaf61825f08cb20ada42ad5fbb9",
+      "bytes": 4475,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/10-objects/README.en.md"
     },
     {
       "path": "lessons/11-exceptions/README.en.md",
-      "sha256": "8ac12946b563b3f24fbb671a55ee8761b2b41434e92d5833c3b9f08e7a0e6fdd",
-      "bytes": 2706,
+      "sha256": "c91c42a5e059d9005b0bc77c529c498e2b2997e200cb6914e313f1623647b37e",
+      "bytes": 2641,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/11-exceptions/README.md"
     },
     {
       "path": "lessons/11-exceptions/README.md",
-      "sha256": "bfcaa4696d9c09b80b430461e28d84d0552d2ef07083829e66263a16726d23a9",
-      "bytes": 4458,
+      "sha256": "a89c11045ad18f5c615f46c26aae15422e0664d0e1b448a332c776bbe8928d8f",
+      "bytes": 4406,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/11-exceptions/README.en.md"
     },
     {
       "path": "lessons/12-packages/README.en.md",
-      "sha256": "73af39eda259bda3e5c2c2cb71bd4b6705d55a9c59afc6949c9e96473809ee97",
-      "bytes": 2504,
+      "sha256": "2444b1be4ec26eb1775d2714859630597d2637951ddb3dca6e4817836c080434",
+      "bytes": 2459,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/12-packages/README.md"
     },
     {
       "path": "lessons/12-packages/README.md",
-      "sha256": "ca4d131ef473ebf0a6faef36d2b00559b243a8432cc5608271c456c30c4d05e1",
-      "bytes": 3841,
+      "sha256": "ad6fa1c624cbb065fd154c9aa1b1c3a6457bb24885a4b8391d52d0297261df06",
+      "bytes": 3798,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/12-packages/README.en.md"
     },
     {
       "path": "lessons/README.en.md",
-      "sha256": "41f99f4a42a1067eedda5dd36b1cd6189d6a2c6f51005203e28044980e1120b5",
-      "bytes": 5690,
+      "sha256": "441446127343062946eb49938dab64aa0ef79b2cde853a584d46c8c9c4d566c4",
+      "bytes": 5613,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/README.md"
     },
     {
       "path": "lessons/README.md",
-      "sha256": "8a061b9ba5cc275af291f0a280f442076d382b7ba10c08b245fdd9e5cb17a53a",
-      "bytes": 9166,
+      "sha256": "a4150e24e1abffb4afc94647570f380eba2c975cf13fa415f5abf8510020d3be",
+      "bytes": 9076,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/README.en.md"
     },
     {
       "path": "lessons/concept-map-hi.md",
-      "sha256": "a0c9d9c97221bcab3be499a8d46a138f832c4fe997ea14df2095f1c05af713c2",
-      "bytes": 11097,
+      "sha256": "28fa4d04f87c4dc67551e1f6a4489422e3eff648074a6efa90e51e16885bdcc9",
+      "bytes": 10992,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/concept-map.md"
     },
     {
       "path": "lessons/concept-map.md",
-      "sha256": "5a5682250d34e20b99c00774cc7457e450349a048acc0c8b5f094d89fc8cc1cb",
-      "bytes": 6555,
+      "sha256": "7a76de7ee6a642ccd7cda724fcfef679d1f84b6dbc0190a5da99eb73de4ac8f3",
+      "bytes": 6448,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/concept-map-hi.md"
     },
     {
       "path": "lessons/teacher-guide.en.md",
-      "sha256": "45a2dd22b7e3af7a06ed35a0c6d6e75c65000a618493f5b67b2206a00d165c3f",
-      "bytes": 4561,
+      "sha256": "845cbe612f63f85aa15f494b9c63e47687c7820f62933424c91d1792f84ba06e",
+      "bytes": 4496,
       "status": "paired",
       "language": "en",
       "counterpart": "lessons/teacher-guide.md"
     },
     {
       "path": "lessons/teacher-guide.md",
-      "sha256": "3779ac2efc14986666b9ece94fb54032121eb0e02ae9396c0be6c8e15db4476d",
-      "bytes": 8267,
+      "sha256": "b96758a659b01e77d2ddf88c22bfc451c664ef3386f7485c79e520c1e5411220",
+      "bytes": 8194,
       "status": "paired",
       "language": "hi",
       "counterpart": "lessons/teacher-guide.en.md"
     },
     {
       "path": "packages/README.md",
-      "sha256": "ead30f3b9dae51bc51af6033b875c2832a0bd9de93aa575b9d5c425c38768813",
-      "bytes": 2805,
+      "sha256": "94e1958b588f650d6064d25b36d96297220948fb6bbaa2c1e1b63d93d0efe894",
+      "bytes": 2768,
       "status": "pending"
     },
     {
       "path": "packages/examples/text-utils/README-hi.md",
-      "sha256": "d9ab5f7dac85bc70dfc0f1bd1a5f046a97449d74bbbf262cfd6c5d40c64e11c5",
-      "bytes": 801,
+      "sha256": "649b0c1f4ce69a3309df054856dcfc63ace85b5ca92a501448a4e29159ef0b62",
+      "bytes": 794,
       "status": "paired",
       "language": "hi",
       "counterpart": "packages/examples/text-utils/README.md"
     },
     {
       "path": "packages/examples/text-utils/README.md",
-      "sha256": "9e04b7794e4e31a2e90a335f302147ebf13f33d66c09923d37c3e54cdbb8a726",
-      "bytes": 529,
+      "sha256": "4186efd87512cd79879fba7f64fe106790fb7a47128d367dcc4f0ee056f421a5",
+      "bytes": 519,
       "status": "paired",
       "language": "en",
       "counterpart": "packages/examples/text-utils/README-hi.md"
     },
     {
       "path": "src/main/resources/dev/bhash/sqlite/README.md",
-      "sha256": "6e3185b4036be7e456e70b3d5ced40e6d0bd2c8b0c521dd8f90537be2c68b0fa",
-      "bytes": 1091,
+      "sha256": "d552ec69024e8f92e45fe16da4b05b56f0ed48de64c9d78a9c8360a90026bc1e",
+      "bytes": 1073,
       "status": "pending"
     },
     {
       "path": "src/test/resources/network/README.md",
-      "sha256": "b3efcc7b441917e3af0c5b8db1182dcc777542ab1f9a6bdc396f866aeba8f01c",
-      "bytes": 1011,
+      "sha256": "2066a601dd6ac377492d35a105308c55017a50951bc12a25dd03af53b53d3edb",
+      "bytes": 995,
       "status": "pending"
     },
     {
       "path": "tutorial/CONTRIBUTING.en.md",
-      "sha256": "7433f08825b6370226effc51d9229a25de2d3987ddab26c62df0cca25a7442b7",
-      "bytes": 2317,
+      "sha256": "4eb725767539102ac3628ac3934b019dff95d8c47ffcb5ea5ad452a6e29ecd48",
+      "bytes": 2299,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/CONTRIBUTING.md"
     },
     {
       "path": "tutorial/CONTRIBUTING.md",
-      "sha256": "16285af4d9749811d115c362f32c87c1caa1e49a24a2dec4e93e698c55c5c5c7",
-      "bytes": 4544,
+      "sha256": "10a97e5e1a02073dd7ccbbdb0ae47cc1138912b9f485bd16fcf03b39994fd891",
+      "bytes": 4526,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/CONTRIBUTING.en.md"
     },
     {
       "path": "tutorial/README.en.md",
-      "sha256": "b7d6dd4b8bf384ad986421647c6bbeb49f03c4d45a89393519c27b2b66633454",
-      "bytes": 4413,
+      "sha256": "e7ccaf2338d05adf587a897586af904b224809046eda7ff057682b07548ee204",
+      "bytes": 4364,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/README.md"
     },
     {
       "path": "tutorial/README.md",
-      "sha256": "444d68a7b777263864ac887f9dcb1acd844e05b8184380281367b0d136e5406d",
-      "bytes": 7948,
+      "sha256": "6c936e3dc3841b8b1501f1a69a3b0c31369f478393dc2e6cc8f70e727a4a8e8c",
+      "bytes": 7900,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/README.en.md"
     },
     {
       "path": "tutorial/android/README.md",
-      "sha256": "2902cc796dd4e7fabe922d61867fb2544ad00dc577ec30a7b2bf3201481eb20a",
-      "bytes": 9333,
+      "sha256": "418efb5d6dee3606b4afe1a6cb92e3041a7dd02a1d607c3710bc2cb451231956",
+      "bytes": 9254,
       "status": "pending"
     },
     {
       "path": "tutorial/android/release.md",
-      "sha256": "ee50f99cba0ee63b2210f9983a6f8da7f558fadceb5e3560c0266a0bea073c35",
-      "bytes": 8089,
+      "sha256": "e5e7132e64eb0f97cd44f8a62588dd6396fd57b0fd2f3465e6aea3ef98beb7e1",
+      "bytes": 8025,
       "status": "pending"
     },
     {
       "path": "tutorial/android/task-list.md",
-      "sha256": "7dee32a8c9ea6d1366b83d334e6bdcd3b43abbbd51b9fe15469a919161302352",
-      "bytes": 9948,
+      "sha256": "17d483972627d240fcb288009646d21e71d0065690ef0697f34314e8636db63c",
+      "bytes": 9866,
       "status": "pending"
     },
     {
       "path": "tutorial/application-foundations/README.md",
-      "sha256": "8cda651062b0dd220f824c244aea82311eb3bda496de3b421dae22438495f7d2",
-      "bytes": 18421,
+      "sha256": "796e3314c13f5062a597b006757c402d371f4318630ce95bb16156ee7b5e470c",
+      "bytes": 18199,
       "status": "pending"
     },
     {
       "path": "tutorial/async-io/README.md",
-      "sha256": "48af62aca64ebc68fc4703fca7af4d14e7b01ac95e04905eed5ba33a3a14b563",
-      "bytes": 7989,
+      "sha256": "a91dd39c84ef6b7fa0ada3f45e4084ba9f3d9f2460bc7b91fe93c45a7c650c85",
+      "bytes": 7946,
       "status": "pending"
     },
     {
       "path": "tutorial/async/README.md",
-      "sha256": "28c315753ad058d00f8c79dfbdbc0edd6d8aaa2934e658c161a00baf9cf3cca1",
-      "bytes": 14333,
+      "sha256": "c94e3379acb0306049de797a0071b2f4002640ce44bacb42972242dce8ba0b4c",
+      "bytes": 14332,
       "status": "pending"
     },
     {
       "path": "tutorial/authentication/README.md",
-      "sha256": "99c30c991b88214fc0ac480e32b78f2a4128b564bf49a16f3dbddde671c8fb51",
-      "bytes": 29917,
+      "sha256": "3be67b90edb7db010a3f2b093e54793cbcc63ecf05e01a5143fa8fc223b02b58",
+      "bytes": 29642,
       "status": "pending"
     },
     {
       "path": "tutorial/compression/README.md",
-      "sha256": "faa54a831ec562c06a18e6a2a07c2697c5c59e3c1332c3859d9c72ad6018d8bb",
-      "bytes": 11079,
+      "sha256": "8b815249ec62c8a59366a4f6c6d98be08e23b1de52f8b1658dc5a70707a00ba0",
+      "bytes": 10959,
       "status": "pending"
     },
     {
       "path": "tutorial/database-providers/README.md",
-      "sha256": "3c21deaf805b7a57dee6c91846ed2847e9a7cc9ed50efa4f9eedd63df7313346",
-      "bytes": 9599,
+      "sha256": "922c224225a1b16a36ab64a4fadc7af9da6e5921871748e86d9c0a06cbbe3d88",
+      "bytes": 9529,
       "status": "pending"
     },
     {
       "path": "tutorial/database-providers/mysql.md",
-      "sha256": "69a2c41635eb68a160a24fc906e553eb76e5848e9bd475849a5cfb03d9088507",
-      "bytes": 6421,
+      "sha256": "dbe2557926beb961f92d80fb17998dc008401b1bc06fe8ced5547bf7e8a4c105",
+      "bytes": 6370,
       "status": "pending"
     },
     {
       "path": "tutorial/database-providers/sqlserver.md",
-      "sha256": "82aca866a2eb51ce8b1941aea956bc8f1548e2ed9659d7405cc7d50bbd4ea8f3",
-      "bytes": 12230,
+      "sha256": "a81b1c19b3ed845c96ccbf0122ee4daa80be12b757f36b7de6e14225b969a1cb",
+      "bytes": 12072,
       "status": "pending"
     },
     {
       "path": "tutorial/functions/README.md",
-      "sha256": "d4206d37962401eb8657da18c4986259fef798aaf375abc09390eee530ed144b",
-      "bytes": 10469,
+      "sha256": "010e4f0ec8d11e4c3a79b06399d817626d404aa27fc9d11197976ad6af7ca5ee",
+      "bytes": 10390,
       "status": "pending"
     },
     {
       "path": "tutorial/http-sqlite/README.md",
-      "sha256": "d2e4e2033e272001ecfddc2de417dc6976af227454d0f60468801e80add7bca6",
-      "bytes": 15537,
+      "sha256": "02c8273603937328f95ae2dcce088b2520b9e624b6ebdb78e3e5365e2294be48",
+      "bytes": 15361,
       "status": "pending"
     },
     {
       "path": "tutorial/jupyter-library-lookup/README.md",
-      "sha256": "e3508c48e66e72c2614f3b878a7671d1e5bd260b8d905622751bffd3beedf6fa",
-      "bytes": 17609,
+      "sha256": "593c4d16fc8b24e9b579355fe35d5d2bbb6e7b70e826921e0510e13350622606",
+      "bytes": 17520,
       "status": "pending"
     },
     {
       "path": "tutorial/networking/README.md",
-      "sha256": "ee2ef8bceea408104d13332b719968b55d9f053be026fdd1a6b435a54cf45f6d",
-      "bytes": 12252,
+      "sha256": "1454739069950c4b54544f58a1c037206bb3af69b97ee29e11d9287b28d3d7cd",
+      "bytes": 12107,
       "status": "pending"
     },
     {
       "path": "tutorial/null-safety/README.md",
-      "sha256": "c657168e9b45db3e0363bc1b8b69453f4c6da3be5b2e5fa6e6ae64129b01a73a",
-      "bytes": 12845,
+      "sha256": "6aaa0babae56d12650149edf0c326e3330f12902172573ab5eb82343ee9d894c",
+      "bytes": 12703,
       "status": "pending"
     },
     {
       "path": "tutorial/orm/README.md",
-      "sha256": "6a188fb972d3f69d2a8e1cb6575bf550b7345d826b00e5151650ad42245e7098",
-      "bytes": 13932,
+      "sha256": "21f613a1501426fbaa2af99dd6537e4020c08bad8cc9ca0388f12ed412a78728",
+      "bytes": 13756,
       "status": "pending"
     },
     {
       "path": "tutorial/package-distribution/README.md",
-      "sha256": "2a4f09d4901de2e228ce4e3c2cc49c7dd2b65544b74d430aa7ff6fff77d8345d",
-      "bytes": 15485,
+      "sha256": "a52cdb271a05200a760534963158fbed5c51511a6dd953b59d09c13e9ef21753",
+      "bytes": 15288,
       "status": "pending"
     },
     {
       "path": "tutorial/packages/README.md",
-      "sha256": "ccb705cee13b611e78978dac7578809cb2573a9914673e325c7b7e463beb8d65",
-      "bytes": 13901,
+      "sha256": "4c920079f33504776f353c5b2062efabce7370391de4c73e41e38e91af01fd86",
+      "bytes": 13739,
       "status": "pending"
     },
     {
       "path": "tutorial/safer-everyday/README.md",
-      "sha256": "92ae648138333591c8d25fbe8e0f4722f16cfc5f5ae20f0646912172b104b804",
-      "bytes": 9744,
+      "sha256": "f8df5d31d2875c4f2bb093d91b064c33c4b32efdd5d45ad5a80913b9e2a88273",
+      "bytes": 9630,
       "status": "pending"
     },
     {
       "path": "tutorial/sqlite/README.md",
-      "sha256": "c677825714dcd2c58949a7979301bf84077838658d1f83621733a7af4beb14a5",
-      "bytes": 21116,
+      "sha256": "9a094bd7465ad30d03ab564bc360372d023c3f8787c59dd3047659d27db27fff",
+      "bytes": 20919,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/01-text.md",
-      "sha256": "68ee2e172c257a0a45e4320b142441099ce3a89fd1a8d314e2b02183d3a75244",
-      "bytes": 18772,
+      "sha256": "b42dbcfc231cbbbb3d7bfd47e5a56558bac32110d72e6ef70a1e43bd09147751",
+      "bytes": 18352,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/02-math.md",
-      "sha256": "103afe3913f2a96f798d5f05300084499c4e3115da3f0b27171883ceb7285e1d",
-      "bytes": 14740,
+      "sha256": "79c29634448f618a3a22de066d35cf3b2fa81069d897bfee37ed005f99366ff3",
+      "bytes": 14418,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/03-random.md",
-      "sha256": "422d6bfa5eabb3125eebf3b1e5d930dd6a28b1caeec9ad8aea7fe4aba349ddda",
-      "bytes": 6000,
+      "sha256": "49dea05d1a99b1220a8a679abbeaa9e7122a3983d72e9c7552a9195dcb0d457e",
+      "bytes": 5909,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/04-json.md",
-      "sha256": "a0e6c1e8b47e16290ee40557fc37b808ef64acebf987b970e0b4780625f35cb5",
-      "bytes": 6900,
+      "sha256": "ff6a11d4085f5d88c792c4aa9f1f6374ba9ec4895e92a99ea03a35b870e6661b",
+      "bytes": 6827,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/05-time.md",
-      "sha256": "bdd5dec93b87c99bd93244d51b972fa6de8e5be6bbec07f6de07411bd26e69db",
-      "bytes": 7751,
+      "sha256": "86bdc179e8896bbf7acb08d97367a71bbcfd5ea6addaf679b03b8f4413b68723",
+      "bytes": 7589,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/06-files.md",
-      "sha256": "ba6d826d84e65c42a8f4ce921362dbe784db47a9717eec66a3913cbb09eab37d",
-      "bytes": 9819,
+      "sha256": "d631742ebe58ef53ffe3f18b266c6514e9a8df6dd57d1fdd8e9440ae834fac84",
+      "bytes": 9654,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/07-errors-and-recipes.md",
-      "sha256": "85318f26a916cbfbfa1b15a7984ea8da7c350f8614438f40190b606d0789598c",
-      "bytes": 8830,
+      "sha256": "b89685ae72d93d791ee0f5d26ce509ca5d0562b433037b762bfeecc1d7922b73",
+      "bytes": 8727,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/08-formatting.md",
-      "sha256": "10e24fbcfb32322a0dbac7c00ab13d905bca4b7dfac6df5878e51f7237bbb6d4",
-      "bytes": 6497,
+      "sha256": "53959753293803187c7470040144602a7631ac45c90fae41ef7834ed738bc2f4",
+      "bytes": 6431,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/09-sets.md",
-      "sha256": "f39687b3a9e2f472f1d3fd29c8853d67d79da648e6ad94456cbeeceaca9654b9",
-      "bytes": 7098,
+      "sha256": "490b6f153dfc2ef334f5e71a5dcb96d9ab953915bffc0f19966a896ab60779ea",
+      "bytes": 7013,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/10-python.md",
-      "sha256": "d63b6ea4b5b3f2a2ea243db5b181d376875a8fb6522cbebbec76e83e1dce60d9",
-      "bytes": 3017,
+      "sha256": "37624eb6491fdb5a61edf9abffccaa5f3bdec24b06312f6e5d084bfc7f886eeb",
+      "bytes": 2940,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/README.md",
-      "sha256": "4e15ea45b4fe4e34a995fb120d008e95e09ebf930309a153dc91e175b884ffaf",
-      "bytes": 15398,
+      "sha256": "de8d9a69e25e1fb4757342a9256194fefcafbb6a7297c35426896dc2fad0b4bf",
+      "bytes": 15247,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/examples/README.en.md",
-      "sha256": "5db76d6aa7d55c575e8548780f94a12fc3bcb52bc68b7d8e46434eee5dc6c3cb",
-      "bytes": 606,
+      "sha256": "80629afd6a278e152e6f9cb3b442194be29b252c73658d1863fc4d60221e1967",
+      "bytes": 597,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/examples/README.md"
     },
     {
       "path": "tutorial/standard-library/examples/README.md",
-      "sha256": "526201d06210a948ea98a4b341d934e1fbab251e49e12572e0d99e98b9cc8f12",
-      "bytes": 1000,
+      "sha256": "8e96e8c79fb5f31d34b1e5ecf175651335111c9b5d442bf7ee07d889fab9a3f8",
+      "bytes": 993,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/examples/README.en.md"
     },
     {
       "path": "tutorial/standard-library/reference-data/README.en.md",
-      "sha256": "c085a3b70ffcc52919a1bc06417c9db64f0e973de6b1929d8cbb14e11a6fbac1",
-      "bytes": 1716,
+      "sha256": "f376d68216c95e2fb19c69a2b3008091827c91b720183b718b233a1354ba86ff",
+      "bytes": 1694,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference-data/README.md"
     },
     {
       "path": "tutorial/standard-library/reference-data/README.md",
-      "sha256": "8a96ec3a6546d6c1ad166a8a898b756822a4fdb918426add6a44acf7b71eaac5",
-      "bytes": 3154,
+      "sha256": "899ffd45761a3ba9c75bc10847a73b082d3dec7c97cf6ab3f0b9d6b9c9d09149",
+      "bytes": 3125,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference-data/README.en.md"
     },
     {
       "path": "tutorial/standard-library/reference-data/runtime-uses.md",
-      "sha256": "883e41b313ba6befca2da70c35908f92845d649adf56aac526acb6616afa645e",
-      "bytes": 7531,
+      "sha256": "65629c273743618f1092cb689d651b4d0f6021dc66f77ef2f02a8e8208761b0e",
+      "bytes": 7413,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/README.md",
-      "sha256": "46d3ac6af06776c00cf208e9d83d649772d2a5cc5f82b635ab189c2be60fc5cf",
-      "bytes": 46386,
+      "sha256": "1752845b8c66b1bef6437c5bb018a6e1efd5639c125164978665ba6d227a8bb4",
+      "bytes": 46083,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/अधिकृतचालक.md",
-      "sha256": "cb7bfde1e766fc034485383921f4935dba6bb10a341cb13f800e2cb278985f26",
-      "bytes": 3114,
+      "sha256": "452a8a8886d6f20437dd858921b9716d09b32b899e30c4794c03fb33173b690b",
+      "bytes": 3067,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमएचटीटीपीसर्वर.md",
-      "sha256": "90e5cbd89e19079d387790f1d2f723e97c1af93ae3490d3b53cc07eeebe45188",
-      "bytes": 6767,
+      "sha256": "8866e9b54a175f2129ba644224c1fb70605caeae44e9e658f9d5263cb60cbd36",
+      "bytes": 6697,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमकालिकबंदनीय.md",
-      "sha256": "c8346103ec8c3d84743ea22686fb42383394065880af0c347add7a9c6bed3e44",
-      "bytes": 3493,
+      "sha256": "ce13ed5a60f4ba6451c380eeeea6f76ba0907ce5303a617e2c436cf5a00db4f3",
+      "bytes": 3437,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमजाल.md",
-      "sha256": "685eb7faac8ed8b53a4ecc1263de66412ff5320cb19bc1d93253dface4e1e029",
-      "bytes": 3111,
+      "sha256": "5855000f5770e9f4bf0aaa3bdf0d36535d4e9ec1a635c8b8736dc35d7650618c",
+      "bytes": 3064,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमजालप्रवाह.md",
-      "sha256": "11326f9c61053993cf0e6ba76ffff20064832176cb3b7a31ee5346e607856c8b",
-      "bytes": 3128,
+      "sha256": "efc9472257ecc9c5fdaf8eb57c79740a1a64a24c4b4578a9a5ccb396203a45cd",
+      "bytes": 3073,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमजालप्रवेश.md",
-      "sha256": "430fdd3cf64a9328229f48e8e1eae0b850ede0a28c3fc060b92c5aeedbf34d15",
-      "bytes": 3053,
+      "sha256": "c1f917e059f21daf2c1f24fc1aa3f5c5e7e5135a306f6656ed2fd493ec89db12",
+      "bytes": 3003,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडाटातंत्र.md",
-      "sha256": "26ff506d5aaf40cc92ed9d8d2f1bc94f487664d09304ee02fc7f2896e735d0ce",
-      "bytes": 7624,
+      "sha256": "c73ee300ea35d716d919ba5b05ac6a4c1357150111eeb86ba73fa4ef0e9c4499",
+      "bytes": 7562,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटा.md",
-      "sha256": "598c1f562e5fd6ae0b168321763f54049aaf3c2ee0382fa7e4176bb9406a1b58",
-      "bytes": 5577,
+      "sha256": "6f56115ecb30e8051b3daa7999a7fad33305ef4dcf71805562fc98ac5862f950",
+      "bytes": 5514,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटाकथन.md",
-      "sha256": "1051c1a7dd7abc4e9539c60836aa91248250f28966bf5c801701be94fa99086c",
-      "bytes": 9664,
+      "sha256": "cb7da1c1f7f773f65cdd77636fb7cb3ef90003f78263d93cba7e9841f13f19e2",
+      "bytes": 9591,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटाक्रिया.md",
-      "sha256": "dae08a5269f6cdb015e40c2e912dde3f8a629979b6125f9120f47a9605ba09fc",
-      "bytes": 5551,
+      "sha256": "a04d28e76e18a20fa3e2d59e87a8e81fb4dff78177b03840146a3256f5a13456",
+      "bytes": 5482,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटाप्रतीक्षा.md",
-      "sha256": "7a25f1855ad8a0d9f03df557e25238d3ef6ac9ffcbc7ad715a742e850f94a6fb",
-      "bytes": 14223,
+      "sha256": "572a47b0ab6e034d06078fd6ecc512b4f7b6d966ee5d262f494b28e67cdf94d1",
+      "bytes": 14135,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटाप्रवेश.md",
-      "sha256": "66911cef9f4bd77e93aa64d4aaaa31f45ec6238ae897c52517f0fa195faf7f36",
-      "bytes": 3012,
+      "sha256": "febf0de22a076375329fd781b861af8a1f0eabb3f64b0311a8ab4a2a9ac1240d",
+      "bytes": 2961,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटालेनदेन.md",
-      "sha256": "8f6d851fa43f7386aa24451e760dc0af9461be555db66edff493d3e1da10cc3f",
-      "bytes": 5033,
+      "sha256": "02cebd83639caefcacc86bcbae76814d502048608481a8f4fe42e5118b73dfce",
+      "bytes": 4973,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटासंबंध.md",
-      "sha256": "e82873891911788b02f0f5a0cd22b7b9b406d9df8491cb2e3273fc4fb658f258",
-      "bytes": 8242,
+      "sha256": "11d0216ce524d0d4d2d4a8d592b7774ea330d24885cf3e35629b1088523ab766",
+      "bytes": 8163,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमवेबअनुप्रयोग.md",
-      "sha256": "46c7779848f7fb252fd565c6ed715f9870b548c013c218113d1aa6069f594dd4",
-      "bytes": 3997,
+      "sha256": "84b2bb60262cdcef2ecabff4a2b59d2cf711914a1b8eb2b07bded42e4e3b1a4e",
+      "bytes": 3943,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/असमवेबआगमन.md",
-      "sha256": "706ef990092d13e90b37e85724b18e4b543fa5b6d6171bfdee626834da6ac6e3",
-      "bytes": 3144,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.md",
-      "sha256": "fccdd96a5cd3035770b21f93e3f1d87fa305e559fd2ea86c6265e2a3c65b16b1",
-      "bytes": 5306,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/असमवेबउन्नयन.md",
-      "sha256": "70b89e6f419664cdb5ada24bc3df73ea71ec2ec6fe6baff10b085e08bcf1704c",
-      "bytes": 2344,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/असमवेबचालक.md",
-      "sha256": "30fc2f6f01dd625c1f69da8f4514ac9aeefeed1f984fcc80d65d4e8a4c447795",
-      "bytes": 2579,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/असमवेबधारा.md",
-      "sha256": "248387f61b169949f5f1eb75f6f531dd01f697c13855fc4b06d75f1ce38ba0e6",
-      "bytes": 3210,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/असमवेबमार्ग.md",
-      "sha256": "c3c05be504b31f6c168e509467741ae8f9e89fce83731ee3703b3deead9d49c5",
-      "bytes": 3118,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/असमसुरक्षितवेब.md",
-      "sha256": "97094149e70ea8a3c88ab3461e731fd4a23f3c32a040a199a616d5d36d92d33f",
-      "bytes": 3086,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/असमसॉकेटधारा.md",
-      "sha256": "245552b7e0d77406372ad620fbe8f661aad5c646fce58f86aac53a24bcd08191",
-      "bytes": 3832,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/इकाई.md",
-      "sha256": "de013b1ba02ebc0e408f70f31278d224bb8ebc182fbd559e154f1c2abbbadbae",
-      "bytes": 2036,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/एक्सेल.md",
-      "sha256": "37b35dc57e6ab1f0aaeea9021cd42675513a02bb8020c3e06558e46650a22681",
-      "bytes": 3720,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/एचटीटीपी.md",
-      "sha256": "d0bd6b6f8abdf188e00fe2b033f48be0101cdde708b97435f2bf131aca5c6424",
-      "bytes": 4993,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.md",
-      "sha256": "8a737269e0f46e038bf2f695420aee2fffb2f4d89f3cdf45f6460572733ed1f4",
-      "bytes": 5253,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md",
-      "sha256": "c5997a20ebc51e97b88a554a5838c0680d2c661e756af3c0d980f773a1b00959",
-      "bytes": 4165,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.md",
-      "sha256": "76a1792ad83e641ef99ecf744971e2700c07844aef06329d241b91a9cff432b4",
-      "bytes": 5443,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/एसक्यूएलनियम.md",
-      "sha256": "0dec457a6dc63e6faa42fd86c721052c5d80640b42cbb3cb7bce75a72ef4a1a3",
-      "bytes": 3899,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/एसक्यूलाइट.md",
-      "sha256": "31b58983e8095c4e0ab29a187e64344606c7b3054f8d2a5b92aa62d671af7ab5",
-      "bytes": 4075,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कथन.md",
-      "sha256": "ff9c5d76320981491b92f3960ebc59248c15156c42948bed621fbbe25cc2183d",
-      "bytes": 8353,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कार्य.md",
-      "sha256": "ce8ce19f032212d3bb40e916a1928c6bc974fdd77d76e407efee2ceac2981ff7",
-      "bytes": 3518,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कार्यआधार.md",
-      "sha256": "419565c3cc1a0e065ea4abc1dfe3a9ed0bc6bc0a92e42b1ebc5acda732e683c0",
-      "bytes": 10498,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कार्यघड़ी.md",
-      "sha256": "7e95952264afc0d6f813e5be83fa2725f02d63e24a9b112d436293945eab4ca1",
-      "bytes": 3403,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कार्यतंत्र.md",
-      "sha256": "4e3d9c8b5ceb9c98acfdaec775a2209700723425caf8553cc9e9ebc2ceed3f16",
-      "bytes": 5130,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कार्यफल.md",
-      "sha256": "5bfbed3e1771a0feab76f8d04d108e8ab60fb53305608c067e93a5640052f40b",
-      "bytes": 13897,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कार्यशून्य.md",
-      "sha256": "678621012f4dbb48e47e14416453ce84f033b157a5d7be19dd79cce686516af6",
-      "bytes": 2462,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कार्यसमूह.md",
-      "sha256": "bc1b659129945cc554de2c5a14c37ab0851dc9bfd11768821d5c4c6b1549ff68",
-      "bytes": 3653,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कार्यसीमा.md",
-      "sha256": "31d971505e775e1631790b2d60645873d4aaa1410093e52ff9d9f107c87fea0d",
-      "bytes": 13810,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कुकी.md",
-      "sha256": "4404bcdece4565c83cf8cf8dcc38a5c92341f087702f70fe5fb460eb6de5f32f",
-      "bytes": 3892,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/कूटशब्द.md",
-      "sha256": "9508fa2f4e717a3f064937421d80b3db75cd5d877db5edf712819297cd6e38b1",
-      "bytes": 3312,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/गणित.md",
-      "sha256": "d198ebed7e1635c3e2bb6bba00640105715732d3c4e7bbd59ecac7ff03ce54e6",
-      "bytes": 6036,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/चयनक.md",
-      "sha256": "b0957b1429f1b265e5e91642be2817b27786866ee2411054e9b7058a0dc76a68",
-      "bytes": 2570,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/चित्रण.md",
-      "sha256": "f5dfcbe44250d2fa7b3da73703e040c4cf4c875b04f57a931334b25ccb4fa38e",
-      "bytes": 3249,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.md",
-      "sha256": "4a5b5b639a7926bd37d8ecce35351772292517478a4ecb9df3e9369545c63722",
-      "bytes": 3544,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/जालतंत्र.md",
-      "sha256": "4d4ee9ec54ec934cf2a8bf76fab0f688ca219420c267971e1b8e9337b8ee1a96",
-      "bytes": 5394,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/जालनियम.md",
-      "sha256": "0410bdfe7260df676666f13587b6a213bca28e6a18537820e5ab90a7faf28507",
-      "bytes": 4388,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/जेसन.md",
-      "sha256": "20cff3b90d55d57071307abc39b943b5c4b291748c4019edea80b06ce5902ac8",
-      "bytes": 3813,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/डाटातंत्र.md",
-      "sha256": "69a94cc8a9e594c58572d10f223a99fc71c45f689fdfb6e76e909763efa6a5d1",
-      "bytes": 8442,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/डेटा.md",
-      "sha256": "6b8cccaf5caee45add711b6205772ea11369b5dfb36361e31e21b788c70cca28",
-      "bytes": 4382,
-      "status": "pending"
-    },
-    {
-      "path": "tutorial/standard-library/reference/types/डेटाअवस्था.md",
-      "sha256": "d7674e7d11f16432e1cc7766ce9b07a2e9194f05a6e1dce136fd37accb42dbd5",
+      "sha256": "2bf8f5895a921bfe407242d65bbf63d080156f8799dea954ebc314f165bd1560",
       "bytes": 3092,
       "status": "pending"
     },
     {
+      "path": "tutorial/standard-library/reference/types/असमवेबउन्नतचालक.md",
+      "sha256": "37d9e811fea30066053f3cee9e7289988ca1208eea7db8d19d39f99c5afad26e",
+      "bytes": 5238,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबउन्नयन.md",
+      "sha256": "6d90410174540c61dd880a1172b5ef40cc1ff546b0dc8cc4846e2300f456def8",
+      "bytes": 2303,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबचालक.md",
+      "sha256": "6e73f565fe6e1d9424df2a64209ca4dc1eca54c8defd230f45326a492f1cf168",
+      "bytes": 2537,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबधारा.md",
+      "sha256": "d9fb9f39255d3d69f98b3c205bcc8311be3cb1478b3149af5ab1b76d8be69dbb",
+      "bytes": 3166,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमवेबमार्ग.md",
+      "sha256": "a0d39716c1fe91b114cc7322a92e3fc9c451233704d59472c072b6c9b301905e",
+      "bytes": 3068,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमसुरक्षितवेब.md",
+      "sha256": "97723d144295a6955f6b51148f3c966a15e988f0131936ec1eb5778d183f6fbf",
+      "bytes": 3040,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/असमसॉकेटधारा.md",
+      "sha256": "3162384b32e5721052db06cb21dc4dbf4fb6cb1cffe1d98f5595a5f859b29ee1",
+      "bytes": 3778,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/इकाई.md",
+      "sha256": "e5a35e3f08739bba7e77c2ab533b8051cb1ef4fc2f103dd413759e4ece90eee7",
+      "bytes": 1995,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एक्सेल.md",
+      "sha256": "3e7272cf06ee6e4702ed03688b81b10625d5de2284baea64a7265ca8a492379b",
+      "bytes": 3673,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एचटीटीपी.md",
+      "sha256": "b8f54f3759ef110964788ab75390707ccddfe00370540eab9cb9ff8d6a3a15a7",
+      "bytes": 4940,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एचटीटीपीअनुरोध.md",
+      "sha256": "a6f834962c5be72e5c93137f54ac0de7cb589fe8f72905d40f2abe79305234e0",
+      "bytes": 5190,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एचटीटीपीउत्तर.md",
+      "sha256": "eef255bcf861d0de47a7c83ce56851840c0a5eefae76017cca80ca95c16b69da",
+      "bytes": 4114,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.md",
+      "sha256": "f277e7bc4ee048f359d8b9c69e7c56c9e7c68dcb05e0b90671b937b73dc36472",
+      "bytes": 5376,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एसक्यूएलनियम.md",
+      "sha256": "ade90a5b6ea14ce9ca41cbaf2463d94e48802f5a1e2d06f043f088855c467c18",
+      "bytes": 3849,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/एसक्यूलाइट.md",
+      "sha256": "002efe98f2eeeaeaac8f8a9c9c4f7625626a427398ee27f57c153e370d5fd502",
+      "bytes": 4015,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कथन.md",
+      "sha256": "954091edfff33dd8a0fbb12574e19dedf38fbb4c0ce64c0f756df99252d013e3",
+      "bytes": 8279,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्य.md",
+      "sha256": "58ecc249714b461167d32ee32816de748d16736d6c856b2f0d4d81b0a5c9cf3f",
+      "bytes": 3469,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यआधार.md",
+      "sha256": "1f340abbef6f321a68fb0a5f9a67c3448bead9d2ea685fc10e6670b2c3b73532",
+      "bytes": 10417,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यघड़ी.md",
+      "sha256": "ad303b76101fbbfc3e049e29fed3aecafa20ebbf392427354edb9c75267f0a7a",
+      "bytes": 3353,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यतंत्र.md",
+      "sha256": "b8775e632388d55e6aa57725628e488c8ed272eb6f36b6213e4d66fd97cf90f2",
+      "bytes": 5071,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यफल.md",
+      "sha256": "5b09cb8d6bee2fdb570cc36d6f99df8fc3fd9f143f94e4362d91baf12aabb31b",
+      "bytes": 13807,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यशून्य.md",
+      "sha256": "e88116c9e4df3fdc6f7e5ba6a5cc033f14ff896344cba716521058a44604aa25",
+      "bytes": 2418,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यसमूह.md",
+      "sha256": "15039ca5ce39ac6b6c5cbcef01c33394f4b1bc03e940fbee09c902f1f256e9dd",
+      "bytes": 3599,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कार्यसीमा.md",
+      "sha256": "0ba1f8930c36e3a4e2409fccfa96735d23956eba17224b915e751578411c13d2",
+      "bytes": 13721,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कुकी.md",
+      "sha256": "783978a5a2ecb1318580a1d6c2b27c588f21191e5d8ca3aec4f2247c60347008",
+      "bytes": 3841,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/कूटशब्द.md",
+      "sha256": "fd649c2af3a0fd7f55bf47a7bebbb2ff972583996c2e5df48ae80cd8caed5053",
+      "bytes": 3266,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/गणित.md",
+      "sha256": "f3dd5cd83da52eb3a24c4211d4c0136cc4473d5cc08bc23af729a44f68675b76",
+      "bytes": 5978,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/चयनक.md",
+      "sha256": "fa04746efee61f0c5d8076e220e895f8d3b997a6fb515c1ad90ea983b564e8f8",
+      "bytes": 2523,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/चित्रण.md",
+      "sha256": "e805ad6b62b048503a3ff1044a504341f5cafbd6ec87bddc2ba67e52dce27007",
+      "bytes": 3203,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/जालउत्तरप्रवाह.md",
+      "sha256": "15206483bab4aa363a0b581008bd345d6877812dd9c8fde1d25312866b27f863",
+      "bytes": 3486,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/जालतंत्र.md",
+      "sha256": "e9a50435ac5b3b938543f2c89f9c94bf439b661daa3f04a479de49448a7c4b48",
+      "bytes": 5338,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/जालनियम.md",
+      "sha256": "c6e11a22c9accc625ba54b96caae0a9b09941850627ce61a6e358c9cbfbed226",
+      "bytes": 4333,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/जेसन.md",
+      "sha256": "1a4ffeef0948cdd7858f30b79658db275308a9b70ef2b993e814f252ebcee90b",
+      "bytes": 3767,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डाटातंत्र.md",
+      "sha256": "81837e5fad80dc6d31ef7aff6ba313afe5012b5da4a0239f2f19426a04e99639",
+      "bytes": 8376,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डेटा.md",
+      "sha256": "d5b3680b85286fd046f155998c33f4756fba0e8b5e07e29ee7553dc13b4b10dd",
+      "bytes": 4323,
+      "status": "pending"
+    },
+    {
+      "path": "tutorial/standard-library/reference/types/डेटाअवस्था.md",
+      "sha256": "848f4b2fe633f4305ee54499278223f1b0f410cd3af02386fddb08bbdd5b281a",
+      "bytes": 3036,
+      "status": "pending"
+    },
+    {
       "path": "tutorial/standard-library/reference/types/डेटाकथन.md",
-      "sha256": "361f16a083517fd66facb1edcd8f0983c82ea05e42df7a255edac4bea9be9682",
-      "bytes": 8591,
+      "sha256": "8589ce66b9f9c881acc151d19f448625b6f60745bc7bdf6877a5946ff1ac0beb",
+      "bytes": 8520,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटाचेकसम.md",
-      "sha256": "34adf3f9e12ba1900d2b440a26c8fd7e2b0e493aa8caa8ea55278dbe0d9a6683",
-      "bytes": 3363,
+      "sha256": "0c8f4508174be8aabdf51cd40580a5d2e0d4fa1400c0c0fdebbdc72f2271d979",
+      "bytes": 3318,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटानियम.md",
-      "sha256": "a21ac85647a3ab68e47e57d20004cf9786f3d929264f3dc6171f77e011fc2bba",
-      "bytes": 3188,
+      "sha256": "04ff9cdf8db1ae24dae4c0209e28e0b1f23d7adaaf79c7e5af7136d44655d299",
+      "bytes": 3138,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटाबेस.md",
-      "sha256": "0a5828172bd39d7d3efe9796da0ed719486605493237518af4e931d4cb97bb7e",
-      "bytes": 3202,
+      "sha256": "abb1006ce6043c21428396469123311d832a6f6227811774872063b7d0b71548",
+      "bytes": 3150,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटालेनदेन.md",
-      "sha256": "c5847a847b79d5df90c78a98994b33063d91b114d4f64297b56f47310111423f",
-      "bytes": 4306,
+      "sha256": "fbef7370da3d8442904ed42ef0c4e2acdfaef59762b699eac353b1110883905c",
+      "bytes": 4242,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/डेटासंबंध.md",
-      "sha256": "436c417051a2df3e0675e9dee6d11b615df5ce72921d481276606273054af5b9",
-      "bytes": 5444,
+      "sha256": "eae9c62adee333eaecf5332ccb2620dc2053f43327d74380a3be52315c7fb801",
+      "bytes": 5376,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/तंत्र.md",
-      "sha256": "74aa369362183c684e0a1107fe7f730dd621c9bdb434c5bca287318a7662ebcc",
-      "bytes": 5773,
+      "sha256": "79e15b15577c9e0bde7d412cb27e608e67feea11492882d1dfd11d3bf7ef9850",
+      "bytes": 5715,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/तुलनाकार.md",
-      "sha256": "f64e15ca9ecc30fadb6a52758906023ee40b5d590e8686a07c006b563485c985",
-      "bytes": 2940,
+      "sha256": "621fc285c56fba61978eb7129cc1c73d7606631c50b27faa07d48663c3c45037",
+      "bytes": 2891,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/द्विदिशधारा.md",
-      "sha256": "6baff5fac043dc97990775b384b9b3f51720318e36454b347cf03ba7877a1d74",
-      "bytes": 5807,
+      "sha256": "088161a6a6af4455ca90d329048fa1f97bb3cb6f51f9109e302043571f4e639a",
+      "bytes": 5735,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/निरस्तअपवाद.md",
-      "sha256": "756668ba044de10578c19f2ecde275ad62ee8ea17fa766310c5bf11707120387",
-      "bytes": 2837,
+      "sha256": "01907eaf930387c5840818730ef740e294bdeb877af8860569d148052e8e0653",
+      "bytes": 2787,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/निरस्तीकरणचिह्न.md",
-      "sha256": "ac51b14ec0d20f0c12d3451d7dd157f45c038c02388b46431d98a1ec48587aff",
-      "bytes": 3661,
+      "sha256": "e5b4cd4b6657bfcace9000a2d9602f9360f48ed43d13118aaac0249f91b35f89",
+      "bytes": 3610,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/निरस्तीकरणस्रोत.md",
-      "sha256": "69dc93b4f3e4695e554544d47b7d61ca5455f61ff966f676fb8d0e0edcddd348",
-      "bytes": 4850,
+      "sha256": "4102c4b42d4a01377249a515c98e876a8363bef0d219e016ec10a2e137033195",
+      "bytes": 4789,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/निर्देशिका.md",
-      "sha256": "12d1d47b7528b3f9e0ffef67ff1241fb02488ef93176c10935c885b15d1806ea",
-      "bytes": 3407,
+      "sha256": "67841239b92d3cc9e3113b1a15cf0af18510120152d5392a876facc00feb21f3",
+      "bytes": 3356,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/पथ.md",
-      "sha256": "c55268cf41faae89a1717d1c0e24a8027e2430348a086ede39ece686502704cd",
-      "bytes": 3176,
+      "sha256": "e24343902ed481f3c9a00ae78162f456c76b7cd4222d2ec7507b613597484260",
+      "bytes": 3127,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/परिणाम.md",
-      "sha256": "2342219929e3ae691b862165527704b11812f41df3987cc211ac4863d43774ed",
-      "bytes": 2799,
+      "sha256": "b478af94f5cc60634a75e69226394e5032eec3d4524c721fb2dec9c27ecdfcba",
+      "bytes": 2757,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/परीक्षण.md",
-      "sha256": "65a37fc1f92cae746eded3bc07beaf690e50cf886b7b7d9964ed46caa6abd075",
-      "bytes": 3685,
+      "sha256": "b38793d11b78588185abe4297434f2c440787a1e501121558a5582dc76314a4c",
+      "bytes": 3635,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथन.md",
-      "sha256": "a251f53752703f80eb8f18afe543e39332c847c550437c57a5325d26c763aeb5",
-      "bytes": 2599,
+      "sha256": "b297915ebb0c010167f8f5655393b384fb6e7193ea093f2a23ece2ced02e1e9a",
+      "bytes": 2556,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनबंधन.md",
-      "sha256": "512ffe9139edd523f66032ac8d039ad99bcf57d33cba4417517f80392d140456",
-      "bytes": 3528,
+      "sha256": "71b0e903024149dca4e5ced494984acbe5448e63da8f9d2bff97435eb82c0a7a",
+      "bytes": 3482,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनवस्तु.md",
-      "sha256": "eea31cd807f2e5bb55fbba4061132a192fc586052f247bd4303401fb2c18fe72",
-      "bytes": 2577,
+      "sha256": "6d23c3749915c307e8e1884fb4a51d0cb80893049b72fe7b2b58a8bfc2fb9a8b",
+      "bytes": 2532,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाठस्वरूप.md",
-      "sha256": "522c53dbfbedd8a7771cf774ec18ddee382f3a089a37fbe610a0375c441932b8",
-      "bytes": 3230,
+      "sha256": "69d6eed885ae8c570f56b91bf8602895294231384182f6c5c4f1dfd3d0bb18e9",
+      "bytes": 3185,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाठ्य.md",
-      "sha256": "9aeb748422a776632cc084258ad2a5a2273edf9a59dc3f4e2dabee2aa51dafa2",
-      "bytes": 7101,
+      "sha256": "b74bf272ed4a26ab6628a4b905ae55f3c833953e6520fe64377618e555cfcb75",
+      "bytes": 7040,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/पूर्णांकक्रम.md",
-      "sha256": "84bfa47e8e286cf09b056148c3c3f836b0747bc87a912a5bb389d383ca1eed84",
-      "bytes": 2997,
+      "sha256": "34bf35ab5fd503d64112c66a0a636bd1475ca83081298efb9c22a198fae6d49e",
+      "bytes": 2951,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/पोस्टग्रेसविन्यास.md",
-      "sha256": "1a811200e315803310ea843cbfeccefae341c8aefef036f908abc53796f52fc8",
-      "bytes": 5132,
+      "sha256": "c3cdefff01e7ec08d4399f84b2a8e738399dd6e825349ff9ea13e8c5042cf140",
+      "bytes": 5071,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/पोस्टतंत्र.md",
-      "sha256": "81a24c9465d9a1d5651d729c8b83436ef13d0bee77ed927ebb930ddc141416ba",
-      "bytes": 9717,
+      "sha256": "405c605537c7d2597fdeca853606b6e91c71fdab94d6017aeab523463cf5d7a5",
+      "bytes": 9648,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/प्रतीक्षाकार्य.md",
-      "sha256": "3103b3a84423578b77bbe2ad329f21857316d1360d58ccd87be5f93ffaa5cbda",
-      "bytes": 13892,
+      "sha256": "733736a828c1bc047dbc8f2cd012549d3b1ac565e8535bf74fd1b8f0cdd8cc05",
+      "bytes": 13805,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/प्रवाह.md",
-      "sha256": "3765b8c079d35333732aadcd173f1d137d843572e5c41ddb396f252b13305f37",
-      "bytes": 4707,
+      "sha256": "91f0b608365c5ed5ada3e2b27ded553ffc18ba63adfee8479846097bdc2b476d",
+      "bytes": 4643,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/प्रवेशप्रविष्टि.md",
-      "sha256": "e1b13502069fb7d2649ec3d9c6d5af717d09e02ad1522ca2bc6983874d04b0d0",
-      "bytes": 3929,
+      "sha256": "6065726fab010736a84cd102144588d6f29b6721671c7ef52f93a20d4d12526a",
+      "bytes": 3877,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/प्रवेशरक्षक.md",
-      "sha256": "a2557983385d9bf2e50d68b9884e6e1d1353b84c24bf1edb407e59c79c92945a",
-      "bytes": 3734,
+      "sha256": "d02436429704a8308743318b86add0818c34f9efdbf172b7b229f4857b8f6762",
+      "bytes": 3683,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/फ़ाइल.md",
-      "sha256": "385a4ec94ce06b2badbcae73e95b9e3da84c05a10826889d95d665243a13fec8",
-      "bytes": 4156,
+      "sha256": "c7f9f4020a2220cb1f5a107ead2996a1cd84d89b355549bf249317f0bb6373af",
+      "bytes": 4104,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/बंदनीय.md",
-      "sha256": "5c51a860dba72bfe396e68885dfae664fa2033abf5810172df79430baf0ecad4",
-      "bytes": 3091,
+      "sha256": "20b4e2af99af38d83f2c32306514492d6993120ef53d74e94e03a162fb91e69c",
+      "bytes": 3040,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/माइग्रेशन.md",
-      "sha256": "4e6c73425b7e9aac6601e2295fabb61a1245bf29c76c26df4ec12ec241e06b40",
-      "bytes": 3344,
+      "sha256": "24e2a7dd213ed75409daef557b952c530160559f9a09cd3720df0ecb6e027a80",
+      "bytes": 3291,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/माइग्रेशनयोजना.md",
-      "sha256": "4e32f575ab1a6c40154ed533be959fc7c014a1a37157ef4f0f3843f03d27852d",
-      "bytes": 4250,
+      "sha256": "d6fd16700f21c205a48f3055f6bdbceee152488565854e351dc6566aa61eed1e",
+      "bytes": 4197,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/माइग्रेशनस्थिति.md",
-      "sha256": "e51e0e335eb30f8c520e4e0024cc24ce7c427514e239bda292b66f22d0491521",
-      "bytes": 3407,
+      "sha256": "d6d3da31239e300c02b0ebf509dd5f779909945a1f27bbd084bc24a4b464a6bb",
+      "bytes": 3357,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/माईएसक्यूएलविन्यास.md",
-      "sha256": "e5e26fb003a4269e0f4579a1dcd0e5ebc43922c61bb6372787f7966d77d64ff5",
-      "bytes": 4422,
+      "sha256": "439249580d2eb230056ff7a4c9a2bf777a31f85bfece9a340f65076c47983e78",
+      "bytes": 4365,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/यादृच्छिक.md",
-      "sha256": "3119bf3cb030f33065065b059ad1625e360e209b8365b5d03c083bd49f7b1a3c",
-      "bytes": 3738,
+      "sha256": "7f43c4cd72d110d96a65be7aa01786d84af0aa88db229177221de6e3e9a371f6",
+      "bytes": 3689,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/रूपांतरक.md",
-      "sha256": "83a1b38fcaee786653f6e0d8e543e0809cc5b3638714136afaa7ecb2269a3dcb",
-      "bytes": 2624,
+      "sha256": "1e9d4aa58f3714fd26eb1c2e0b097ecd55eaebf18f308952fce7f87ad773658f",
+      "bytes": 2576,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/रूपांतरण.md",
-      "sha256": "aa6e7ab8cd8598d41c83b0dc4addfa438aa429a24b0499a5073ff33b38013182",
-      "bytes": 3257,
+      "sha256": "e7b01940aae5243b5c68e8c745381f88bf4f3fd4fa3d79c2aaf7f24358daaad2",
+      "bytes": 3211,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/लेखा.md",
-      "sha256": "872e65a16213b3e374076ff5378003c0c730948789961ca75d655505612691af",
-      "bytes": 3335,
+      "sha256": "be2c887db043b7410d8d1d7e6a245a3e7e19a1f59d059acb07231db692f5ad00",
+      "bytes": 3286,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/लेनदेन.md",
-      "sha256": "0264655e1a1a7f55dde4b06032b73f7d68433f5695b6394e9740e504afff4506",
-      "bytes": 3523,
+      "sha256": "2e287b3a734023c76ea3bd737146236a021de1f75cb0cb3aef191fcae70fd158",
+      "bytes": 3468,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/लेनदेनपरिणामअज्ञातअपवाद.md",
-      "sha256": "0c73724df9b8a15e6331e67613241aad210c99937a2fb6e6d309314a04b1fd7c",
-      "bytes": 3045,
+      "sha256": "b716f710754747caacca2d6fa0ac26f06ee257b3b3d147606d1b10c30997be05",
+      "bytes": 2996,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वास्तविकसत्रघड़ी.md",
-      "sha256": "6f0846d194c23239193b0c1a17a8c54e0acc3f37130f353cf1798aab01705507",
-      "bytes": 2698,
+      "sha256": "1f927aaf3de168706bb59ac882ddbc4c95d9c381adf5dbc54c407a3883546086",
+      "bytes": 2653,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/विन्यास.md",
-      "sha256": "6f67ac8554e66b0aff498aac3c356af795f45db42861f0a26070511f8f92c10e",
-      "bytes": 4165,
+      "sha256": "9b8d0b3fbedbdb7c6f71449828797917d719cafb5898b0b84a8856dde633f783",
+      "bytes": 4112,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/विलंबकार्य.md",
-      "sha256": "cef70c5e9f7f209c7322ca95479d628f52f09f035ffaeb05d33a0d06d4655459",
-      "bytes": 13918,
+      "sha256": "b2db486c42fddc633e94b3503ebc8685f0701572052148e9d1d613913458e2f2",
+      "bytes": 13831,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेब.md",
-      "sha256": "0b2c6b775759e8ba7f6c49d6347f48a9dd2c5787d5e8cb082e86e58c4291a23e",
-      "bytes": 4839,
+      "sha256": "22c6463686c4c88eb353835a1917790191e858aa8614aaad43aa38aafe8422f1",
+      "bytes": 4787,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबअनुप्रयोग.md",
-      "sha256": "d880baba565c13bb5d8dbaaa9fb3e47800ec596226a676ff8460124292e0d994",
-      "bytes": 3499,
+      "sha256": "85d1e046bee8ab4925e842ee849b5cd530edfedfc58e86e932d430aec3aa7e89",
+      "bytes": 3447,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबअनुरोध.md",
-      "sha256": "805e6d462d83b78640194335609a3f1d7755c0d670702da49124f31389b493a8",
-      "bytes": 5872,
+      "sha256": "43cfb6e185ff405a0669eaa178d31ed783f9908ea2970ffcd2c6c6da36ba1d07",
+      "bytes": 5809,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबउत्तर.md",
-      "sha256": "1c6aef718442959506c2f5b7ea26888948ff35f6108ab2b69f76901781f87325",
-      "bytes": 4240,
+      "sha256": "15cf41ff6f90f26916116e44596f7aa8ce821d1091e9451e3194f0f0efa2ce03",
+      "bytes": 4182,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबचालक.md",
-      "sha256": "bd51f4351f1f5a27ea0141d9acef794b9248e82a8731b5d4830bdb171ecfdcc0",
-      "bytes": 2569,
+      "sha256": "0b45bc1bc20a5e468422f1f1ec3e4cdf21b51ede27c824300ccb6d99aa1a8446",
+      "bytes": 2522,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबत्रुटि.md",
-      "sha256": "1227d9662ec6225bc883313fab71818ea9452c9241bc1f6caad92d598dce4597",
-      "bytes": 3862,
+      "sha256": "7bf81fc7d1970a3bfe5ca6214142f2d1b0ad42a74507f8b9294c95d8e4e99080",
+      "bytes": 3809,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबमार्ग.md",
-      "sha256": "76a8c4cdf0fa30cf25d16b1d96d6ddafb0e95e73540e7cbeacd340f63dffe106",
-      "bytes": 2937,
+      "sha256": "0e809952150b30696ec74579e64b31fbf7481a93d03b790470f63c0ae1dfd340",
+      "bytes": 2887,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबशीर्षभाग.md",
-      "sha256": "c87b89f3c4d3cf5e99457d1bd47e947a167a238e8c67f0a4cdd7963fe8406e61",
-      "bytes": 4232,
+      "sha256": "4d32fe8e3f1b28ba6385faef056856ae118eec8e24c78836000baa193b8d37f6",
+      "bytes": 4173,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसंबंध.md",
-      "sha256": "c732c1b4f51869ff9fe45e538bd9a34ec20661a576ab78a966e9a1554394120e",
-      "bytes": 4660,
+      "sha256": "18604b983679291b6508d701d177e8da5a609166cce0a96c23beaeada38f3b72",
+      "bytes": 4598,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटउन्नयन.md",
-      "sha256": "894fecdc674750df837cd5b38944f130e2a8a7b7f7d0b79d57fd4e437aee6b08",
-      "bytes": 4215,
+      "sha256": "fdce36418378e3ce836f298ed56c93c1594e857da1ac28e1f20c97517588f81a",
+      "bytes": 4160,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटकूट.md",
-      "sha256": "9edb2d8fc2265be517f56456dd3391fb1193470ffb83ee1f5caa774cd87870c8",
-      "bytes": 3461,
+      "sha256": "a0b2abbe87f570b5ba3813c7c975c0de4dcbc4bcb3a6341c75cce54e38675e64",
+      "bytes": 3414,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटचालक.md",
-      "sha256": "e95d1ea05811f743ecbe872bddaa29f87dfa31a94100f7284d4fac3d16f32cee",
-      "bytes": 4408,
+      "sha256": "12d874e44d9b44bb3f46298bf742788f61444728956bf5c2c04e26df45af657a",
+      "bytes": 4348,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटत्रुटि.md",
-      "sha256": "dc93a5b1890cb8e427e212c7a73537120d72bf125cc03ac96076725e0ce3c935",
-      "bytes": 3005,
+      "sha256": "609a5339457f13e3933d2c02b27a22ce23592d65bff1c6660420a93f5b76c4e6",
+      "bytes": 2955,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटपाठक.md",
-      "sha256": "8cb199d289436178e52fb7861614f922424dee87b44a543adc304b205a8d2b21",
-      "bytes": 2733,
+      "sha256": "15bb84cbaf6f8b5a4ba1ea7b9fe4786cd28d978508e067cae3b027e555173364",
+      "bytes": 2688,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटप्रेषणप्रवेश.md",
-      "sha256": "99dcd23e2f27d5b92a7efac39fd7b78d5c90c6884603a39115bbc6392eb081b0",
-      "bytes": 3462,
+      "sha256": "66f59e1c2bcac7a85e45d899316c8ae86c0537dc0727122c9812e859dbc4e458",
+      "bytes": 3407,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटफ़्रेम.md",
-      "sha256": "6d14078cad17bd73b70020ca7c72185ea294706ece3c201269a207f677e33681",
-      "bytes": 3217,
+      "sha256": "9e8ee0433b8dc59cec1d782b46805f183b1433e7deb11a2fd97de53387f25823",
+      "bytes": 3165,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटमार्ग.md",
-      "sha256": "f24e24628d1e3b9c7c9789284bfdfcfb766676c4227f50c9ec4741f5fb726514",
-      "bytes": 4560,
+      "sha256": "d9e900ac4b353c1eae73cf6b50c83eacbc4dc43ab7fe28c133e1783924861bd2",
+      "bytes": 4506,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटमार्गप्रविष्टि.md",
-      "sha256": "02bdaea964238246083a040e44ef92b0f1369499aa7c5fe28835cd00bd8ff316",
-      "bytes": 4090,
+      "sha256": "513a3a1ce3056414497989e212935a878fa764e99ec3a0d2c199808715983ecd",
+      "bytes": 4037,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंदर्भ.md",
-      "sha256": "5ba9a5e08e0d2214daaf7c6e5879d2a9613effe075e15dbb7d64f320ea18f6da",
-      "bytes": 5130,
+      "sha256": "ffedeb45a1c094a32594834a46cf847b02cdcff53e642a4361ec3b4b6d35c71f",
+      "bytes": 5065,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंदेश.md",
-      "sha256": "e13711374ce2c6977027ff42782ca470dbf7b75233a42bf4b0c13a1f49809a12",
-      "bytes": 3560,
+      "sha256": "6611c12eb4111a566d9e60806184c80ff6778ccf97824af4bd6893224a8a6e95",
+      "bytes": 3508,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/वेबसॉकेटसंबंध.md",
-      "sha256": "76f99ba32a4182872f23aac56d877bd7fee0fae5ad2d154503a376719e78faa1",
-      "bytes": 6813,
+      "sha256": "8b2acfed562d89d847dff0a2ed327e6e0ce57d9e7610a8d144f42b973465bcd5",
+      "bytes": 6748,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/संग्रह.md",
-      "sha256": "3a357622140079f58d3a17faca366a835dc8133c56e199f361cfea677737d2fa",
-      "bytes": 5413,
+      "sha256": "0680a3e87d542e51b8ea08e3acd4c1fbf6aa8d6c91059978cdf5da93a90742ac",
+      "bytes": 5359,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/संचायक.md",
-      "sha256": "16f029ae22707964d5abf6b701c6b8d9321eb64841d586de72f2bd1418745006",
-      "bytes": 2642,
+      "sha256": "464c9dc32e8490e414d06e668319b569e3ff2e24ea486c52e932dfedcccb078b",
+      "bytes": 2597,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/संपीड़न.md",
-      "sha256": "5a9158897ede203a048bd45fa119ee8c8b3459527b3544fc065016d246cef638",
-      "bytes": 4388,
+      "sha256": "81c978351f498c382a3ab3f5e912cc884a3ea0f65d3d208eb33f0c109d5e2d68",
+      "bytes": 4335,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/संपीड़नदोष.md",
-      "sha256": "4cd201faa65796cc45cd0dec12a57e4a75c2762363ddc8b3194c088bea4158ea",
-      "bytes": 3063,
+      "sha256": "ca9145101eca77c2449608ba10648706e35668e5ae3f8ef8f42ce2e2aaa86a19",
+      "bytes": 3011,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/सत्र.md",
-      "sha256": "d221f98573ac6034da2d90dc4d5561831201eb3ee299c430eb58ea24c009faae",
-      "bytes": 3736,
+      "sha256": "ed6dcb0f8cb934df32930328898206355a3f51d9474fdff6edfcc8d389fbcb17",
+      "bytes": 3688,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/सत्रघड़ी.md",
-      "sha256": "5f50ebbe04bb1eee72ee3a6f01e32c9ade9ebb7ca309cf9735c082dfbaf20b6f",
-      "bytes": 2554,
+      "sha256": "372839c675e8110cf26c4e9d5d60bdc7cd1aa7805cb8ec76ef8e61c85ebb37d5",
+      "bytes": 2507,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/सत्रप्रबंधक.md",
-      "sha256": "73c875700d609f6bfcfcd7671625387ae2c515670e9b98a894aacb4ef5fc3968",
-      "bytes": 10853,
+      "sha256": "cb379547331ffa39f1adcd71b454bd9942e2fa35a6f4b5fafe8a712f571402b3",
+      "bytes": 10765,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/सत्रप्रविष्टि.md",
-      "sha256": "1ec8f4e6ea54c831f1b4a54a14203e1305d50c2473f7e5424ee4f55f7a89ee0d",
-      "bytes": 3930,
+      "sha256": "8d006e6197b4e6c5becd7ccc46743576328ebf7d9651bcba7a3fe632ebc8c8a1",
+      "bytes": 3875,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/समय.md",
-      "sha256": "8ed5d1589a9a4417d21aa8fb8eaddcf2c8df51fc3fd10475d3843fad49225867",
-      "bytes": 3678,
+      "sha256": "1aec5855ca0dfb4eefc130590ac170423847cd35d6829670011cc05cb9b20c24",
+      "bytes": 3629,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/समयसीमाअपवाद.md",
-      "sha256": "e7705bd2681542f9ca032157af362aa12e2622cbd39af2d2141656510fc720e6",
-      "bytes": 3025,
+      "sha256": "774a24d9c0452dc1f6a0823f9bb96142e8ffb96f65b393ddf817c32148edac0f",
+      "bytes": 2973,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/समवेबचालक.md",
-      "sha256": "8345d26bbc0c579257e1647044da1dcb74c0827f1590cf939bc011999bb627d3",
-      "bytes": 3054,
+      "sha256": "383d55eecefb5d409eb385a18fe8f7b65616aaaa28b618e840a4dfa2eed36f88",
+      "bytes": 3006,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/समुच्चय.md",
-      "sha256": "f89642f474b987753a2cc9122d6cdc12aaa011bac7aa5c7d2bab0e81232ed966",
-      "bytes": 5192,
+      "sha256": "fd24795c9722b7fc6202e05e87e450af946062422be833d24d73b888f54c3df8",
+      "bytes": 5135,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/समूहकार्य.md",
-      "sha256": "6552a1971120d590b4095dc9de500c9f4bc433d856be8846ebae6ed919c40b2e",
-      "bytes": 13779,
+      "sha256": "2256f9914943393df1efb70f70272081fc46236f6ae76d7dd36708b6171c0b2c",
+      "bytes": 13692,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/समूहन.md",
-      "sha256": "4b966474c5be016ba9590a6601f0b3a42f52fcad7959cb5a24970978eab84570",
-      "bytes": 3062,
+      "sha256": "cfe1e7c5fd24a7f972a2cb9e6cdbabfb8d85ed64c975bcc00144bc1cef88ddd2",
+      "bytes": 3016,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/सर्वरतंत्र.md",
-      "sha256": "40adb74bb8adfde404ad6f6de8676dc11f0e962eaa1c608b97ec244722dce292",
-      "bytes": 5146,
+      "sha256": "ed469fc59534134ed0c8e51f5fd9895aee926546f59ba562dd777b74e9889502",
+      "bytes": 5091,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/सांख्यिकी.md",
-      "sha256": "5b6dcfb525e439be68c5f9eb36467d29d5d570c7ca0ed78de08b53c5df98e566",
-      "bytes": 3257,
+      "sha256": "221a1620bb122fdfcfa1c1568b1f5404949319f12c8a1061d50032138eadfc8a",
+      "bytes": 3210,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/सुरक्षा.md",
-      "sha256": "3382d88a4a3453fd62bedd33ba1e3ec991ab162a733ae2d4c04f4db8af750e4f",
-      "bytes": 2714,
+      "sha256": "3f0d0a079f3aeeaff506a07c0c093316af1ab090888a3bbda22c85f5fe1fb099",
+      "bytes": 2671,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/सुरक्षाघड़ी.md",
-      "sha256": "02421969a762b83ca95c52831c55a2ec4ac66763c6130005f1536edc2f123669",
-      "bytes": 2930,
+      "sha256": "a17beb5beecf9964384607f63f49eb2030c596626d6a9d4c56b2e3a94dae6349",
+      "bytes": 2887,
       "status": "pending"
     },
     {
       "path": "tutorial/standard-library/reference/types/सुरक्षितवेब.md",
-      "sha256": "0167ceb5f72f470c719b1b3a6d61d567da352a23b8683a9dea7a39c72b90945c",
-      "bytes": 3222,
+      "sha256": "696689710449460e5e56993d71b08d9300be60ed7790c0c9d27e8e587736b1a4",
+      "bytes": 3174,
       "status": "pending"
     },
     {
       "path": "tutorial/tagged-unions/README.md",
-      "sha256": "4064d0f627bc8a666b433c562cffae70a09456490cdbbd5bde7a764afd07b1e7",
-      "bytes": 15687,
+      "sha256": "d7a132b27abf862cdc9f66232b44b5c9fde2e97965ae12d4bd6c397ee7584c62",
+      "bytes": 15586,
       "status": "pending"
     },
     {
       "path": "tutorial/typed-api/README.md",
-      "sha256": "2e0f819a6e8e37767122a1c1621d8ad2f76a16300e30b719934e2b43ad5f155f",
-      "bytes": 15677,
+      "sha256": "720b61f2ccbef792f6f3fbf1a8493f6423e4a63a5dca5f2b5986a0794d085dae",
+      "bytes": 15493,
       "status": "pending"
     },
     {
       "path": "tutorial/unicode-identifiers/README.md",
-      "sha256": "2a484daf96e5310deac13d90081a218dacfbb7c866a6d6f454158cc94d8cd64d",
-      "bytes": 11460,
+      "sha256": "066fb7a3f200fce05a9c726af48a588be8b666abd3a4b16b77dbbb7962df2d58",
+      "bytes": 11372,
       "status": "pending"
     },
     {
       "path": "tutorial/web-applications/README.md",
-      "sha256": "9d84e86db7f665ab88d86b34d1dfa0ce23b19422b28a6b8c21b9772acb2603a0",
-      "bytes": 22042,
+      "sha256": "454b7f1d4fb35bfdeb052f5b055d0b82e5ab30f69efd3271a1556aebb4af0b80",
+      "bytes": 21781,
       "status": "pending"
     }
   ],
