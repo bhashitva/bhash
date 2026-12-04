@@ -39,6 +39,9 @@ LANGUAGE_NAVIGATION = {
         ("Start", (("Documentation index", "docs/index.en.md"),
                    ("Programming book", "book/README.en.md"),
                    ("Classroom lessons", "lessons/README.en.md"),
+                   ("Tutorials", "tutorial/README.en.md"),
+                   ("VS Code", "editors/vscode/README.md"),
+                   ("Jupyter", "editors/jupyter/README.md"),
                    ("Introduction", "README.md"), ("Downloads", "DOWNLOADS.md"),
                    ("Command-line compiler", "docs/cli.md"), ("Support", "SUPPORT.md"))),
         ("Reference", (("Language specification", "docs/language-spec.md"),
@@ -51,6 +54,9 @@ LANGUAGE_NAVIGATION = {
         ("आरंभ", (("दस्तावेज़ सूची", "docs/index.hi.md"),
                     ("प्रोग्रामिंग पुस्तक", "book/README.md"),
                     ("कक्षा के पाठ", "lessons/README.md"),
+                    ("अभ्यास", "tutorial/README.md"),
+                    ("VS Code", "editors/vscode/README-hi.md"),
+                    ("Jupyter", "editors/jupyter/README-hi.md"),
                     ("परिचय", "README-hi.md"), ("डाउनलोड", "DOWNLOADS-hi.md"),
                     ("कमांड लाइन संकलक", "docs/cli-hi.md"), ("सहायता", "SUPPORT-hi.md"))),
         ("संदर्भ", (("भाषा विनिर्देश", "docs/language-spec-hi.md"),
@@ -97,7 +103,8 @@ details{margin:1rem 0}summary{cursor:pointer;font-weight:700}
 footer{border-top:1px solid #77889950}
 @media(max-width:48rem){
   .article-layout{display:flex;flex-direction:column}
-  .side-navigation{border:0;border-top:1px solid #77889950;padding-top:.6rem}
+  .article-layout article{order:0}
+  .side-navigation{order:1;border:0;border-top:1px solid #77889950;padding-top:.6rem}
 }
 """
 SEARCH = r"""

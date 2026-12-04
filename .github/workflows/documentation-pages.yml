@@ -14,6 +14,7 @@ on:
       - 'scripts/unicode_review_languages.py'
       - 'scripts/audit_unicode_identifiers.py'
       - 'benchmarks/**'
+      - 'scripts/analyze_playground_performance.py'
       - 'scripts/check_doc_layout.py'
       - 'scripts/sync_downloads_hi.py'
       - 'DOWNLOADS.md'

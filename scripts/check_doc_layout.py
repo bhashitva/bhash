@@ -67,6 +67,8 @@ def main():
                             alternates: [...document.querySelectorAll('link[rel="alternate"]')]
                                 .map(a => ({language:a.hreflang, url:a.href})),
                             switches: [...document.querySelectorAll('article a')].map(a => a.href)
+                            ,articleTop: document.querySelector('article').getBoundingClientRect().top
+                            ,navigationTop: document.querySelector('.side-navigation').getBoundingClientRect().top
                         })''')
                         opposite = 'en' if language == 'hi' else 'hi'
                         expected = (args.site.resolve() / (pair[opposite][:-3] + '.html')).as_uri()
@@ -74,6 +76,8 @@ def main():
                         assert info['width'] <= info['viewport'], (source, width, info)
                         assert info['alternates'] == [{'language': opposite, 'url': expected}], (source, info)
                         assert expected in info['switches'], (source, 'missing rendered edition switch')
+                        if width <= 768:
+                            assert info['articleTop'] < info['navigationTop'], (source, 'mobile navigation precedes content')
                         records.append({'source': source, 'language': language, 'viewport': width,
                                         'document_width': info['width']})
                 page.close()
