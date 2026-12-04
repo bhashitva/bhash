@@ -1,4 +1,8 @@
-# Windows x64 native compilation
+<a id="windows-x64-native-compilation"></a>
+
+[English edition](native-windows.en.md)
+
+# Windows x64 मूल-मशीन संकलन (Native Compilation)
 
 ## लक्ष्य और निर्णय (Target and decisions)
 

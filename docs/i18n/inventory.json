@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 554,
+  "markdown_documents": 556,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -65,8 +65,8 @@
     },
     {
       "path": "LICENSING.md",
-      "sha256": "c409ffb7457e8274bf5a8d1f0471e553e6f78011aa7caa6b31f24f27a5967cf9",
-      "bytes": 4306,
+      "sha256": "e103ce44f25223d630376085125d8d892dc6e5d1d3eba88d1a76346fb86078cb",
+      "bytes": 4309,
       "status": "paired",
       "language": "en",
       "counterpart": "LICENSING-hi.md"
@@ -81,8 +81,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "eda7fae4fd6a9d09c031dd8712cda2c1abd129a82d2aa90df0134a50ba7cc8b6",
-      "bytes": 32794,
+      "sha256": "c7f883ccb77dcebdeb5bab07ac0d20ab49cacad84b47345453205a13c326a84e",
+      "bytes": 32803,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -129,8 +129,8 @@
     },
     {
       "path": "book/01-start.en.md",
-      "sha256": "98681e636be5a8b587e0a9c5dc657796ac74c9af920b5be1030aa5ebd3e2a2c9",
-      "bytes": 3919,
+      "sha256": "d424d466af9140edd6fe2b1e2b4c1962d6c61301cbaf6218a5962a0abbe1c8ca",
+      "bytes": 3922,
       "status": "paired",
       "language": "en",
       "counterpart": "book/01-start.md"
@@ -241,8 +241,8 @@
     },
     {
       "path": "book/08-build-an-application.en.md",
-      "sha256": "7afe6bd90552a49da3fe40cadc168c30da016b6dbf86712c30acddc389464246",
-      "bytes": 8706,
+      "sha256": "7c10bb819ad696fd21d3a7ff8b6830eddce699a8c2be3901b8974fab15e2c801",
+      "bytes": 8709,
       "status": "paired",
       "language": "en",
       "counterpart": "book/08-build-an-application.md"
@@ -415,8 +415,8 @@
     },
     {
       "path": "docs/cli.md",
-      "sha256": "bc1482c270e704fd991486f5766645eb1c55f61c874c85d39686207ca72a53c5",
-      "bytes": 3460,
+      "sha256": "3f639295bc739babf0ed61fef04bb93b3365692987e326d10ff97d870980666d",
+      "bytes": 3463,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/cli-hi.md"
@@ -563,17 +563,27 @@
     },
     {
       "path": "docs/language-spec.md",
-      "sha256": "cd4263027118179e0e7bddbda3c53ea4890ea0ce243dcb200c2e474c24e597e0",
-      "bytes": 46996,
+      "sha256": "e9f0df8ba460b62714da6404fe99834ea9b80faadaf3c8a9eb363514fe4549a7",
+      "bytes": 46999,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/language-spec-hi.md"
     },
     {
+      "path": "docs/managed-native-toolchain.en.md",
+      "sha256": "28808870598178ea287a88c70e5b911169d342c5134a9f4eaab067738fc5e6e8",
+      "bytes": 11779,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/managed-native-toolchain.md"
+    },
+    {
       "path": "docs/managed-native-toolchain.md",
-      "sha256": "1a269b8a05d7a4a2ae53931cd43e389172e44210c30068ab5a6665c88f402365",
-      "bytes": 17880,
-      "status": "pending"
+      "sha256": "d7c08a36d1eccb02888291d728deb40867a833f04ca8423e8d4930c12a059cd0",
+      "bytes": 18429,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/managed-native-toolchain.en.md"
     },
     {
       "path": "docs/native-array-access-hi.md",
@@ -783,8 +793,8 @@
     },
     {
       "path": "docs/native-inheritance.md",
-      "sha256": "5e89667431288bfa50fb1ac7167d9f8341a2524a66a7ce753beb266fb2530342",
-      "bytes": 8802,
+      "sha256": "1b0698c277b952bba1010d62f791faff24b8cff1db254f0be508149686fa2c04",
+      "bytes": 8805,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-inheritance-hi.md"
@@ -815,8 +825,8 @@
     },
     {
       "path": "docs/native-interfaces.md",
-      "sha256": "d533a2c6320c3c330d3941e8d37350019f33cd01b497c54c8a0a4282c6fc46b2",
-      "bytes": 8887,
+      "sha256": "3f6b76577fd27a9da381cad26da8940b667977f11d943f57d1a3a056976ccea8",
+      "bytes": 8890,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-interfaces-hi.md"
@@ -879,8 +889,8 @@
     },
     {
       "path": "docs/native-objects.md",
-      "sha256": "6ed4516f20bdea0263395936f14afcbc9bf384953ee0916534f8858b47100347",
-      "bytes": 8813,
+      "sha256": "b24c58a2d5cf15dd247b17580d4d5a495099558abe27d97301252151f62cfd64",
+      "bytes": 8816,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-objects-hi.md"
@@ -903,8 +913,8 @@
     },
     {
       "path": "docs/native-releases.en.md",
-      "sha256": "871b5146cb8f6dcd895b0aed3999ad8c68317282d6ab69a63f5f93d72424b740",
-      "bytes": 7943,
+      "sha256": "383ed29e0d6b9fbcfeb0f6cce8c02a628a72f57425217d51e7f7f4688997b255",
+      "bytes": 7949,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-releases.md"
@@ -972,10 +982,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-windows.en.md",
+      "sha256": "86bef3c338f725d79cea6f2da811122e4f37eb354b5375337b3d51887c880993",
+      "bytes": 6158,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-windows.md"
+    },
+    {
       "path": "docs/native-windows.md",
-      "sha256": "f449551a7b871be4f8ed89763897719d1ef10929c3bf2fb71ca88573f5cdaba2",
-      "bytes": 8301,
-      "status": "pending"
+      "sha256": "6b24cae7b25845f0c289ea5e4dd6cb5b572abd49a76ac531530d686dfe6388e4",
+      "bytes": 8428,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-windows.en.md"
     },
     {
       "path": "docs/networking.md",
@@ -4274,8 +4294,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 237,
-  "paired_pages": 474,
+  "pairs": 239,
+  "paired_pages": 478,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4299,10 +4319,8 @@
     "docs/exceptions.md",
     "docs/hindi-syntax.md",
     "docs/jupyter-notebook-design.md",
-    "docs/managed-native-toolchain.md",
     "docs/native-compilation-design.md",
     "docs/native-vscode-debug.md",
-    "docs/native-windows.md",
     "docs/networking.md",
     "docs/null-safety-design.md",
     "docs/objects.md",
@@ -4394,14 +4412,6 @@
       "tutorial/jupyter-library-lookup/README.md"
     ],
     [
-      "LICENSING-hi.md",
-      "docs/managed-native-toolchain.md"
-    ],
-    [
-      "LICENSING.md",
-      "docs/managed-native-toolchain.md"
-    ],
-    [
       "README-hi.md",
       "deploy/playground/README.md"
     ],
@@ -4427,19 +4437,11 @@
     ],
     [
       "README-hi.md",
-      "docs/managed-native-toolchain.md"
-    ],
-    [
-      "README-hi.md",
       "docs/native-compilation-design.md"
     ],
     [
       "README-hi.md",
       "docs/native-vscode-debug.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-windows.md"
     ],
     [
       "README-hi.md",
@@ -4587,19 +4589,11 @@
     ],
     [
       "README.md",
-      "docs/managed-native-toolchain.md"
-    ],
-    [
-      "README.md",
       "docs/native-compilation-design.md"
     ],
     [
       "README.md",
       "docs/native-vscode-debug.md"
-    ],
-    [
-      "README.md",
-      "docs/native-windows.md"
     ],
     [
       "README.md",
@@ -4711,10 +4705,6 @@
     ],
     [
       "book/01-start.en.md",
-      "docs/managed-native-toolchain.md"
-    ],
-    [
-      "book/01-start.en.md",
       "editors/jupyter/README.md"
     ],
     [
@@ -4728,10 +4718,6 @@
     [
       "book/01-start.md",
       "docs/hindi-syntax.md"
-    ],
-    [
-      "book/01-start.md",
-      "docs/managed-native-toolchain.md"
     ],
     [
       "book/01-start.md",
@@ -4939,10 +4925,6 @@
     ],
     [
       "book/08-build-an-application.en.md",
-      "docs/native-windows.md"
-    ],
-    [
-      "book/08-build-an-application.en.md",
       "docs/orm.md"
     ],
     [
@@ -4980,10 +4962,6 @@
     [
       "book/08-build-an-application.en.md",
       "tutorial/web-applications/README.md"
-    ],
-    [
-      "book/08-build-an-application.md",
-      "docs/native-windows.md"
     ],
     [
       "book/08-build-an-application.md",
@@ -5072,14 +5050,6 @@
     [
       "docs/architecture.md",
       "tutorial/safer-everyday/README.md"
-    ],
-    [
-      "docs/cli-hi.md",
-      "docs/managed-native-toolchain.md"
-    ],
-    [
-      "docs/cli.md",
-      "docs/managed-native-toolchain.md"
     ],
     [
       "docs/developer-experience-hi.md",
@@ -5116,10 +5086,6 @@
     [
       "docs/language-spec-hi.md",
       "docs/hindi-syntax.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "docs/native-windows.md"
     ],
     [
       "docs/language-spec-hi.md",
@@ -5192,10 +5158,6 @@
     [
       "docs/language-spec.md",
       "docs/hindi-syntax.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "docs/native-windows.md"
     ],
     [
       "docs/language-spec.md",
@@ -5258,6 +5220,14 @@
       "tutorial/unicode-identifiers/README.md"
     ],
     [
+      "docs/managed-native-toolchain.en.md",
+      "editors/vscode/README.md"
+    ],
+    [
+      "docs/managed-native-toolchain.md",
+      "editors/vscode/README.md"
+    ],
+    [
       "docs/native-collections-hi.md",
       "docs/collections.md"
     ],
@@ -5318,32 +5288,16 @@
       "docs/native-compilation-design.md"
     ],
     [
-      "docs/native-inheritance-hi.md",
-      "docs/native-windows.md"
-    ],
-    [
       "docs/native-inheritance.md",
       "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-inheritance.md",
-      "docs/native-windows.md"
     ],
     [
       "docs/native-interfaces-hi.md",
       "docs/native-compilation-design.md"
     ],
     [
-      "docs/native-interfaces-hi.md",
-      "docs/native-windows.md"
-    ],
-    [
       "docs/native-interfaces.md",
       "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-interfaces.md",
-      "docs/native-windows.md"
     ],
     [
       "docs/native-json-text.en.md",
@@ -5374,32 +5328,8 @@
       "docs/native-compilation-design.md"
     ],
     [
-      "docs/native-objects-hi.md",
-      "docs/native-windows.md"
-    ],
-    [
       "docs/native-objects.md",
       "docs/native-compilation-design.md"
-    ],
-    [
-      "docs/native-objects.md",
-      "docs/native-windows.md"
-    ],
-    [
-      "docs/native-releases.en.md",
-      "docs/managed-native-toolchain.md"
-    ],
-    [
-      "docs/native-releases.en.md",
-      "docs/native-windows.md"
-    ],
-    [
-      "docs/native-releases.md",
-      "docs/managed-native-toolchain.md"
-    ],
-    [
-      "docs/native-releases.md",
-      "docs/native-windows.md"
     ],
     [
       "docs/native-text-hi.md",
@@ -5408,6 +5338,14 @@
     [
       "docs/native-text.md",
       "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-windows.en.md",
+      "docs/native-vscode-debug.md"
+    ],
+    [
+      "docs/native-windows.md",
+      "docs/native-vscode-debug.md"
     ],
     [
       "docs/package-distribution.en.md",

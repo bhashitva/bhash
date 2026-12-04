@@ -133,6 +133,6 @@ without Java/.NET/build tools or networking, checking output and zero live objec
 at shutdown. Full managed/backend regressions guard the shared-analysis hooks.
 
 A host LLVM 23 development probe executes these programs at both `-O0` and `-O2`
-and compares them with JVM output. This host probe did not establish Windows native support; Linux LLVM 18 acceptance was required for the milestone. Later [Windows support](native-windows.md) is documented separately.
+and compares them with JVM output. This host probe did not establish Windows native support; Linux LLVM 18 acceptance was required for the milestone. Later [Windows support](native-windows.en.md) is documented separately.
 
 [Native दशमलव support](native-decimals.en.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.

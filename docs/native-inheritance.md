@@ -133,4 +133,4 @@ CI builds the existing bank example and the stress example as ordinary native
 executables, inspects dependencies, and runs them in a clean Ubuntu container
 without Java/.NET/build tools or networking. Existing text/object/runtime tests and
 full JVM/CLR/browser regressions remain required. Host LLVM 23 debug/optimized
-probes aid development; they did not establish Windows native support at this milestone. Later [Windows support](native-windows.md) is documented separately.
+probes aid development; they did not establish Windows native support at this milestone. Later [Windows support](native-windows.en.md) is documented separately.

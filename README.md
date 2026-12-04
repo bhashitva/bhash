@@ -114,7 +114,7 @@ and does not need Maven, the Bhash compiler or ANTLR to run. Building Bhash prog
 requires a full JDK because this backend lowers checked Bhash to Java source and
 uses the JDK compiler to produce JVM bytecode. It is a compiler, not a parse-tree
 interpreter. CLR and browser WebAssembly output are also implemented (see below); the experimental native target supports Linux/Windows x86-64 and macOS 14+ Apple Silicon ARM64.
-See the [native design](docs/native-compilation-design.md), [Windows setup](docs/native-windows.md), and [macOS setup](docs/native-macos.en.md).
+See the [native design](docs/native-compilation-design.md), [Windows setup](docs/native-windows.en.md), and [macOS setup](docs/native-macos.en.md).
 
 To create, build and run a standalone Android app with the compiler JAR, follow the [Hindi Android starter tutorial](tutorial/android/README.md).
 
@@ -281,7 +281,7 @@ Native immutable records, structural equality, and map-key hashing are described
 Native user-defined generics, concrete specialization, typed layouts and GC validation are described in [native generics](docs/native-generics.en.md).
 Native exception stack traces, debug symbols and GDB usage are described in [native diagnostics](docs/native-diagnostics.en.md).
 Native setup checks, reproducible builds and executable distribution are described in [native releases](docs/native-releases.en.md).
-Native builds without system LLVM/C development packages use the [managed Linux toolchain](docs/managed-native-toolchain.md).
+Native builds without system LLVM/C development packages use the [managed Linux toolchain](docs/managed-native-toolchain.en.md).
 Native packed byte buffers, UTF-8 encoding/decoding and binary file I/O are also available; see [native bytes](docs/native-bytes.en.md).
 Native UTF-8 text file I/O is available through `मानक.फ़ाइल`; see [native files](docs/native-files.en.md).
 
@@ -536,7 +536,7 @@ the packaged extension includes its compiler and does not require Maven.
 Native compilation also supports Windows 10+ x64 with an automatically managed
 LLVM 18/UCRT SDK in the VS Code extension. WSL and Visual Studio are not required.
 The compiler needs Java 17+; generated `.exe` files need neither Java nor .NET.
-See [Windows native setup and distribution](docs/native-windows.md).
+See [Windows native setup and distribution](docs/native-windows.en.md).
 
 ### macOS Apple Silicon native builds
 

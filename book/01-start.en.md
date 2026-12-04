@@ -40,7 +40,7 @@ To pass a filename or another argument when running the program, write `फल�
 | --- | --- |
 | JVM | Getting started and running console programs. Building requires a full JDK; running the resulting JAR requires Java. |
 | .NET CLR | Running in a .NET environment. See [installation and target instructions](../docs/clr-target.md). |
-| Native | Generating machine code for Linux x64, Windows x64, or Apple Silicon macOS. See the [SDK instructions](../docs/managed-native-toolchain.md). |
+| Native | Generating machine code for Linux x64, Windows x64, or Apple Silicon macOS. See the [SDK instructions](../docs/managed-native-toolchain.en.md). |
 | Browser WebAssembly | Examples that run in a browser. See [browser builds](../docs/wasm-browser.md). Choose a desktop target for examples using local files and databases. |
 
 <a id="पहली-त्रुटि-पढ़ें-diagnostics"></a>

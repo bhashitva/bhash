@@ -137,6 +137,6 @@ contracts. Existing native text/object/inheritance tests remain in the same corp
 
 CI also builds the ordinary stress executable, checks dependencies, and runs it in
 a clean Ubuntu container without Java/.NET/build tools or networking. Host LLVM 23
-probes at debug/optimized settings are development aids; Linux LLVM 18 acceptance and full managed/browser regressions were required for the milestone. Later [Windows support](native-windows.md) is documented separately.
+probes at debug/optimized settings are development aids; Linux LLVM 18 acceptance and full managed/browser regressions were required for the milestone. Later [Windows support](native-windows.en.md) is documented separately.
 
 [Native दशमलव support](native-decimals.en.md) adds binary64 arithmetic, conversions, formatting, boxing and collection values.

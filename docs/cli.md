@@ -37,7 +37,7 @@ Use `check hello.bhash` for syntax diagnostics or `targets` to list the
 targets. You can pass a project directory or `bhash.project` in place of
 the source file. The same compiler supports additional targets with their
 respective toolchains. See [.NET](clr-target.md),
-[native](managed-native-toolchain.md), and [browser WebAssembly](wasm-browser.md).
+[native](managed-native-toolchain.en.md), and [browser WebAssembly](wasm-browser.md).
 
 ## Command-line arguments
 

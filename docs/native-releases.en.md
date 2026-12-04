@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](native-releases.md)
 
-Bhash native targets are Linux x86-64 + glibc, [Windows x64 + UCRT](native-windows.md), and [macOS 14+ Apple Silicon ARM64](native-macos.en.md). This page explains the Linux release workflow. The compiler needs Java 17+ and matching LLVM 18 tools; generated applications need neither Java, .NET nor LLVM. macOS builds require local Apple Command Line Tools.
+Bhash native targets are Linux x86-64 + glibc, [Windows x64 + UCRT](native-windows.en.md), and [macOS 14+ Apple Silicon ARM64](native-macos.en.md). This page explains the Linux release workflow. The compiler needs Java 17+ and matching LLVM 18 tools; generated applications need neither Java, .NET nor LLVM. macOS builds require local Apple Command Line Tools.
 
 <a id="स्थापना-की-जाँच-toolchain-doctor"></a>
 
@@ -101,4 +101,4 @@ set substitute-path /bhash/source /absolute/path/to/source-root
 
 Further debugger details are in [native diagnostics](native-diagnostics.en.md).
 
-Managed Linux toolchains can provide these compiler/linker/header dependencies without system development packages. See [managed native toolchain](managed-native-toolchain.md).
+Managed Linux toolchains can provide these compiler/linker/header dependencies without system development packages. See [managed native toolchain](managed-native-toolchain.en.md).

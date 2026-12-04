@@ -948,6 +948,14 @@
     {
       "hi": "docs/native-macos.md",
       "en": "docs/native-macos.en.md"
+    },
+    {
+      "hi": "docs/native-windows.md",
+      "en": "docs/native-windows.en.md"
+    },
+    {
+      "hi": "docs/managed-native-toolchain.md",
+      "en": "docs/managed-native-toolchain.en.md"
     }
   ],
   "shared": [
