@@ -29,7 +29,7 @@ All three targets support the same factorial source.
 The Jupyter kernel includes **⌨ शब्द/ढाँचे** for Hindi/English keyword and construct search, previews and editable insertion.
 
 JupyterLab/Notebook users can browse the standard-library reference in Hindi or English,
-insert qualified calls, and add example cells. See the [Hindi notebook lookup guide](tutorial/jupyter-library-lookup/README.md).
+insert qualified calls, and add example cells. See the [Hindi notebook lookup guide](tutorial/jupyter-library-lookup/README.en.md).
 
 After verifying the checksum, save the downloaded JAR as `bhash-compiler.jar`. From a UTF-8 terminal, run it with your own source file:
 

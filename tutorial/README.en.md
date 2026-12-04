@@ -12,7 +12,7 @@ This folder contains topic reference examples and explanations. Open the relevan
 
 | Tutorial | What it contains |
 | --- | --- |
-| [Jupyter library lookup](jupyter-library-lookup/README.md) | Hindi/English search, signatures, examples, calls inserted into the selected cell, and new example cells |
+| [Jupyter library lookup](jupyter-library-lookup/README.en.md) | Hindi/English search, signatures, examples, calls inserted into the selected cell, and new example cells |
 | [Compression and external C libraries](compression/README.md) | Zlib, gzip, bounded memory, Result errors, and safe provider distribution |
 | [Safer everyday programming](safer-everyday/README.md) | Immutable fields in constructors, type inference, generic methods/constraints, and safe rename/references |
 | [Tagged unions and Result](tagged-unions/README.md) | Closed data states, nested matching, exhaustiveness, Result/Unit, and async results |

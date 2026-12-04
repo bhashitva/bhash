@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 576,
+  "markdown_documents": 577,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -49,8 +49,8 @@
     },
     {
       "path": "DOWNLOADS.md",
-      "sha256": "b48229692d17827c17c93b4d78f91612a11f4c04c951f908b1d1e6f68a8fa40c",
-      "bytes": 28631,
+      "sha256": "d40e0e6975fc51a2057621aebcbe7eec794da3b46457803110bf7e5cec7e803b",
+      "bytes": 28634,
       "status": "paired",
       "language": "en",
       "counterpart": "DOWNLOADS-hi.md"
@@ -81,8 +81,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "4cc49d5592831ad59272aba7bcafdffda079ecccac240d712b3a60cc0086406d",
-      "bytes": 32818,
+      "sha256": "4885224a8df2435be6c8b0ca2c5c9a4ee45b7c1a7c87dc23b47ea41a5802eba7",
+      "bytes": 32821,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -1909,8 +1909,8 @@
     },
     {
       "path": "tutorial/README.en.md",
-      "sha256": "0d54903c467cdd424227d41133aa5337437c664ce53cf06056a75ec07f91d05d",
-      "bytes": 4376,
+      "sha256": "fae1bfb2b9d7af4b148acb72a65bc7ec0dc66037fc2f8a6a999982bf44bde43f",
+      "bytes": 4379,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/README.md"
@@ -2012,10 +2012,20 @@
       "status": "pending"
     },
     {
+      "path": "tutorial/jupyter-library-lookup/README.en.md",
+      "sha256": "5fa06cd3cbceb43548c292ac63316ca0c263ad67d84c46c5301f61ea02818b5f",
+      "bytes": 9683,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/jupyter-library-lookup/README.md"
+    },
+    {
       "path": "tutorial/jupyter-library-lookup/README.md",
-      "sha256": "593c4d16fc8b24e9b579355fe35d5d2bbb6e7b70e826921e0510e13350622606",
-      "bytes": 17520,
-      "status": "pending"
+      "sha256": "bf71c163483c390b3832bf4e7d4ef962bf55d8e34196cfe8f002bc75aad4c82b",
+      "bytes": 17553,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/jupyter-library-lookup/README.en.md"
     },
     {
       "path": "tutorial/networking/README.md",
@@ -4494,8 +4504,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 259,
-  "paired_pages": 518,
+  "pairs": 260,
+  "paired_pages": 520,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4546,7 +4556,6 @@
     "tutorial/database-providers/mysql.md",
     "tutorial/database-providers/sqlserver.md",
     "tutorial/http-sqlite/README.md",
-    "tutorial/jupyter-library-lookup/README.md",
     "tutorial/networking/README.md",
     "tutorial/null-safety/README.md",
     "tutorial/orm/README.md",
@@ -4572,10 +4581,6 @@
       "tutorial/compression/README.md"
     ],
     [
-      "DOWNLOADS-hi.md",
-      "tutorial/jupyter-library-lookup/README.md"
-    ],
-    [
       "DOWNLOADS.md",
       "editors/jupyter/README.md"
     ],
@@ -4586,10 +4591,6 @@
     [
       "DOWNLOADS.md",
       "tutorial/compression/README.md"
-    ],
-    [
-      "DOWNLOADS.md",
-      "tutorial/jupyter-library-lookup/README.md"
     ],
     [
       "README-hi.md",
@@ -4662,10 +4663,6 @@
     [
       "README-hi.md",
       "tutorial/database-providers/README.md"
-    ],
-    [
-      "README-hi.md",
-      "tutorial/jupyter-library-lookup/README.md"
     ],
     [
       "README-hi.md",
@@ -4762,10 +4759,6 @@
     [
       "README.md",
       "tutorial/compression/README.md"
-    ],
-    [
-      "README.md",
-      "tutorial/jupyter-library-lookup/README.md"
     ],
     [
       "README.md",
@@ -5505,10 +5498,6 @@
     ],
     [
       "tutorial/README.en.md",
-      "tutorial/jupyter-library-lookup/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
       "tutorial/networking/README.md"
     ],
     [
@@ -5581,10 +5570,6 @@
     ],
     [
       "tutorial/README.md",
-      "tutorial/jupyter-library-lookup/README.md"
-    ],
-    [
-      "tutorial/README.md",
       "tutorial/networking/README.md"
     ],
     [
@@ -5622,6 +5607,14 @@
     [
       "tutorial/README.md",
       "tutorial/web-applications/README.md"
+    ],
+    [
+      "tutorial/jupyter-library-lookup/README.en.md",
+      "editors/jupyter/README.md"
+    ],
+    [
+      "tutorial/jupyter-library-lookup/README.md",
+      "editors/jupyter/README.md"
     ],
     [
       "tutorial/packages/README.en.md",

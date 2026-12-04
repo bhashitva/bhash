@@ -1036,6 +1036,10 @@
     {
       "en": "docs/projects-packages.md",
       "hi": "docs/projects-packages-hi.md"
+    },
+    {
+      "hi": "tutorial/jupyter-library-lookup/README.md",
+      "en": "tutorial/jupyter-library-lookup/README.en.md"
     }
   ],
   "shared": [
