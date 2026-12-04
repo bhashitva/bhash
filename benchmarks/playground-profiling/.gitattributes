@@ -1,0 +1,7 @@
+*.md text eol=lf
+*.js text eol=lf
+*.py text eol=lf
+*.bhash text eol=lf
+SHA256SUMS text eol=lf
+*.json -text
+*.har -text
