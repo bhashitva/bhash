@@ -668,7 +668,7 @@ before forced termination; forced termination cannot guarantee cleanup.
 Asynchronous HTTP/database adapters are implemented; older task-core designs
 are not current availability lists. Use explicit asynchronous operations to avoid
 blocking the dispatcher. Browser networking obeys CORS/capability restrictions;
-database drivers and server APIs remain target-dependent. See [async I/O](../tutorial/async-io/README.md),
+database drivers and server APIs remain target-dependent. See [async I/O](../tutorial/async-io/README.en.md),
 [task semantics](task-core-implementation.md) and the [API reference](../tutorial/standard-library/reference/README.en.md).
 
 ```bhash

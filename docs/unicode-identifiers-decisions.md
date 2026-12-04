@@ -1,5 +1,7 @@
 # Unicode identifier decisions
 
+[हिन्दी संस्करण](unicode-identifiers-decisions-hi.md)
+
 Approved on 5 November 2026 following review of the design and exact repertoire delta.
 
 The implementation profile is `bhash-devanagari-1`, based on Unicode 18.0.0. The [design](unicode-identifiers-design.md) describes the architecture and the [repertoire review](unicode-identifiers-repertoire-review.md) preserves the original formula comparison. The [Hindi user guide](../tutorial/unicode-identifiers/README.md) explains the resulting language behavior.

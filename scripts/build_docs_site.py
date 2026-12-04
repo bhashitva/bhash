@@ -114,7 +114,7 @@ input.addEventListener('input', () => {
     row.hidden = !terms.every(term => text.includes(term));
     if (!row.hidden) count++;
   }
-  document.querySelector('#search-status').textContent = count + ' दस्तावेज़ / documents';
+  document.querySelector('#search-status').textContent = count + ' ' + input.dataset.countLabel;
 });
 """
 
@@ -172,21 +172,24 @@ class Site(Book):
         return (f'<nav class="side-navigation" aria-label="{label}">'
                 f'<details open><summary>{summary}</summary>{"".join(groups)}</details></nav>')
 
-    def document(self, body, output, title, source=None, language="hi"):
-        paired = source in self.language_pairs
+    def document(self, body, output, title, source=None, language="hi", edition=None):
+        paired = source in self.language_pairs or edition is not None
         home_page = ("docs/index.hi.html" if language == "hi" else "docs/index.en.html") if paired else "index.html"
         home = relative(output, home_page)
-        legacy = relative(output, "index.html")
+        catalog = relative(output, f"catalog.{language}.html") if paired else relative(output, "index.html")
         localized = {
-            "hi": ("स्रोत", "सामग्री पर जाएँ", "मुख्य मार्ग", "ब्राउज़र में चलाएँ", "पूरी सूची (दोनों भाषाएँ)", "दस्तावेज़", "प्रकाशन"),
-            "en": ("Source", "Skip to content", "Main navigation", "Try online", "Full catalog (both languages)", "Documentation", "Releases"),
+            "hi": ("स्रोत", "सामग्री पर जाएँ", "मुख्य मार्ग", "ब्राउज़र में चलाएँ", "सभी दस्तावेज़", "दस्तावेज़", "प्रकाशन"),
+            "en": ("Source", "Skip to content", "Main navigation", "Try online", "All documentation", "Documentation", "Releases"),
         }
         labels = localized[language] if paired else ("स्रोत / Source", "सामग्री पर जाएँ / Skip to content", "मुख्य मार्ग / Main navigation", "ब्राउज़र में चलाएँ / Try online", "खोजें / Search", "दस्तावेज़ / Documentation", "Releases")
         alternate = ""
         if paired:
-            other = self.language_pairs[source][1]
-            other_lang = self.language_pairs[other][0]
-            alternate = f'<link rel="alternate" hreflang="{other_lang}" href="{relative(output, page_path(other))}">'
+            if edition is not None:
+                other_lang, other_output = edition
+            else:
+                other = self.language_pairs[source][1]
+                other_lang, other_output = self.language_pairs[other][0], page_path(other)
+            alternate = f'<link rel="alternate" hreflang="{other_lang}" href="{relative(output, other_output)}">'
         css = relative(output, "assets/docs.css")
         icon = relative(output, "assets/bhash-icon.png")
         source_link = f' · <a href="{self.repository_url(source)}">{labels[0]}</a>' if source else ""
@@ -201,9 +204,25 @@ class Site(Book):
                 f'<img src="{icon}" alt="" width="34" height="34">भाष · Bhash</a>'
                 f'<nav aria-label="{labels[2]}">'
                 f'<a href="https://play.bhashitva.org/">{labels[3]}</a>'
-                f'<a href="{legacy}#search">{labels[4]}</a></nav></div></header>'
+                f'<a href="{catalog}#search">{labels[4]}</a></nav></div></header>'
                 f'<main id="content"{layout}>{body}{sidebar}</main><footer><a href="{home}">{labels[5]}</a>'
                 f' · <a href="https://github.com/bhashitva/bhash/releases">{labels[6]}</a>{source_link}</footer></body></html>\n').encode()
+
+    def catalog_body(self, titles, language):
+        labels = {
+            "en": ("All English documentation", "Search by title or path", "documents", "All documentation", "हिन्दी सूची"),
+            "hi": ("सभी हिन्दी दस्तावेज़", "शीर्षक या पथ से खोजें", "दस्तावेज़", "सभी दस्तावेज़", "English catalog"),
+        }[language]
+        other = "hi" if language == "en" else "en"
+        listings = "".join(f'<li data-path="{escape(source)}"><a href="{quote(page_path(source))}">'
+                           f'{escape(title)}</a></li>' for source, title in sorted(titles.items(), key=lambda pair: pair[1].casefold())
+                           if self.language_pairs.get(source, (None,))[0] == language)
+        return (f'<article><h1>{labels[0]}</h1><p><a lang="{other}" hreflang="{other}" '
+                f'href="catalog.{other}.html">{labels[4]}</a></p>'
+                f'<label for="search">{labels[1]}</label><br><input id="search" type="search" data-count-label="{labels[2]}">'
+                '<p id="search-status" role="status"></p>'
+                f'<details id="document-list" open><summary>{labels[3]}</summary>'
+                f'<ul id="catalog">{listings}</ul></details></article><script src="assets/search.js" defer></script>')
 
     def build(self):
         rendered = {source: self.render(source, page_path(source)) for source in sorted(self.pages)}
@@ -219,30 +238,19 @@ class Site(Book):
             body = f"<article>{self.render(source, output)}</article>"
             language = self.language_pairs[source][0] if source in self.language_pairs else ("hi" if re.search(r"[\u0900-\u097f]", title) and not source.endswith(".en.md") else "en")
             result[output] = self.document(body, output, title, source, language)
-        listings = "".join(f'<li data-path="{escape(source)}"><a href="{quote(page_path(source))}">'
-                           f'{escape(title)}</a></li>' for source, title in sorted(titles.items(), key=lambda pair: pair[1].casefold()))
+        for language, title in (("hi", "हिन्दी दस्तावेज़ सूची"), ("en", "English documentation catalog")):
+            other = "en" if language == "hi" else "hi"
+            output = f"catalog.{language}.html"
+            result[output] = self.document(self.catalog_body(titles, language), output, title, language=language,
+                                           edition=(other, f"catalog.{other}.html"))
         result["index.html"] = self.document(
             '<section class="welcome"><h1>भाष दस्तावेज़ / Bhash documentation</h1>'
             '<div class="actions"><a class="primary" lang="hi" href="docs/index.hi.html">हिन्दी दस्तावेज़</a>'
             '<a class="secondary" lang="en" href="docs/index.en.html">English documentation</a></div></section>'
-            '<h2>अपना रास्ता चुनें / Choose where to start</h2><div class="paths">'
-            '<section><h3>सीखें / Learn</h3><p lang="en">Start with a short lesson, then practice at your own pace.</p>'
-            '<p><a href="book/README.html">हिन्दी पुस्तक / Hindi book</a></p>'
-            '<p><a href="tutorial/README.html">विषयवार अभ्यास / Tutorials</a></p>'
-            '<p><a href="lessons/README.html">कक्षा के पाठ / Classroom lessons</a></p></section>'
-            '<section><h3>अपने कंप्यूटर पर / Use Bhash on your computer</h3>'
-            '<p lang="en">Download Bhash or use it in an editor you already know.</p>'
-            '<p><a href="DOWNLOADS.html">डाउनलोड / Downloads</a></p>'
-            '<p><a href="editors/vscode/README.html">VS Code</a> · <a href="editors/jupyter/README.html">Jupyter</a></p></section>'
-            '<section><h3>संदर्भ / Look something up</h3><p lang="en">Find a library call or check how the language works.</p>'
-            '<p><a href="tutorial/standard-library/reference/README.html">मानक संहिता / Library reference</a></p>'
-            '<p><a href="docs/language-spec.html">Language specification</a> · <a href="docs/language-spec-hi.html">भाषा विनिर्देश</a> · <a href="docs/python-interop.html">पाइथन / Python</a></p>'
-            '</section></div><h2>दस्तावेज़ खोजें / Find a guide</h2>'
-            '<label for="search">शीर्षक खोजें / Search by title</label><br><input id="search" type="search">'
-            '<p id="search-status" role="status"></p>'
-            '<details id="document-list"><summary>सभी दस्तावेज़ / All documentation</summary>'
-            f'<ul id="catalog">{listings}</ul></details><script src="assets/search.js" defer></script>',
-            "index.html", "Documentation")
+            '<section id="search" class="paths">'
+            '<section lang="hi"><h2>हिन्दी</h2><p><a href="catalog.hi.html">सभी हिन्दी दस्तावेज़ खोजें</a></p></section>'
+            '<section lang="en"><h2>English</h2><p><a href="catalog.en.html">Search all English documentation</a></p></section>'
+            '</section>', "index.html", "Documentation", language="mul")
         result.update({name: self.files[name] for name in sorted(self.media)})
         check_links(result, [name for name in result if name.endswith(".html")])
         return result

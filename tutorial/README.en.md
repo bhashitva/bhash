@@ -38,9 +38,9 @@ Future topics will receive their own subfolders. Each topic should have independ
 
 ## PostgreSQL and database migrations
 
-See the [shared database providers and migrations guide](database-providers/README.md) for SQLite/PostgreSQL, parameterized SQL, transactions, deployment requirements, and Hindi source examples.
+See the [shared database providers and migrations guide](database-providers/README.en.md) for SQLite/PostgreSQL, parameterized SQL, transactions, deployment requirements, and Hindi source examples.
 
-- [Asynchronous HTTP and databases](async-io/README.md): network requests, parameterized SQL, transactions, and cancellation.
+- [Asynchronous HTTP and databases](async-io/README.en.md): network requests, parameterized SQL, transactions, and cancellation.
 
 <a id="package-publishing-and-reuse--संकुल-प्रकाशन-और-पुनः-उपयोग"></a>
 

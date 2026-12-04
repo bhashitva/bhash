@@ -1,5 +1,7 @@
 # Database providers and migrations
 
+[हिन्दी संस्करण](database-providers-hi.md)
+
 `मानक.डेटा` supplies `डेटासंबंध`, `डेटाकथन`, and `डेटालेनदेन` over SQLite and PostgreSQL. Existing SQLite APIs remain supported. This shared resource/type contract also underpins the [generated ORM layer](orm.md).
 
 ## PostgreSQL contract
@@ -23,7 +25,7 @@ on desktop .NET, and unixODBC with MariaDB Connector/ODBC on native Linux x64.
 Install the appropriate driver at application runtime. The dialect accepts parameterized
 SELECT, INSERT, UPDATE, and DELETE.
 Schema setup is external because MySQL DDL can implicitly commit. See the
-[Hindi MySQL tutorial](../tutorial/database-providers/mysql.md).
+[Hindi MySQL tutorial](../tutorial/database-providers/mysql.en.md).
 
 ## Migrations
 
@@ -31,7 +33,7 @@ An ordered immutable plan snapshots version/name/SQL lists. Versions must be pos
 
 All pending changes and history inserts commit in one transaction. Failure rolls back the entire pending batch. PostgreSQL takes a transaction advisory lock; SQLite takes a write lock before inspecting history. Status/validation also initialize history if absent, and therefore require write permission. Do not nest migration operations inside an application transaction. Take backups and test upgrades on a copy of production data.
 
-See [Hindi tutorial](../tutorial/database-providers/README.md). Schema migrations remain explicit. See the [generated ORM tutorial](../tutorial/orm/README.md) for typed records and repositories on top of this API.
+See [Hindi tutorial](../tutorial/database-providers/README.en.md). Schema migrations remain explicit. See the [generated ORM tutorial](../tutorial/orm/README.md) for typed records and repositories on top of this API.
 
 ## Validation
 

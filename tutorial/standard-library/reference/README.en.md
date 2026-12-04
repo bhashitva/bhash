@@ -141,7 +141,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Shared database providers
 
-[Topic guide](../../database-providers/README.md)
+[Topic guide](../../database-providers/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Database migrations
 
-[Topic guide](../../database-providers/README.md)
+[Topic guide](../../database-providers/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |
@@ -242,7 +242,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Asynchronous databases
 
-[Topic guide](../../async-io/README.md)
+[Topic guide](../../async-io/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |
@@ -261,7 +261,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Asynchronous HTTP server and streams
 
-[Topic guide](../../../docs/async-http-server.md)
+[Topic guide](../../../docs/async-http-server.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |

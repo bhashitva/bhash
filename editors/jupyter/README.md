@@ -156,7 +156,7 @@ Set `BHASH_MYSQL_PASSWORD` before starting Jupyter. For a private certificate au
 }
 ```
 
-`?` reserves the first parameter. `पाठरखो` binds its value; `पाठलो(०)` reads the first result column. The connection and statement close in the cell. See the [MySQL tutorial](../../tutorial/database-providers/mysql.md) for transaction commit/rollback.
+`?` reserves the first parameter. `पाठरखो` binds its value; `पाठलो(०)` reads the first result column. The connection and statement close in the cell. See the [MySQL tutorial](../../tutorial/database-providers/mysql.en.md) for transaction commit/rollback.
 
 <a id="jupyter-में-sql-server-2022"></a>
 
@@ -193,4 +193,4 @@ Restart Jupyter, select **Bhash (भाष)** and run:
 }
 ```
 
-`?` reserves the first parameter; `पाठरखो` supplies it and `पाठलो(०)` reads the first column of the first row. For changes, open `डेटालेनदेन` in `संसाधन` and call `सहेजो()` to retain them. Otherwise leaving the scope rolls changes back. The [complete SQL Server tutorial](../../tutorial/database-providers/sqlserver.md) covers drivers, connection strings and ORM.
+`?` reserves the first parameter; `पाठरखो` supplies it and `पाठलो(०)` reads the first column of the first row. For changes, open `डेटालेनदेन` in `संसाधन` and call `सहेजो()` to retain them. Otherwise leaving the scope rolls changes back. The [complete SQL Server tutorial](../../tutorial/database-providers/sqlserver.en.md) covers drivers, connection strings and ORM.

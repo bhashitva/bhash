@@ -51,7 +51,7 @@ java -jar bhash-compiler.jar compile hello.bhash --target jvm -o hello.jar
 
 [12 कक्षा पाठ](lessons/README.md) हिन्दी पाठयोजनाएँ, भाष उदाहरण, अभ्यास और उत्तर देते हैं। [अवधारणा मानचित्र](lessons/concept-map-hi.md) से शिक्षक `यदि` और `लौटाओ` को `if` और `return` से जोड़कर Java/C# के लिए तैयारी करा सकते हैं।
 
-[विषयवार अभ्यास](tutorial/README.md) में परिचित अंग्रेज़ी नाम, चलने वाले उदाहरण, अपेक्षित आउटपुट और API सीमाएँ हैं। [मानक संहिता संदर्भ](tutorial/standard-library/reference/README.md) अथवा [मानक संहिता अभ्यास](tutorial/standard-library/README.md) देखें। [हिन्दी टंकण और पहचानकर्ता](tutorial/unicode-identifiers/README.md), [डिज़ाइन](docs/unicode-identifiers-design.md), [निर्णय](docs/unicode-identifiers-decisions.md) और [वर्ण सूची समीक्षा](docs/unicode-identifiers-repertoire-review.md) यूनिकोड, नुक़्ता, संयोजक तथा संपादक निदान बताते हैं। सटीक भाषा नियमों के लिए [भाषा विनिर्देश](docs/language-spec-hi.md) देखें।
+[विषयवार अभ्यास](tutorial/README.md) में परिचित अंग्रेज़ी नाम, चलने वाले उदाहरण, अपेक्षित आउटपुट और API सीमाएँ हैं। [मानक संहिता संदर्भ](tutorial/standard-library/reference/README.md) अथवा [मानक संहिता अभ्यास](tutorial/standard-library/README.md) देखें। [हिन्दी टंकण और पहचानकर्ता](tutorial/unicode-identifiers/README.md), [डिज़ाइन](docs/unicode-identifiers-design.md), [निर्णय](docs/unicode-identifiers-decisions-hi.md) और [वर्ण सूची समीक्षा](docs/unicode-identifiers-repertoire-review.md) यूनिकोड, नुक़्ता, संयोजक तथा संपादक निदान बताते हैं। सटीक भाषा नियमों के लिए [भाषा विनिर्देश](docs/language-spec-hi.md) देखें।
 
 <a id="build-from-source-and-try-the-interactive-factorial-program"></a>
 
