@@ -1,5 +1,7 @@
 # HTTP and HTTPS client
 
+[हिन्दी संस्करण](networking-hi.md)
+
 `मानक.एचटीटीपी` is a synchronous, buffered HTTP/1.1 client for JVM, CLR and native
 Linux/Windows/macOS applications. Request/response policy is bundled Bhash source;
 one-hop transports use JDK HttpClient, .NET HttpClient, WinHTTP (Windows native),
@@ -19,7 +21,7 @@ or dynamically loaded system libcurl (Linux/macOS native).
 ```
 
 The example endpoint is illustrative; use an endpoint that accepts your request.
-Hindi reference examples are in [the tutorial](../tutorial/networking/README.md).
+Hindi reference examples are in [the tutorial](../tutorial/networking/README.en.md).
 
 ## API
 
@@ -77,8 +79,7 @@ surfaces, not stable application APIs.
   connection recovery; this is not an exactly-once delivery guarantee. No cookie
   jar, default OS credentials, proxy discovery or environment-proxy inheritance
   is enabled. Explicit Authorization/Cookie headers
-  are supported. Proxy configuration, streaming downloads, cancellation tokens,
-  connection-pool configuration, HTTP/2 and asynchronous APIs are future work.
+  are supported. Proxy configuration, streaming downloads, connection-pool configuration and HTTP/2 are outside this initial client milestone. Subsequent [asynchronous adapters](async-io.md) add explicit async APIs and cancellation tokens.
 
 Timeouts bound the complete network transfer, including response-body reception,
 and share the remaining deadline across redirects. Scheduling, runtime setup and

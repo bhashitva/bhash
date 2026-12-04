@@ -72,7 +72,7 @@ java -jar target/school.jar --init=true --db=school.db
 
 With optimistic concurrency, `बदलो` checks both the identifier and the record's old version. If another update has changed the version, it returns `ओआरएमसंघर्ष`. Perform related writes in an `असमकालिक संसाधन` transaction and call `प्रतीक्षा लेन.सहेजो()` on success. Leaving the block without saving rolls changes back.
 
-The [ORM tutorial](../tutorial/orm/README.md) shows writing, searching, pagination, and cancelling a query. The [school execution and test commands](../examples/orm/README.en.md) cover JVM, .NET, and native. The SQLite example uses a local file. PostgreSQL tests need a separate database and its TLS configuration. The [ORM reference](../docs/orm.md) describes types, composite keys, and query limitations.
+The [ORM tutorial](../tutorial/orm/README.en.md) shows writing, searching, pagination, and cancelling a query. The [school execution and test commands](../examples/orm/README.en.md) cover JVM, .NET, and native. The SQLite example uses a local file. PostgreSQL tests need a separate database and its TLS configuration. The [ORM reference](../docs/orm.en.md) describes types, composite keys, and query limitations.
 
 **Exercise.** Call `कक्षाकेविद्यार्थीलो(५)` on the same connection and print the returned names. Then set a student's grade-level identifier to `रिक्त` and check that the student is found while the grade level is absent.
 

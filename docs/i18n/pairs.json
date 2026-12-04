@@ -1128,6 +1128,42 @@
     {
       "hi": "docs/null-safety-design.md",
       "en": "docs/null-safety-design.en.md"
+    },
+    {
+      "hi": "tutorial/orm/README.md",
+      "en": "tutorial/orm/README.en.md"
+    },
+    {
+      "hi": "docs/orm.md",
+      "en": "docs/orm.en.md"
+    },
+    {
+      "hi": "tutorial/android/README.md",
+      "en": "tutorial/android/README.en.md"
+    },
+    {
+      "hi": "tutorial/android/release.md",
+      "en": "tutorial/android/release.en.md"
+    },
+    {
+      "hi": "tutorial/android/task-list.md",
+      "en": "tutorial/android/task-list.en.md"
+    },
+    {
+      "hi": "examples/android-offline-task-list/README.md",
+      "en": "examples/android-offline-task-list/README.en.md"
+    },
+    {
+      "en": "docs/android-native-mobile-design.md",
+      "hi": "docs/android-native-mobile-design-hi.md"
+    },
+    {
+      "en": "docs/networking.md",
+      "hi": "docs/networking-hi.md"
+    },
+    {
+      "en": "docs/async-io.md",
+      "hi": "docs/async-io-hi.md"
     }
   ],
   "shared": [

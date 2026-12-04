@@ -44,7 +44,7 @@
 | `wasm-browser` | .NET WebAssembly; पूर्वनिर्धारित निवेश और होस्ट सीमाएँ |
 | `native` | Linux x86-64/glibc, Windows x64/UCRT, macOS Apple Silicon ARM64; LLVM आधारित निर्माण |
 
-मूल भाषा के नियम सभी लक्ष्यों पर साझा हैं। नेटिव लक्ष्य पर वस्तुएँ, अनुबंध, सामान्य प्रकार, संग्रह, अपवाद, संवृतियाँ, असमकालिकता, रिक्त-सुरक्षा और विकल्पसमूह उपलब्ध हैं। संकलक को Java और नेटिव निर्माण को लक्ष्य की उपकरण-श्रृंखला (toolchain) चाहिए। Android में अलग C/JNI सीमा है। [नेटिव वितरण](native-releases.md), [Windows](native-windows.md), [macOS](native-macos.md), [Android](android-native-mobile-design.md), [ब्राउज़र](wasm-browser-hi.md)।
+मूल भाषा के नियम सभी लक्ष्यों पर साझा हैं। नेटिव लक्ष्य पर वस्तुएँ, अनुबंध, सामान्य प्रकार, संग्रह, अपवाद, संवृतियाँ, असमकालिकता, रिक्त-सुरक्षा और विकल्पसमूह उपलब्ध हैं। संकलक को Java और नेटिव निर्माण को लक्ष्य की उपकरण-श्रृंखला (toolchain) चाहिए। Android में अलग C/JNI सीमा है। [नेटिव वितरण](native-releases.md), [Windows](native-windows.md), [macOS](native-macos.md), [Android](android-native-mobile-design-hi.md), [ब्राउज़र](wasm-browser-hi.md)।
 
 <a id="section-1"></a>
 

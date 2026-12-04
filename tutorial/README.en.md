@@ -17,14 +17,14 @@ This folder contains topic reference examples and explanations. Open the relevan
 | [Safer everyday programming](safer-everyday/README.en.md) | Immutable fields in constructors, type inference, generic methods/constraints, and safe rename/references |
 | [Tagged unions and Result](tagged-unions/README.en.md) | Closed data states, nested matching, exhaustiveness, Result/Unit, and async results |
 | [Null safety](null-safety/README.en.md) | Optional types, null checks, safe member access, fallbacks, collections, and GC safety in async code |
-| [Your first Android app](android/README.md) | Creating a project, checking the SDK, building an APK, and running on a phone or emulator |
+| [Your first Android app](android/README.en.md) | Creating a project, checking the SDK, building an APK, and running on a phone or emulator |
 | [Async tasks](async/README.md) | Awaiting, delay, cancellation, deadlines, resource cleanup, and browser behavior |
 | [Unicode identifiers and Hindi typing](unicode-identifiers/README.md) | Nukta, conjuncts, invisible join controls, equivalent names, and editor support |
 | [Function values and closures](functions/README.en.md) | Typed callbacks, lambdas, shared captures, collections, and GC lifetime |
 | [Authentication and sessions](authentication/README.md) | Password hashes, secure cookies, sessions, CSRF, permissions, and login examples |
 | [Web applications](web-applications/README.md) | HTTP servers, routing, JSON, a SQLite task list, testing, and deployment |
 | [Typed web API](typed-api/README.md) | Records, JSON validation, OpenAPI, SQLite/PostgreSQL, and integration testing |
-| [Typed databases: ORM](orm/README.md) | Generated records, async CRUD, student/grade-level relationships, transactions, and version conflicts |
+| [Typed databases: ORM](orm/README.en.md) | Generated records, async CRUD, student/grade-level relationships, transactions, and version conflicts |
 | [HTTP and SQLite together](http-sqlite/README.md) | Local storage from HTTP JSON, parameterized SQL, transactions, offline queries, and rollback |
 | [SQLite databases](sqlite/README.md) | Parameters, types, rows, transactions, cleanup, and distribution |
 | [HTTP / HTTPS networking](networking/README.en.md) | Requests, responses, headers, UTF-8 and binary bodies, timeouts, redirects, and TLS |

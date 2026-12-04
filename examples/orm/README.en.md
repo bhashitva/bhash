@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](README.md)
 
-Read the [complete tutorial](../../tutorial/orm/README.md) to understand the relationship between students and grade levels. [mapping.json](mapping.json) generates immutable records and async repositories. The [migration](models/src/schema.bhash) creates tables. The [main program](app/src/main.bhash) reads a student and their grade level.
+Read the [complete tutorial](../../tutorial/orm/README.en.md) to understand the relationship between students and grade levels. [mapping.json](mapping.json) generates immutable records and async repositories. The [migration](models/src/schema.bhash) creates tables. The [main program](app/src/main.bhash) reads a student and their grade level.
 
 With a built compiler JAR, Java 17+ and Python 3.10+:
 

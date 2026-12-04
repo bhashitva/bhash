@@ -1,6 +1,8 @@
 # Android-first mobile development with Bhash
 
-**Status: implemented.** The [Hindi offline task list starter](../tutorial/android/task-list.md) covers the generated Kotlin API and Android build. The C sketch below describes the original design. The generated headers define the implemented ABI.
+[हिन्दी संस्करण](android-native-mobile-design-hi.md)
+
+**Status: implemented.** The [Hindi offline task list starter](../tutorial/android/task-list.en.md) covers the generated Kotlin API and Android build. The C sketch below describes the original design. The generated headers define the implemented ABI.
 
 The Android Gradle task requests Kotlin and JNI output from the same checked exports as the C header. The generated Kotlin runtime serializes calls on a process-wide worker. Android apps own their handles and close them on that worker. The original ABI remains available to C embedders.
 
@@ -24,7 +26,7 @@ The compiler runs on the development machine or CI and continues to require Java
 
 ## 2. Compiler and Android toolchain
 
-Today [`NativeCompiler.java`](../src/main/java/dev/bhash/backend/llvm/NativeCompiler.java) selects a desktop link path and [`LlvmEmitter.java`](../src/main/java/dev/bhash/backend/llvm/LlvmEmitter.java) emits a C-style `main` that configures the runtime, runs the Bhash entry point, and shuts down. [`NativePlatform.java`](../src/main/java/dev/bhash/backend/llvm/NativePlatform.java) models the current desktop hosts. Keep that behavior for executable builds. Extract the common initialization and lowering used by both output kinds. Library output takes its entry roots from the declared exports and accepts a project without `मुख्य`. It has no CLI argument or license-printing entry point. It must still ship the applicable notices.
+At the original design stage, [`NativeCompiler.java`](../src/main/java/dev/bhash/backend/llvm/NativeCompiler.java) selects a desktop link path and [`LlvmEmitter.java`](../src/main/java/dev/bhash/backend/llvm/LlvmEmitter.java) emits a C-style `main` that configures the runtime, runs the Bhash entry point, and shuts down. [`NativePlatform.java`](../src/main/java/dev/bhash/backend/llvm/NativePlatform.java) models the current desktop hosts. Keep that behavior for executable builds. Extract the common initialization and lowering used by both output kinds. Library output takes its entry roots from the declared exports and accepts a project without `मुख्य`. It has no CLI argument or license-printing entry point. It must still ship the applicable notices.
 
 Proposed build interface, with names open for review:
 
@@ -115,4 +117,4 @@ CI should run the desktop ABI and GC tests when embedding code changes and Andro
 3. **Offline storage.** Should Bhash own the bundled SQLite database and its migrations, with the Android host supplying the private storage path?
 4. **Distribution.** Is a tested, installable debug APK and Hindi tutorial the right first release, with Play Store packaging and iOS following separately?
 
-Approval of this design is the checkpoint before implementation begins.
+In the original proposal, approval of this design was the checkpoint before implementation began.

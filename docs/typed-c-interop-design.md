@@ -39,14 +39,14 @@ streaming compression, parallel execution और browser bindings बाद क�
 
 ## ३. वर्तमान आधार और नया काम (Existing Foundations)
 
-[Android C/JNI सीमा](android-native-mobile-design.md) मुख्यतः दूसरे host को भाष
+[Android C/JNI सीमा](android-native-mobile-design-hi.md) मुख्यतः दूसरे host को भाष
 में प्रवेश देती है। यहाँ भाष से बाहर कॉल जोड़ना है। निश्चित संख्याएँ, owned
 buffers और opaque handles का अनुभव पुनः उपयोग करें, पर अलग versioned FFI ABI
 बनाएँ। मौजूदा embedding ABI चुपचाप न बदलें।
 
 [Source packages](source-packages-hi.md), strict null safety, प्रकारयुक्त परिणाम,
 [resource scopes](../tutorial/application-foundations/README.md) और
-[async transports का अलगाव](async-io.md) उपलब्ध हैं। सामान्य binding खोज, generated
+[async transports का अलगाव](async-io-hi.md) उपलब्ध हैं। सामान्य binding खोज, generated
 calls, बाहरी resources की fallback सफ़ाई और artifact चयन **नया काम** है। विशिष्ट
 database adapters को पहले से उपलब्ध सामान्य FFI न माना जाए।
 
@@ -222,7 +222,7 @@ Compression CPU का synchronous काम होगा। Async फलन स
 parameter, worker dispatch या C कॉल को बीच में रोकना शामिल नहीं है। Buffer की सीमा
 को निश्चित wall-clock deadline की गारंटी न कहा जाए।
 
-आगे detached-worker profile [async I/O](async-io.md) के नियम ले सकती है: argument
+आगे detached-worker profile [async I/O](async-io-hi.md) के नियम ले सकती है: argument
 प्रतियाँ, native-only worker state, owner-thread result निर्माण, सीमित queue और
 सुरक्षित drain/discard। चलते काम के buffers निरस्तीकरण पर तुरंत न छूटें। उस चरण
 को अलग स्वीकृति चाहिए। Manifest का flag किसी arbitrary blocking library को अपने

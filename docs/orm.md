@@ -1,5 +1,7 @@
 # प्रकारयुक्त डेटाबेस मानचित्रण (Generated ORM)
 
+[English edition](orm.en.md)
+
 वस्तु-संबंध मानचित्रण (Object-relational mapping) के इस पहले चरण में
 एक JSON mapping से साधारण Bhash स्रोत बनता है: immutable अभिलेख,
 async CRUD संग्रह, स्पष्ट संबंध-पढ़ाई और नामित parameterized queries।

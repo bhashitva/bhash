@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 599,
+  "markdown_documents": 608,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0-hi.md",
@@ -59,8 +59,8 @@
     },
     {
       "path": "DOWNLOADS.md",
-      "sha256": "c3b613226aa4b7e2a28e93fa3a3f7b72992bc7ea1343c28035f252e368d3a516",
-      "bytes": 28637,
+      "sha256": "e7b2033e764ee684d5b5ae6766037d9ab26f689b2549461ee7b812add5a9a54e",
+      "bytes": 28640,
       "status": "paired",
       "language": "en",
       "counterpart": "DOWNLOADS-hi.md"
@@ -91,8 +91,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "069c0ee09127c959c39866dea3898c627368eed444220097f652c452b81725e0",
-      "bytes": 32836,
+      "sha256": "e7e0217717be0b5dbc1efa7cd88e5c5a27ed3f53da7c1daccc09c079ab278cba",
+      "bytes": 32839,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -243,16 +243,16 @@
     },
     {
       "path": "book/07-io-and-async.md",
-      "sha256": "a8c9bf2aeafd57790e35980431d07f1b51ce1a1fd040f235a2e1ca13df769d11",
-      "bytes": 6271,
+      "sha256": "95dda5a565d4669a04eebd3ad7b243ad4e120a8333de370be4a26afb2d81cc0b",
+      "bytes": 6274,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/07-io-and-async.en.md"
     },
     {
       "path": "book/08-build-an-application.en.md",
-      "sha256": "8542401567c1740dc82bbfa25bbff11c2c4ceff7767c888d52116c86b85b029e",
-      "bytes": 8718,
+      "sha256": "c12efd5d8df656651f41775e66d9b0c2f78706b341ca94b6a26460fd8a567f7a",
+      "bytes": 8724,
       "status": "paired",
       "language": "en",
       "counterpart": "book/08-build-an-application.md"
@@ -346,10 +346,20 @@
       "counterpart": "deploy/playground/README-hi.md"
     },
     {
+      "path": "docs/android-native-mobile-design-hi.md",
+      "sha256": "81a51fbeb9ce09b957fdedfe97f0c3d320682e6f892dec12d71e72f726bfe27f",
+      "bytes": 35070,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/android-native-mobile-design.md"
+    },
+    {
       "path": "docs/android-native-mobile-design.md",
-      "sha256": "c781effdc08c6ff9303a3795184baa33b77dc7a70dd6a0657e7146b7d4508071",
-      "bytes": 18373,
-      "status": "pending"
+      "sha256": "abfa06843b14c27bf8cb1d94c1e47223d5dc4108b9f30b894212b3ce90347ce5",
+      "bytes": 18506,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/android-native-mobile-design-hi.md"
     },
     {
       "path": "docs/application-foundations.md",
@@ -396,10 +406,20 @@
       "counterpart": "docs/async-http-server.en.md"
     },
     {
+      "path": "docs/async-io-hi.md",
+      "sha256": "966fbe112f79930b8f718c3eefe2809b277d71e8264d47b184543d657b089051",
+      "bytes": 13037,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/async-io.md"
+    },
+    {
       "path": "docs/async-io.md",
-      "sha256": "4881b2c256b1f4614e53792b5415c926730c196d8073682a2e189b0b4904807f",
-      "bytes": 18012,
-      "status": "pending"
+      "sha256": "644452ba82d2c7d99fb33c9b0c59a566fb409fe71532589580ed7032410b32e0",
+      "bytes": 5842,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/async-io-hi.md"
     },
     {
       "path": "docs/authentication.md",
@@ -519,8 +539,8 @@
     },
     {
       "path": "docs/database-providers.md",
-      "sha256": "d6d554d07fdbac19838339e569014496ad78d12433f6342497b3abe1234eea6d",
-      "bytes": 5579,
+      "sha256": "76883170eaede331e54b6c41bf3e0a71e0d1e06ff7abb044c2af0bb5820be666",
+      "bytes": 5585,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/database-providers-hi.md"
@@ -655,8 +675,8 @@
     },
     {
       "path": "docs/language-spec-hi.md",
-      "sha256": "a2ea9850d346d51d5979041ba748959e7b2e03b45b6148eaed57aec6e6adf7fa",
-      "bytes": 70219,
+      "sha256": "7e69cc35935c22f95fdb10a4ef076d58b2fce72a09079cd13f008234fdcfec69",
+      "bytes": 70222,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/language-spec.md"
@@ -1118,10 +1138,20 @@
       "counterpart": "docs/native-windows.en.md"
     },
     {
+      "path": "docs/networking-hi.md",
+      "sha256": "426497d8191f63ed1da06dd6a5aa9d1a9d01f23979e03fdecef0a97a77994cdc",
+      "bytes": 18565,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/networking.md"
+    },
+    {
       "path": "docs/networking.md",
-      "sha256": "234303d6fcfcf19d46fa1e696949211e3f32e4335b4940842a906f7bca80ddc9",
-      "bytes": 10635,
-      "status": "pending"
+      "sha256": "7465e5c69e552298424ceeda76c91a6f13cb2a837e933dee178c5076f5b9f359",
+      "bytes": 10781,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/networking-hi.md"
     },
     {
       "path": "docs/null-safety-design.en.md",
@@ -1146,10 +1176,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/orm.en.md",
+      "sha256": "1c4a00dea7bc8b1acdd7fba441e04da8e71d35595805615298420885a4e29819",
+      "bytes": 9280,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/orm.md"
+    },
+    {
       "path": "docs/orm.md",
-      "sha256": "af63979e340b18bd038a10dd488d2a9cdc1eba8321e5c63913822f6153b30d6b",
-      "bytes": 15833,
-      "status": "pending"
+      "sha256": "0783804e81fe1cf1e7320bbc3e6319c68e9f583bdf49c3e5b6670a8c08cd0d62",
+      "bytes": 15863,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/orm.en.md"
     },
     {
       "path": "docs/package-distribution.en.md",
@@ -1387,8 +1427,8 @@
     },
     {
       "path": "docs/typed-c-interop-design.md",
-      "sha256": "075613f0384012b01c011c2c48897fef8bd0935beed5927415d14277d931fc99",
-      "bytes": 44925,
+      "sha256": "24e5ce6a6b73042cfb1db22862558625b604672690247fb0cb6510deec09dc47",
+      "bytes": 44934,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/typed-c-interop-design.en.md"
@@ -1558,10 +1598,20 @@
       "status": "pending"
     },
     {
+      "path": "examples/android-offline-task-list/README.en.md",
+      "sha256": "3443af894e2b889d45802b8ae76f3778ade828b0ed52567fc7bb0b894d3dc7ae",
+      "bytes": 5030,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "examples/android-offline-task-list/README.md"
+    },
+    {
       "path": "examples/android-offline-task-list/README.md",
-      "sha256": "bd9da9d44ad1d3468ef9f6a291f18f3ba632817ac8445a67e08695df87d3ee2f",
-      "bytes": 8923,
-      "status": "pending"
+      "sha256": "ba0720c5e2525ed672cc0cd1a1a0bfa232db2787ed5eaa11f42e76024ec6ad93",
+      "bytes": 8959,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "examples/android-offline-task-list/README.en.md"
     },
     {
       "path": "examples/auth-sessions/README.en.md",
@@ -1629,8 +1679,8 @@
     },
     {
       "path": "examples/orm/README.en.md",
-      "sha256": "bb2b0319c224794cb59eefba2c98b5188c68255404529745b13549ac133b4074",
-      "bytes": 2716,
+      "sha256": "f2e017d9c078cb1bb1052ceaac988250dbfe668868aea03025592c23953a38e4",
+      "bytes": 2719,
       "status": "paired",
       "language": "en",
       "counterpart": "examples/orm/README.md"
@@ -2029,8 +2079,8 @@
     },
     {
       "path": "tutorial/README.en.md",
-      "sha256": "22dcacc4cef53039c535ff3f8bb3441fa909ba7dccd8e8f169fa7568ac8ebaa8",
-      "bytes": 4403,
+      "sha256": "c1c89394db87c9a2d5fe038abc50bb7d38d81d7a7f0c089f16be3cb0ad535d57",
+      "bytes": 4409,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/README.md"
@@ -2044,22 +2094,52 @@
       "counterpart": "tutorial/README.en.md"
     },
     {
+      "path": "tutorial/android/README.en.md",
+      "sha256": "3cb9f9f65e2a51cdbdb0c36e7ea472b78a5a130eba25f4b43ab3335e65842c95",
+      "bytes": 5024,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/android/README.md"
+    },
+    {
       "path": "tutorial/android/README.md",
-      "sha256": "418efb5d6dee3606b4afe1a6cb92e3041a7dd02a1d607c3710bc2cb451231956",
-      "bytes": 9254,
-      "status": "pending"
+      "sha256": "fb4ac49bfa20d1dfceb1f6a22a2fe1eac136c4ee51d135e12fc38cb3ca968544",
+      "bytes": 9287,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/android/README.en.md"
+    },
+    {
+      "path": "tutorial/android/release.en.md",
+      "sha256": "5291c9bddbefa155fc95538dc16b233b3b85ecee06dda4077dd718fcf030eed0",
+      "bytes": 4383,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/android/release.md"
     },
     {
       "path": "tutorial/android/release.md",
-      "sha256": "e5e7132e64eb0f97cd44f8a62588dd6396fd57b0fd2f3465e6aea3ef98beb7e1",
-      "bytes": 8025,
-      "status": "pending"
+      "sha256": "7349b5c9890e25a9b1b95b9c9fe86d19cbe0b1fabf90180621ca160e162d3776",
+      "bytes": 8059,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/android/release.en.md"
+    },
+    {
+      "path": "tutorial/android/task-list.en.md",
+      "sha256": "a0c851ec30f28006dad80aaa73bf41d63c88fdd3032525d2a0f3aca0e903769c",
+      "bytes": 5397,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/android/task-list.md"
     },
     {
       "path": "tutorial/android/task-list.md",
-      "sha256": "17d483972627d240fcb288009646d21e71d0065690ef0697f34314e8636db63c",
-      "bytes": 9866,
-      "status": "pending"
+      "sha256": "0909bd95f97f495b0daff89fecafbc73fcdf51583cc00cd3d0ce2dbf4cccf3ea",
+      "bytes": 9902,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/android/task-list.en.md"
     },
     {
       "path": "tutorial/application-foundations/README.md",
@@ -2077,8 +2157,8 @@
     },
     {
       "path": "tutorial/async-io/README.md",
-      "sha256": "1006c8c80e75cbff4da82c40c098758d6e2d822150e9df672c3ba4dcd02a03b0",
-      "bytes": 7979,
+      "sha256": "7bb3a46b1becbd4aeadcca30985fa1c0573e5bf97034bbc0d16dedb9f44d8624",
+      "bytes": 7982,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/async-io/README.en.md"
@@ -2207,8 +2287,8 @@
     },
     {
       "path": "tutorial/networking/README.md",
-      "sha256": "185973b46f55e17a4a12b12c09e2f6856ce62615efc56a3ebd0e9f459b191fd9",
-      "bytes": 12140,
+      "sha256": "c0aa20c4376a179352a7e1020b75065e612d9bdf8eb16e241727c0d9ea171475",
+      "bytes": 12143,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/networking/README.en.md"
@@ -2230,10 +2310,20 @@
       "counterpart": "tutorial/null-safety/README.en.md"
     },
     {
+      "path": "tutorial/orm/README.en.md",
+      "sha256": "e7541ae3741bb9076c707c932a9b0f1da1e7bd4df93fed9c6addf85187310877",
+      "bytes": 8782,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "tutorial/orm/README.md"
+    },
+    {
       "path": "tutorial/orm/README.md",
-      "sha256": "21f613a1501426fbaa2af99dd6537e4020c08bad8cc9ca0388f12ed412a78728",
-      "bytes": 13756,
-      "status": "pending"
+      "sha256": "5bdf491c90242135811c631996ac0ebd1d26a87fc3e9cdfc9b55a7743fae7810",
+      "bytes": 13789,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "tutorial/orm/README.en.md"
     },
     {
       "path": "tutorial/package-distribution/README.en.md",
@@ -2723,8 +2813,8 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/असमडेटालेनदेन.en.md",
-      "sha256": "3a15b3ea9950e7952e5b25253f1c65f6d327e3ef85542bbacf80ebf80553edeb",
-      "bytes": 3741,
+      "sha256": "7642f99cd7782a6317115384379967837c24ffab3417f31e5036c7da78445c3f",
+      "bytes": 3744,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/असमडेटालेनदेन.md"
@@ -4724,8 +4814,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 282,
-  "paired_pages": 564,
+  "pairs": 291,
+  "paired_pages": 582,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4733,15 +4823,11 @@
     "benchmarks/README.md",
     "benchmarks/playground-profiling/after-prebuilt/report.md",
     "benchmarks/playground-profiling/report.md",
-    "docs/android-native-mobile-design.md",
     "docs/application-foundations.md",
     "docs/async-await-design.md",
-    "docs/async-io.md",
     "docs/authentication.md",
     "docs/contracts-generics.md",
-    "docs/networking.md",
     "docs/objects.md",
-    "docs/orm.md",
     "docs/roadmap.md",
     "docs/sqlite.md",
     "docs/standard-library.md",
@@ -4751,29 +4837,16 @@
     "docs/web-applications.md",
     "editors/vscode/CHANGELOG.md",
     "editors/vscode/README.md",
-    "examples/android-offline-task-list/README.md",
-    "tutorial/android/README.md",
-    "tutorial/android/release.md",
-    "tutorial/android/task-list.md",
     "tutorial/application-foundations/README.md",
     "tutorial/async/README.md",
     "tutorial/authentication/README.md",
     "tutorial/http-sqlite/README.md",
-    "tutorial/orm/README.md",
     "tutorial/sqlite/README.md",
     "tutorial/typed-api/README.md",
     "tutorial/unicode-identifiers/README.md",
     "tutorial/web-applications/README.md"
   ],
   "pending_edges": [
-    [
-      "DOWNLOADS-hi.md",
-      "tutorial/android/README.md"
-    ],
-    [
-      "DOWNLOADS.md",
-      "tutorial/android/README.md"
-    ],
     [
       "README-hi.md",
       "docs/authentication.md"
@@ -4817,10 +4890,6 @@
     [
       "README-hi.md",
       "editors/vscode/README.md"
-    ],
-    [
-      "README-hi.md",
-      "tutorial/android/README.md"
     ],
     [
       "README-hi.md",
@@ -4877,10 +4946,6 @@
     [
       "README.md",
       "editors/vscode/README.md"
-    ],
-    [
-      "README.md",
-      "tutorial/android/README.md"
     ],
     [
       "README.md",
@@ -4972,10 +5037,6 @@
     ],
     [
       "book/07-io-and-async.en.md",
-      "docs/async-io.md"
-    ],
-    [
-      "book/07-io-and-async.en.md",
       "tutorial/async/README.md"
     ],
     [
@@ -4988,10 +5049,6 @@
     ],
     [
       "book/07-io-and-async.md",
-      "docs/async-io.md"
-    ],
-    [
-      "book/07-io-and-async.md",
       "tutorial/async/README.md"
     ],
     [
@@ -5001,10 +5058,6 @@
     [
       "book/07-io-and-async.md",
       "tutorial/sqlite/README.md"
-    ],
-    [
-      "book/08-build-an-application.en.md",
-      "docs/orm.md"
     ],
     [
       "book/08-build-an-application.en.md",
@@ -5013,10 +5066,6 @@
     [
       "book/08-build-an-application.en.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "book/08-build-an-application.en.md",
-      "tutorial/orm/README.md"
     ],
     [
       "book/08-build-an-application.en.md",
@@ -5028,19 +5077,11 @@
     ],
     [
       "book/08-build-an-application.md",
-      "docs/orm.md"
-    ],
-    [
-      "book/08-build-an-application.md",
       "docs/web-applications.md"
     ],
     [
       "book/08-build-an-application.md",
       "tutorial/authentication/README.md"
-    ],
-    [
-      "book/08-build-an-application.md",
-      "tutorial/orm/README.md"
     ],
     [
       "book/08-build-an-application.md",
@@ -5075,32 +5116,20 @@
       "docs/objects.md"
     ],
     [
+      "docs/async-io-hi.md",
+      "docs/async-await-design.md"
+    ],
+    [
+      "docs/async-io.md",
+      "docs/async-await-design.md"
+    ],
+    [
       "docs/collections-hi.md",
       "docs/types-conversions.md"
     ],
     [
       "docs/collections.md",
       "docs/types-conversions.md"
-    ],
-    [
-      "docs/database-providers-hi.md",
-      "docs/orm.md"
-    ],
-    [
-      "docs/database-providers-hi.md",
-      "tutorial/orm/README.md"
-    ],
-    [
-      "docs/database-providers.md",
-      "docs/orm.md"
-    ],
-    [
-      "docs/database-providers.md",
-      "tutorial/orm/README.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "docs/android-native-mobile-design.md"
     ],
     [
       "docs/language-spec-hi.md",
@@ -5129,10 +5158,6 @@
     [
       "docs/language-spec-hi.md",
       "tutorial/unicode-identifiers/README.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "docs/android-native-mobile-design.md"
     ],
     [
       "docs/language-spec.md",
@@ -5220,23 +5245,7 @@
     ],
     [
       "docs/typed-c-interop-design.en.md",
-      "docs/android-native-mobile-design.md"
-    ],
-    [
-      "docs/typed-c-interop-design.en.md",
-      "docs/async-io.md"
-    ],
-    [
-      "docs/typed-c-interop-design.en.md",
       "tutorial/application-foundations/README.md"
-    ],
-    [
-      "docs/typed-c-interop-design.md",
-      "docs/android-native-mobile-design.md"
-    ],
-    [
-      "docs/typed-c-interop-design.md",
-      "docs/async-io.md"
     ],
     [
       "docs/typed-c-interop-design.md",
@@ -5299,14 +5308,6 @@
       "tutorial/http-sqlite/README.md"
     ],
     [
-      "examples/orm/README.en.md",
-      "tutorial/orm/README.md"
-    ],
-    [
-      "examples/orm/README.md",
-      "tutorial/orm/README.md"
-    ],
-    [
       "examples/sqlite/README-hi.md",
       "docs/sqlite.md"
     ],
@@ -5356,10 +5357,6 @@
     ],
     [
       "tutorial/README.en.md",
-      "tutorial/android/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
       "tutorial/application-foundations/README.md"
     ],
     [
@@ -5373,10 +5370,6 @@
     [
       "tutorial/README.en.md",
       "tutorial/http-sqlite/README.md"
-    ],
-    [
-      "tutorial/README.en.md",
-      "tutorial/orm/README.md"
     ],
     [
       "tutorial/README.en.md",
@@ -5396,10 +5389,6 @@
     ],
     [
       "tutorial/README.md",
-      "tutorial/android/README.md"
-    ],
-    [
-      "tutorial/README.md",
       "tutorial/application-foundations/README.md"
     ],
     [
@@ -5413,10 +5402,6 @@
     [
       "tutorial/README.md",
       "tutorial/http-sqlite/README.md"
-    ],
-    [
-      "tutorial/README.md",
-      "tutorial/orm/README.md"
     ],
     [
       "tutorial/README.md",
@@ -5435,24 +5420,8 @@
       "tutorial/web-applications/README.md"
     ],
     [
-      "tutorial/async-io/README.en.md",
-      "docs/async-io.md"
-    ],
-    [
-      "tutorial/async-io/README.md",
-      "docs/async-io.md"
-    ],
-    [
-      "tutorial/networking/README.en.md",
-      "docs/networking.md"
-    ],
-    [
       "tutorial/networking/README.en.md",
       "tutorial/http-sqlite/README.md"
-    ],
-    [
-      "tutorial/networking/README.md",
-      "docs/networking.md"
     ],
     [
       "tutorial/networking/README.md",
@@ -5537,14 +5506,6 @@
     [
       "tutorial/standard-library/reference/types/असमकालिकबंदनीय.md",
       "tutorial/async/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/असमडेटालेनदेन.en.md",
-      "tutorial/orm/README.md"
-    ],
-    [
-      "tutorial/standard-library/reference/types/असमडेटालेनदेन.md",
-      "tutorial/orm/README.md"
     ],
     [
       "tutorial/standard-library/reference/types/एचटीटीपीसर्वर.en.md",

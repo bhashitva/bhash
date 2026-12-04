@@ -10,7 +10,7 @@ Each section lists published releases newest first by publication time (UTC).
 
 ## Standalone compiler
 
-Run the compiler JAR with a full JDK 17 or newer. See the [command-line guide](docs/cli.md) and [Android starter tutorial](tutorial/android/README.md).
+Run the compiler JAR with a full JDK 17 or newer. See the [command-line guide](docs/cli.md) and [Android starter tutorial](tutorial/android/README.en.md).
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |

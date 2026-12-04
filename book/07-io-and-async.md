@@ -53,4 +53,4 @@ JVM पर SQL Server के लिए Microsoft JDBC चालक और सं
 **खुद आज़माएँ।** [असमकालिक SQLite उदाहरण](../tutorial/async-io/sqlite.bhash)
 desktop लक्ष्य पर चलाएँ। फिर एक समयसीमा जोड़कर सफल और निरस्त मार्ग
 जाँचें। ब्राउज़र में समय-विलंब का अभ्यास करें। desktop डेटाबेस और
-नेटवर्क adapters की सीमाएँ [लक्ष्य अनुबंध](../docs/async-io.md) में देखें।
+नेटवर्क adapters की सीमाएँ [लक्ष्य अनुबंध](../docs/async-io-hi.md) में देखें।

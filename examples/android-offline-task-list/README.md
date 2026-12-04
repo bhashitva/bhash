@@ -1,5 +1,7 @@
 # Android पर ऑफ़लाइन कार्य सूची
 
+[English edition](README.en.md)
+
 इस उदाहरण में **मेरी कार्य सूची** से नया कार्य जोड़ें, उसे पूरा चिह्नित करें और **सभी**, **बाकी** या **पूरे** चुनें। कार्य फ़ोन के निजी भंडार में सहेजे जाते हैं। ऐप बंद करके फिर खोलने पर उसी सूची से काम जारी रखें।
 
 ## बनाने और चलाने की तैयारी
@@ -54,4 +56,4 @@ bash examples/android-offline-task-list/gradlew -p examples/android-offline-task
 
 पहला परीक्षण संग्रहकर्ता को हर आवंटन पर चलाता है और समाप्ति पर जीवित आवंटन शून्य होने की जाँच करता है। वह UTF-8, गलत हैंडल, अपवाद और दो अलग प्रक्रियाओं में डेटाबेस जाँचता है। दूसरा परीक्षण Android में भी इसी संग्रह मोड में कार्य जोड़ना, पूरा करना, छननी बदलना और स्क्रीन दोबारा बनाना जाँचता है। Windows PowerShell में Gradle Wrapper चलाने के लिए `& .\examples\android-offline-task-list\gradlew.bat -p examples/android-offline-task-list connectedDebugAndroidTest` उपयोग करें।
 
-[C इंटरफ़ेस का अनुबंध और Android डिज़ाइन](../../docs/android-native-mobile-design.md) में हैंडल, बाइट और थ्रेड के नियम हैं।
+[C इंटरफ़ेस का अनुबंध और Android डिज़ाइन](../../docs/android-native-mobile-design-hi.md) में हैंडल, बाइट और थ्रेड के नियम हैं।
