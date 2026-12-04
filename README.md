@@ -1,17 +1,18 @@
-# Bhash / भाष
+# Bhash
+
+[हिन्दी संस्करण](README-hi.md) · [English documentation index](docs/index.en.md)
 
 The compiler and the VS Code and Jupyter packages support library discovery,
 exact versions, checked lockfiles, and reproducible source releases.
-[English guide](docs/package-distribution.en.md) · [हिन्दी अभ्यास](tutorial/package-distribution/README.md).
+[Package distribution guide](docs/package-distribution.en.md).
 
 [License: Apache 2.0](LICENSE) · [Support Bhash development](https://www.zeffy.com/en-US/donation-form/knowledge-without-language-barriers)
-
 
 A Devanagari-first programming language with a compiler written in Java.
 Bhash source (`.bhash`) compiles to a **JVM executable JAR**, a **.NET CLR managed assembly**, or a **browser WebAssembly application**.
 All three targets support the same factorial source.
 
-## Download and run Bhash / भाष डाउनलोड करें
+## Download and run Bhash
 
 [Browse all Bhash downloads by publication date](DOWNLOADS.md).
 
@@ -28,8 +29,6 @@ The Jupyter kernel includes **⌨ शब्द/ढाँचे** for Hindi/Engli
 JupyterLab/Notebook users can browse the standard-library reference in Hindi or English,
 insert qualified calls, and add example cells. See the [Hindi notebook lookup guide](tutorial/jupyter-library-lookup/README.md).
 
-**हिन्दी:** JupyterLab/Notebook में मानक वर्ग और फलन खोजें, कॉल डालें और उदाहरण का नया कक्ष बनाएँ। [हिन्दी मार्गदर्शिका](tutorial/jupyter-library-lookup/README.md) देखें।
-
 After verifying the checksum, save the downloaded JAR as `bhash-compiler.jar`. From a UTF-8 terminal, run it with your own source file:
 
 ```sh
@@ -38,31 +37,23 @@ java -jar bhash-compiler.jar compile hello.bhash --target jvm -o hello.jar
 ```
 
 See the [command-line guide](docs/cli.md) for installation, checksums, and other
-targets. पहले से बने JAR से चलाने के लिए पूरा JDK 17+ चाहिए। Maven केवल
-स्रोत से संकलक बनाने के लिए चाहिए।
+targets. A full JDK 17+ is required; Maven is needed only to build the compiler from source.
 
-## Community and support / समुदाय और सहायता
+## Community and support
 
 Join the [Bhash Discord community](https://discord.gg/qC5zdJy6Qw) to learn with other Bhash users,
 share projects, collaborate, and reach Bhashitva support for questions, issues or help.
-
-भाष उपयोगकर्ताओं के साथ सीखें, अपनी रचनाएँ साझा करें और प्रश्नों या समस्याओं में
-भाषित्व की सहायता पाने के लिए हमारे [Discord समुदाय](https://discord.gg/qC5zdJy6Qw) से जुड़ें।
 
 See [SUPPORT.md](SUPPORT.md) for help and bug-report guidance.
 
 ## Learn and teach Bhash
 
-[Bhash documentation / भाष दस्तावेज़](https://bhashitva.github.io/bhash/) brings together
+[Bhash documentation](https://bhashitva.github.io/bhash/docs/index.en.html) brings together
 the getting-started guides, Hindi book, tutorials, and searchable reference index.
 
-नए [सुरक्षित दैनिक प्रोग्रामिंग ट्यूटोरियल](tutorial/safer-everyday/README.md) में
-constructor-assigned immutable fields, local/call type inference, generic methods,
-constraints और VS Code rename/find references देखें। [रिक्त-सुरक्षा ट्यूटोरियल](tutorial/null-safety/README.md)
-में opt-in `T?`, सुरक्षित `?.`/`??`, flow analysis और GC सुरक्षा है।
-[स्वीकृत डिज़ाइन](docs/null-safety-design.md) इसके निर्णय दर्ज करता है।
+The [safer everyday programming tutorial](tutorial/safer-everyday/README.md) covers constructor-assigned immutable fields, local/call type inference, generic methods and constraints, and VS Code rename/find references. The [null-safety tutorial](tutorial/null-safety/README.md) covers opt-in `T?`, safe `?.`/`??`, flow analysis and GC safety. The [approved design](docs/null-safety-design.md) records the decisions. These tutorials are currently in Hindi.
 
-Read [भाष में प्रोग्रामिंग (Programming with Bhash)](book/README.md), a Hindi
+Read [Programming with Bhash](book/README.md), a Hindi
 book that follows a task list from the first program to a tested web API.
 
 Functions now use `फलन`, and iteration uses `प्रत्येक (संग्रह में तत्व: प्रकार)`.
@@ -193,16 +184,14 @@ verified lockfiles. See [dependency management](docs/source-packages.md), the
 Existing single-file commands continue to work. External library distribution and
 Java/.NET library interoperability remain planned.
 
-### Publishing and reusing packages / संकुल प्रकाशन और पुनः उपयोग
+### Publishing and reusing packages
 
 The package workflow adds index-backed search/info, exact-version add/update,
 deterministic source archives and immutable local-index publication. See the
-[English guide](docs/package-distribution.en.md), [हिन्दी ट्यूटोरियल](tutorial/package-distribution/README.md)
-and [runnable example](examples/package-reuse/). These commands require a compiler
+[package distribution guide](docs/package-distribution.en.md) and [runnable example](examples/package-reuse/). These commands require a compiler
 containing this milestone; existing released packages are updated separately.
 
-**हिन्दी:** संकुल खोजें, निश्चित संस्करण जोड़ें/बदलें और स्रोत archive व सूची entry
-बनाएँ। निर्माण के समय index/network नहीं खुलता; manifest और lock commit करें।
+Compilation does not access the package index or network. Commit the manifest and lockfile.
 
 ## Bitwise operations and chess bitboards
 
@@ -294,11 +283,11 @@ Native builds without system LLVM/C development packages use the [managed Linux 
 Native packed byte buffers, UTF-8 encoding/decoding and binary file I/O are also available; see [native bytes](docs/native-bytes.md).
 Native UTF-8 text file I/O is available through `मानक.फ़ाइल`; see [native files](docs/native-files.md).
 
-## Typed C libraries and compression / प्रकारयुक्त C संहिता और संपीड़न
+## Typed C libraries and compression
 
-Compiler/VS Code 0.28.0+ and Jupyter 0.1.14+ bundle verified C providers for Linux x64, Windows x64 and Apple Silicon. Use `मानक.संपीड़न` for bounded zlib/gzip data with typed Results. JVM/.NET applications need no C development tools; native builds use the supported native toolchain. [Hindi compression tutorial](tutorial/compression/README.md) · [Binding-author guide](docs/typed-c-library-bindings.md).
+Compiler/VS Code 0.28.0+ and Jupyter 0.1.14+ bundle verified C providers for Linux x64, Windows x64 and Apple Silicon. Use `मानक.संपीड़न` for bounded zlib/gzip data with typed Results. JVM/.NET applications need no C development tools; native builds use the supported native toolchain. [Hindi compression tutorial](tutorial/compression/README.md) · [Binding-author guide](docs/typed-c-library-bindings.en.md).
 
-**हिन्दी:** प्रदाता पैकेज में हैं। संकलन या संपादन के समय बाहरी code स्वतः डाउनलोड/लोड नहीं होता। ब्राउज़र और Android में C bindings असमर्थित हैं; सामान्य संहिता सुविधाएँ पहले की तरह उपलब्ध हैं।
+Providers are bundled. Compilation and editor analysis do not automatically download or load external code. Browser and Android C bindings are unsupported; ordinary library facilities remain available.
 
 ## Standard library
 
@@ -451,7 +440,7 @@ Java method/class limits; optimization and debug source maps remain future work.
 | `docs/language-spec.md` | Language contract |
 | `docs/architecture.md` | Current pipeline and future targets |
 | `docs/roadmap.md` | Next milestones |
-| [Hindi design](docs/tagged-unions-pattern-matching-design.md) / [English design](docs/tagged-unions-pattern-matching-design.en.md) | Approved tagged-union, pattern-matching and Result design; implemented with [Hindi examples](tutorial/tagged-unions/README.md) |
+| [Tagged-union design](docs/tagged-unions-pattern-matching-design.en.md) | Approved tagged-union, pattern-matching and Result design; implemented with [Hindi examples](tutorial/tagged-unions/README.md) |
 
 GitHub Actions installs .NET 10 and runs Maven tests plus JVM/CLR application
 checks on Windows and Linux. CLR integration tests are skipped locally if .NET 10
@@ -551,7 +540,6 @@ See [Windows native setup and distribution](docs/native-windows.md).
 
 Native compilation supports macOS 14+ ARM64 using a managed LLVM 18 SDK and locally installed Apple Command Line Tools. Use ARM64 VS Code and Java 17+ to build; generated applications require neither Java nor .NET nor LLVM. See [macOS native setup, packaging and debugging](docs/native-macos.md).
 
-
 ### Windows native debugging
 
 On Windows 10 version 1903 or later, the Bhash VS Code extension supports native
@@ -575,6 +563,6 @@ OpenSSL 3 `libcrypto.so.3` runtime, without development headers.
 
 Build a small Bhash web application with the new server and router: [task-board example](examples/web-tasks/README.md), [Hindi walkthrough](tutorial/web-applications/README.md), and [protocol/deployment contract](docs/web-applications.md). Desktop JVM, CLR and native are supported; browser/WASM cannot listen for HTTP requests.
 
-## PostgreSQL and migrations / डेटाबेस माइग्रेशन
+## PostgreSQL and migrations
 
 See the [shared database providers and migration guide](docs/database-providers.md) for SQLite/PostgreSQL, parameterized SQL, transactions, deployment requirements and Hindi examples.
