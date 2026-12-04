@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 578,
+  "markdown_documents": 579,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -608,10 +608,20 @@
       "counterpart": "docs/index.en.md"
     },
     {
+      "path": "docs/jupyter-notebook-design-hi.md",
+      "sha256": "e32128f19605bb693dd2dda6a620c35ea5d738ea1dc922de251f9a3379f9503b",
+      "bytes": 21369,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/jupyter-notebook-design.md"
+    },
+    {
       "path": "docs/jupyter-notebook-design.md",
-      "sha256": "da8a6deb41194d7ec7185cfd24a69c6d750ff84bbf55b78612a91a64592c2553",
-      "bytes": 10381,
-      "status": "pending"
+      "sha256": "9540851dbf57a1815a5d0e3eee39e5abfcf2adc207467bdc9cdc1f7731d1a047",
+      "bytes": 10456,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/jupyter-notebook-design-hi.md"
     },
     {
       "path": "docs/language-spec-hi.md",
@@ -1263,8 +1273,8 @@
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.md",
-      "sha256": "180a9e3cf4e4b7a828ea8788df29078cd9873441550c0de73531f3b9a39c8801",
-      "bytes": 62162,
+      "sha256": "bfcdad23b2ae7579e580639e36c374f522f04526d887f384b67ae58fe20922aa",
+      "bytes": 62165,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/tagged-unions-pattern-matching-design.en.md"
@@ -1405,8 +1415,8 @@
     },
     {
       "path": "editors/jupyter/README-hi.md",
-      "sha256": "fdeeedaf55ae06939e97c33c27b1a1b8585cdd9cb2d459b3b6828cb11fc4d603",
-      "bytes": 24836,
+      "sha256": "60729184bbe9fba78a9965a6e4d7831212ccdd22daf06db64099ba3246fa37b9",
+      "bytes": 24839,
       "status": "paired",
       "language": "hi",
       "counterpart": "editors/jupyter/README.md"
@@ -4514,8 +4524,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 261,
-  "paired_pages": 522,
+  "pairs": 262,
+  "paired_pages": 524,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4532,7 +4542,6 @@
     "docs/authentication.md",
     "docs/contracts-generics.md",
     "docs/database-providers.md",
-    "docs/jupyter-notebook-design.md",
     "docs/networking.md",
     "docs/null-safety-design.md",
     "docs/objects.md",
@@ -5239,10 +5248,6 @@
     ],
     [
       "docs/tagged-unions-pattern-matching-design.en.md",
-      "docs/jupyter-notebook-design.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.en.md",
       "docs/null-safety-design.md"
     ],
     [
@@ -5260,10 +5265,6 @@
     [
       "docs/tagged-unions-pattern-matching-design.md",
       "docs/contracts-generics.md"
-    ],
-    [
-      "docs/tagged-unions-pattern-matching-design.md",
-      "docs/jupyter-notebook-design.md"
     ],
     [
       "docs/tagged-unions-pattern-matching-design.md",
@@ -5339,10 +5340,6 @@
     ],
     [
       "editors/jupyter/README-hi.md",
-      "docs/jupyter-notebook-design.md"
-    ],
-    [
-      "editors/jupyter/README-hi.md",
       "tutorial/compression/README.md"
     ],
     [
@@ -5368,10 +5365,6 @@
     [
       "editors/jupyter/README-hi.md",
       "tutorial/unicode-identifiers/README.md"
-    ],
-    [
-      "editors/jupyter/README.md",
-      "docs/jupyter-notebook-design.md"
     ],
     [
       "editors/jupyter/README.md",

@@ -139,7 +139,7 @@ adapter Jupyter उपयोगकर्ता की अनुमतियो�
 python editors/jupyter/test_kernel.py target/bhash-compiler-0.1.0-SNAPSHOT.jar
 ```
 
-[अभिकल्प और नियोजित चरण](../../docs/jupyter-notebook-design.md)
+[अभिकल्प और नियोजित चरण](../../docs/jupyter-notebook-design-hi.md)
 
 <a id="jupyter-में-mysql-84"></a>
 

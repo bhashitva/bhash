@@ -1044,6 +1044,10 @@
     {
       "en": "editors/jupyter/README.md",
       "hi": "editors/jupyter/README-hi.md"
+    },
+    {
+      "en": "docs/jupyter-notebook-design.md",
+      "hi": "docs/jupyter-notebook-design-hi.md"
     }
   ],
   "shared": [
