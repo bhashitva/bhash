@@ -8,7 +8,6 @@ on:
       - 'docs/identifier-profile-baseline.g4'
       - 'examples/**'
       - 'deploy/http2-websocket/**'
-      - '.github/workflows/windows-native.yml'
       - 'scripts/build_examples.py'
       - 'scripts/test_build_examples.py'
       - 'LICENSE'

@@ -9,7 +9,6 @@ on:
       - 'src/main/resources/dev/bhash/stdlib/web.bhash'
       - 'src/main/java/dev/bhash/stdlib/StandardLibrary.java'
       - 'examples/websocket/**'
-      - '.github/workflows/websocket.yml'
       - '!**/*.md'
   push:
     branches: [main]
