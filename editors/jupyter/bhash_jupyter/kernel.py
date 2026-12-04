@@ -5,6 +5,8 @@ import json
 import struct
 import subprocess
 from tempfile import TemporaryDirectory
+
+import psutil
 from .identifier_profile import identifier_part
 
 from ipykernel.kernelapp import IPKernelApp
@@ -56,11 +58,34 @@ class Worker:
         return json.loads(data.decode("utf-8"))
 
     def close(self):
+        children = []
+
+        def stop_children():
+            for child in reversed(children):
+                try:
+                    child.kill()
+                except (psutil.NoSuchProcess, psutil.AccessDenied):
+                    pass
+            children.clear()
+
         try:
             if self.process.poll() is None:
-                self.process.kill()
+                try:
+                    children = psutil.Process(self.process.pid).children(recursive=True)
+                except (psutil.NoSuchProcess, psutil.AccessDenied):
+                    pass
+                self.process.stdin.close()
+                try:
+                    self.process.wait(timeout=0.25)
+                except subprocess.TimeoutExpired:
+                    stop_children()
+                    try:
+                        self.process.wait(timeout=1)
+                    except subprocess.TimeoutExpired:
+                        self.process.kill()
             self.process.wait(timeout=5)
         finally:
+            stop_children()
             self.process.stdin.close()
             self.process.stdout.close()
             self.scratch.cleanup()
@@ -192,6 +217,10 @@ class BhashKernel(Kernel):
                         self.send_response(self.iopub_socket, "execute_result",
                                            {"execution_count": self.execution_count,
                                             "data": {"text/plain": reply["text"]}, "metadata": {}})
+                elif kind == "image":
+                    if not silent:
+                        self.send_response(self.iopub_socket, "display_data",
+                                           {"data": {"image/png": reply["png"]}, "metadata": {}})
                 else:
                     raise OSError("Unexpected Bhash worker response")
         except KeyboardInterrupt:

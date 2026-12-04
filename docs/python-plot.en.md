@@ -32,3 +32,32 @@ java -jar target/excel-chart.jar input.xlsx sales.png /path/to/NotoSansDevanagar
 The Python equivalents are `Figure`, `FigureCanvasAgg`, `Axes.bar` and
 `Figure.savefig`. Use ASCII filename arguments if your Windows Java launcher
 cannot represent other characters. Hindi worksheet and chart text remains Unicode.
+## Inline charts in Jupyter
+
+Start Jupyter with `BHASH_PYTHON` pointing to the optional `--plot` environment
+and select the **Bhash (भाष)** kernel. Put the following three blocks in separate
+cells. Replace the workbook and font paths with your local paths.
+
+```bhash
+आयात मानक.एक्सेल;
+आयात मानक.चित्रण;
+आयात मानक.पाइथनवस्तु;
+
+स्थिर तालिका = एक्सेल.पत्रकपढ़ो("sales.xlsx", "बिक्री");
+स्थिर सारांश = एक्सेल.समूहयोग(तालिका, "क्षेत्र", "राशि");
+```
+
+```bhash
+चित्रण.स्तंभदिखाओ(सारांश, "क्षेत्रवार बिक्री", "NotoSansDevanagari.ttf");
+```
+
+```bhash
+पाइथनवस्तु.बंदकरो(सारांश);
+पाइथनवस्तु.बंदकरो(तालिका);
+```
+
+The chart appears under the cell as a PNG. If the notebook is saved with its
+outputs, the image is stored in the notebook. Python handles belong to the
+live kernel session. After releasing them or restarting the kernel, rerun the
+first cell to rebuild the summary. Images over 750 KiB are rejected. For a
+file export, use `चित्रण.स्तंभपीएनजी`.

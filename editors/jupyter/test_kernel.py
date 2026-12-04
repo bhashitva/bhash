@@ -26,12 +26,13 @@ def shell_reply(client, request, timeout):
             return reply["content"]
 
 
-def execute(client, source, expected=None, status="ok", streams=None, stdin=None, before_stdin=None):
+def execute(client, source, expected=None, status="ok", streams=None, stdin=None, before_stdin=None,
+            images=None, silent=False):
     global CELL_NUMBER
     CELL_NUMBER += 1
     if os.environ.get("BHASH_JUPYTER_SMOKE_PROGRESS") == "1":
         print("Jupyter smoke cell", CELL_NUMBER, "started", flush=True)
-    request = client.execute(source, allow_stdin=stdin is not None)
+    request = client.execute(source, allow_stdin=stdin is not None, silent=silent)
     output = []
     if stdin is not None:
         prompt = client.get_stdin_msg(timeout=60)
@@ -54,6 +55,9 @@ def execute(client, source, expected=None, status="ok", streams=None, stdin=None
         content = message["content"]
         if message["msg_type"] == "execute_result":
             values.append(content["data"]["text/plain"])
+        if message["msg_type"] == "display_data":
+            assert images is not None, content["data"].keys()
+            images.append(content["data"]["image/png"])
         if message["msg_type"] == "stream":
             output.append(content["text"])
         if message["msg_type"] == "status" and content["execution_state"] == "idle":
