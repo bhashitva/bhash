@@ -159,12 +159,12 @@ parser नहीं है; वास्तविक डेटाबेस integ
 
 ## लक्ष्य, वितरण और जाँच (Targets, distribution and validation)
 
-वितरण (Distribution): generated source साधारण local library package
+वितरण (Distribution): generated source साधारण local संहिता package
 है। runtime reflection, Python ORM dependency या नया database driver
 नहीं जुड़ता। JVM/CLR/native की मौजूदा SQLite/PostgreSQL runtime
 आवश्यकताएँ लागू हैं। Playground/browser में सीधे डेटाबेस संबंध
 उपलब्ध नहीं हैं; वहाँ deployed HTTP API बुलाएँ। desktop Jupyter में
-compiler और database runtime के साथ वही library इस्तेमाल हो सकती है।
+compiler और database runtime के साथ वही संहिता इस्तेमाल हो सकती है।
 
 जाँच (Validation): `scripts/test_generate_orm.py` mapping rejection,
 parameter counting, Unicode profile, output drift और विफल generation

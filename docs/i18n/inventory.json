@@ -697,8 +697,8 @@
     },
     {
       "path": "docs/i18n-policy-hi.md",
-      "sha256": "7f70bc14a90e4f34bb2a47325fb1636974d2455fb1f7cfe1a1a9933d3da6f01e",
-      "bytes": 8649,
+      "sha256": "19a6bd865cb73200802387802864a37d0c010d19cbde80562f1e1ca8dbceb388",
+      "bytes": 8647,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/i18n-policy.md"
@@ -769,8 +769,8 @@
     },
     {
       "path": "docs/managed-native-toolchain.md",
-      "sha256": "1d16ef90b602d2d7835875293c7ade81ad0b6624e78f87e841977e9a1997d18b",
-      "bytes": 18432,
+      "sha256": "081e4d7b6fd5c4a805f48f980c830fa80f6dfa0ce8e386895eef893c517611ce",
+      "bytes": 18503,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/managed-native-toolchain.en.md"
@@ -1041,8 +1041,8 @@
     },
     {
       "path": "docs/native-json-text.md",
-      "sha256": "5d4d58996a0d04bbb6d0e4e44c0eb78a56ac9df3822ad491677851c390972bae",
-      "bytes": 12892,
+      "sha256": "f5e45b3db7c64bb4c23dbb56d19f8cd5e3e2ed468625e0c542ee9b0d12bcfb90",
+      "bytes": 12907,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-json-text.en.md"
@@ -1057,8 +1057,8 @@
     },
     {
       "path": "docs/native-macos.md",
-      "sha256": "12372748ca635dc2dc953a5801635fd38b0e9ce911b54c1d5fb94eaac324880e",
-      "bytes": 8143,
+      "sha256": "cbbf906845b1865645ee622b74cb6523f3bfe5b3f8dc288b40702c3cfd31e2e0",
+      "bytes": 8169,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-macos.en.md"
@@ -1073,8 +1073,8 @@
     },
     {
       "path": "docs/native-math-random.md",
-      "sha256": "eff1eb3b350c3ff4cccb94f30be8ed7a7d6ac8a623647878a1c74773755ff9bb",
-      "bytes": 13650,
+      "sha256": "08a3a5f31f38fc68c1dcd06156218ecfe7014beda05034e94b1a8b25d2817a6c",
+      "bytes": 13661,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-math-random.en.md"
@@ -1121,8 +1121,8 @@
     },
     {
       "path": "docs/native-releases.md",
-      "sha256": "98e8758c952c613b0969b542d0085edbdec6b8e0b7e0f3dfcbd364422266a646",
-      "bytes": 10818,
+      "sha256": "c17ddbeae4690d29c49568479ed2925e7a0b4f632ffbb42a37fdc087469e2c64",
+      "bytes": 10871,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-releases.en.md"
@@ -1233,8 +1233,8 @@
     },
     {
       "path": "docs/null-safety-design.md",
-      "sha256": "d57a1b361a3c73415a8faaa41d7096a73fbc29c169f1e0479c4f7d4a243debe0",
-      "bytes": 13978,
+      "sha256": "1ae37f32c429f77c29b69c8ee9b0645c9c50a74b4c80c33c718ef665d13b1d17",
+      "bytes": 14026,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/null-safety-design.en.md"
@@ -1265,8 +1265,8 @@
     },
     {
       "path": "docs/orm.md",
-      "sha256": "0783804e81fe1cf1e7320bbc3e6319c68e9f583bdf49c3e5b6670a8c08cd0d62",
-      "bytes": 15863,
+      "sha256": "9176fa2bf6e88b1e9bbb63ccd884513a7f6a2769581d55dbd4fd85d12ccf29f6",
+      "bytes": 15885,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/orm.en.md"
@@ -1473,8 +1473,8 @@
     },
     {
       "path": "docs/tagged-unions-pattern-matching-design.md",
-      "sha256": "5d8c360f8fb24451aafc714e5d92a651e7643dde6c3f6141217b355b04d9078a",
-      "bytes": 63461,
+      "sha256": "8605396ef47a6d391dd88caacdefe98728d48a35906474dd2762f11988602040",
+      "bytes": 63524,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/tagged-unions-pattern-matching-design.en.md"
@@ -1537,8 +1537,8 @@
     },
     {
       "path": "docs/typed-c-interop-design.md",
-      "sha256": "24e5ce6a6b73042cfb1db22862558625b604672690247fb0cb6510deec09dc47",
-      "bytes": 44934,
+      "sha256": "cc3ec40ec5a2d2fa8742af645633f7d3376870404eb6a62c39b4eb40b7ab798a",
+      "bytes": 45048,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/typed-c-interop-design.en.md"
@@ -1705,8 +1705,8 @@
     },
     {
       "path": "editors/jupyter/README-hi.md",
-      "sha256": "60729184bbe9fba78a9965a6e4d7831212ccdd22daf06db64099ba3246fa37b9",
-      "bytes": 24839,
+      "sha256": "680e333ee34f73a90ec66a3a2f384adb13e480424bb225dad2d0167b19f7ba5a",
+      "bytes": 24850,
       "status": "paired",
       "language": "hi",
       "counterpart": "editors/jupyter/README.md"
@@ -2241,8 +2241,8 @@
     },
     {
       "path": "tutorial/CONTRIBUTING.md",
-      "sha256": "10a97e5e1a02073dd7ccbbdb0ae47cc1138912b9f485bd16fcf03b39994fd891",
-      "bytes": 4526,
+      "sha256": "bafe167a038c128166147ed5659b3250440e887f307f5939f9666362c3aa6462",
+      "bytes": 4546,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/CONTRIBUTING.en.md"
@@ -2401,8 +2401,8 @@
     },
     {
       "path": "tutorial/database-providers/README.md",
-      "sha256": "d93181246c2147e258709c142d36570c7e369b40c68c292980e81f674f298b21",
-      "bytes": 9565,
+      "sha256": "6f2cb23763498e6695514ab3874a40d718c77fb4d3bc0806632c39998134c3b5",
+      "bytes": 9576,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/database-providers/README.en.md"
@@ -2481,8 +2481,8 @@
     },
     {
       "path": "tutorial/jupyter-library-lookup/README.md",
-      "sha256": "06ce5c8af87dc1c468bf44e7ad38d1a79ce54c43fb3db63d0f0c1b437b499a0a",
-      "bytes": 17562,
+      "sha256": "0781ae88c0380b348becb0240ac75a841881d25105970e17c28a4f102f860472",
+      "bytes": 17573,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/jupyter-library-lookup/README.en.md"
@@ -2545,8 +2545,8 @@
     },
     {
       "path": "tutorial/package-distribution/README.md",
-      "sha256": "8407a8a9e433fd3c84c1da021e6833be50c04f668fe7fc49150e84fd09d97059",
-      "bytes": 15336,
+      "sha256": "79c90b6c5c08fd13aa801638463624638003a71e86a6394f92007ef92fb9c67c",
+      "bytes": 15369,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/package-distribution/README.en.md"
@@ -2593,8 +2593,8 @@
     },
     {
       "path": "tutorial/sqlite/README.md",
-      "sha256": "7d78ca6ef4f9825c6171abcc4457495172ec4d0d150733556b42ff3223fbd8d8",
-      "bytes": 20955,
+      "sha256": "386e5a8bed5de6fc3143b509fcc95a2533b6ad06dfbe00800fdd283d57104300",
+      "bytes": 20985,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/sqlite/README.en.md"
@@ -2641,8 +2641,8 @@
     },
     {
       "path": "tutorial/standard-library/03-random.md",
-      "sha256": "8780650b5a1e50c190004553e2707f2b3229475af36857d43d95e26cb2dd092c",
-      "bytes": 5945,
+      "sha256": "0303623749ff35dfefcb896d6219f822af1f2754913d3f7a2550450c859a8154",
+      "bytes": 5956,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/03-random.en.md"
@@ -2705,8 +2705,8 @@
     },
     {
       "path": "tutorial/standard-library/07-errors-and-recipes.md",
-      "sha256": "f8e527a30f5de69f97f09b6ac96562d285df4021980db5b3775fe2b177d8633d",
-      "bytes": 9055,
+      "sha256": "7f0499f5706b377a5c95304280d1aa187d3599079bd2426cf6cb091f3051762a",
+      "bytes": 9066,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/07-errors-and-recipes.en.md"
@@ -2769,8 +2769,8 @@
     },
     {
       "path": "tutorial/standard-library/README.md",
-      "sha256": "0024e54cb0dd5d22f07062ade699217fae889ec96435648b204f30058662515a",
-      "bytes": 15689,
+      "sha256": "1ac96271383884dc6087a759568be42ed8478b3b57d9b19f56d7f0d2d00f0e44",
+      "bytes": 15726,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/README.en.md"
@@ -2785,8 +2785,8 @@
     },
     {
       "path": "tutorial/standard-library/examples/README.md",
-      "sha256": "8e96e8c79fb5f31d34b1e5ecf175651335111c9b5d442bf7ee07d889fab9a3f8",
-      "bytes": 993,
+      "sha256": "c87b470385342704a7f5afde9cd42f53a9e63b2480fd1befcababfd24d9c7a04",
+      "bytes": 1004,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/examples/README.en.md"

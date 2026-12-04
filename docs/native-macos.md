@@ -22,7 +22,7 @@ xcrun --sdk macosx --show-sdk-path
 Apple के installation और license prompts स्वयं पूरे करें। Full Xcode भी उपयुक्त SDK
 दे सकता है। Bhash Apple SDK, system headers या Apple linker को अपने download में
 redistribute नहीं करता। Managed setup केवल official LLVM 18.1.8 के ARM64 tools,
-resource headers/libraries, licenses और provenance देता है।
+resource headers/संहिताएँ, licenses और provenance देता है।
 
 ## VS Code और CLI (Build and run)
 
@@ -77,7 +77,7 @@ shasum -a 256 -c SHA256SUMS
 Archive में executable, manifest, source/runtime fingerprints, notices, host check और
 checksums हैं। Static Mach-O inspection target, deployment minimum, runtime ABI और
 केवल `/usr/lib/libSystem.B.dylib` dependency स्वीकार करता है। Sanitized binaries,
-embedded library search paths और incompatible targets release distribution में अस्वीकार होते हैं।
+embedded संहिता search paths और incompatible targets release distribution में अस्वीकार होते हैं।
 `--max-glibc` केवल Linux का विकल्प है। Reproducibility समान compiler, LLVM और Apple
 SDK/linker inputs पर लागू होती है; अलग Apple SDK versions के बीच समान bytes का दावा नहीं है।
 

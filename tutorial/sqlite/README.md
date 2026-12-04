@@ -171,9 +171,9 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/sqlite/values.bh
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar test examples/sqlite --target native
 ```
 
-(Distribution) JVM JAR में JDBC driver और उसकी platform libraries रहती हैं; Java 17+ और
+(Distribution) JVM JAR में JDBC driver और उसकी platform संहिताएँ रहती हैं; Java 17+ और
 लिखने योग्य temporary directory चाहिए। CLR का पूरा output फ़ोल्डर भेजें; उसके साथ verified
-SQLite libraries और .NET 10 runtime चाहिए। Native executable में SQLite जुड़ा रहता है;
+SQLite संहिताएँ और .NET 10 runtime चाहिए। Native executable में SQLite जुड़ा रहता है;
 अलग SQLite, JVM या .NET की जरूरत नहीं। compilation के समय सामान्य target toolchain चाहिए।
 ब्राउज़र API खोलने पर `ब्राउज़र लक्ष्य पर SQLite उपलब्ध नहीं है।` मिलता है।
 

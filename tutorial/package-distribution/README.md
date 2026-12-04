@@ -114,7 +114,7 @@ nullSafety=strict
 
 वितरण का नाम lowercase ASCII में अधिकतम ६४ वर्ण का हो; hyphen और dot मान्य हैं।
 स्रोत में संकुल/आयात नाम देवनागरी में रहते हैं। `LICENSE` आवश्यक और `README.md`
-वांछनीय है। बाहर दिखने वाली घोषणा `सार्वजनिक` रखें। Consumer और library के
+वांछनीय है। बाहर दिखने वाली घोषणा `सार्वजनिक` रखें। Consumer और संहिता के
 null-safety profiles संगत हों।
 
 ```sh
@@ -130,8 +130,8 @@ ZIP बनती है। पुराना output directory overwrite नह�
 फ़ाइल, प्रति फ़ाइल १६ MiB और कुल ६४ MiB पाठ है।
 
 ZIP पढ़ने, डाउनलोड और manual vendoring के लिए है। Resolver **pinned Git स्रोत**
-स्थापित करता है, ZIP या पहले से compiled Bhash library नहीं। Archive को vendor
-करना हो तो checksum जाँचकर local library directory में खोलें और path dependency
+स्थापित करता है, ZIP या पहले से compiled Bhash संहिता नहीं। Archive को vendor
+करना हो तो checksum जाँचकर local संहिता directory में खोलें और path dependency
 दें। Checksum bytes की पहचान है, publisher की विश्वसनीयता या code सुरक्षा का
 प्रमाण नहीं।
 

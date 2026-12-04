@@ -5,7 +5,7 @@
 प्रायोगिक Linux x86-64 / LLVM 18 लक्ष्य पर `मानक.गणित` और `मानक.यादृच्छिक`
 के सभी मौजूदा functions उपलब्ध हैं: गणित के १३ नाम/१६ signatures और random के
 ३ signatures। नए भाषा keywords या API नाम नहीं जुड़ते। अनुप्रयोग native executable
-है; JVM या .NET की आवश्यकता नहीं है। Linux C library और `libm` runtime dependencies
+है; JVM या .NET की आवश्यकता नहीं है। Linux C संहिता और `libm` runtime dependencies
 हैं; Java, LLVM और cross-target tests का .NET SDK केवल build/test dependencies हैं।
 
 ## गणितीय फलन (Math functions)

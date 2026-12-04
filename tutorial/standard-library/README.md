@@ -44,11 +44,11 @@
 
 आउटपुट **9.00** है। लिखो आम संख्याएँ देवनागरी अंकों में दिखाता है; संख्यापाठ और JSON serialization ASCII अंक लौटाते हैं। कथाओं में दोनों का अंतर जानबूझकर दिखाया गया है।
 
-आयात मानक.पाठ्य उपनाम प; से alias बनाया जा सकता है। उसके बाद प.लंबाई("क😀ख") मान्य है। ये static library methods हैं; नया पाठ्य() बनाना आवश्यक या समर्थित नहीं है। साधारण global लंबाई/अंश और library के methods अलग नाम-स्थान में हैं।
+आयात मानक.पाठ्य उपनाम प; से alias बनाया जा सकता है। उसके बाद प.लंबाई("क😀ख") मान्य है। ये static संहिता methods हैं; नया पाठ्य() बनाना आवश्यक या समर्थित नहीं है। साधारण global लंबाई/अंश और संहिता के methods अलग नाम-स्थान में हैं।
 
 ## स्थानीय उपयोग (Local Execution)
 
-VS Code में standard-library वाला Bhash extension और JDK 17+ रखें। .bhash example खोलकर **Bhash: Run Project or File** से JVM चुनें। CLR के लिए .NET 10 SDK भी चाहिए। source से compiler बनाने के लिए Maven 3.9+ चाहिए। नीचे के आदेश repository root से हैं:
+VS Code में मानक संहिता वाला Bhash extension और JDK 17+ रखें। .bhash example खोलकर **Bhash: Run Project or File** से JVM चुनें। CLR के लिए .NET 10 SDK भी चाहिए। source से compiler बनाने के लिए Maven 3.9+ चाहिए। नीचे के आदेश repository root से हैं:
 
 ```sh
 mvn package -DskipTests

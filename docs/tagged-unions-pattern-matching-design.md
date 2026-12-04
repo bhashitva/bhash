@@ -321,7 +321,7 @@ operands precise roots में हों; allocation failure की वर्�
 
 ## १२. मानक परिणाम और इकाई (Standard Result and Unit)
 
-`मानक.परिणाम<त, द>` ऊपर घोषित दो-विकल्प वाला सामान्य standard-library type हो।
+`मानक.परिणाम<त, द>` ऊपर घोषित दो-विकल्प वाला सामान्य मानक संहिता type हो।
 `त` और `द` पर स्वतः `अपवाद` या किसी class की सीमा न हो। Error text, enum, record
 या अलग union हो सकती है। Qualified name और explicit imports वर्तमान shadowing
 नियम मानें; `परिणाम` नाम वैश्विक reserved identifier न बने।
@@ -440,7 +440,7 @@ Return/definite-assignment/null-flow analysis उसी plan का उपयो
 मूल pattern, payload field, guard और arm body तक रहें। Private generated names
 error text, stack traces और F2/Find References में सार्वजनिक names का स्थान न लें।
 
-यह scoped checked plan होगा; public IR, separately compiled union libraries या
+यह scoped checked plan होगा; public IR, separately compiled union संहिताएँ या
 पूरी typed-AST migration इस milestone की prerequisites नहीं हैं।
 
 ## १६. लक्ष्य व्यवहार (Cross-target behavior)
@@ -452,7 +452,7 @@ error text, stack traces और F2/Find References में सार्वज�
 | Browser WebAssembly | CLR वाला अनुबंध और वर्तमान isolated worker/prebuilt host; नयी HTTP/file/database capabilities नहीं |
 | Native Linux/Windows x64, macOS ARM64 | concrete case heap layouts, precise roots और मौजूदा shared checked plan |
 | Jupyter JVM | declarations/case metadata session में बने रहें; बाद के cells में values, patterns और Result उपयोग हों |
-| Android native library | internal union use सम्भव; पुराने C/JNI export signatures के माध्यम से सीधा union pass नहीं |
+| Android native संहिता | internal union use सम्भव; पुराने C/JNI export signatures के माध्यम से सीधा union pass नहीं |
 
 सभी लक्ष्यों पर same source का विकल्प चयन, side-effect क्रम, null checks,
 typed equality, visible output और diagnostic location समान हो। Object bytes,
@@ -560,7 +560,7 @@ Pointer ownership, presence flag, serialized tag या Kotlin sealed hierarchy 
 
 बन्द family में नया विकल्प जोड़ना source consumers के exhaustive matches को
 recompile करते समय त्रुटि दे सकता है। यह जानबूझकर उपयोगी compatibility signal है।
-Payload order/type/name बदलना भी API change है। Library लेखक version/release notes
+Payload order/type/name बदलना भी API change है। संहिता लेखक version/release notes
 और pinned dependency update में इसे स्पष्ट करें। `शेष` रखने से future alternatives
 स्वतः catch हो सकती हैं; ऐसा fallback जानबूझकर चुनें, ताकि नई अवस्था अनजाने न छिपे।
 
@@ -638,7 +638,7 @@ Compatibility corpus पुराने `परिगणना`, `चयन`, re
    equality/hash और सभी targets पर exact GC layouts; अभी public release नहीं।
 3. **Matching:** साझा checked plan, nested patterns, coverage, async/cleanup और
    source diagnostics; statement/expression parity तथा cross-target corpus।
-4. **Library और tools:** Result/Unit catalog, editor/Jupyter/debug inspection,
+4. **संहिता और tools:** Result/Unit catalog, editor/Jupyter/debug inspection,
    runnable Hindi examples और explicit HTTP/database adapter demo।
 5. **Release gates:** forced-GC/clean-host/browser/package tests, weekly Mac proof,
    user documentation और अलग से अधिकृत package/deployment release।

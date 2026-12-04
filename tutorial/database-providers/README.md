@@ -69,4 +69,4 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run tutorial/database-provide
 
 ## वितरण (Runtime distribution)
 
-JVM JAR में सत्यापित PostgreSQL JDBC और उसकी लाइसेंस सूचनाएँ सम्मिलित होती हैं। .NET तथा native में PostgreSQL 14+ का `libpq` client runtime चाहिए। Linux पर `libpq5`, macOS पर PostgreSQL client package, Windows पर PostgreSQL client DLLs स्थापित करें। आवश्यकता हो तो `BHASH_LIBPQ` में library का पूर्ण पथ दें। Native को JVM/.NET या development headers नहीं चाहिए। विस्तृत अनुबंध और सीमाएँ [database-providers.md](../../docs/database-providers-hi.md) में हैं।
+JVM JAR में सत्यापित PostgreSQL JDBC और उसकी लाइसेंस सूचनाएँ सम्मिलित होती हैं। .NET तथा native में PostgreSQL 14+ का `libpq` client runtime चाहिए। Linux पर `libpq5`, macOS पर PostgreSQL client package, Windows पर PostgreSQL client DLLs स्थापित करें। आवश्यकता हो तो `BHASH_LIBPQ` में संहिता का पूर्ण पथ दें। Native को JVM/.NET या development headers नहीं चाहिए। विस्तृत अनुबंध और सीमाएँ [database-providers.md](../../docs/database-providers-hi.md) में हैं।

@@ -21,7 +21,7 @@
 
 इसका आउटपुट `वर्गमूल के लिए गैर-ऋणात्मक मान दें।` है। पूरा errors उदाहरण गलत slice, खाली separator, ऋणात्मक repetition, formatting की सीमा, integer overflow, math domain, random bounds, duplicate JSON keys, JSON में गलत अंक, cyclic collections, गलत दिनांक और अमान्य UTF-8 की जाँच करता है।
 
-हर गलती runtime exception नहीं है। `गणित.वर्गमूल(८१)` में गलत **पूर्णांक** argument देने पर compilation रुकती है; `प्रयास` उसे नहीं पकड़ सकता। सही decimal call `गणित.वर्गमूल(८१.०)` है। fatal host allocation/process failures को recoverable library errors न मानें।
+हर गलती runtime exception नहीं है। `गणित.वर्गमूल(८१)` में गलत **पूर्णांक** argument देने पर compilation रुकती है; `प्रयास` उसे नहीं पकड़ सकता। सही decimal call `गणित.वर्गमूल(८१.०)` है। fatal host allocation/process failures को recoverable संहिता errors न मानें।
 
 ## JSON से माप लेकर परिणाम दिखाना (Parse, Calculate and Format)
 
