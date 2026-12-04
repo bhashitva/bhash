@@ -174,7 +174,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## HTTP server and web applications
 
-[Topic guide](../../web-applications/README.md)
+[Topic guide](../../web-applications/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |
@@ -195,7 +195,7 @@ Types marked **runtime** serve compiler or library internals.
 
 ## Authentication and sessions
 
-[Topic guide](../../authentication/README.md)
+[Topic guide](../../authentication/README.en.md)
 
 | Name (English) | Kind | Purpose |
 | --- | --- | --- |

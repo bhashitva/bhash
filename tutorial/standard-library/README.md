@@ -155,5 +155,5 @@ Compiler का default पथ target/bhash-compiler-0.1.0-SNAPSHOT.jar है�
 | मानक.फ़ाइल | [बाइटपढ़ो (Read Bytes)](06-files.md#बाइटपढ़ो-read-bytes) |
 | मानक.फ़ाइल | [बाइटलिखो (Write Bytes)](06-files.md#बाइटलिखो-write-bytes) |
 
-विस्तृत मशीन-स्तरीय अनुबंध और मूल सूची के लिए [तकनीकी संदर्भ](../../docs/standard-library.md)
+विस्तृत मशीन-स्तरीय अनुबंध और मूल सूची के लिए [तकनीकी संदर्भ](../../docs/standard-library-hi.md)
 देखें। ये ट्यूटोरियल उस संदर्भ की भाषा-विशिष्ट, उदाहरण-आधारित साथी सामग्री हैं।

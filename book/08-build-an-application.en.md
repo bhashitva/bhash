@@ -80,7 +80,7 @@ The [ORM tutorial](../tutorial/orm/README.en.md) shows writing, searching, pagin
 
 ## Authentication and authorization
 
-The task API is a local learning example. When adding users, identity (who someone is) and authorization (what they may do) are separate questions. The [authentication tutorial](../tutorial/authentication/README.md) covers password hashes, secure cookies, sessions, permissions, and CSRF. In the [notes application](../examples/auth-sessions/README.en.md), make the same request as a signed-in and signed-out user. Then compare results for ordinary and administrator roles. The [web applications tutorial](../tutorial/web-applications/README.md) covers HTTP server and routing fundamentals.
+The task API is a local learning example. When adding users, identity (who someone is) and authorization (what they may do) are separate questions. The [authentication tutorial](../tutorial/authentication/README.en.md) covers password hashes, secure cookies, sessions, permissions, and CSRF. In the [notes application](../examples/auth-sessions/README.en.md), make the same request as a signed-in and signed-out user. Then compare results for ordinary and administrator roles. The [web applications tutorial](../tutorial/web-applications/README.en.md) covers HTTP server and routing fundamentals.
 
 <a id="निर्माण-से-वितरण-तक-packaging-and-deployment"></a>
 

@@ -61,7 +61,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/typed-api/ap
 ./target/tasks-api.exe --db=typed-tasks.db --port=8080
 ```
 
-The service prints `READY 8080` and listens only on `127.0.0.1`. Initial migrations create tables; subsequent starts do not reapply them. This unauthenticated service is for local practice only. For public service, add [authentication/sessions](../authentication/README.md) and an HTTPS reverse proxy.
+The service prints `READY 8080` and listens only on `127.0.0.1`. Initial migrations create tables; subsequent starts do not reapply them. This unauthenticated service is for local practice only. For public service, add [authentication/sessions](../authentication/README.en.md) and an HTTPS reverse proxy.
 
 In another terminal, inspect OpenAPI and create a task using the [UTF-8 file](task.json):
 

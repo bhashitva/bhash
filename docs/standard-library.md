@@ -1,17 +1,16 @@
 # Bhash standard library — first edition
 
-Start with the [complete Hindi class and API index](../tutorial/standard-library/reference/README.md).
-Each page lists public constructors, overloads, parameters, results, fields, and usage examples.
+[हिन्दी संस्करण](standard-library-hi.md)
 
-**हिन्दी:** [मानक संहिता की पूरी प्रकार सूची](../tutorial/standard-library/reference/README.md)
-से शुरू करें। हर पृष्ठ में सार्वजनिक निर्माता, सभी ओवरलोड, मापदंड, फल, क्षेत्र और उपयोग के उदाहरण हैं।
+Start with the [complete class and API index](../tutorial/standard-library/reference/README.en.md).
+Each page lists public constructors, overloads, parameters, results, fields, and usage examples.
 
 For collection algorithms, buffered streams, scoped cleanup, paths/directories,
 configuration, logging and testing, see [application foundations](application-foundations.md).
-For `मानक.समुच्चय<त>`, see the [Hindi Set tutorial](../tutorial/standard-library/09-sets.md).
+For `मानक.समुच्चय<त>`, see the [Set tutorial](../tutorial/standard-library/09-sets.en.md).
 
-For Hindi explanations and runnable examples of every function and overload, see the
-[standard-library tutorials](../tutorial/standard-library/README.md).
+For explanations and runnable examples of every function and overload, see the
+[standard-library tutorials](../tutorial/standard-library/README.en.md).
 
 The `मानक` package is bundled with the compiler and available to single-file and
 multi-file programs on JVM, .NET CLR and browser .NET WebAssembly. Compiled programs
@@ -45,10 +44,10 @@ Devanagari names. Existing globals such as `लंबाई`, `अंश`, `प�
 retain their existing behavior.
 
 The experimental native Linux target supports a [scalar text subset](native-text.md),
-including concatenation and garbage-collected text results, [decimal formatting](native-decimals.md),
-all [math/random functions](native-math-random.md), and [split/join plus JSON](native-json-text.md).
-Native also supports [UTC time](native-time.md), [text files](native-files.md),
-[byte buffers and binary files](native-bytes.md), and [console input](native-console.md).
+including concatenation and garbage-collected text results, [decimal formatting](native-decimals.en.md),
+all [math/random functions](native-math-random.en.md), and [split/join plus JSON](native-json-text.en.md).
+Native also supports [UTC time](native-time.en.md), [text files](native-files.en.md),
+[byte buffers and binary files](native-bytes.en.md), and [console input](native-console.en.md).
 
 ## Portable contracts
 
@@ -68,7 +67,7 @@ Native also supports [UTC time](native-time.md), [text files](native-files.md),
   This is formatting, not an exact decimal arithmetic type. Use `अंकदेवनागरी` for display.
 - **String formatting:** `मानक.पाठस्वरूप.बनाओ(साँचा: पाठ, मानक: सूची<सर्ववस्तु>) → पाठ`
   uses `{index[,alignment][:Fprecision]}` fields on JVM, .NET, native, and browser
-  WebAssembly. See the [Hindi formatting tutorial](../tutorial/standard-library/08-formatting.md)
+  WebAssembly. See the [formatting tutorial](../tutorial/standard-library/08-formatting.en.md)
   for scalar types, escaping, rounding, and limits.
 - **Randomness:** SplitMix64 with explicit signed 64-bit seeds gives the same sequence
   on all targets. `पूर्णांकचुनो(lower, upper)` uses an inclusive lower and exclusive
@@ -269,26 +268,25 @@ from the console. Use the usual .NET 10 + wasm-tools prerequisites for browser b
 
 This first edition does not add external dependency management, arbitrary host
 library interop, exact decimal arithmetic, networking, streaming I/O, local time
-zones, Unicode case folding or asynchronous APIs. Those remain independent roadmap
-items. Public library declarations are compiler-owned; applications can use normal
+zones, Unicode case folding or asynchronous APIs. These were independent roadmap items at the first edition; networking, streaming I/O, async APIs and dependency management were added later in the linked guides. Public library declarations are compiler-owned; applications can use normal
 packages alongside them, and compiled applications carry the library runtime.
 
 Native Linux also supports the text-file subset (`समर्थित`, `है`, `पाठपढ़ो`,
-`पाठलिखो`), with the same UTF-8 and 16 MiB contracts. See [native files](native-files.md).
-Native byte-buffer encoding/decoding and binary file APIs are also available; see [native bytes](native-bytes.md).
+`पाठलिखो`), with the same UTF-8 and 16 MiB contracts. See [native files](native-files.en.md).
+Native byte-buffer encoding/decoding and binary file APIs are also available; see [native bytes](native-bytes.en.md).
 
 Native Linux supports all six UTC time functions with the same timestamp format,
-calendar range and error messages; see [native time](native-time.md).
+calendar range and error messages; see [native time](native-time.en.md).
 
 Native Linux supports the existing console globals `पाठपढ़ो()` and `पढ़ो()`; see
-[native console input](native-console.md) for UTF-8 lines, integer syntax, errors,
+[native console input](native-console.en.md) for UTF-8 lines, integer syntax, errors,
 and line-local malformed-input recovery shared with JVM/CLR.
 
 ## Networking
 
 See [HTTP and HTTPS client](networking.md) for requests, responses, redirects, TLS,
-limits and target requirements, and [the Hindi tutorial](../tutorial/networking/README.md).
+limits and target requirements, and [the tutorial](../tutorial/networking/README.en.md).
 
 ## SQLite
 
-See [SQLite database access](sqlite.md) for parameterized SQL, transactions, strict type conversions, offline distribution and platform restrictions; [Hindi tutorial](../tutorial/sqlite/README.md) covers every public method.
+See [SQLite database access](sqlite.md) for parameterized SQL, transactions, strict type conversions, offline distribution and platform restrictions; [tutorial](../tutorial/sqlite/README.en.md) covers every public method.

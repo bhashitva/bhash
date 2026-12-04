@@ -1216,6 +1216,18 @@
     {
       "en": "docs/objects.md",
       "hi": "docs/objects-hi.md"
+    },
+    {
+      "hi": "tutorial/authentication/README.md",
+      "en": "tutorial/authentication/README.en.md"
+    },
+    {
+      "en": "docs/standard-library.md",
+      "hi": "docs/standard-library-hi.md"
+    },
+    {
+      "hi": "tutorial/web-applications/README.md",
+      "en": "tutorial/web-applications/README.en.md"
     }
   ],
   "shared": [

@@ -4,7 +4,7 @@
 
 प्रायोगिक Linux x86-64 / LLVM 18 target पर `पाठ्य.बाँटो`, `पाठ्य.जोड़ो`,
 `जेसन.पढ़ो` और `जेसन.पाठबनाओ` उपलब्ध हैं। Applications को JVM या .NET की
-आवश्यकता नहीं है। मौजूदा [standard-library contracts](standard-library.md#json-data-model)
+आवश्यकता नहीं है। मौजूदा [standard-library contracts](standard-library-hi.md#json-data-model)
 और [native profile](native-compilation-design-hi.md) लागू हैं।
 
 ## बाँटना (Split) और जोड़ना (Join)

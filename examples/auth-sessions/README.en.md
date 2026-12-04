@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](README.md)
 
-This runnable example combines password hashing, secure sessions, CSRF, role-based authorization and each account's private notes in SQLite. Read the complete [tutorial](../../tutorial/authentication/README.md) and [security contract](../../docs/authentication.md) too.
+This runnable example combines password hashing, secure sessions, CSRF, role-based authorization and each account's private notes in SQLite. Read the complete [tutorial](../../tutorial/authentication/README.en.md) and [security contract](../../docs/authentication.md) too.
 
 <a id="बनाना-build"></a>
 

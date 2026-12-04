@@ -139,4 +139,3 @@ Jupyter सर्वर चलाने वाले पाइथन परि�
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
 | [1.0.0](https://github.com/bhashitva/bhash/releases/tag/ffi-providers-1.0.0) | 2026-11-20 12:12 | [प्रदाता ZIP](https://github.com/bhashitva/bhash/releases/download/ffi-providers-1.0.0/bhash-ffi-providers-1.0.0.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/ffi-providers-1.0.0/bhash-ffi-providers-1.0.0.zip.sha256) |
-

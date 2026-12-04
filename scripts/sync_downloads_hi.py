@@ -9,9 +9,18 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = "docs/i18n/downloads-hi.json"
 
-def render(source, config):
+def render(source, config, pairs=()):
     sections = config["sections"]
     labels = config["labels"]
+    hindi_paths = {pair["en"]: pair["hi"] for pair in pairs}
+
+    def localized_links(text):
+        # Descriptions use repository-root-relative Markdown URLs. Resolve their
+        # current edition at generation time as more pages gain Hindi editions.
+        def replace(match):
+            path, separator, fragment = match[1].partition("#")
+            return "](" + hindi_paths.get(path, path) + separator + fragment + ")"
+        return re.sub(r"\]\(([^)]+)\)", replace, text)
     parts = [
         "# भाष डाउनलोड", "", "[English](DOWNLOADS.md)", "",
         "हर अनुभाग में प्रकाशन समय (UTC) के अनुसार नवीनतम संस्करण पहले हैं।", "",
@@ -32,9 +41,9 @@ def render(source, config):
                 for row in rows]
         parts.extend([f'<a id="{section["anchor"]}"></a>', "", f'## {section["hi"]}', ""])
         if section["description"]:
-            parts.extend([section["description"], ""])
+            parts.extend([localized_links(section["description"]), ""])
         parts.extend(["| संस्करण | प्रकाशित (UTC) | डाउनलोड |", "| --- | --- | --- |", *rows, ""])
-    return "\n".join(parts) + "\n"
+    return "\n".join(parts).rstrip() + "\n"
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -42,7 +51,8 @@ def main():
     args = parser.parse_args()
     target = ROOT / "DOWNLOADS-hi.md"
     result = render((ROOT / "DOWNLOADS.md").read_text(encoding="utf-8"),
-                    json.loads((ROOT / CONFIG).read_text(encoding="utf-8")))
+                    json.loads((ROOT / CONFIG).read_text(encoding="utf-8")),
+                    json.loads((ROOT / "docs/i18n/pairs.json").read_text(encoding="utf-8"))["pairs"])
     if args.check:
         if not target.exists() or target.read_text(encoding="utf-8") != result:
             raise SystemExit("Hindi downloads are stale: run python scripts/sync_downloads_hi.py")

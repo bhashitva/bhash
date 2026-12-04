@@ -3,7 +3,7 @@
 [हिन्दी संस्करण](README-hi.md)
 
 A real Bhash HTTP server, router, UTF-8 JSON API and SQLite CRUD application.
-[Complete tutorial](../../tutorial/web-applications/README.md) ·
+[Complete tutorial](../../tutorial/web-applications/README.en.md) ·
 [HTTP contract and deployment limits](../../docs/web-applications.md)
 
 

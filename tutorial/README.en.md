@@ -21,8 +21,8 @@ This folder contains topic reference examples and explanations. Open the relevan
 | [Async tasks](async/README.en.md) | Awaiting, delay, cancellation, deadlines, resource cleanup, and browser behavior |
 | [Unicode identifiers and Hindi typing](unicode-identifiers/README.en.md) | Nukta, conjuncts, invisible join controls, equivalent names, and editor support |
 | [Function values and closures](functions/README.en.md) | Typed callbacks, lambdas, shared captures, collections, and GC lifetime |
-| [Authentication and sessions](authentication/README.md) | Password hashes, secure cookies, sessions, CSRF, permissions, and login examples |
-| [Web applications](web-applications/README.md) | HTTP servers, routing, JSON, a SQLite task list, testing, and deployment |
+| [Authentication and sessions](authentication/README.en.md) | Password hashes, secure cookies, sessions, CSRF, permissions, and login examples |
+| [Web applications](web-applications/README.en.md) | HTTP servers, routing, JSON, a SQLite task list, testing, and deployment |
 | [Typed web API](typed-api/README.en.md) | Records, JSON validation, OpenAPI, SQLite/PostgreSQL, and integration testing |
 | [Typed databases: ORM](orm/README.en.md) | Generated records, async CRUD, student/grade-level relationships, transactions, and version conflicts |
 | [HTTP and SQLite together](http-sqlite/README.en.md) | Local storage from HTTP JSON, parameterized SQL, transactions, offline queries, and rollback |

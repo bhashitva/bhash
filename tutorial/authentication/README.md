@@ -1,5 +1,7 @@
 # प्रमाणीकरण और सत्र (Authentication and sessions)
 
+[English edition](README.en.md)
+
 **प्रमाणीकरण (Authentication)** बताता है कि अनुरोध किस खाते से आया है।
 **प्राधिकरण (Authorization)** उसके बाद तय करता है कि उस खाते को यह काम करने की
 अनुमति है या नहीं। सही कूटशब्द दोनों समस्याएँ अपने आप नहीं सुलझाता: browser को
@@ -51,14 +53,14 @@ format पर असत्य मिलता है। कूटशब्द �
 लिखो("गलत कूटशब्द:",कूटशब्द.जाँचो("दूसरा कूटशब्द",हैश));
 ```
 
-Library १–१,०२४ **UTF-8 बाइट** स्वीकारती है। उदाहरण provisioning में कम से कम
+संहिता १–१,०२४ **UTF-8 बाइट** स्वीकारती है। उदाहरण provisioning में कम से कम
 १२ Unicode code points माँगता है। `भ` एक code point और तीन UTF-8 बाइट है।
 कूटशब्द न trim होता है, न छोटे अक्षरों में बदलता है, न Unicode normalization
 होता है। हिन्दी, emoji, बीच में NUL और ६४ बाइट से लंबे कूटशब्द का व्यवहार तीनों
 targets पर समान है। Input सीमा अपने web form/JSON पर भी लगाएँ।
 
 Stored format `$bhash$pbkdf2-sha256$600000$<salt>$<key>` में salt/key lowercase hex
-हैं। Library मनमाने iteration count को नहीं चलाती; database में दूषित record
+हैं। संहिता मनमाने iteration count को नहीं चलाती; database में दूषित record
 असीमित CPU काम नहीं माँग सकता। Hash और plaintext दोनों application log में न लिखें।
 प्रदाता की असफलता में सुरक्षित fallback का अनुमान लगाने के बजाय अपवाद आता है।
 
@@ -142,7 +144,7 @@ rotation, expiry और सभी-device revocation का परिणाम �
 
 `सत्र` का constructor implementation/testing के लिए है; उसी ID से अपनी `नया सत्र`
 वस्तु बनाने पर प्रबंधक उसे स्वीकार नहीं करता। हमेशा `आरंभ`/`बदलो` का लौटाया सत्र
-प्रयोग करें। `सत्रप्रविष्टि` और `प्रवेशप्रविष्टि` library के storage helpers हैं;
+प्रयोग करें। `सत्रप्रविष्टि` और `प्रवेशप्रविष्टि` संहिता के भंडारण सहायक (storage helpers) हैं;
 application उन्हें सीधे न बनाए।
 
 ## सुरक्षित कुकी (Secure cookies)
@@ -272,4 +274,4 @@ reset/MFA/external identity provider इस उदाहरण का हिस�
 
 Native tests हर allocation पर collector चलाकर जीवित session IDs, role lists,
 CSRF secrets, exception unwinding और disposal जाँचते हैं। JVM/CLR वही fixtures
-चलाते हैं। [विस्तृत अनुबंध और test सूची](../../docs/authentication.md) देखें।
+चलाते हैं। [विस्तृत अनुबंध और test सूची](../../docs/authentication-hi.md) देखें।
