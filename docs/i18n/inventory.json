@@ -697,32 +697,32 @@
     },
     {
       "path": "docs/i18n-policy-hi.md",
-      "sha256": "5c554bc76bbacc9935ee8d7493ca11eb2b5f4814706d6c3577fb92705bcd2da4",
-      "bytes": 8405,
+      "sha256": "7f70bc14a90e4f34bb2a47325fb1636974d2455fb1f7cfe1a1a9933d3da6f01e",
+      "bytes": 8649,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/i18n-policy.md"
     },
     {
       "path": "docs/i18n-policy.md",
-      "sha256": "c27a87982e51be31511556f35d00c56aa1cf1d838ae9411cdcc1f9ed0f22fa36",
-      "bytes": 4109,
+      "sha256": "6ff9278ad8ee99afd5da97f27855a8ea22164a9a14be1b3f5deb525f43b46ec4",
+      "bytes": 4189,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/i18n-policy-hi.md"
     },
     {
       "path": "docs/index.en.md",
-      "sha256": "76fe3554d9ba834d32256b92a10852ab3458c312440456943fb20e38ca338984",
-      "bytes": 2596,
+      "sha256": "d2cc482c3945f2c001a3e02d7bdbc7d4332f4fa28aafe891fe89ffc1ea4650b9",
+      "bytes": 3619,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/index.hi.md"
     },
     {
       "path": "docs/index.hi.md",
-      "sha256": "167d0026662c0649bf9343b3fb08a991ffb71167db51bf0aadbdcbf449fb08a1",
-      "bytes": 4256,
+      "sha256": "ae18eb83f55639907bb6a02831ab55561561ea44a0129df46ffbe9e9df2882d1",
+      "bytes": 5874,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/index.en.md"
@@ -1057,8 +1057,8 @@
     },
     {
       "path": "docs/native-macos.md",
-      "sha256": "2cca0bda1329f44e4d8f517d9cef927267484cb89a39af429d5df75f0823cf9c",
-      "bytes": 8088,
+      "sha256": "12372748ca635dc2dc953a5801635fd38b0e9ce911b54c1d5fb94eaac324880e",
+      "bytes": 8143,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/native-macos.en.md"
@@ -5072,6 +5072,9 @@
   "unpaired": [],
   "pending_edges": [],
   "errors": [],
-  "link_errors": [],
+  "link_errors": [
+    "docs/index.en.md: missing target https://bhashitva.github.io/bhash/catalog.en.html#search",
+    "docs/index.hi.md: missing target https://bhashitva.github.io/bhash/catalog.hi.html#search"
+  ],
   "code_errors": []
 }

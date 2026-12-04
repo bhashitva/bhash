@@ -2,7 +2,7 @@
 
 [हिन्दी](index.hi.md)
 
-This index lists English editions with a registered Hindi counterpart. During the migration, documents without a registered counterpart remain in the legacy catalog; they are not represented here as completed translations.
+Explore the English edition by topic. Every listed document has a complete Hindi counterpart, available from its language switch. Use the searchable English catalog for every repository documentation page.
 
 ## Start here
 
@@ -47,6 +47,30 @@ This index lists English editions with a registered Hindi counterpart. During th
 - [Excel worksheets](python-excel.en.md)
 - [Matplotlib charts](python-plot.en.md)
 
+## Editors and native applications
+
+- [VS Code installation, projects and debugging](../editors/vscode/README.md)
+- [Jupyter installation and notebooks](../editors/jupyter/README.md)
+- [Native compiler architecture](native-compilation-design.md)
+- [Managed native toolchain](managed-native-toolchain.en.md)
+- [Windows native setup](native-windows.en.md)
+- [macOS native setup](native-macos.en.md)
+- [Native release packaging and deployment](native-releases.en.md)
+
+## Application and database guides
+
+- [Objects and inheritance](objects.md)
+- [Interfaces, generics and overloads](contracts-generics.md)
+- [Types, conversions and binary data](types-conversions.md)
+- [Application foundations](application-foundations.md)
+- [SQLite](sqlite.md)
+- [Database providers and migrations](database-providers.md)
+- [ORM mapping and repositories](orm.en.md)
+- [Web applications](web-applications.md)
+- [Authentication and sessions](authentication.md)
+- [Asynchronous HTTP and databases](async-io.md)
+- [WebSocket servers](websocket.en.md)
+
 ## Contributing
 
 - [Contribution guidelines](../CONTRIBUTING.md)
@@ -58,4 +82,4 @@ This index lists English editions with a registered Hindi counterpart. During th
 - [API reference maintenance](../tutorial/standard-library/reference-data/README.en.md)
 - [GitHub repository setup](setup-github.md)
 
-[Legacy full catalog (both languages)](https://bhashitva.github.io/bhash/#search) · [Repository documentation tree](https://github.com/bhashitva/bhash/tree/main/docs)
+[Search all English documentation](https://bhashitva.github.io/bhash/catalog.en.html#search) · [Repository documentation tree](https://github.com/bhashitva/bhash/tree/main/docs)

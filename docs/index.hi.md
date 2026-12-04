@@ -2,7 +2,7 @@
 
 [English](index.en.md)
 
-इस सूची में वे हिन्दी संस्करण हैं जिनके अंग्रेज़ी साथी दर्ज हैं। माइग्रेशन के दौरान बिना दर्ज साथी के पुराने दस्तावेज़ पूरी पुरानी सूची में उपलब्ध हैं; यहाँ उन्हें पूर्ण अनुवाद नहीं माना गया है।
+हिन्दी संस्करण विषय के अनुसार पढ़ें। हर सूचीबद्ध दस्तावेज़ का पूर्ण अंग्रेज़ी साथी उसके भाषा-परिवर्तन लिंक से मिलता है। Repository के हर प्रलेखन पृष्ठ के लिए खोजयोग्य हिन्दी सूची लें।
 
 ## आरंभ
 
@@ -47,6 +47,30 @@
 - [एक्सेल पत्रक](python-excel.md)
 - [Matplotlib आलेख](python-plot.md)
 
+## संपादक और native अनुप्रयोग
+
+- [VS Code स्थापना, परियोजना और दोषमार्जन](../editors/vscode/README-hi.md)
+- [Jupyter स्थापना और नोटबुक](../editors/jupyter/README-hi.md)
+- [Native संकलक स्थापत्य](native-compilation-design-hi.md)
+- [प्रबंधित native उपकरण-शृंखला](managed-native-toolchain.md)
+- [Windows native व्यवस्था](native-windows.md)
+- [macOS native व्यवस्था](native-macos.md)
+- [Native विमोचन पैकेज और तैनाती](native-releases.md)
+
+## अनुप्रयोग और डेटाबेस मार्गदर्शिकाएँ
+
+- [वस्तु और विरासत](objects-hi.md)
+- [अनुबंध, प्राचलित प्रकार और अतिभारण](contracts-generics-hi.md)
+- [प्रकार, रूपांतरण और द्विआधारी आँकड़े](types-conversions-hi.md)
+- [अनुप्रयोग का आधार](application-foundations-hi.md)
+- [SQLite](sqlite-hi.md)
+- [डेटाबेस प्रदाता और प्रवासन](database-providers-hi.md)
+- [ORM मानचित्रण और भंडार](orm.md)
+- [वेब अनुप्रयोग](web-applications-hi.md)
+- [प्रमाणीकरण और सत्र](authentication-hi.md)
+- [अतुल्यकालिक HTTP और डेटाबेस](async-io-hi.md)
+- [WebSocket सर्वर](websocket.md)
+
 ## योगदान
 
 - [योगदान निर्देश](../CONTRIBUTING-hi.md)
@@ -58,4 +82,4 @@
 - [API संदर्भ का रखरखाव](../tutorial/standard-library/reference-data/README.md)
 - [GitHub रिपॉज़िटरी की स्थापना](setup-github-hi.md)
 
-[पूरी पुरानी सूची (दोनों भाषाएँ)](https://bhashitva.github.io/bhash/#search) · [रिपॉज़िटरी दस्तावेज़ वृक्ष](https://github.com/bhashitva/bhash/tree/main/docs)
+[सभी हिन्दी दस्तावेज़ खोजें](https://bhashitva.github.io/bhash/catalog.hi.html#search) · [रिपॉज़िटरी दस्तावेज़ वृक्ष](https://github.com/bhashitva/bhash/tree/main/docs)

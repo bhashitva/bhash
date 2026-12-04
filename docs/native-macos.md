@@ -108,7 +108,9 @@ Minimum macOS 14 पर native/JVM/CLR conformance, forced GC और release/deb
 पर चलता है। SDK और linker स्थानीय Apple installation से आते हैं; अलग SDK versions
 के बीच byte-for-byte समान executable का दावा नहीं है।
 
-### macOS 26 sanitizer validation
+<a id="macos-26-sanitizer-validation"></a>
+
+### macOS 26 sanitizer सत्यापन
 
 LLVM 18 का AddressSanitizer runtime macOS 26.4+ पर `main()` से पहले
 [deadlock कर सकता है](https://github.com/llvm/llvm-project/issues/200447)।
