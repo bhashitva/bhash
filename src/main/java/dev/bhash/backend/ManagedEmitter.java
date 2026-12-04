@@ -458,10 +458,10 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         if (name.equals("pythonExcelRead")) {
             return "new " + method.result.java + "(BhashPython.pythonExcelRead(" + join(arguments) + "))";
         }
-        if (name.equals("pythonExcelSum") || name.equals("pythonExcelWrite")) {
+        if (name.equals("pythonExcelSum") || name.equals("pythonExcelFilterMinimum") || name.equals("pythonExcelWrite")) {
             String call = "BhashPython." + name + "(" + pythonValue(arguments.get(0)) + ","
                 + join(arguments.subList(1, arguments.size())) + ")";
-            return name.equals("pythonExcelSum") ? "new " + method.result.java + "(" + call + ")" : call;
+            return name.equals("pythonExcelWrite") ? call : "new " + method.result.java + "(" + call + ")";
         }
         if (name.equals("pythonDeclare")) {
             return "new " + method.result.java + "(BhashPython.pythonDeclare(" + join(arguments) + "))";

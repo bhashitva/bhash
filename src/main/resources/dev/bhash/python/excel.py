@@ -29,6 +29,21 @@ def _read_sheet(path, sheet):
                           keep_default_na=False, na_values=[""])
 
 
+def _filter_minimum(value, column, minimum):
+    from math import isfinite as finite
+    from numpy import isfinite
+    from pandas import to_numeric
+
+    frame = _dataframe(value)
+    if isinstance(minimum, bool) or not isinstance(minimum, (int, float)) or not finite(minimum):
+        raise ValueError("Expected a finite numeric minimum")
+    numbers = to_numeric(frame[column], errors="raise").astype(float)
+    if not isfinite(numbers.dropna()).all():
+        raise ValueError("Filter values must be finite")
+    # Preserve the original columns, values and row order; the new handle owns a copy.
+    return frame.loc[numbers.notna() & (numbers >= minimum)].copy()
+
+
 def _group_sum(value, group, amount):
     from numpy import isfinite
     from pandas import to_numeric
@@ -68,4 +83,5 @@ def _write_sheet(value, path, sheet):
         workbook.close()
 
 
-EXCEL_BINDINGS = {"read_sheet": _read_sheet, "group_sum": _group_sum, "write_sheet": _write_sheet}
+EXCEL_BINDINGS = {"read_sheet": _read_sheet, "filter_minimum": _filter_minimum,
+                  "group_sum": _group_sum, "write_sheet": _write_sheet}

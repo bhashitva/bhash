@@ -98,8 +98,12 @@ optional spreadsheet workflow.
 See [Matplotlib chart export](python-plot.en.md) to turn a worksheet summary
 into a PNG on the local JVM.
 
-The remaining milestones include notebook display, CLR, WASM/Pyodide and the hosted
-Playground, then VS Code and Yantra workflows. The worker currently exposes bounded
+Inline PNG display in Jupyter is implemented; see [notebook charts](python-plot.en.md#inline-charts-in-jupyter).
+The [typed pandas workflow](python-excel.en.md#filter-group-and-plot) reads a worksheet,
+filters numeric rows, groups totals and plots them without handwritten JSON.
+The remaining milestones include richer Python calls and typed wrappers, CLR,
+WASM/Pyodide and the hosted Playground, then VS Code and Yantra workflows.
+The worker currently exposes bounded
 JSON frames. Bulk array transfer and host capability controls for shared or
 browser environments need separate implementations.
 

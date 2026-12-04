@@ -352,6 +352,7 @@
 पाइथनबंधन.दशमलवपाओ|Call the binding and return a finite decimal.
 पाइथनवस्तु.बंदकरो|Release an object handle in the session.
 एक्सेल.पत्रकपढ़ो|Return a Python table handle for a named sheet in a local .xlsx file.
+एक्सेल.न्यूनतमचुनो|Copy rows whose numeric column is at least the minimum, excluding blank values.
 एक्सेल.समूहयोग|Sum the numbers in one column grouped by another column.
 एक्सेल.पुस्तिकालिखो|Write the table into a new .xlsx workbook with a named sheet.
 चित्रण.स्तंभपीएनजी|Create a PNG from two columns of categories and numeric values.

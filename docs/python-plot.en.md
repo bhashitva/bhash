@@ -44,6 +44,8 @@ java -jar target/excel-chart.jar input.xlsx sales.png /path/to/NotoSansDevanagar
 The Python equivalents are `Figure`, `FigureCanvasAgg`, `Axes.bar` and
 `Figure.savefig`. Use ASCII filename arguments if your Windows Java launcher
 cannot represent other characters. Hindi worksheet and chart text remains Unicode.
+<a id="inline-charts-in-jupyter"></a>
+
 ## Inline charts in Jupyter
 
 Start Jupyter with `BHASH_PYTHON` pointing to the optional `--plot` environment
@@ -56,7 +58,8 @@ cells. Replace the workbook and font paths with your local paths.
 आयात मानक.पाइथनवस्तु;
 
 स्थिर तालिका = एक्सेल.पत्रकपढ़ो("sales.xlsx", "बिक्री");
-स्थिर सारांश = एक्सेल.समूहयोग(तालिका, "क्षेत्र", "राशि");
+स्थिर चुनी = एक्सेल.न्यूनतमचुनो(तालिका, "राशि", ७.०);
+स्थिर सारांश = एक्सेल.समूहयोग(चुनी, "क्षेत्र", "राशि");
 ```
 
 ```bhash
@@ -65,6 +68,7 @@ cells. Replace the workbook and font paths with your local paths.
 
 ```bhash
 पाइथनवस्तु.बंदकरो(सारांश);
+पाइथनवस्तु.बंदकरो(चुनी);
 पाइथनवस्तु.बंदकरो(तालिका);
 ```
 
@@ -73,3 +77,8 @@ outputs, the image is stored in the notebook. Python handles belong to the
 live kernel session. After releasing them or restarting the kernel, rerun the
 first cell to rebuild the summary. Images over 750 KiB are rejected. For a
 file export, use `चित्रण.स्तंभपीएनजी`.
+
+The filter keeps sales of at least `७.०` before grouping. See the
+[complete workflow](python-excel.en.md#filter-group-and-plot) for filter rules and
+an executable program with `अंततः` cleanup. In a notebook, run the cleanup cell
+even after an error, or restart the kernel to release the session's handles.

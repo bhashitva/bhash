@@ -233,16 +233,16 @@
     },
     {
       "path": "book/05-libraries-and-resources.en.md",
-      "sha256": "f7cf57f7d3f451fd8ddfb368fd75775e2a78cac59bca86ff36c8e5ff9bc89f13",
-      "bytes": 4038,
+      "sha256": "629200832dfb6998ff672f10838b383b6382e3182b532dde6905b2c55660ede6",
+      "bytes": 4606,
       "status": "paired",
       "language": "en",
       "counterpart": "book/05-libraries-and-resources.md"
     },
     {
       "path": "book/05-libraries-and-resources.md",
-      "sha256": "982c40ba348eb34f203eaf8acc843ba1548e2b24ec38aa833b96d8a47a1333ec",
-      "bytes": 6824,
+      "sha256": "0ff62626362563a0395f68a2be51d45954a61fa241bbeb64382926f59592e20c",
+      "bytes": 7995,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/05-libraries-and-resources.en.md"
@@ -1321,48 +1321,48 @@
     },
     {
       "path": "docs/python-excel.en.md",
-      "sha256": "16d9641a3cc79ecf10127ef0e784ede740cd5a1e1d9117e579b16206ae0ffb8f",
-      "bytes": 2640,
+      "sha256": "83526b72842bac0244ed68053b582376c5d23ad55e152c4297606bcc89d34531",
+      "bytes": 5339,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-excel.md"
     },
     {
       "path": "docs/python-excel.md",
-      "sha256": "f926b739f394892ed161c69b6d2c90db212b9aa63f1e41e1552801394cb2f0ff",
-      "bytes": 4635,
+      "sha256": "812400ae9359bcb16b8e0fc4f92866233e1c624d0655cdef1383f008b0157a68",
+      "bytes": 9721,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-excel.en.md"
     },
     {
       "path": "docs/python-interop.en.md",
-      "sha256": "64939e63a42b7508643a909b44548596b1492ad00c30eb1ca88e8218cec6f38e",
-      "bytes": 5993,
+      "sha256": "46a47d40d6510bd0cec7f75fe7985ad41487581ba4e54594eef19797b5ff1736",
+      "bytes": 6294,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-interop.md"
     },
     {
       "path": "docs/python-interop.md",
-      "sha256": "660e3f22c969d4d3932a0480bb42472cec6ee5248cdc68f5a403410263c59385",
-      "bytes": 9756,
+      "sha256": "55523644a10d9c2199889e44eefd0aa3aedcbbcaf25012e854a118402cffc452",
+      "bytes": 10450,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-interop.en.md"
     },
     {
       "path": "docs/python-plot.en.md",
-      "sha256": "fa4b99157c6a8329858684218275ac8ea897d21013718958926196aaf0dfabf5",
-      "bytes": 3777,
+      "sha256": "0215259ad43cdb1d9db1021527de23983c10644b1256295607f881f217493546",
+      "bytes": 4326,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-plot.md"
     },
     {
       "path": "docs/python-plot.md",
-      "sha256": "8a342a03a98bbce0cff117911cdbee59f31c0c92fc29768eaaeb2c1a3674d531",
-      "bytes": 6721,
+      "sha256": "82a18d937cc0012d37eeb53cadfd4c0785b0a2deb6d09dba1b5373e5e0b1d85a",
+      "bytes": 7662,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-plot.en.md"
@@ -2825,16 +2825,16 @@
     },
     {
       "path": "tutorial/standard-library/reference/README.en.md",
-      "sha256": "d84b327c1801976afc42db0d3bc3eb14f63c8a191ad63823950c35a764290bad",
-      "bytes": 31487,
+      "sha256": "c012a561e45a02aa30315bb314727c44fec184e14c62fadb72000569fcdf3f09",
+      "bytes": 31508,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/README.md"
     },
     {
       "path": "tutorial/standard-library/reference/README.md",
-      "sha256": "c1d479a21d824231802f8362813eb813d4f5064b5b28169abf6e3375cf5f2edc",
-      "bytes": 46122,
+      "sha256": "db7a239e709420cf327e99e788366182d1e6b6bc9b91b08f6f930fd980be8e48",
+      "bytes": 46201,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/README.en.md"
@@ -3225,16 +3225,16 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/एक्सेल.en.md",
-      "sha256": "85794f05784568147f585c0a6a1bc8b62761ca2180bc27a49e072c15a66cf0ba",
-      "bytes": 2564,
+      "sha256": "68d1cb68dcc84497e48699f79ef5155741ef2487ec0a3d735057cf5f1659e859",
+      "bytes": 2908,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/एक्सेल.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/एक्सेल.md",
-      "sha256": "e779363e4256b707b624050d049d344ff17dc939d0c7b2257409c777f3e247e7",
-      "bytes": 3718,
+      "sha256": "3a620f93ca83d4b3e8ae4c85ac5a0483ca4f6b0a147b854d36d3634a8059ec57",
+      "bytes": 4323,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/एक्सेल.en.md"
