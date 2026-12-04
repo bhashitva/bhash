@@ -19,7 +19,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run tutorial/unicode-identifi
 लिखो(कुल_अंक२);
 ```
 
-इस नियमावली में १०२ आरंभिक अक्षर और २०५ सामान्य अनुवर्ती अक्षर हैं। दो अदृश्य जोड़-चिह्न विशेष संदर्भ में स्वीकार्य हैं। सटीक सूची और निर्णय [पहचानकर्ता निर्णय](../../docs/unicode-identifiers-decisions-hi.md) तथा [सभी परिवर्तित अक्षरों की सूची](../../docs/unicode-identifiers-repertoire-review.md) में हैं।
+इस नियमावली में १०२ आरंभिक अक्षर और २०५ सामान्य अनुवर्ती अक्षर हैं। दो अदृश्य जोड़-चिह्न विशेष संदर्भ में स्वीकार्य हैं। सटीक सूची और निर्णय [पहचानकर्ता निर्णय](../../docs/unicode-identifiers-decisions-hi.md) तथा [सभी परिवर्तित अक्षरों की सूची](../../docs/unicode-identifiers-repertoire-review-hi.md) में हैं।
 
 ## नुक़्ते की समतुल्य वर्तनी (Canonical equivalence)
 
@@ -87,4 +87,4 @@ Jupyter में एक कक्ष में घोषित scalar नाम
 
 U+0953 DEVANAGARI GRAVE ACCENT और U+0954 DEVANAGARI ACUTE ACCENT को पहले से स्वीकार्य अनुवर्ती चिह्नों के रूप में बनाए रखा गया है। U+02BC MODIFIER LETTER APOSTROPHE एक स्वीकृत साझा अक्षर है। U+20F0 COMBINING ASTERISK ABOVE केवल नाम के भीतर स्वीकार्य साझा मात्रा-चिह्न है। ये क्रमशः ASCII `'` और `*` से अलग code points हैं।
 
-निर्माण संबंधी विवरण [स्वीकृत डिज़ाइन](../../docs/unicode-identifiers-design.md), [अंतिम निर्णय](../../docs/unicode-identifiers-decisions-hi.md), और [प्रोफ़ाइल manifest](../../docs/identifier-profile.json) में हैं। Unicode के मूल संदर्भ [UAX #31](https://www.unicode.org/reports/tr31/tr31-45.html), [UAX #15](https://www.unicode.org/reports/tr15/tr15-58.html), और [UTS #39](https://www.unicode.org/reports/tr39/tr39-34.html) हैं।
+निर्माण संबंधी विवरण [स्वीकृत डिज़ाइन](../../docs/unicode-identifiers-design-hi.md), [अंतिम निर्णय](../../docs/unicode-identifiers-decisions-hi.md), और [प्रोफ़ाइल manifest](../../docs/identifier-profile.json) में हैं। Unicode के मूल संदर्भ [UAX #31](https://www.unicode.org/reports/tr31/tr31-45.html), [UAX #15](https://www.unicode.org/reports/tr15/tr15-58.html), और [UTS #39](https://www.unicode.org/reports/tr39/tr39-34.html) हैं।

@@ -26,7 +26,7 @@
 
 ## असमकालिक कार्य मूल (Asynchronous Task Core)
 
-[स्वीकृत अभिकल्प](async-await-design.md) लागू कार्य-मूल निर्णय दर्ज करता है। [कार्यान्वयन अनुबंध](task-core-implementation-hi.md) जाँचा async निम्नीकरण, टाइमर, निरस्तीकरण, संरचित संसाधन सफ़ाई और ब्राउज़र संचालन बताता है। [अभ्यास](../tutorial/async/README.md) देखें। HTTP/डेटाबेस परिवहन अलग बाद का चरण है; [असमकालिक I/O](async-io-hi.md) में दर्ज है।
+[स्वीकृत अभिकल्प](async-await-design-hi.md) लागू कार्य-मूल निर्णय दर्ज करता है। [कार्यान्वयन अनुबंध](task-core-implementation-hi.md) जाँचा async निम्नीकरण, टाइमर, निरस्तीकरण, संरचित संसाधन सफ़ाई और ब्राउज़र संचालन बताता है। [अभ्यास](../tutorial/async/README.md) देखें। HTTP/डेटाबेस परिवहन अलग बाद का चरण है; [असमकालिक I/O](async-io-hi.md) में दर्ज है।
 
 <a id="completed-syntax-jvm-clr-and-browser-webassembly-backends"></a>
 

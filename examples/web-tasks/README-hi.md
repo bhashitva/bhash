@@ -4,7 +4,7 @@
 
 [English edition](README.md)
 
-वास्तविक भाष HTTP सर्वर, मार्गक, UTF-8 JSON API और SQLite का बनाने/पढ़ने/बदलने/हटाने (CRUD) वाला अनुप्रयोग। [पूरा अभ्यास](../../tutorial/web-applications/README.md) · [HTTP अनुबंध और परिनियोजन सीमाएँ](../../docs/web-applications.md)
+वास्तविक भाष HTTP सर्वर, मार्गक, UTF-8 JSON API और SQLite का बनाने/पढ़ने/बदलने/हटाने (CRUD) वाला अनुप्रयोग। [पूरा अभ्यास](../../tutorial/web-applications/README.md) · [HTTP अनुबंध और परिनियोजन सीमाएँ](../../docs/web-applications-hi.md)
 
 नए संकलक से भंडार की मुख्य निर्देशिका में निर्माण करें:
 

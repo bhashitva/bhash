@@ -6,7 +6,7 @@
 
 अभिकल्प और सटीक वर्ण-सूची अंतर की समीक्षा के बाद 5 November 2026 को स्वीकृत।
 
-कार्यान्वयन रूपरेखा `bhash-devanagari-1`, Unicode 18.0.0 पर आधारित है। [अभिकल्प](unicode-identifiers-design.md) वास्तुकला बताता और [वर्ण-सूची समीक्षा](unicode-identifiers-repertoire-review.md) मूल सूत्र तुलना बचाती है। [उपयोगकर्ता मार्गदर्शिका](../tutorial/unicode-identifiers/README.md) परिणामी भाषा व्यवहार समझाती है।
+कार्यान्वयन रूपरेखा `bhash-devanagari-1`, Unicode 18.0.0 पर आधारित है। [अभिकल्प](unicode-identifiers-design-hi.md) वास्तुकला बताता और [वर्ण-सूची समीक्षा](unicode-identifiers-repertoire-review-hi.md) मूल सूत्र तुलना बचाती है। [उपयोगकर्ता मार्गदर्शिका](../tutorial/unicode-identifiers/README.md) परिणामी भाषा व्यवहार समझाती है।
 
 <a id="accepted-repertoire"></a>
 

@@ -1228,6 +1228,22 @@
     {
       "hi": "tutorial/web-applications/README.md",
       "en": "tutorial/web-applications/README.en.md"
+    },
+    {
+      "en": "docs/web-applications.md",
+      "hi": "docs/web-applications-hi.md"
+    },
+    {
+      "en": "docs/unicode-identifiers-repertoire-review.md",
+      "hi": "docs/unicode-identifiers-repertoire-review-hi.md"
+    },
+    {
+      "en": "docs/unicode-identifiers-design.md",
+      "hi": "docs/unicode-identifiers-design-hi.md"
+    },
+    {
+      "en": "docs/async-await-design.md",
+      "hi": "docs/async-await-design-hi.md"
     }
   ],
   "shared": [

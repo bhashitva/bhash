@@ -5,6 +5,8 @@ import hashlib
 import re
 from pathlib import Path
 
+from unicode_review_languages import review_editions
+
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = (
@@ -236,7 +238,8 @@ def main():
     out.extend(["", "The baseline grammar SHA-256 is `" + hashlib.sha256(grammar.encode("utf-8")).hexdigest() + "` for the decoded grammar saved as UTF-8 with LF line endings. The comparison reads identifier fragments only. See the [approved design](unicode-identifiers-design.md) and [audit generator](../scripts/audit_unicode_identifiers.py).", "",
                 "## Approved follow-up", "",
                 "The approved profile retains U+0953/U+0954 as explicit continuation exceptions and accepts the listed additions, including U+02BC and U+20F0. Its final counts are 102 starts and 205 unconditional continuations, plus two contextual joiners. See the decision document for the final rules. The original-formula removals above remain visible as audit history.", ""])
-    args.output.write_text("\n".join(out), encoding="utf-8")
+    for path, text in review_editions("\n".join(out), args.output).items():
+        path.write_text(text, encoding="utf-8", newline="\n")
     print(f"Wrote {args.output}: starts {len(old_start)} -> {len(new_start)}, continuations {len(old_continue)} -> {len(new_continue)}, plus two contextual joiners")
 
 

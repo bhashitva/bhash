@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 624,
+  "markdown_documents": 628,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0-hi.md",
@@ -83,8 +83,8 @@
     },
     {
       "path": "README-hi.md",
-      "sha256": "7ed614a48523b32b664aac353a5016ab5c88be8a7557215e8410121899ed7f8e",
-      "bytes": 51718,
+      "sha256": "563cea2056a286e3a5fe327ab6782dabb3d6cb748a443ba1aafe5e1ea8ee3628",
+      "bytes": 51727,
       "status": "paired",
       "language": "hi",
       "counterpart": "README.md"
@@ -259,8 +259,8 @@
     },
     {
       "path": "book/08-build-an-application.md",
-      "sha256": "a0ef23d66246ebd8ea03b8efb0bdfc0b5e92ad1d1591742470380c8d33d791e9",
-      "bytes": 14149,
+      "sha256": "b62014ba90a72cb53ff321691d59442f660cf5cb1ec48074a2d20538bc8385cf",
+      "bytes": 14152,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/08-build-an-application.en.md"
@@ -394,10 +394,20 @@
       "counterpart": "docs/architecture-hi.md"
     },
     {
+      "path": "docs/async-await-design-hi.md",
+      "sha256": "01d5c65c932259f51506524d3c34288aed71931e7e8ae02b2e044e087749578f",
+      "bytes": 68516,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/async-await-design.md"
+    },
+    {
       "path": "docs/async-await-design.md",
-      "sha256": "49ae09ea11049a80aa91dcfefde84f7d78ec88d8e899fbef186c6eeb53ed385f",
-      "bytes": 32016,
-      "status": "pending"
+      "sha256": "734ab7f011022b3a2367cc81ef14f63f2dd1c25f72dea1c7d8282c2e03900be3",
+      "bytes": 31372,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/async-await-design-hi.md"
     },
     {
       "path": "docs/async-http-server.en.md",
@@ -417,8 +427,8 @@
     },
     {
       "path": "docs/async-io-hi.md",
-      "sha256": "966fbe112f79930b8f718c3eefe2809b277d71e8264d47b184543d657b089051",
-      "bytes": 13037,
+      "sha256": "0a4793b0a5cc6ed211b6af046d32bfa465d8cd61d4509910a5789d5368f24e22",
+      "bytes": 13040,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/async-io.md"
@@ -705,8 +715,8 @@
     },
     {
       "path": "docs/language-spec-hi.md",
-      "sha256": "62709ca7b5ccd62be9a8583d3ff70465e09126fb00f09ccb8fec03f183e39c1d",
-      "bytes": 70237,
+      "sha256": "7ed8b2d5f3fae755016810a1609a1374569b8d3901d90950f6df312803063f7e",
+      "bytes": 70240,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/language-spec.md"
@@ -1329,8 +1339,8 @@
     },
     {
       "path": "docs/roadmap-hi.md",
-      "sha256": "e3503576018e6d4aecc1e41cc40369a2368016b786b9b5c4139f31b6d5e5ad07",
-      "bytes": 17669,
+      "sha256": "6febd65f1558592020d8a48546d7571f9f887452f2898547c3be5840701d731c",
+      "bytes": 17672,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/roadmap.md"
@@ -1457,8 +1467,8 @@
     },
     {
       "path": "docs/task-core-implementation-hi.md",
-      "sha256": "913276a848637575079b998baa852a71b2bc001b064d503ad8d1c4ab01437109",
-      "bytes": 13737,
+      "sha256": "ca70e0b504c9011879a18bf0fc6709e8e22931110987ef4ce8ed5fcbaa13b8aa",
+      "bytes": 13740,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/task-core-implementation.md"
@@ -1553,8 +1563,8 @@
     },
     {
       "path": "docs/unicode-identifiers-decisions-hi.md",
-      "sha256": "e4dcba2a91da2b01a0566fd352b41c63b4f600a2c55e22fa1ece1d9f6954f69a",
-      "bytes": 7998,
+      "sha256": "581ac31bb22b6ad1b77eb5151c3f0d9c9f7e9e19e9e24ff9f977430b1bb8fbeb",
+      "bytes": 8004,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/unicode-identifiers-decisions.md"
@@ -1568,16 +1578,36 @@
       "counterpart": "docs/unicode-identifiers-decisions-hi.md"
     },
     {
+      "path": "docs/unicode-identifiers-design-hi.md",
+      "sha256": "d998cdda0bc433f7561bb1f99ae8c82a3871dc8004c25913d228525bce08bffc",
+      "bytes": 38456,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/unicode-identifiers-design.md"
+    },
+    {
       "path": "docs/unicode-identifiers-design.md",
-      "sha256": "a602c102f187d378b0f7bd6587daff7a71011bc19c0ee2bcf3a75629ae977443",
-      "bytes": 19606,
-      "status": "pending"
+      "sha256": "e0a93eced021c52ab402dc798eb104b2c99dcbe45df722b0a06bb3ca6aaf7265",
+      "bytes": 19884,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/unicode-identifiers-design-hi.md"
+    },
+    {
+      "path": "docs/unicode-identifiers-repertoire-review-hi.md",
+      "sha256": "86bf284c2af1e8f87d9012b80bf4f86d8b79654c5f925c8b9308e970bcb4c4e6",
+      "bytes": 37571,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/unicode-identifiers-repertoire-review.md"
     },
     {
       "path": "docs/unicode-identifiers-repertoire-review.md",
-      "sha256": "8b47e00acdb5ec456de608fd3f2f5b59cbf8740fb7c18edd8a58e404b058ce4b",
-      "bytes": 22812,
-      "status": "pending"
+      "sha256": "fb277cfac873568968260b61e421f8153a0540120a53d2276effa285f6226093",
+      "bytes": 22901,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/unicode-identifiers-repertoire-review-hi.md"
     },
     {
       "path": "docs/validation-hi.md",
@@ -1612,10 +1642,20 @@
       "counterpart": "docs/wasm-browser-hi.md"
     },
     {
+      "path": "docs/web-applications-hi.md",
+      "sha256": "a5db4c25576ff3742fc4432d651773421b9e6213085c61c7aa8566cb59153277",
+      "bytes": 14213,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/web-applications.md"
+    },
+    {
       "path": "docs/web-applications.md",
-      "sha256": "eda453635bf52b240db7f2e77cb695ba4e7c91db999c2ea51116d4dccbc73ea0",
-      "bytes": 16233,
-      "status": "pending"
+      "sha256": "bc8c8a736d865f933ef1a889d24cf6751387e7b38abc0a6a4f9148ad0826bb49",
+      "bytes": 5744,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/web-applications-hi.md"
     },
     {
       "path": "docs/websocket.en.md",
@@ -1823,8 +1863,8 @@
     },
     {
       "path": "examples/web-tasks/README-hi.md",
-      "sha256": "ee78f5af698fb75b67fd064f45de79d141ab379dbea52b1d43fc742dffb92712",
-      "bytes": 5082,
+      "sha256": "a99587c37c3009c9a8a76e6f4fd5fc44742c36d507fd915d837d885ce2536f07",
+      "bytes": 5085,
       "status": "paired",
       "language": "hi",
       "counterpart": "examples/web-tasks/README.md"
@@ -2263,8 +2303,8 @@
     },
     {
       "path": "tutorial/async/README.md",
-      "sha256": "e89b04d27344b8b1e0230219fc4adcd64d4862c6e6d5c1651a1e08c57b5471ea",
-      "bytes": 14459,
+      "sha256": "ffad985f8d6f747c782ab47af010353ab287f670a712eb52663911113e777e47",
+      "bytes": 14462,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/async/README.en.md"
@@ -4951,8 +4991,8 @@
     },
     {
       "path": "tutorial/unicode-identifiers/README.md",
-      "sha256": "6535a86bfd3c7344b6a96dccdaa90df2243a045fda8986e2df0158fef647831a",
-      "bytes": 11414,
+      "sha256": "4960c811301d22818eef146b37ee9c0e9efe17265403752d1868217309d091c3",
+      "bytes": 11420,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/unicode-identifiers/README.en.md"
@@ -4967,15 +5007,15 @@
     },
     {
       "path": "tutorial/web-applications/README.md",
-      "sha256": "1bdb97aca7d55bd6fa023f9fba2a93a65450c4683f0fbea8838eb34debc43c68",
-      "bytes": 21968,
+      "sha256": "f0540181eb398f0e5ce813d97f0faf4fcdb4a93b46d6077ba406e56c69fc4852",
+      "bytes": 21971,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/web-applications/README.en.md"
     }
   ],
-  "pairs": 307,
-  "paired_pages": 614,
+  "pairs": 311,
+  "paired_pages": 622,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4983,41 +5023,13 @@
     "benchmarks/README.md",
     "benchmarks/playground-profiling/after-prebuilt/report.md",
     "benchmarks/playground-profiling/report.md",
-    "docs/async-await-design.md",
-    "docs/unicode-identifiers-design.md",
-    "docs/unicode-identifiers-repertoire-review.md",
-    "docs/web-applications.md",
     "editors/vscode/CHANGELOG.md",
     "editors/vscode/README.md"
   ],
   "pending_edges": [
     [
       "README-hi.md",
-      "docs/unicode-identifiers-design.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/unicode-identifiers-repertoire-review.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/web-applications.md"
-    ],
-    [
-      "README-hi.md",
       "editors/vscode/README.md"
-    ],
-    [
-      "README.md",
-      "docs/unicode-identifiers-design.md"
-    ],
-    [
-      "README.md",
-      "docs/unicode-identifiers-repertoire-review.md"
-    ],
-    [
-      "README.md",
-      "docs/web-applications.md"
     ],
     [
       "README.md",
@@ -5040,36 +5052,12 @@
       "editors/vscode/README.md"
     ],
     [
-      "book/08-build-an-application.en.md",
-      "docs/web-applications.md"
-    ],
-    [
-      "book/08-build-an-application.md",
-      "docs/web-applications.md"
-    ],
-    [
       "deploy/playground/README-hi.md",
       "benchmarks/playground-profiling/after-prebuilt/report.md"
     ],
     [
       "deploy/playground/README.md",
       "benchmarks/playground-profiling/after-prebuilt/report.md"
-    ],
-    [
-      "docs/async-io-hi.md",
-      "docs/async-await-design.md"
-    ],
-    [
-      "docs/async-io.md",
-      "docs/async-await-design.md"
-    ],
-    [
-      "docs/language-spec-hi.md",
-      "docs/async-await-design.md"
-    ],
-    [
-      "docs/language-spec.md",
-      "docs/async-await-design.md"
     ],
     [
       "docs/managed-native-toolchain.en.md",
@@ -5088,84 +5076,12 @@
       "editors/vscode/README.md"
     ],
     [
-      "docs/roadmap-hi.md",
-      "docs/async-await-design.md"
-    ],
-    [
-      "docs/roadmap.md",
-      "docs/async-await-design.md"
-    ],
-    [
-      "docs/task-core-implementation-hi.md",
-      "docs/async-await-design.md"
-    ],
-    [
-      "docs/task-core-implementation.md",
-      "docs/async-await-design.md"
-    ],
-    [
-      "docs/unicode-identifiers-decisions-hi.md",
-      "docs/unicode-identifiers-design.md"
-    ],
-    [
-      "docs/unicode-identifiers-decisions-hi.md",
-      "docs/unicode-identifiers-repertoire-review.md"
-    ],
-    [
-      "docs/unicode-identifiers-decisions.md",
-      "docs/unicode-identifiers-design.md"
-    ],
-    [
-      "docs/unicode-identifiers-decisions.md",
-      "docs/unicode-identifiers-repertoire-review.md"
-    ],
-    [
-      "examples/web-tasks/README-hi.md",
-      "docs/web-applications.md"
-    ],
-    [
-      "examples/web-tasks/README.md",
-      "docs/web-applications.md"
-    ],
-    [
       "lessons/README.en.md",
       "editors/vscode/README.md"
     ],
     [
       "lessons/README.md",
       "editors/vscode/README.md"
-    ],
-    [
-      "tutorial/async/README.en.md",
-      "docs/async-await-design.md"
-    ],
-    [
-      "tutorial/async/README.md",
-      "docs/async-await-design.md"
-    ],
-    [
-      "tutorial/unicode-identifiers/README.en.md",
-      "docs/unicode-identifiers-design.md"
-    ],
-    [
-      "tutorial/unicode-identifiers/README.en.md",
-      "docs/unicode-identifiers-repertoire-review.md"
-    ],
-    [
-      "tutorial/unicode-identifiers/README.md",
-      "docs/unicode-identifiers-design.md"
-    ],
-    [
-      "tutorial/unicode-identifiers/README.md",
-      "docs/unicode-identifiers-repertoire-review.md"
-    ],
-    [
-      "tutorial/web-applications/README.en.md",
-      "docs/web-applications.md"
-    ],
-    [
-      "tutorial/web-applications/README.md",
-      "docs/web-applications.md"
     ]
   ],
   "errors": [],

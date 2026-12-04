@@ -1,8 +1,12 @@
 # Unicode identifiers and Hindi input reliability
 
+[हिन्दी संस्करण](unicode-identifiers-design-hi.md)
+
 Status — approved for implementation, with the repertoire decisions recorded in [Unicode identifier decisions](unicode-identifiers-decisions.md).
 
 Date — 5 November 2026.
+
+This approved design records the pre-implementation baseline. For the implemented behavior and current examples, see the [Unicode identifiers tutorial](../tutorial/unicode-identifiers/README.en.md).
 
 ## Purpose
 

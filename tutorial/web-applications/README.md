@@ -7,7 +7,7 @@
 अनुप्रयोग बंद करके फिर चलाने पर भी कार्य बचे रहेंगे।
 
 [पूरा स्रोत और चलाने के निर्देश](../../examples/web-tasks/README-hi.md) ·
-[सर्वर का व्यवहार और सीमाएँ](../../docs/web-applications.md)
+[सर्वर का व्यवहार और सीमाएँ](../../docs/web-applications-hi.md)
 
 ## १. व्यवस्था समझें (Architecture)
 
