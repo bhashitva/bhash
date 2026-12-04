@@ -6,7 +6,30 @@ Edition: 2026-12-04. Released compiler baseline: [0.30.1](https://github.com/bha
 
 ## Contents
 
-[0. Scope and conformance](#section-0) · [1. Source and lexical rules](#section-1) · [2. Vocabulary](#section-2) · [3. Functions and program structure](#section-3) · [4. Bindings, scope and control flow](#section-4) · [5. Operators and portable behavior](#section-5) · [6. Runtime surface](#section-6) · [7. Object model](#section-7) · [8. Interfaces, generics, overloads and static members](#section-8) · [9. Selection statements](#section-9) · [10. Arrays, collections and iteration](#section-10) · [11. Exception handling](#section-11) · [12. Types, conversions and binary data](#section-12) · [13. Resource scopes](#section-13) · [14. Deferred design questions](#section-14) · [15. Function values, lambdas and closures](#section-15) · [16. Null safety](#section-16) · [17. Async functions and tasks](#section-17) · [18. Tagged unions, exhaustive matching and typed results](#section-18) · [19. Task scheduling, cancellation and asynchronous I/O](#section-19) · [20. Typed C-library interoperability and runtime ownership](#section-20) · [21. Standard library and developer documentation](#section-21) · [22. Package distribution and Python interoperability](#section-22) · [23. Grammar summary](#section-23)
+- [0. Scope and conformance](#section-0)
+- [1. Source and lexical rules](#section-1)
+- [2. Vocabulary](#section-2)
+- [3. Functions and program structure](#section-3)
+- [4. Bindings, scope and control flow](#section-4)
+- [5. Operators and portable behavior](#section-5)
+- [6. Runtime surface](#section-6)
+- [7. Object model](#section-7)
+- [8. Interfaces, generics, overloads and static members](#section-8)
+- [9. Selection statements](#section-9)
+- [10. Arrays, collections and iteration](#section-10)
+- [11. Exception handling](#section-11)
+- [12. Types, conversions and binary data](#section-12)
+- [13. Resource scopes](#section-13)
+- [14. Deferred design questions](#section-14)
+- [15. Function values, lambdas and closures](#section-15)
+- [16. Null safety](#section-16)
+- [17. Async functions and tasks](#section-17)
+- [18. Tagged unions, exhaustive matching and typed results](#section-18)
+- [19. Task scheduling, cancellation and asynchronous I/O](#section-19)
+- [20. Typed C-library interoperability and runtime ownership](#section-20)
+- [21. Standard library and developer documentation](#section-21)
+- [22. Package distribution and Python interoperability](#section-22)
+- [23. Grammar summary](#section-23)
 
 <a id="section-0"></a>
 
