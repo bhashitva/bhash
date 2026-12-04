@@ -297,16 +297,16 @@
     },
     {
       "path": "book/MAINTAINING.en.md",
-      "sha256": "f832379cdb5cd21fe9086579b1046aae54f7a027b86180418a034bc2c625c22b",
-      "bytes": 5209,
+      "sha256": "005196cb82bcdb850ae53c2f1771dd4b74f6ff9fc544af2d43c41d78f6fbabdf",
+      "bytes": 5203,
       "status": "paired",
       "language": "en",
       "counterpart": "book/MAINTAINING.md"
     },
     {
       "path": "book/MAINTAINING.md",
-      "sha256": "0a82cfab06b229db7c07ceb30df0053225a93434793382062e4a703ffbfafd8a",
-      "bytes": 10077,
+      "sha256": "a4cdee8d09999df099fde7a009d22750bfb836a57a1b78e8da17aae5af30118a",
+      "bytes": 10071,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/MAINTAINING.en.md"
@@ -1753,16 +1753,16 @@
     },
     {
       "path": "editors/vscode/README-hi.md",
-      "sha256": "fa96acc91de142fb26dadb38cb247fc29c81f218a485ad349eda0f416bb6a1a4",
-      "bytes": 62638,
+      "sha256": "18d5b8e809727ba49218a73e1327fdf3c0c3c2f7eacbad494d8e1b52e334b189",
+      "bytes": 62759,
       "status": "paired",
       "language": "hi",
       "counterpart": "editors/vscode/README.md"
     },
     {
       "path": "editors/vscode/README.md",
-      "sha256": "46558e332427b65f36c94099efd9c995b41587bec1d4d2c820833cacbf6b7c03",
-      "bytes": 32368,
+      "sha256": "dfd71634a6e4785c32db9b8ab569751ad521340061ac16f27e35feabc4537332",
+      "bytes": 32433,
       "status": "paired",
       "language": "en",
       "counterpart": "editors/vscode/README-hi.md"

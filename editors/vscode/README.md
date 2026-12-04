@@ -42,7 +42,7 @@ The bundled compiler adds package discovery, exact-version installation and upda
 
 ## Standard library lookup
 
-Run **Bhash: Standard Library Lookup** from the Command Palette, use the book icon in a Bhash editor's title bar, or click **Bhash Library** in the status bar. The reference opens beside your source. Search Hindi or English names (including `मानक.पाठ्य.बाँटो`), filter types/members/topics, and inspect constructors, overloads, parameters, return types, Hindi explanations and examples. The same catalog and interface are shared with the Playground. The bundled lookup includes 131 types and 940 declared/inherited members. Search `split`, `गणित`, `database` or a qualified name.
+Run **Bhash: Standard Library Lookup** from the Command Palette, use the book icon in a Bhash editor's title bar, or click **Bhash Library** in the status bar. The reference opens beside your source. Search Hindi or English names (including `मानक.पाठ्य.बाँटो`), filter types/members/topics, and inspect constructors, overloads, parameters, return types, Hindi explanations and examples. The same catalog and interface are shared with the Playground. The initial 0.29.0 lookup catalog included 131 types and 940 declared/inherited members; the catalog follows the bundled compiler version. Search `split`, `गणित`, `database` or a qualified name.
 
 ![Bhash standard library lookup — Hindi/English search and function details](images/library-lookup.png)
 
