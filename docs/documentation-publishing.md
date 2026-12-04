@@ -8,7 +8,9 @@ change it describes.
 GitHub Actions checks the documentation build in pull requests that change
 those sources and publishes the current `main` documentation after updates
 to `main`. GitHub release publication events also request a refresh of
-`main`, so publishing an older tag does not roll the site back.
+`main` by dispatching the publishing workflow there. The `github-pages`
+environment continues to accept deployments only from `main`, and publishing
+an older tag does not roll the site back.
 
 The download guide is maintained in `DOWNLOADS.md`, and the site's **Releases**
 link opens GitHub's live release list. GitHub does not start workflows for most

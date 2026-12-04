@@ -31,7 +31,19 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  refresh-on-release:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Start the protected main-branch deployment
+        run: gh workflow run documentation-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+
   build:
+    if: github.event_name != 'release'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -45,12 +57,12 @@ jobs:
       - name: Build and check documentation
         run: python scripts/build_docs_site.py
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.event_name == 'release')
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: target/docs-site
 
   deploy:
-    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.event_name == 'release')
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
