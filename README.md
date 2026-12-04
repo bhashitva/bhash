@@ -51,6 +51,9 @@ See [SUPPORT.md](SUPPORT.md) for help and bug-report guidance.
 
 ## Learn and teach Bhash
 
+[Bhash documentation / भाष दस्तावेज़](https://bhashitva.github.io/bhash/) brings together
+the getting-started guides, Hindi book, tutorials, and searchable reference index.
+
 नए [सुरक्षित दैनिक प्रोग्रामिंग ट्यूटोरियल](tutorial/safer-everyday/README.md) में
 constructor-assigned immutable fields, local/call type inference, generic methods,
 constraints और VS Code rename/find references देखें। [रिक्त-सुरक्षा ट्यूटोरियल](tutorial/null-safety/README.md)
