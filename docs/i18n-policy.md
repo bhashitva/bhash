@@ -1,0 +1,28 @@
+# Documentation language policy
+
+[हिन्दी संस्करण](i18n-policy-hi.md)
+
+The project is migrating to separate Hindi and English editions. A page is a translation pair only when both complete editions are tracked in [the pair registry](i18n/pairs.json). This registry is explicit because older files use several naming conventions. Existing public URLs must remain stable: new English companions to established Hindi pages normally use `.en.md`; new Hindi companions to established English pages normally use `-hi.md`. Existing pairs keep their filenames.
+
+## Authoring rules
+
+1. Write one language per document. In Hindi introduce technical terms in Hindi with the original English term in parentheses at first use. Preserve identifiers, commands, source code, paths, version numbers and expected output. Do not treat an English term in a technical glossary as mixed-language narrative.
+2. Maintain equivalent technical content, section ordering and code examples in both editions. Do not replace a full translation with a summary. Add a reciprocal language switch close to the title.
+3. Link ordinary Markdown references to the matching-language edition using relative paths. Explicit language switches may link to the other edition of the **same** page; do not use them for ordinary navigation. Shared source files, examples, images, licenses and external sites retain their existing links.
+4. Keep stable section anchors (explicit IDs where necessary) in both editions. Preserve established public URLs. Do not rely on a generated website redirect to repair a wrong GitHub Markdown link.
+5. Register a pair after editorial review; update both editions in the same change. A legacy page without a reviewed counterpart remains an explicit migration item; never create an empty translation or silently discard text. The default checker reports unregistered documents and rejects incorrect navigation between registered pairs. Strict completion mode is for the final migration.
+6. Generated references must be localized through their generator and data, not by hand-editing output. Maintain download rows in `DOWNLOADS.md`, then run `python scripts/sync_downloads_hi.py` and commit both catalogs.
+
+## Check and preview
+
+```sh
+python -m pip install -r book/requirements.txt
+python scripts/sync_downloads_hi.py --check
+python scripts/check_doc_languages.py
+python scripts/check_doc_languages.py --require-complete
+python scripts/build_docs_site.py
+```
+
+The strict completion command is expected to fail during the migration because many legacy pages still lack registered translations. Automated checks do not establish translation accuracy; review terminology and semantic parity separately. The build publishes paired pages with language-specific navigation. The legacy full catalog remains accessible for documents still awaiting translation.
+
+See the [English documentation index](index.en.md) and the [publishing instructions](documentation-publishing.md).

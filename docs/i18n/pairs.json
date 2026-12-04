@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "pairs": [
+    {
+      "en": "README.md",
+      "hi": "README-hi.md"
+    },
+    {
+      "en": "DOWNLOADS.md",
+      "hi": "DOWNLOADS-hi.md"
+    },
+    {
+      "en": "SUPPORT.md",
+      "hi": "SUPPORT-hi.md"
+    },
+    {
+      "en": "CONTRIBUTING.md",
+      "hi": "CONTRIBUTING-hi.md"
+    },
+    {
+      "en": "LICENSING.md",
+      "hi": "LICENSING-hi.md"
+    },
+    {
+      "en": "docs/language-spec.md",
+      "hi": "docs/language-spec-hi.md"
+    },
+    {
+      "en": "docs/cli.md",
+      "hi": "docs/cli-hi.md"
+    },
+    {
+      "en": "docs/switch.md",
+      "hi": "docs/switch-hi.md"
+    },
+    {
+      "en": "docs/bitwise.md",
+      "hi": "docs/bitwise-hi.md"
+    },
+    {
+      "en": "docs/clr-target.md",
+      "hi": "docs/clr-target-hi.md"
+    },
+    {
+      "en": "docs/wasm-browser.md",
+      "hi": "docs/wasm-browser-hi.md"
+    },
+    {
+      "en": "docs/building-examples.md",
+      "hi": "docs/building-examples-hi.md"
+    },
+    {
+      "en": "docs/documentation-publishing.md",
+      "hi": "docs/documentation-publishing-hi.md"
+    },
+    {
+      "en": "docs/i18n-policy.md",
+      "hi": "docs/i18n-policy-hi.md"
+    },
+    {
+      "en": "docs/package-distribution.en.md",
+      "hi": "docs/package-distribution.md"
+    },
+    {
+      "en": "docs/python-interop.en.md",
+      "hi": "docs/python-interop.md"
+    },
+    {
+      "en": "docs/python-bindings.en.md",
+      "hi": "docs/python-bindings.md"
+    },
+    {
+      "en": "docs/python-excel.en.md",
+      "hi": "docs/python-excel.md"
+    },
+    {
+      "en": "docs/python-plot.en.md",
+      "hi": "docs/python-plot.md"
+    },
+    {
+      "en": "docs/typed-c-interop-design.en.md",
+      "hi": "docs/typed-c-interop-design.md"
+    },
+    {
+      "en": "docs/typed-c-library-bindings.en.md",
+      "hi": "docs/typed-c-library-bindings.md"
+    },
+    {
+      "en": "docs/tagged-unions-pattern-matching-design.en.md",
+      "hi": "docs/tagged-unions-pattern-matching-design.md"
+    },
+    {
+      "en": "docs/index.en.md",
+      "hi": "docs/index.hi.md"
+    }
+  ],
+  "shared": [
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scope_note": "The registry is incremental. Unregistered Markdown documents remain migration work; do not claim coverage is complete until the report and editorial review are complete."
+}
