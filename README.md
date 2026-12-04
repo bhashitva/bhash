@@ -266,9 +266,9 @@ See [exception rules and cleanup behavior](docs/exceptions.md).
 The experimental Linux native target also supports try/catch/finally, throw/rethrow,
 custom exceptions and safe GC-root unwinding. See [native exceptions](docs/native-exceptions.md).
 
-Native LLVM now supports `दशमलव` arithmetic, comparisons, checked conversions, formatting, and boxing/unboxing; see the [native decimal guide](docs/native-decimals.md) and [runnable example](examples/native/decimals.bhash).
+Native LLVM now supports `दशमलव` arithmetic, comparisons, checked conversions, formatting, and boxing/unboxing; see the [native decimal guide](docs/native-decimals.en.md) and [runnable example](examples/native/decimals.bhash).
 
-The native target also supports every `मानक.गणित` and `मानक.यादृच्छिक` function, including matching seeded streams; see the [native math/random guide](docs/native-math-random.md).
+The native target also supports every `मानक.गणित` and `मानक.यादृच्छिक` function, including matching seeded streams; see the [native math/random guide](docs/native-math-random.en.md).
 
 Native text split/join and strict JSON parsing/serialization are also available, with typed nested collections and safe partial-failure cleanup; see [native structured text](docs/native-json-text.md).
 All six UTC time-library functions are available on native Linux; see [native time](docs/native-time.en.md).
@@ -282,7 +282,7 @@ Native user-defined generics, concrete specialization, typed layouts and GC vali
 Native exception stack traces, debug symbols and GDB usage are described in [native diagnostics](docs/native-diagnostics.md).
 Native setup checks, reproducible builds and executable distribution are described in [native releases](docs/native-releases.md).
 Native builds without system LLVM/C development packages use the [managed Linux toolchain](docs/managed-native-toolchain.md).
-Native packed byte buffers, UTF-8 encoding/decoding and binary file I/O are also available; see [native bytes](docs/native-bytes.md).
+Native packed byte buffers, UTF-8 encoding/decoding and binary file I/O are also available; see [native bytes](docs/native-bytes.en.md).
 Native UTF-8 text file I/O is available through `मानक.फ़ाइल`; see [native files](docs/native-files.en.md).
 
 ## Typed C libraries and compression

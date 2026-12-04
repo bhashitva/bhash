@@ -48,7 +48,7 @@ OS-specific permissions, special files and concurrent changes can affect outcome
 
 Read buffers and path copies are GC-managed and protected by precise writable roots. A read handle is registered on the exception-cleanup stack and closes on limit/validation failures and unwinding. For writes, validation/allocation completes before open; no GC allocation occurs between write and close. Handles close on success and failure. User code never receives these handles and needs no manual close/free.
 
-`बाइटपढ़ो`, `बाइटलिखो` and `बाइटबफ़र` are now also available on native; see the [bytes and binary I/O guide](native-bytes.md). The same 16 MiB, path and error rules apply.
+`बाइटपढ़ो`, `बाइटलिखो` and `बाइटबफ़र` are now also available on native; see the [bytes and binary I/O guide](native-bytes.en.md). The same 16 MiB, path and error rules apply.
 
 <a id="जाँच-validation"></a>
 

@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](02-math.md)
 
-This entire module is also available on the experimental native Linux x86-64 target. See [native behavior, errors and cross-target validation](../../docs/native-math-random.md).
+This entire module is also available on the experimental native Linux x86-64 target. See [native behavior, errors and cross-target validation](../../docs/native-math-random.en.md).
 
 Math functions operate on finite numbers. Integers and decimals are distinct types: supply २.० rather than २ for a decimal parameter. पाठ्य.संख्यापाठ displays decimal results consistently here without changing the underlying calculation.
 

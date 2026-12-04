@@ -1,5 +1,7 @@
 # मूल-मशीन बाइट और बाइटबफ़र (Native Bytes and Buffers)
 
+[English edition](native-bytes.en.md)
+
 Linux x86-64 / LLVM 18 पर unsigned `बाइट`, packed `बाइटबफ़र`, UTF-8 encode/decode
 और binary file I/O उपलब्ध हैं। बने executable को JVM या .NET नहीं चाहिए।
 [पूरा उदाहरण](../examples/native/bytes.bhash) UTF-8 buffer को binary फ़ाइल में लिखकर

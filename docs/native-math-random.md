@@ -1,5 +1,7 @@
 # मूल-मशीन गणित और यादृच्छिक संख्याएँ (Native Math and Random Numbers)
 
+[English edition](native-math-random.en.md)
+
 प्रायोगिक Linux x86-64 / LLVM 18 लक्ष्य पर `मानक.गणित` और `मानक.यादृच्छिक`
 के सभी मौजूदा functions उपलब्ध हैं: गणित के १३ नाम/१६ signatures और random के
 ३ signatures। नए भाषा keywords या API नाम नहीं जुड़ते। अनुप्रयोग native executable
@@ -123,8 +125,8 @@ vectors की tolerance है, हर possible input के लिए libm err
 
 ## Runtime और validation (Runtime and validation)
 
-निजी native ABI v9 typed numeric intrinsics जोड़ता है; v7 के object, decimal,
-collection और root-frame layouts नहीं बदलते। LLVM compiler `double`/`i64` arguments
+निजी मूल-मशीन ABI v9 प्रकारयुक्त संख्यात्मक आंतरिक संक्रियाएँ (typed numeric intrinsics) जोड़ता है; v7 के सापेक्ष वर्णित ऑब्जेक्ट, दशमलव,
+संग्रह और मूल-संदर्भ फ़्रेम के विन्यास इस गणित चरण से नहीं बदलते। LLVM compiler `double`/`i64` arguments
 और result types सीधे emits करता है। Native linker `libm` जोड़ता है। C generator में
 state updates, multiplication और shifts unsigned 64-bit हैं, ताकि C signed-overflow
 undefined behavior न हो। Range width unsigned subtraction से जाँची जाती है; rejection
@@ -145,7 +147,7 @@ separate golden vectors, ४०,००० mixed bounded/unit iterations, domain 
 unwinding और restart हैं। Debug, optimized तथा Linux ASan/UBSan builds चलते हैं।
 CI example को compiler/JVM/.NET के बिना साफ Linux container में चलाता है।
 
-UTC time, file operations, बाकी byte-buffer helpers और अन्य numeric widths अभी
-[native profile](native-compilation-design.md) के बाहर हैं।
+UTC समय, फ़ाइल संक्रियाएँ, शेष बाइटबफ़र सहायक और अन्य संख्यात्मक चौड़ाइयाँ इस चरण की
+[मूल-मशीन रूपरेखा](native-compilation-design.md) के बाहर थीं।
 
 [Native structured text](native-json-text.md) अब split/join और JSON उपलब्ध करता है।

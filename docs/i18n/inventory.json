@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 539,
+  "markdown_documents": 543,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0.md",
@@ -81,8 +81,8 @@
     },
     {
       "path": "README.md",
-      "sha256": "ae922e14e7aad4b9389a3f7a1df8f63494ef28172cba8307194cfc2435d2875e",
-      "bytes": 32767,
+      "sha256": "cb41818d7404189bcf6ac00c94dea246afbe6d6dd851e49461c2b08486773b71",
+      "bytes": 32776,
       "status": "paired",
       "language": "en",
       "counterpart": "README-hi.md"
@@ -319,8 +319,8 @@
     },
     {
       "path": "docs/architecture-hi.md",
-      "sha256": "b51b732bf56a8860e8e8b934e09be40304473100bcdc3ae6380ec8ea2b67496c",
-      "bytes": 46013,
+      "sha256": "7ad975e9e52e814768e8c55ff0c690bca4d475d5cbe20ba1cc9072777c5ad66b",
+      "bytes": 46016,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/architecture.md"
@@ -598,10 +598,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-bytes.en.md",
+      "sha256": "c4fe4835e01f3006342fd117b21af9b253673856c94f563e0bc1481416885ead",
+      "bytes": 6935,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-bytes.md"
+    },
+    {
       "path": "docs/native-bytes.md",
-      "sha256": "64be401fc11636fcce727df70e7b38cfb642c4531797016d21ddf61fadbb8632",
-      "bytes": 8503,
-      "status": "pending"
+      "sha256": "dc0e7a0e9d15c5ac963dcfbcd421ef1e63bf113506bfb4a91f809d50de2f6f0e",
+      "bytes": 8542,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-bytes.en.md"
     },
     {
       "path": "docs/native-collections.md",
@@ -638,10 +648,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-decimals.en.md",
+      "sha256": "38641da0c01763c32a73c839f657467c13e8613c819f97498e1bc6d60b3d7228",
+      "bytes": 9234,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-decimals.md"
+    },
+    {
       "path": "docs/native-decimals.md",
-      "sha256": "3c9dee4a6ee467d38cf0687336cac92ab547c818f8e1e25cb3f36ab50ba402dd",
-      "bytes": 12088,
-      "status": "pending"
+      "sha256": "b518e9c7dc395e250f923aca8acc1a12b317ca40086b73fccb11d6a355ab0be9",
+      "bytes": 12443,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-decimals.en.md"
     },
     {
       "path": "docs/native-diagnostics.md",
@@ -673,8 +693,8 @@
     },
     {
       "path": "docs/native-files.en.md",
-      "sha256": "e63ea3e10c781b7db9655e98ab9cd0656f0c21607168c19d4ff9ed6186e01ad3",
-      "bytes": 4396,
+      "sha256": "106469040e21340002bc7210c932be2fbfc40f48b8f44b3f0f92219e68a5aaad",
+      "bytes": 4399,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/native-files.md"
@@ -744,10 +764,20 @@
       "status": "pending"
     },
     {
+      "path": "docs/native-math-random.en.md",
+      "sha256": "346f4f4389641a551df1d914327d72252f3c7ff877cf3fd307cf3fe0121d9cb3",
+      "bytes": 10533,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-math-random.md"
+    },
+    {
       "path": "docs/native-math-random.md",
-      "sha256": "77b13d1a66b0f04f6aa07e833d452990a73d123cf53e5b7b34937e6439f6b2b8",
-      "bytes": 13157,
-      "status": "pending"
+      "sha256": "617f025f41d0c32fa35c3fcc069929293354132b9b96bc71e07071db8a10865d",
+      "bytes": 13647,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-math-random.en.md"
     },
     {
       "path": "docs/native-objects.md",
@@ -794,10 +824,20 @@
       "counterpart": "docs/native-static-members.en.md"
     },
     {
+      "path": "docs/native-text-hi.md",
+      "sha256": "d689f9e13fceb9563104719e2b30cdd0479d7ca44c344ec8c8e04dc1f43c7451",
+      "bytes": 18145,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/native-text.md"
+    },
+    {
       "path": "docs/native-text.md",
-      "sha256": "fa2d9bba889e4ad70c3651c85b07430518fcefb623c9cee234ea55306cb7e704",
-      "bytes": 8234,
-      "status": "pending"
+      "sha256": "633f498f9f9f49db89079d0d56aef31003faeb690fd9d613124883b4e656754e",
+      "bytes": 8568,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/native-text-hi.md"
     },
     {
       "path": "docs/native-time.en.md",
@@ -1033,8 +1073,8 @@
     },
     {
       "path": "docs/text-operations-hi.md",
-      "sha256": "42f09556ca0ffa345e3afbb7bb2af8bc75c81bbb2c9a6c627e35e3b01f3a8a20",
-      "bytes": 6660,
+      "sha256": "ea79e5b2f3e98a2863a73437d0d97235a4163c7fd2af1953d459130e4d4bee7b",
+      "bytes": 6663,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/text-operations.md"
@@ -1701,8 +1741,8 @@
     },
     {
       "path": "tutorial/standard-library/01-text.en.md",
-      "sha256": "e4ee4921eb5c1f48a348cf2a3349e82a8bc1c7caa0279bdfd493c952c8b10f8b",
-      "bytes": 12405,
+      "sha256": "d1b6495a23d6e47bd2aaad5f966de048835d00bf389694a5bdf5ad3d66bc6f7d",
+      "bytes": 12408,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/01-text.md"
@@ -1717,8 +1757,8 @@
     },
     {
       "path": "tutorial/standard-library/02-math.en.md",
-      "sha256": "bb1f0a6bf12a31ff424a48b0dc48fd6868ab28dc1503bce192be306c167e30d0",
-      "bytes": 9591,
+      "sha256": "6019dcc1a466d499ce460946cc5306818062ef09a5ed31fc9be1940497bf174b",
+      "bytes": 9594,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/02-math.md"
@@ -1733,8 +1773,8 @@
     },
     {
       "path": "tutorial/standard-library/03-random.en.md",
-      "sha256": "3d3214d1dc8d3374d8b47b49950733a4f1bb926d594fec71849b2e2d05886b33",
-      "bytes": 4023,
+      "sha256": "780872e4bdc67b93db6d67294ed78b946e0b2320ee07844611f8c97a0ec1dfd2",
+      "bytes": 4026,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/03-random.md"
@@ -1749,8 +1789,8 @@
     },
     {
       "path": "tutorial/standard-library/04-json.en.md",
-      "sha256": "f8b891809f663caaffe9efefeec7f5807e280da3fdea3934feed66599023baa9",
-      "bytes": 5315,
+      "sha256": "0c92ce99cd3d78da7451eab9fe27638011b26639f523f5010666aa37953cb8be",
+      "bytes": 5318,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/04-json.md"
@@ -1781,8 +1821,8 @@
     },
     {
       "path": "tutorial/standard-library/06-files.en.md",
-      "sha256": "b8e667b917b145dcf1bfd32296fd99e971c66873876370973ef03f8da08ff69c",
-      "bytes": 6658,
+      "sha256": "90c3b48b8c2153eea109d831223b6dcb9102ab3bdfde5fd5dc7a41a1ced6bc74",
+      "bytes": 6661,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/06-files.md"
@@ -4124,8 +4164,8 @@
       "status": "pending"
     }
   ],
-  "pairs": 222,
-  "paired_pages": 444,
+  "pairs": 226,
+  "paired_pages": 452,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
@@ -4151,21 +4191,17 @@
     "docs/jupyter-notebook-design.md",
     "docs/managed-native-toolchain.md",
     "docs/native-boxing.md",
-    "docs/native-bytes.md",
     "docs/native-collections.md",
     "docs/native-compilation-design.md",
     "docs/native-control-flow.md",
-    "docs/native-decimals.md",
     "docs/native-diagnostics.md",
     "docs/native-exceptions.md",
     "docs/native-inheritance.md",
     "docs/native-interfaces.md",
     "docs/native-json-text.md",
     "docs/native-macos.md",
-    "docs/native-math-random.md",
     "docs/native-objects.md",
     "docs/native-releases.md",
-    "docs/native-text.md",
     "docs/native-vscode-debug.md",
     "docs/native-windows.md",
     "docs/networking.md",
@@ -4296,10 +4332,6 @@
     ],
     [
       "README-hi.md",
-      "docs/native-bytes.md"
-    ],
-    [
-      "README-hi.md",
       "docs/native-collections.md"
     ],
     [
@@ -4309,10 +4341,6 @@
     [
       "README-hi.md",
       "docs/native-control-flow.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-decimals.md"
     ],
     [
       "README-hi.md",
@@ -4329,10 +4357,6 @@
     [
       "README-hi.md",
       "docs/native-macos.md"
-    ],
-    [
-      "README-hi.md",
-      "docs/native-math-random.md"
     ],
     [
       "README-hi.md",
@@ -4496,10 +4520,6 @@
     ],
     [
       "README.md",
-      "docs/native-bytes.md"
-    ],
-    [
-      "README.md",
       "docs/native-collections.md"
     ],
     [
@@ -4509,10 +4529,6 @@
     [
       "README.md",
       "docs/native-control-flow.md"
-    ],
-    [
-      "README.md",
-      "docs/native-decimals.md"
     ],
     [
       "README.md",
@@ -4529,10 +4545,6 @@
     [
       "README.md",
       "docs/native-macos.md"
-    ],
-    [
-      "README.md",
-      "docs/native-math-random.md"
     ],
     [
       "README.md",
@@ -5024,10 +5036,6 @@
     ],
     [
       "docs/architecture-hi.md",
-      "docs/native-text.md"
-    ],
-    [
-      "docs/architecture-hi.md",
       "docs/objects.md"
     ],
     [
@@ -5073,10 +5081,6 @@
     [
       "docs/architecture.md",
       "docs/native-objects.md"
-    ],
-    [
-      "docs/architecture.md",
-      "docs/native-text.md"
     ],
     [
       "docs/architecture.md",
@@ -5291,12 +5295,20 @@
       "tutorial/unicode-identifiers/README.md"
     ],
     [
-      "docs/native-files.en.md",
-      "docs/native-bytes.md"
+      "docs/native-decimals.en.md",
+      "docs/native-compilation-design.md"
     ],
     [
-      "docs/native-files.md",
-      "docs/native-bytes.md"
+      "docs/native-decimals.en.md",
+      "docs/native-json-text.md"
+    ],
+    [
+      "docs/native-decimals.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-decimals.md",
+      "docs/native-json-text.md"
     ],
     [
       "docs/native-generics.en.md",
@@ -5305,6 +5317,54 @@
     [
       "docs/native-generics.md",
       "tutorial/safer-everyday/README.md"
+    ],
+    [
+      "docs/native-math-random.en.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-math-random.en.md",
+      "docs/native-json-text.md"
+    ],
+    [
+      "docs/native-math-random.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-math-random.md",
+      "docs/native-json-text.md"
+    ],
+    [
+      "docs/native-text-hi.md",
+      "docs/native-collections.md"
+    ],
+    [
+      "docs/native-text-hi.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-text-hi.md",
+      "docs/native-json-text.md"
+    ],
+    [
+      "docs/native-text-hi.md",
+      "docs/native-objects.md"
+    ],
+    [
+      "docs/native-text.md",
+      "docs/native-collections.md"
+    ],
+    [
+      "docs/native-text.md",
+      "docs/native-compilation-design.md"
+    ],
+    [
+      "docs/native-text.md",
+      "docs/native-json-text.md"
+    ],
+    [
+      "docs/native-text.md",
+      "docs/native-objects.md"
     ],
     [
       "docs/package-distribution.en.md",
@@ -5408,15 +5468,7 @@
     ],
     [
       "docs/text-operations-hi.md",
-      "docs/native-text.md"
-    ],
-    [
-      "docs/text-operations-hi.md",
       "docs/projects-packages.md"
-    ],
-    [
-      "docs/text-operations.md",
-      "docs/native-text.md"
     ],
     [
       "docs/text-operations.md",
@@ -5696,39 +5748,11 @@
     ],
     [
       "tutorial/standard-library/01-text.en.md",
-      "docs/native-bytes.md"
-    ],
-    [
-      "tutorial/standard-library/01-text.en.md",
       "docs/native-json-text.md"
     ],
     [
       "tutorial/standard-library/01-text.md",
-      "docs/native-bytes.md"
-    ],
-    [
-      "tutorial/standard-library/01-text.md",
       "docs/native-json-text.md"
-    ],
-    [
-      "tutorial/standard-library/02-math.en.md",
-      "docs/native-math-random.md"
-    ],
-    [
-      "tutorial/standard-library/02-math.md",
-      "docs/native-math-random.md"
-    ],
-    [
-      "tutorial/standard-library/03-random.en.md",
-      "docs/native-math-random.md"
-    ],
-    [
-      "tutorial/standard-library/03-random.md",
-      "docs/native-math-random.md"
-    ],
-    [
-      "tutorial/standard-library/04-json.en.md",
-      "docs/native-bytes.md"
     ],
     [
       "tutorial/standard-library/04-json.en.md",
@@ -5736,19 +5760,7 @@
     ],
     [
       "tutorial/standard-library/04-json.md",
-      "docs/native-bytes.md"
-    ],
-    [
-      "tutorial/standard-library/04-json.md",
       "docs/native-json-text.md"
-    ],
-    [
-      "tutorial/standard-library/06-files.en.md",
-      "docs/native-bytes.md"
-    ],
-    [
-      "tutorial/standard-library/06-files.md",
-      "docs/native-bytes.md"
     ],
     [
       "tutorial/standard-library/08-formatting.en.md",

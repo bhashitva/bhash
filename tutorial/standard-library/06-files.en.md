@@ -165,4 +165,4 @@ The bound is १६ MiB. This is not an atomic-replacement, streaming or append 
 
 ## Native target
 
-On native Linux, `समर्थित`, `है`, `पाठपढ़ो` and `पाठलिखो` provide the same text behavior. `बाइटबफ़र` and binary operations are also available on native Linux; see the [native bytes guide](../../docs/native-bytes.md). See the [native text-only example](../../examples/native/files.bhash) and [limits and errors](../../docs/native-files.en.md).
+On native Linux, `समर्थित`, `है`, `पाठपढ़ो` and `पाठलिखो` provide the same text behavior. `बाइटबफ़र` and binary operations are also available on native Linux; see the [native bytes guide](../../docs/native-bytes.en.md). See the [native text-only example](../../examples/native/files.bhash) and [limits and errors](../../docs/native-files.en.md).

@@ -888,6 +888,22 @@
     {
       "en": "docs/native-static-members.en.md",
       "hi": "docs/native-static-members.md"
+    },
+    {
+      "en": "docs/native-bytes.en.md",
+      "hi": "docs/native-bytes.md"
+    },
+    {
+      "en": "docs/native-decimals.en.md",
+      "hi": "docs/native-decimals.md"
+    },
+    {
+      "en": "docs/native-math-random.en.md",
+      "hi": "docs/native-math-random.md"
+    },
+    {
+      "en": "docs/native-text.md",
+      "hi": "docs/native-text-hi.md"
     }
   ],
   "shared": [
