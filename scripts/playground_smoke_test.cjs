@@ -48,7 +48,9 @@ let logs=''; server.stderr.on('data', data => {logs+=data;});
     await execute('3.0\n२.०\n२.०\n०.६६६६६६६६६६६६६६६६\n');
     console.log('PASS hosted browser Python and NumPy');
     const pythonFixture='src/test/resources/python/typed-wrappers';
-    await page.locator('.cm-content').fill(fs.readFileSync(`${pythonFixture}/src/generated.bhash`,'utf8')+'\n'+fs.readFileSync(`${pythonFixture}/src/main.bhash`,'utf8'));
+    // The Playground accepts one source file: imports must precede all declarations.
+    const pythonCaller=fs.readFileSync(`${pythonFixture}/src/main.bhash`,'utf8').replace(/^आयात[^;\n]+;\r?$/gm,'');
+    await page.locator('.cm-content').fill(fs.readFileSync(`${pythonFixture}/src/generated.bhash`,'utf8')+'\n'+pythonCaller);
     await execute(fs.readFileSync(`${pythonFixture}/expected.txt`,'utf8').replaceAll('\r\n','\n'));
     console.log('PASS hosted generated Python wrappers');
     await page.locator('.cm-content').fill(fs.readFileSync('src/test/resources/stdlib/formatting.bhash', 'utf8'));

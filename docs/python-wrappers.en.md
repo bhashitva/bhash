@@ -131,7 +131,8 @@ appears before execution. Ordinary programs skip Python downloads. Initial Pytho
 loading needs a network connection; browser caching does not promise offline use.
 The [NumPy example](../examples/python-browser.bhash) also compiles with the same
 browser target. In the hosted Playground, paste its source in program mode;
-generated wrapper declarations and their caller can likewise be submitted together.
+generated wrapper declarations and their caller can likewise be submitted together,
+with all imports at the top of the single submitted source file.
 
 The existing execution Web Worker hosts both .NET and Pyodide, keeping synchronous
 wrapper calls off the UI thread. There is no extra worker or shared-memory bridge,
