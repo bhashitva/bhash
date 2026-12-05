@@ -19,6 +19,10 @@ Windows, macOS, Linux, WSL या दूरस्थ VS Code होस्ट प
 
 आदेश फलक (Command Palette) के **Bhash: Open Hindi Book** और **Bhash: Open Hindi API Reference** अपने नाम के हिन्दी संसाधन खोलते हैं। दूसरे संस्करण के लिए दस्तावेज़ का भाषा परिवर्तन लिंक लें।
 
+## 0.31.0 में नया
+
+इसमें संकलक 0.31.0 के JVM, .NET और ब्राउज़र/Pyodide पर प्रकारयुक्त पाइथन आवरण, नामित तर्क और वस्तु क्रियाएँ हैं। भरोसेमंद CPython सेटअप, NumPy/pandas कार्यप्रवाह, आलेख और ब्राउज़र सीमाओं के लिए [पाइथन मार्गदर्शिका](https://github.com/bhashitva/bhash/blob/main/docs/python-interop.md) देखें। सुरक्षा सुधार और पैकेज खोज भी शामिल हैं।
+
 <a id="whats-new-in-0302--इस-रिलीज़-में"></a>
 
 <a id="whats-new-in-0302"></a>
