@@ -59,9 +59,9 @@ def main():
             client.wait_for_ready(timeout=30)
             generated = Path(__file__).resolve().parents[2] / "src/test/resources/python/typed-wrappers/src/generated.bhash"
             execute(client, generated.read_text(encoding="utf-8"))
-            execute(client, "लिखो(पाइउदाहरण.वर्गमूल(९.०));", streams="३.०\n")
-            execute(client, "स्थिर लिपिमान = नया सूची<पूर्णांक>{३,१,२};")
-            execute(client, "लिखो(जेसन.पाठबनाओ(पाइउदाहरण.क्रमित(लिपिमान, सत्य)));", streams="[3,2,1]\n")
+            execute(client, "स्थिर लिपिफल = पाइउदाहरण.वर्गमूल(९.०);")
+            execute(client, "लिखो(लिपिफल);", streams="३.०\n")
+            execute(client, "स्थिर लिपिमान = नया सूची<पूर्णांक>{३,१,२}; लिखो(जेसन.पाठबनाओ(पाइउदाहरण.क्रमित(लिपिमान, सत्य)));", streams="[3,2,1]\n")
             execute(client, 'पाइउदाहरण.वर्गमूल("nine");', status="error")
             execute(client, "स्थिर लिपिवस्तु = पाइउदाहरण.वस्तुबनाओ(१);")
             execute(client, "पाइउदाहरण.गिनतीरखो(लिपिवस्तु, ७); लिखो(पाइउदाहरण.गिनतीपाओ(लिपिवस्तु));", streams="७\n")

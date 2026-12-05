@@ -1369,16 +1369,16 @@
     },
     {
       "path": "docs/python-wrappers.en.md",
-      "sha256": "1d03178cc91076356228d1151ba87929e92836ab27a113112b9d700a2256c864",
-      "bytes": 8120,
+      "sha256": "2369b1b62faf2eefac0b1dc77d762cc5aaafddef2bd2d9b050f0be5ec950f20b",
+      "bytes": 8325,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-wrappers.md"
     },
     {
       "path": "docs/python-wrappers.md",
-      "sha256": "a9213d5f8c94cd944dd0f58481bcec27df8fd4314ad1964de4b5249e16ef8896",
-      "bytes": 14954,
+      "sha256": "80fdbfbed62d35396434fe1fb6b14297a58d64ce8c308e1f429f009dc171a46a",
+      "bytes": 15399,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-wrappers.en.md"

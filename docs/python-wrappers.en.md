@@ -13,6 +13,9 @@ compilation work without Python installed. Execution requires the trusted local
 CPython environment described in [setup](python-interop.en.md), selected through
 `BHASH_PYTHON`. These wrappers support the local JVM and its Jupyter kernel.
 CLR, native and browser targets remain unsupported.
+In Jupyter, generated class declarations, scalar values and Python handles
+persist across cells. Lists and maps remain cell-local, as described in the
+[kernel's state model](../editors/jupyter/README.md).
 
 ## Generate and run
 
