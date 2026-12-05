@@ -13,6 +13,43 @@ ROOT = Path(__file__).resolve().parents[1]
 COMPILER, KERNEL = "0.31.0", "0.1.19"
 
 
+def python_examples(out):
+    examples = out / f"bhash-python-examples-{COMPILER}.zip"
+    with zipfile.ZipFile(examples, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        readme = f"""Bhash {COMPILER} Python examples / पाइथन उदाहरण
+
+Extract next to bhash-compiler-{COMPILER}.jar. Use a full JDK 17+.
+Set BHASH_PYTHON to the absolute path of trusted CPython before running.
+BHASH_PYTHON में भरोसेमंद CPython का पूरा पथ दें।
+
+java -jar bhash-compiler-{COMPILER}.jar compile examples/typed-wrappers --target jvm -o wrappers.jar
+java -jar wrappers.jar
+
+For .NET 10, compile the same project with --target clr -o wrappers-clr,
+then run: dotnet wrappers-clr/BhashProgram.dll
+
+Regeneration / फिर स्रोत बनाना:
+python scripts/generate_python_bindings.py examples/typed-wrappers/bindings.json --output examples/typed-wrappers/src/generated.bhash --check
+
+The pandas project needs a separate environment:
+python scripts/setup_python_interop.py target/python --excel
+Set BHASH_PYTHON to the printed interpreter, then compile examples/typed-wrappers-pandas.
+पांडा उदाहरण के लिए नया परिवेश बनाकर छपे व्याख्याकार का पथ BHASH_PYTHON में दें।
+"""
+        info=zipfile.ZipInfo("README.txt", (2026,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
+        archive.writestr(info,readme.encode("utf-8"))
+        paths = [ROOT / "scripts/generate_python_bindings.py", ROOT / "scripts/setup_python_interop.py",
+                 ROOT / "docs/identifier-profile.json", ROOT / "src/main/antlr4/Bhash.g4",
+                 *[ROOT/name for name in ("LICENSE","NOTICE","LICENSING.md","THIRD_PARTY_NOTICES.md")]]
+        for name in ("typed-wrappers", "typed-wrappers-pandas"):
+            paths.extend(p for p in (ROOT / "src/test/resources/python" / name).rglob("*") if p.is_file())
+        for path in sorted(paths):
+            name = path.relative_to(ROOT).as_posix().replace("src/test/resources/python/", "examples/")
+            info=zipfile.ZipInfo(name, (2026,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
+            archive.writestr(info,path.read_bytes())
+    return examples
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--providers", type=Path, required=True)
@@ -44,37 +81,7 @@ def main():
         assert f"Version: {KERNEL}" in package.read(f"bhash_jupyter-{KERNEL}.dist-info/METADATA").decode()
         assert package.read("bhash_jupyter/assets/compression.ipynb") == (ROOT / "editors/jupyter/compression.ipynb").read_bytes()
         assert package.read("bhash_jupyter/assets/python.ipynb") == (ROOT / "editors/jupyter/python.ipynb").read_bytes()
-    examples = out / f"bhash-python-examples-{COMPILER}.zip"
-    with zipfile.ZipFile(examples, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        readme = f"""Bhash {COMPILER} Python examples / पाइथन उदाहरण
-
-Extract next to bhash-compiler-{COMPILER}.jar. Use a full JDK 17+.
-Set BHASH_PYTHON to the absolute path of trusted CPython before running.
-BHASH_PYTHON में भरोसेमंद CPython का पूरा पथ दें।
-
-java -jar bhash-compiler-{COMPILER}.jar compile examples/typed-wrappers --target jvm -o wrappers.jar
-java -jar wrappers.jar
-
-For .NET 10, compile the same project with --target clr -o wrappers-clr,
-then run: dotnet wrappers-clr/BhashProgram.dll
-
-Regeneration / फिर स्रोत बनाना:
-python scripts/generate_python_bindings.py examples/typed-wrappers/bindings.json --output examples/typed-wrappers/src/generated.bhash --check
-
-The pandas project needs a separate environment:
-python scripts/setup_python_interop.py target/python --excel
-Set BHASH_PYTHON to the printed interpreter, then compile examples/typed-wrappers-pandas.
-पांडा उदाहरण के लिए नया परिवेश बनाकर छपे व्याख्याकार का पथ BHASH_PYTHON में दें।
-"""
-        info=zipfile.ZipInfo("README.txt", (2026,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
-        archive.writestr(info,readme.encode("utf-8"))
-        paths = [ROOT / "scripts/generate_python_bindings.py", ROOT / "scripts/setup_python_interop.py"]
-        for name in ("typed-wrappers", "typed-wrappers-pandas"):
-            paths.extend(p for p in (ROOT / "src/test/resources/python" / name).rglob("*") if p.is_file())
-        for path in sorted(paths):
-            name = path.relative_to(ROOT).as_posix().replace("src/test/resources/python/", "examples/")
-            info=zipfile.ZipInfo(name, (2026,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
-            archive.writestr(info,path.read_bytes())
+    examples = python_examples(out)
     files = {f"bhash-compiler-{COMPILER}.jar": jar, vsix.name: vsix, wheel.name: wheel, examples.name: examples,
              "hindi-starter.ipynb": ROOT / "editors/jupyter/पहली-नोटबुक.ipynb",
              "python.ipynb": ROOT / "editors/jupyter/python.ipynb",

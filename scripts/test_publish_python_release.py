@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 SCRIPT=Path(__file__).with_name('publish_python_release.py')
@@ -14,6 +15,20 @@ spec=importlib.util.spec_from_file_location('publisher',SCRIPT)
 publisher=importlib.util.module_from_spec(spec);spec.loader.exec_module(publisher)
 
 class ReleasePublicationTest(unittest.TestCase):
+    def test_examples_archive_runs_the_generator_without_a_checkout(self):
+        stage_spec=importlib.util.spec_from_file_location('platform_stage',SCRIPT.with_name('stage_platform_release.py'))
+        stage=importlib.util.module_from_spec(stage_spec);stage_spec.loader.exec_module(stage)
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);archive=stage.python_examples(root);original=archive.read_bytes()
+            self.assertEqual(original,stage.python_examples(root).read_bytes())
+            with zipfile.ZipFile(archive) as bundle:bundle.extractall(root/'consumer')
+            consumer=root/'consumer'
+            result=subprocess.run([sys.executable,str(consumer/'scripts/generate_python_bindings.py'),
+                str(consumer/'examples/typed-wrappers/bindings.json'),'--output',
+                str(consumer/'examples/typed-wrappers/src/generated.bhash'),'--check'],capture_output=True)
+            self.assertEqual(0,result.returncode,result.stderr.decode('utf-8',errors='replace'))
+            self.assertTrue((consumer/'LICENSE').is_file())
+
     def test_checksums_reject_tampered_and_omitted_payloads(self):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary);(root/'payload').write_bytes(b'expected')
