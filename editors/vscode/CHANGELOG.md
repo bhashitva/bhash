@@ -4,7 +4,7 @@
 
 ## 0.31.0
 
-- Bundle compiler 0.31.0 with typed Python wrappers on JVM, .NET and browser/Pyodide.
+- Bundle compiler 0.31.0 supporting typed Python wrappers on JVM, .NET and browser/Pyodide. The generator and example projects are a separate [Python examples ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-python-examples-0.31.0.zip).
 - Include keywords, constructors, methods, attributes, pandas/Excel workflows and notebook charts.
 - Refresh Hindi/English Python guides and offline API lookup; retain the 0.30.2 security fixes.
 

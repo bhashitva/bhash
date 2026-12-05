@@ -15,6 +15,14 @@ spec=importlib.util.spec_from_file_location('publisher',SCRIPT)
 publisher=importlib.util.module_from_spec(spec);spec.loader.exec_module(publisher)
 
 class ReleasePublicationTest(unittest.TestCase):
+    def test_only_empty_draft_starters_can_be_recovered(self):
+        asset={'name':'payload','state':'starter','size':0,'id':123}
+        self.assertTrue(publisher.recoverable_starter({'draft':True},asset))
+        self.assertFalse(publisher.recoverable_starter({'draft':False},{**asset,'state':'uploaded','size':42}))
+        for release,changes in [({'draft':False},{}),({'draft':True},{'size':1}),({'draft':True},{'state':'unknown'}),({'draft':True},{'id':0})]:
+            with self.subTest(release=release,changes=changes),self.assertRaises(AssertionError):
+                publisher.recoverable_starter(release,{**asset,**changes})
+
     def test_examples_archive_runs_the_generator_without_a_checkout(self):
         stage_spec=importlib.util.spec_from_file_location('platform_stage',SCRIPT.with_name('stage_platform_release.py'))
         stage=importlib.util.module_from_spec(stage_spec);stage_spec.loader.exec_module(stage)

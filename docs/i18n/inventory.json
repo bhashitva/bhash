@@ -313,8 +313,8 @@
     },
     {
       "path": "book/README.en.md",
-      "sha256": "1a38f022fc30025bb2e4351f6ed49ae5031682e0188042795d4348b414bdabbc",
-      "bytes": 3745,
+      "sha256": "57b1387380570828cba2fd7f1c551c9785622eeee323bfeb225c14b83a1e64fe",
+      "bytes": 3769,
       "status": "paired",
       "language": "en",
       "counterpart": "book/README.md"
@@ -745,8 +745,8 @@
     },
     {
       "path": "docs/language-spec-hi.md",
-      "sha256": "f14f4fc34e48e7d6eaefe818fe07b883ea246e49d231d199b49f0dd4da428922",
-      "bytes": 71432,
+      "sha256": "e5450e57c25ddde990ea946c619700f8783fbe10d7c79dd2ad6217598144fb47",
+      "bytes": 71437,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/language-spec.md"
@@ -1753,32 +1753,32 @@
     },
     {
       "path": "editors/vscode/CHANGELOG-hi.md",
-      "sha256": "598c705b326dd67ee03336256e3943f62616362e6b44bfa17e4b5ac5881160e2",
-      "bytes": 35556,
+      "sha256": "ddf61c8a35617b4e97ec98186ec937ce001b38bf8d07cdafe2864f0d36ea8e2a",
+      "bytes": 35836,
       "status": "paired",
       "language": "hi",
       "counterpart": "editors/vscode/CHANGELOG.md"
     },
     {
       "path": "editors/vscode/CHANGELOG.md",
-      "sha256": "817c0ebaee1d605bf9f297f8d914adebc08d3e95f515e7923bcb5b01101733e6",
-      "bytes": 20167,
+      "sha256": "aa54fd7db1c3818128d25fe78538f10a93e86279c7c0d997fa9b5d4e00f05f3c",
+      "bytes": 20346,
       "status": "paired",
       "language": "en",
       "counterpart": "editors/vscode/CHANGELOG-hi.md"
     },
     {
       "path": "editors/vscode/README-hi.md",
-      "sha256": "d2ca091ac8038a0c59d4e661ed2668cc059846178b79927b5c92fb73a2e5ddf9",
-      "bytes": 63477,
+      "sha256": "b343c0640bda34c3582fc902c2c34c0cd1a25129517cfbd91f701c2ac97a4a0e",
+      "bytes": 63769,
       "status": "paired",
       "language": "hi",
       "counterpart": "editors/vscode/README.md"
     },
     {
       "path": "editors/vscode/README.md",
-      "sha256": "b96ca15ff2865a7f3317b3813c4a43cb790c5060da0f5181954a0617103997de",
-      "bytes": 36761,
+      "sha256": "78edec84ad41fc69f40ee93a0c143a98fc5a98d6e2cf62b1a93d0ee37b1a2555",
+      "bytes": 36957,
       "status": "paired",
       "language": "en",
       "counterpart": "editors/vscode/README-hi.md"

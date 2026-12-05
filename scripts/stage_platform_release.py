@@ -29,6 +29,9 @@ For .NET 10, compile the same project with --target clr -o wrappers-clr,
 then run: dotnet wrappers-clr/BhashProgram.dll
 
 Regeneration / फिर स्रोत बनाना:
+python scripts/generate_python_bindings.py examples/typed-wrappers/bindings.json --output examples/typed-wrappers/src/generated.bhash
+
+Verification only / केवल जाँच:
 python scripts/generate_python_bindings.py examples/typed-wrappers/bindings.json --output examples/typed-wrappers/src/generated.bhash --check
 
 The pandas project needs a separate environment:

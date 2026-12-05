@@ -22,7 +22,7 @@ The Command Palette commands **Bhash: Open Hindi Book** and **Bhash: Open Hindi 
 
 ## What's new in 0.31.0
 
-This release bundles compiler 0.31.0 with generated typed Python wrappers for JVM, .NET and browser/Pyodide, including keyword arguments and object operations. See the [Python guide](https://github.com/bhashitva/bhash/blob/main/docs/python-interop.en.md) for trusted CPython setup, NumPy/pandas workflows, charts and browser limits. Existing security fixes and package search remain included.
+This release bundles compiler 0.31.0, which supports generated typed Python wrappers for JVM, .NET and browser/Pyodide, including keyword arguments and object operations. Download the generator and example projects separately in the [Python examples ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-python-examples-0.31.0.zip). See the [Python guide](https://github.com/bhashitva/bhash/blob/main/docs/python-interop.en.md) for trusted CPython setup, NumPy/pandas workflows, charts and browser limits. Existing security fixes and package search remain included.
 
 ## What's new in 0.30.2
 

@@ -34,6 +34,12 @@ def tag_sha(tag):
     rows=[line.split() for line in result.stdout.splitlines()]
     return next((sha for sha,ref in rows if ref.endswith("^{}")),rows[0][0] if rows else None)
 
+def recoverable_starter(release, asset):
+    if asset["state"] == "uploaded":
+        return False
+    assert release["draft"] and asset["state"] == "starter" and asset["size"] == 0 and type(asset["id"]) is int and asset["id"] > 0, f"Unsafe incomplete asset: {asset['name']}"
+    return True
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory",type=Path)
@@ -72,18 +78,34 @@ def main():
                 assert pushed.returncode==0 or tag_sha(tag)==args.source_sha,pushed.stderr
             assert tag_sha(tag)==args.source_sha
         # Prepare all drafts and compare existing remote bytes before uploading.
+        starters=[]
         for tag,title,directory in staged:
             existing=run("gh","release","view",tag,"--json","assets,isDraft",check=False)
             if existing.returncode:
                 assert "release not found" in existing.stderr.lower(),existing.stderr
                 note=work/(tag+".md");note.write_text(notes,encoding="utf-8")
                 run("gh","release","create",tag,"--verify-tag","--draft","--title",title,"--notes-file",str(note))
-                assets=[]
-            else:assets=json.loads(existing.stdout)["assets"]
+            # REST exposes upload state, which gh release view omits.
+            release=json.loads(run("gh","api",f"repos/{{owner}}/{{repo}}/releases/tags/{tag}").stdout)
+            assets=release["assets"]
             expected={p.name for p in directory.iterdir()}
             saved=work/(tag+"-remote");saved.mkdir()
             for asset in assets:
                 name=asset["name"];assert name in expected,f"Unexpected asset {tag}/{name}"
+                if recoverable_starter(release,asset):
+                    starters.append((tag,asset["id"],name,directory,saved));continue
+                run("gh","release","download",tag,"--pattern",name,"--dir",str(saved))
+                assert (saved/name).read_bytes()==(directory/name).read_bytes(),f"Conflicting asset {tag}/{name}"
+        # A 502 can leave an empty starter. Recheck before deleting only that
+        # unfinished draft upload; completed assets always require equal bytes.
+        for tag,asset_id,name,directory,saved in starters:
+            release=json.loads(run("gh","api",f"repos/{{owner}}/{{repo}}/releases/tags/{tag}").stdout)
+            asset=next((a for a in release["assets"] if a["id"]==asset_id),None)
+            if asset is None:continue
+            assert asset["name"]==name
+            if recoverable_starter(release,asset):
+                run("gh","api",f"repos/{{owner}}/{{repo}}/releases/assets/{asset_id}","--method","DELETE")
+            else:
                 run("gh","release","download",tag,"--pattern",name,"--dir",str(saved))
                 assert (saved/name).read_bytes()==(directory/name).read_bytes(),f"Conflicting asset {tag}/{name}"
         for tag,_,directory in staged:

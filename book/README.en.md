@@ -17,7 +17,7 @@ If you are programming for the first time, read the chapters in order. In each c
 - [Download the Hindi book (PDF)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi.pdf)
 - [Download the Hindi tutorials, examples, and notebooks (ZIP)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi-offline.zip)
 
-Both editions include the Python interoperability release. The PDF contains chapters and their references, the Hindi API reference, tutorials, and complete code examples. Chapter links lead directly to the correct appendix section or file. For original runnable files, extract the ZIP and open `index.html` in a browser.
+Both editions include the Python interoperability release. The PDF contains chapters and their references, the API reference in the corresponding language, tutorials, and complete code examples. Chapter links lead directly to the correct appendix section or file. For original runnable files, extract the ZIP and open `index.html` in a browser.
 
 <a id="विषय-सूची"></a>
 

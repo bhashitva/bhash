@@ -21,7 +21,7 @@ Windows, macOS, Linux, WSL या दूरस्थ VS Code होस्ट प
 
 ## 0.31.0 में नया
 
-इसमें संकलक 0.31.0 के JVM, .NET और ब्राउज़र/Pyodide पर प्रकारयुक्त पाइथन आवरण, नामित तर्क और वस्तु क्रियाएँ हैं। भरोसेमंद CPython सेटअप, NumPy/pandas कार्यप्रवाह, आलेख और ब्राउज़र सीमाओं के लिए [पाइथन मार्गदर्शिका](https://github.com/bhashitva/bhash/blob/main/docs/python-interop.md) देखें। सुरक्षा सुधार और पैकेज खोज भी शामिल हैं।
+बंडल संकलक 0.31.0 JVM, .NET और ब्राउज़र/Pyodide पर प्रकारयुक्त पाइथन आवरण, नामित तर्क और वस्तु क्रियाओं का समर्थन करता है। जनक और उदाहरण परियोजनाएँ अलग [पाइथन उदाहरण ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-python-examples-0.31.0.zip) में डाउनलोड करें। भरोसेमंद CPython सेटअप, NumPy/pandas कार्यप्रवाह, आलेख और ब्राउज़र सीमाओं के लिए [पाइथन मार्गदर्शिका](https://github.com/bhashitva/bhash/blob/main/docs/python-interop.md) देखें। सुरक्षा सुधार और पैकेज खोज भी शामिल हैं।
 
 <a id="whats-new-in-0302--इस-रिलीज़-में"></a>
 
