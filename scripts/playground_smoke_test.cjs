@@ -5,9 +5,10 @@ const path = require('node:path');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
+const dataRoot=path.resolve(process.env.BHASH_PLAYGROUND_TEST_DATA||'target/playground-e2e');
 const server = spawn('java', ['-cp', 'target/bhash-compiler-0.1.0-SNAPSHOT.jar', 'dev.bhash.playground.PlaygroundServer'], {
   env: {...process.env, PORT:'0', BHASH_ORIGIN:'http://localhost:0', BHASH_RUN_ORIGIN:'http://127.0.0.1:0',
-    BHASH_DATA: path.resolve('target/playground-e2e'), BHASH_WASM_OFFLINE:'true', BHASH_REQUESTS_PER_MINUTE:'120'}, stdio:['ignore','pipe','pipe']
+    BHASH_DATA: dataRoot, BHASH_WASM_OFFLINE:'true', BHASH_REQUESTS_PER_MINUTE:'120'}, stdio:['ignore','pipe','pipe']
 });
 let logs=''; server.stderr.on('data', data => {logs+=data;});
 (async () => {
@@ -62,9 +63,9 @@ let logs=''; server.stderr.on('data', data => {logs+=data;});
       const responses=await page.request.get(origin+'/api/config');assert.equal(responses.status(),200);
       // Worker resources are not necessarily exposed in parent performance entries;
       // inspect the immutable configuration and validate origins through HTTP instead.
-      const artifacts=fs.readdirSync('target/playground-e2e/artifacts');
-      const directory=artifacts.find(id=>fs.existsSync(path.join('target/playground-e2e/artifacts',id,'browser-host-config.js')));
-      const config=fs.readFileSync(path.join('target/playground-e2e/artifacts',directory,'browser-host-config.js'),'utf8');
+      const artifacts=fs.readdirSync(path.join(dataRoot,'artifacts'));
+      const directory=artifacts.find(id=>fs.existsSync(path.join(dataRoot,'artifacts',id,'browser-host-config.js')));
+      const config=fs.readFileSync(path.join(dataRoot,'artifacts',directory,'browser-host-config.js'),'utf8');
       const runtimePath=config.match(/"(\/browser-host\/[a-f0-9]{64}\/)/)[1]+'_framework/dotnet.js';
       assert.equal((await page.request.get(origin+runtimePath)).status(),404);
       const runtime=await page.request.get(origin.replace('localhost','127.0.0.1')+runtimePath);
