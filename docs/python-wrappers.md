@@ -8,8 +8,8 @@
 पाइथन परिणाम की जाँच निष्पादन के समय होती है, जिसमें भीतर की संग्रह सामग्री
 भी शामिल है।
 
-जनक पाइथन पैकेज आयात या निरीक्षण नहीं करता। स्रोत बनाना और JVM संकलन पाइथन
-स्थापित किए बिना हो सकता है। चलाने के लिए [सेटअप](python-interop.md) का
+जनक चलाने के लिए पाइथन चाहिए, लेकिन वह लक्ष्य पैकेज आयात या निरीक्षण नहीं करता।
+बने स्रोत का JVM संकलन पाइथन स्थापित किए बिना हो सकता है। चलाने के लिए [सेटअप](python-interop.md) का
 विश्वसनीय स्थानीय CPython परिवेश चाहिए; उसे `BHASH_PYTHON` से चुनें। ये आवरण
 स्थानीय JVM और उसके Jupyter कर्नेल में चलते हैं। CLR, नेटिव और ब्राउज़र लक्ष्य
 अभी समर्थित नहीं हैं।
@@ -19,7 +19,7 @@ Jupyter में बने वर्ग की घोषणा, अदिश �
 
 ## स्रोत बनाएँ और चलाएँ
 
-यह मानचित्रण `bindings.json` में रखें:
+`target/my-python-wrappers` बनाएँ और यह मानचित्रण वहाँ `bindings.json` में रखें:
 
 ```json
 {"schema":1,"class":"पाइउदाहरण","functions":[{"name":"वर्गमूल","module":"math","function":"sqrt","parameters":[{"name":"इनपुट","type":"number"}],"result":"number"}]}
@@ -28,8 +28,8 @@ Jupyter में बने वर्ग की घोषणा, अदिश �
 भंडार के मूल से [जनक](../scripts/generate_python_bindings.py) चलाएँ:
 
 ```sh
-python scripts/generate_python_bindings.py bindings.json --output src/generated.bhash
-python scripts/generate_python_bindings.py bindings.json --output src/generated.bhash --check
+python scripts/generate_python_bindings.py target/my-python-wrappers/bindings.json --output target/my-python-wrappers/src/generated.bhash
+python scripts/generate_python_bindings.py target/my-python-wrappers/bindings.json --output target/my-python-wrappers/src/generated.bhash --check
 ```
 
 बना हुआ वर्ग `वर्गमूल(इनपुट: दशमलव) -> दशमलव` को सार्वजनिक साझा विधि के
@@ -41,7 +41,22 @@ python scripts/generate_python_bindings.py bindings.json --output src/generated.
 }
 ```
 
-`bhash.project` में `sources=src` दें। पूरा चलने योग्य
+`target/my-python-wrappers` के भीतर आह्वान `src/main.bhash` में रखें और यह
+`bhash.project` बनाएँ:
+
+```properties
+name=python-wrappers
+sources=src
+```
+
+भंडार के मूल से वह परियोजना संकलित करें और चलाएँ:
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile target/my-python-wrappers --target jvm -o target/my-python-wrappers.jar
+java -jar target/my-python-wrappers.jar
+```
+
+तैयार उदाहरण के लिए पूरा चलने योग्य
 [मानक संहिता प्रकल्प](../src/test/resources/python/typed-wrappers/bhash.project),
 उसका [मानचित्रण](../src/test/resources/python/typed-wrappers/bindings.json),
 [बना वर्ग](../src/test/resources/python/typed-wrappers/src/generated.bhash),
@@ -79,7 +94,12 @@ UTF-8 सामग्री स्थिर रहती है। सत्य�
 | `handle` | `पाइथनवस्तु` | वर्तमान पाइथन सत्र का गैर-रिक्त अपारदर्शी हैंडल |
 | `void` | `शून्य` | केवल परिणाम; पाइथन को `None` लौटाना होगा |
 
-लौटाई सूची और मानचित्र घोषित भाष तत्व प्रकारों के साथ नए बनते हैं। `number`
+लौटाई सूची और मानचित्र घोषित भाष तत्व प्रकारों के साथ नए बनते हैं।
+परिणाम के संग्रह बंधन क्रमांकन से पहले पाइथन संग्रह आकार और शब्दकोश की पाठ
+कुंजियाँ जाँचते हैं, जिसमें सूची या मानचित्र के भीतर प्रकारयुक्त मानचित्र भी हैं।
+गैर-पाठ कुंजियाँ JSON पाठ में बदलने के बजाय अस्वीकृत होती हैं। बने बंधन का
+`resultShape` ये संग्रह जाँच देता है; अदिश और तत्व जाँच बने भाष स्रोत में रहती है।
+`number`
 तत्व के लिए JSON पूर्णांक `दशमलव` में बदलता है। पूर्णांक परिणाम `3.0` स्वीकार
 नहीं करता, भले उसका गणितीय मान पूर्णांक हो; सीमा से बाहर संख्या गोल होने के
 बजाय विफल होती है। गतिशील मान, चक्र, गहराई और अपरिमित संख्याओं पर JSON कोडेक

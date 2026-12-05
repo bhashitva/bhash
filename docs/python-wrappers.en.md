@@ -8,8 +8,9 @@ handle argument lists. The compiler checks arguments and return types through
 its normal resolver. Python results are checked at runtime, including nested
 collection elements.
 
-The generator does not import or inspect Python packages. Generation and JVM
-compilation work without Python installed. Execution requires the trusted local
+The generator requires Python, but does not import or inspect target packages.
+JVM compilation of the generated source works without Python installed.
+Execution requires the trusted local
 CPython environment described in [setup](python-interop.en.md), selected through
 `BHASH_PYTHON`. These wrappers support the local JVM and its Jupyter kernel.
 CLR, native and browser targets remain unsupported.
@@ -19,7 +20,7 @@ persist across cells. Lists and maps remain cell-local, as described in the
 
 ## Generate and run
 
-Save this mapping as `bindings.json`:
+Create `target/my-python-wrappers` and save this mapping there as `bindings.json`:
 
 ```json
 {"schema":1,"class":"पाइउदाहरण","functions":[{"name":"वर्गमूल","module":"math","function":"sqrt","parameters":[{"name":"इनपुट","type":"number"}],"result":"number"}]}
@@ -28,8 +29,8 @@ Save this mapping as `bindings.json`:
 Run the [generator](../scripts/generate_python_bindings.py) from the repository root:
 
 ```sh
-python scripts/generate_python_bindings.py bindings.json --output src/generated.bhash
-python scripts/generate_python_bindings.py bindings.json --output src/generated.bhash --check
+python scripts/generate_python_bindings.py target/my-python-wrappers/bindings.json --output target/my-python-wrappers/src/generated.bhash
+python scripts/generate_python_bindings.py target/my-python-wrappers/bindings.json --output target/my-python-wrappers/src/generated.bhash --check
 ```
 
 The generated class exposes `वर्गमूल(इनपुट: दशमलव) -> दशमलव` as a public static
@@ -41,7 +42,22 @@ method. Put the caller in the same multi-file project:
 }
 ```
 
-Use a `bhash.project` with `sources=src`; see the complete runnable
+Inside `target/my-python-wrappers`, save the caller as `src/main.bhash` and create
+this `bhash.project`:
+
+```properties
+name=python-wrappers
+sources=src
+```
+
+Compile and run that project from the repository root:
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile target/my-python-wrappers --target jvm -o target/my-python-wrappers.jar
+java -jar target/my-python-wrappers.jar
+```
+
+For a ready-to-run example, see the complete
 [standard-library project](../src/test/resources/python/typed-wrappers/bhash.project),
 its [mapping](../src/test/resources/python/typed-wrappers/bindings.json),
 [generated class](../src/test/resources/python/typed-wrappers/src/generated.bhash),
@@ -80,6 +96,11 @@ optional `keyword` specifying the Python keyword name.
 | `void` | `शून्य` | Result only; Python must return `None` |
 
 Returned lists and maps are rebuilt with their declared Bhash element types.
+Generated container bindings check the Python container shape and text dictionary
+keys before serialization, including typed maps nested inside lists or maps.
+Non-text keys are rejected instead of being coerced into JSON strings.
+The generated `resultShape` binding metadata supplies these container checks;
+scalar and element checks remain in the generated Bhash code.
 For a `number` element, an integer JSON result is converted to `दशमलव`.
 Integer results do not accept `3.0`, even when mathematically integral, and
 out-of-range integers fail rather than round. JSON codec limits also apply to

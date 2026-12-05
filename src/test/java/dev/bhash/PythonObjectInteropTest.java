@@ -45,6 +45,33 @@ class PythonObjectInteropTest {
     }
 
     @Test
+    void resultShapesRejectMapKeyCoercionAndPreserveLegacyJson() throws Exception {
+        for (String shape : List.of("map", "list/map", "map/map")) {
+            var binding = new PythonSession.Binding("ast", "literal_eval", List.of(JSON), R_JSON,
+                CALL, List.of(""), shape);
+            String invalid = shape.equals("map") ? "{1:7}" : shape.equals("list/map") ? "[{1:7}]" : "{'x':{1:7}}";
+            String valid = invalid.replace("1:", "'one':");
+            try (var worker = session()) {
+                assertTrue(assertThrows(IOException.class, () -> worker.call(binding, new JsonPrimitive(invalid)))
+                    .getMessage().contains("text keys"));
+                assertNotNull(worker.call(binding, new JsonPrimitive(valid)));
+                assertThrows(IOException.class, () -> worker.call(binding, new JsonPrimitive("None")));
+                assertNotNull(worker.call(binding, new JsonPrimitive(valid)));
+            }
+        }
+        var legacy = binding(CALL, "ast", "literal_eval", List.of(JSON), R_JSON, "");
+        try (var worker = session()) {
+            assertEquals(JsonParser.parseString("{\"1\":7}"), worker.call(legacy, new JsonPrimitive("{1:7}")));
+        }
+        for (String shape : List.of("list//map", "array", "map/", "list/list/list/list/list/list/list")) {
+            assertThrows(IllegalArgumentException.class, () -> new PythonSession.Binding("builtins", "dict",
+                List.of(), R_JSON, CALL, List.of(), shape));
+        }
+        assertThrows(IllegalArgumentException.class, () -> new PythonSession.Binding("builtins", "dict",
+            List.of(), R_HANDLE, CALL, List.of(), "map"));
+    }
+
+    @Test
     void constructorsKeywordsMethodsAndAttributesShareObjects() throws Exception {
         var list = binding(CONSTRUCT, "builtins", "list", List.of(JSON), R_HANDLE, "");
         var key = binding(CONSTRUCT, "operator", "attrgetter", List.of(JSON), R_HANDLE, "");
@@ -187,6 +214,10 @@ class PythonObjectInteropTest {
     @Test
     void malformedDeclarationsFailWithoutStartingPython(@TempDir Path temp) throws Exception {
         var cases = List.of(
+            "{\"module\":\"builtins\",\"function\":\"dict\",\"parameters\":[],\"result\":\"json\",\"resultShape\":false}",
+            "{\"module\":\"builtins\",\"function\":\"dict\",\"parameters\":[],\"result\":\"json\",\"resultShape\":\"\"}",
+            "{\"module\":\"builtins\",\"function\":\"dict\",\"parameters\":[],\"result\":\"json\",\"resultShape\":\"map//list\"}",
+            "{\"module\":\"builtins\",\"function\":\"dict\",\"parameters\":[],\"result\":\"handle\",\"resultShape\":\"map\"}",
             "{\"operation\":\"unknown\",\"function\":\"x\",\"parameters\":[],\"result\":\"json\"}",
             "{\"operation\":\"construct\",\"module\":\"builtins\",\"function\":\"list\",\"parameters\":[],\"result\":\"json\"}",
             "{\"operation\":\"method\",\"function\":\"sort\",\"parameters\":[\"json\"],\"result\":\"json\"}",

@@ -30,6 +30,14 @@ parameter. Choose the entry point that matches the declared result.
 | `पाइथनबंधन.दशमलवपाओ` | Finite `दशमलव` |
 | `पाइथनबंधन.पाठपाओ` | JSON `पाठ` |
 
+Generated wrappers can add optional `resultShape` metadata for `result: "json"`.
+It is a slash-separated chain of one to six container names, `list` or `map`;
+for example `list/map` checks a sequence of dictionaries before JSON encoding.
+`list` accepts Python lists and tuples; `map` requires dictionaries whose keys
+are already text, preventing JSON's numeric-key coercion. Each level checks all
+items or dictionary values. Leaf scalar checks belong to the generated wrapper.
+Omitting this field preserves the existing JSON behavior.
+
 <a id="keywords-and-objects"></a>
 
 ## Keyword arguments and object operations

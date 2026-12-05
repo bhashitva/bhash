@@ -16,7 +16,7 @@ PYTHON_NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
 PREFIX = "आंतरिकपाइ_"
 TYPES = {"text": "पाठ", "integer": "पूर्णांक", "number": "दशमलव",
          "boolean": "तार्किक", "json": "सर्ववस्तु", "handle": "पाइथनवस्तु", "void": "शून्य"}
-RESERVED = set(TYPES.values()) | {"सूची", "मानचित्र", "जेसन", "पाइथनबंधन", "अपवाद"}
+RESERVED = set(TYPES.values()) | {"सरणी", "सूची", "मानचित्र", "बाइटबफ़र", "जेसन", "पाइथनबंधन", "अपवाद"}
 MAX_BYTES = 1_048_576
 
 
@@ -142,6 +142,12 @@ def validate(schema):
                    "result": "handle" if result[0] == "handle" else "number" if result[0] == "number" else "json"}
         if "module" in item:
             binding["module"] = item["module"]
+        containers, leaf = [], result
+        while leaf[0] in ("list", "map"):
+            containers.append(leaf[0])
+            leaf = leaf[1]
+        if containers:
+            binding["resultShape"] = "/".join(containers)
         for _, kind, keyword in parameters:
             wire = "handle" if kind[0] == "handle" else "json"
             binding["parameters"].append(wire if keyword is None else {"name": keyword, "type": wire})

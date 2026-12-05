@@ -1305,16 +1305,16 @@
     },
     {
       "path": "docs/python-bindings.en.md",
-      "sha256": "f30453d2a27bc73cb86d0e52130fb11cf0533106456412f4a70807e609619872",
-      "bytes": 8482,
+      "sha256": "a17586ef497c4f52023f408be82429728f924ad3b5fba1e31d601d11669b9f42",
+      "bytes": 9018,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-bindings.md"
     },
     {
       "path": "docs/python-bindings.md",
-      "sha256": "77960be5830a2b6219e3accc3c2e28723ca41194bcdc6ac2c8c42963a6b91727",
-      "bytes": 16043,
+      "sha256": "0aa0f7612ac582b67264b818f29d908d2d57549ce98ce429214d684ab64c5a5d",
+      "bytes": 17168,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-bindings.en.md"
@@ -1369,16 +1369,16 @@
     },
     {
       "path": "docs/python-wrappers.en.md",
-      "sha256": "2369b1b62faf2eefac0b1dc77d762cc5aaafddef2bd2d9b050f0be5ec950f20b",
-      "bytes": 8325,
+      "sha256": "83dada5e252b5536df567bcf15377e7beeadfaa298aeaa4fb5b10fa213321718",
+      "bytes": 9248,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-wrappers.md"
     },
     {
       "path": "docs/python-wrappers.md",
-      "sha256": "80fdbfbed62d35396434fe1fb6b14297a58d64ce8c308e1f429f009dc171a46a",
-      "bytes": 15399,
+      "sha256": "e97b0fe71da4196e4abc47e1330ce8ad9a45f0933018b474bccf0bf43a7f862e",
+      "bytes": 16961,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-wrappers.en.md"

@@ -283,6 +283,27 @@
       "result": "void"
     },
     {
+      "name": "पाइथनसेमानचित्र",
+      "module": "ast",
+      "function": "literal_eval",
+      "parameters": [{"name":"सामग्री","type":"text"}],
+      "result": {"map":"integer"}
+    },
+    {
+      "name": "पाइथनसेसूची",
+      "module": "ast",
+      "function": "literal_eval",
+      "parameters": [{"name":"सामग्री","type":"text"}],
+      "result": {"list":{"map":"integer"}}
+    },
+    {
+      "name": "पाइथनसेसमूह",
+      "module": "ast",
+      "function": "literal_eval",
+      "parameters": [{"name":"सामग्री","type":"text"}],
+      "result": {"map":{"map":"integer"}}
+    },
+    {
       "name": "जेसनसेमान",
       "module": "json",
       "function": "loads",

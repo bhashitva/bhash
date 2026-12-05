@@ -49,6 +49,23 @@ def invoke(request, handles, providers):
     return None
 
 
+def validate_result_shape(value, containers):
+    if not containers:
+        return
+    if containers[0] == "map":
+        if not isinstance(value, dict) or not all(isinstance(key, str) for key in value):
+            raise TypeError("Expected a Python dictionary with text keys")
+        values = value.values()
+    elif containers[0] == "list":
+        if not isinstance(value, (list, tuple)):
+            raise TypeError("Expected a Python list or tuple")
+        values = value
+    else:
+        raise ValueError("Unknown result shape container")
+    for item in values:
+        validate_result_shape(item, containers[1:])
+
+
 def serve():
     providers = {"_bhash_excel": EXCEL_BINDINGS, "_bhash_plot": PLOT_BINDINGS}
     # Keep library output and accidental reads away from the protocol pipes.
@@ -78,6 +95,11 @@ def serve():
                     if kind == "handle" and len(handles) >= MAX_HANDLES:
                         raise ValueError("Python object limit reached")
                     value = invoke(request, handles, providers)
+                    if "resultShape" in request:
+                        containers = request["resultShape"].split("/")
+                        if kind != "json" or not 1 <= len(containers) <= 6:
+                            raise ValueError("Invalid result shape")
+                        validate_result_shape(value, containers)
                     if kind == "handle":
                         created = next_handle
                         handles[created] = value

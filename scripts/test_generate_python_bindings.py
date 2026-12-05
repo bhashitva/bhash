@@ -35,7 +35,7 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
         self.assertNotIn("missing_python_package_for_offline_generation", sys.modules)
 
     def test_invalid_names_and_injection_are_rejected(self):
-        for name in ("", "x; लिखो(1)", "मान", "जेसन", "आंतरिकपाइ_लिख0", "e\u0301", "x\u200dy"):
+        for name in ("", "x; लिखो(1)", "मान", "सरणी", "बाइटबफ़र", "जेसन", "आंतरिकपाइ_लिख0", "e\u0301", "x\u200dy"):
             with self.subTest(name=name):
                 schema = copy.deepcopy(self.schema)
                 schema["class"] = name
@@ -109,6 +109,12 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
             manifest.write_text('{"schema":false}', encoding="utf-8")
             self.assertNotEqual(0, run().returncode)
             self.assertEqual(prior, output.read_bytes())
+            for reserved in ("सरणी", "बाइटबफ़र"):
+                schema = copy.deepcopy(self.schema)
+                schema["class"] = reserved
+                manifest.write_text(json.dumps(schema, ensure_ascii=False), encoding="utf-8")
+                self.assertNotEqual(0, run().returncode)
+                self.assertEqual(prior, output.read_bytes())
             manifest.write_bytes(b" " * (generator.MAX_BYTES + 1))
             self.assertNotEqual(0, run().returncode)
             self.assertEqual(prior, output.read_bytes())
