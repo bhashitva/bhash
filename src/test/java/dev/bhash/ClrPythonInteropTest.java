@@ -155,8 +155,7 @@ class ClrPythonInteropTest {
             """.replace("DEEP_ARGUMENTS",JSON.toJson(deep))
                 .replace("DEEP_RESULT",JSON.toJson(JSON.toJson(List.of(deep))))),interpreter,Map.of()));
     }
-    @Test void normalApplicationExitStopsWorkerAndItsChildren() throws Exception {
-        String interpreter=python();
+    private String childProgram(String interpreter,boolean crash) {
         String arguments=JSON.toJson(List.of(List.of(interpreter,"-I","-c","import time; time.sleep(60)")));
         String source="""
             आयात मानक.पाइथन; आयात मानक.पाइथनबंधन; आयात मानक.पाइथनवस्तु;
@@ -167,10 +166,24 @@ class ClrPythonInteropTest {
                 स्थिर बालक = पाइथनबंधन.वस्तुपाओ(बनाओ,ARGUMENTS,नया सूची<पाइथनवस्तु>());
                 लिखो(पाइथनबंधन.पाठपाओ(पहचान,"[]",नया सूची<पाइथनवस्तु>{बालक}));
                 पाइथनवस्तु.बंदकरो(बालक);
+                WORKER_EXIT
             }
-            """.replace("ARGUMENTS",JSON.toJson(arguments));
+            """.replace("ARGUMENTS",JSON.toJson(arguments)).replace("WORKER_EXIT",crash?"""
+                प्रयास { पाइथन.आह्वान("os","_exit","[17]"); }
+                पकड़ो (दोष: अपवाद) { लिखो("closed"); }
+                """:"");
+        return source;
+    }
+    @Test void normalApplicationExitStopsWorkerAndItsChildren() throws Exception {
+        String interpreter=python();String source=childProgram(interpreter,false);
         var lines=run(compile(source),interpreter,Map.of()).lines().toList();assertEquals(2,lines.size());
         for(String line:lines)stopped(Long.parseLong(line));
+    }
+    @Test void earlyWorkerExitAlsoStopsItsChildren() throws Exception {
+        String interpreter=python();
+        var lines=run(compile(childProgram(interpreter,true)),interpreter,Map.of()).lines().toList();
+        assertEquals(3,lines.size(),lines.toString());assertEquals("closed",lines.get(2));
+        for(String line:lines.subList(0,2))stopped(Long.parseLong(line));
     }
     @Test void workerExitInvalidatesTheSession() throws Exception {
         String interpreter=python();
@@ -194,5 +207,14 @@ class ClrPythonInteropTest {
             }
             """),interpreter,Map.of());
         stopped(Long.parseLong(output.strip()));
+    }
+    @Test void repeatedStartupSupportsVirtualEnvironmentRedirectors() throws Exception {
+        String interpreter=python();
+        var output=compile("""
+            आयात मानक.पाइथन;
+            फलन मुख्य() -> शून्य { लिखो(पाइथन.आह्वान("os","getpid","[]")); }
+            """);
+        for(int attempt=0;attempt<8;attempt++)
+            stopped(Long.parseLong(run(output,interpreter,Map.of()).strip()));
     }
 }

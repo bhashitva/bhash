@@ -166,6 +166,8 @@ internal static class BhashPython {
         public void Dispose()=>handle.Dispose();
     }
     private sealed class Session {
+        [DllImport("libc",EntryPoint="kill",SetLastError=true)]
+        private static extern int KillGroup(int group,int signal);
         private readonly object gate=new object();
         private readonly Process process;
         private readonly Stream input;
@@ -173,6 +175,7 @@ internal static class BhashPython {
         private readonly int timeout;
         private readonly WindowsJob job;
         private int closed;
+        private int unixGroup;
         private bool started;
         internal Session() {
             string executable=Environment.GetEnvironmentVariable("BHASH_PYTHON");
@@ -186,7 +189,8 @@ internal static class BhashPython {
             using var source=new MemoryStream();resource.CopyTo(source);
             // The PID handshake identifies the real interpreter behind a Windows
             // venv redirector, before any application request can spawn children.
-            string bootstrap="print(__import__('json').dumps({'version':1,'value':__import__('os').getpid()}),flush=True);"
+            string bootstrap="import os;os.setsid() if os.name!='nt' and os.getpgrp()!=os.getpid() else None;"
+                +"print(__import__('json').dumps({'version':1,'value':os.getpid()}),flush=True);"
                 +"exec(__import__('base64').b64decode('"+Convert.ToBase64String(source.ToArray())+"'))";
             var start=new ProcessStartInfo(executable) {
                 UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true
@@ -195,7 +199,9 @@ internal static class BhashPython {
             process=Process.Start(start);
             input=process.StandardInput.BaseStream;output=new BufferedStream(process.StandardOutput.BaseStream);
             try {
-                if(OperatingSystem.IsWindows()) {job=new WindowsJob();job.Assign(process);}
+                // Keep the job empty until the handshake: a venv redirector may
+                // already have created an interpreter in the host's outer job.
+                if(OperatingSystem.IsWindows())job=new WindowsJob();
             }catch {Close();throw;}
             _=Task.Run(async()=> {
                 try { var buffer=new byte[4096];while(await process.StandardError.BaseStream.ReadAsync(buffer)!=0){} }
@@ -249,7 +255,8 @@ internal static class BhashPython {
                     var hello=ReadResponse();
                     if(!hello.TryGetProperty("value",out var pid)||pid.ValueKind!=JsonValueKind.Number
                         ||!pid.TryGetInt32(out int identity)||identity<=0)throw new IOException("Invalid Python startup handshake");
-                    if(job!=null&&identity!=process.Id) {using var interpreter=Process.GetProcessById(identity);job.Assign(interpreter);}
+                    if(job!=null) {using var interpreter=Process.GetProcessById(identity);job.Assign(interpreter);}
+                    else Volatile.Write(ref unixGroup,identity);
                     started=true;
                 }
                 input.Write(frame);input.Flush();return ReadResponse();
@@ -260,7 +267,7 @@ internal static class BhashPython {
             catch(TimeoutException) { Close();throw new IOException("Python request timed out"); }
             catch(Exception error) when(error is IOException||error is InvalidOperationException||error is JsonException
                 ||error is ArgumentException||error is System.ComponentModel.Win32Exception) {
-                Close();throw new IOException("Python worker is unavailable",error);
+                Close();throw new IOException("Python worker is unavailable: "+error.Message,error);
             }
             if(response.TryGetProperty("error",out var kind))
                 throw new BhashRuntime.BException(kind.GetString()+": "+response.GetProperty("message").GetString());
@@ -285,7 +292,14 @@ internal static class BhashPython {
         }
         internal void Close() {
             if(Interlocked.Exchange(ref closed,1)!=0)return;
-            try { job?.Dispose();process.Kill(entireProcessTree:true);process.WaitForExit(5000); }
+            try {
+                job?.Dispose();
+                int group=Volatile.Read(ref unixGroup);
+                // Retain the group identity even when the worker has exited and
+                // its children have been reparented. Never signal group zero.
+                if(group>0)KillGroup(-group,9); // SIGKILL on Linux and macOS.
+                process.Kill(entireProcessTree:true);process.WaitForExit(5000);
+            }
             catch(Exception error) when(error is InvalidOperationException||error is System.ComponentModel.Win32Exception){}
             finally { process.Dispose(); }
         }
