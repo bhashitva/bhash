@@ -10,7 +10,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER, KERNEL = "0.30.1", "0.1.18"
+COMPILER, KERNEL = "0.31.0", "0.1.19"
 
 
 def main():
@@ -43,8 +43,41 @@ def main():
         assert package.read("bhash_jupyter/assets/bhash-compiler.jar") == payload
         assert f"Version: {KERNEL}" in package.read(f"bhash_jupyter-{KERNEL}.dist-info/METADATA").decode()
         assert package.read("bhash_jupyter/assets/compression.ipynb") == (ROOT / "editors/jupyter/compression.ipynb").read_bytes()
-    files = {f"bhash-compiler-{COMPILER}.jar": jar, vsix.name: vsix, wheel.name: wheel,
+        assert package.read("bhash_jupyter/assets/python.ipynb") == (ROOT / "editors/jupyter/python.ipynb").read_bytes()
+    examples = out / f"bhash-python-examples-{COMPILER}.zip"
+    with zipfile.ZipFile(examples, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        readme = f"""Bhash {COMPILER} Python examples / पाइथन उदाहरण
+
+Extract next to bhash-compiler-{COMPILER}.jar. Use a full JDK 17+.
+Set BHASH_PYTHON to the absolute path of trusted CPython before running.
+BHASH_PYTHON में भरोसेमंद CPython का पूरा पथ दें।
+
+java -jar bhash-compiler-{COMPILER}.jar compile examples/typed-wrappers --target jvm -o wrappers.jar
+java -jar wrappers.jar
+
+For .NET 10, compile the same project with --target clr -o wrappers-clr,
+then run: dotnet wrappers-clr/BhashProgram.dll
+
+Regeneration / फिर स्रोत बनाना:
+python scripts/generate_python_bindings.py examples/typed-wrappers/bindings.json --output examples/typed-wrappers/src/generated.bhash --check
+
+The pandas project needs a separate environment:
+python scripts/setup_python_interop.py target/python --excel
+Set BHASH_PYTHON to the printed interpreter, then compile examples/typed-wrappers-pandas.
+पांडा उदाहरण के लिए नया परिवेश बनाकर छपे व्याख्याकार का पथ BHASH_PYTHON में दें।
+"""
+        info=zipfile.ZipInfo("README.txt", (2026,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
+        archive.writestr(info,readme.encode("utf-8"))
+        paths = [ROOT / "scripts/generate_python_bindings.py", ROOT / "scripts/setup_python_interop.py"]
+        for name in ("typed-wrappers", "typed-wrappers-pandas"):
+            paths.extend(p for p in (ROOT / "src/test/resources/python" / name).rglob("*") if p.is_file())
+        for path in sorted(paths):
+            name = path.relative_to(ROOT).as_posix().replace("src/test/resources/python/", "examples/")
+            info=zipfile.ZipInfo(name, (2026,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
+            archive.writestr(info,path.read_bytes())
+    files = {f"bhash-compiler-{COMPILER}.jar": jar, vsix.name: vsix, wheel.name: wheel, examples.name: examples,
              "hindi-starter.ipynb": ROOT / "editors/jupyter/पहली-नोटबुक.ipynb",
+             "python.ipynb": ROOT / "editors/jupyter/python.ipynb",
              "compression.ipynb": ROOT / "editors/jupyter/compression.ipynb"}
     provenance = {"compiler_version": COMPILER, "kernel_version": KERNEL,
                   "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -59,6 +92,8 @@ def main():
         rows.append(row)
         if name.endswith((".jar", ".vsix")):
             (out / (name + ".sha256")).write_text(row, encoding="ascii")
+    for name in (f"bhash-compiler-{COMPILER}.jar.sha256",f"bhash-vscode-{COMPILER}.vsix.sha256"):
+        rows.append(hashlib.sha256((out/name).read_bytes()).hexdigest()+"  "+name+"\n")
     (out / "SHA256SUMS").write_text("".join(rows), encoding="ascii")
     print("Verified identical compiler payloads, six provider artifacts, notices and notebooks")
 

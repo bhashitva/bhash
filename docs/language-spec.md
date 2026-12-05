@@ -2,7 +2,7 @@
 
 [हिन्दी संस्करण](language-spec-hi.md)
 
-Edition: 2026-12-04. Released compiler baseline: [0.30.1](https://github.com/bhashitva/bhash/releases/tag/bhash-0.30.1). This reference also identifies development-branch features separately in §22. Editor and kernel versions are independent; see [Downloads](../DOWNLOADS.md).
+Edition: 2026-12-05. Released compiler baseline: [0.31.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.31.0). This reference also identifies development-branch features separately in §22. Editor and kernel versions are independent; see [Downloads](../DOWNLOADS.md).
 
 ## Contents
 
@@ -724,7 +724,7 @@ library contracts, not new language keywords. Begin with the
 
 Package distribution is a tooling contract distinct from source-level package declarations. The released package workflow supports exact semantic versions, explicit add/update, pinned Git source, checked lockfiles and deterministic source archives. Compilation and editor analysis shall not silently resolve newer versions or download providers. See [distribution rules](package-distribution.en.md) and [source packages](source-packages.md). An index is not a general-purpose public registry.
 
-**Development-branch extension (not asserted available in 0.30.1).** Local JVM Python interoperability uses a trusted CPython 3.10+ executable configured by `BHASH_PYTHON`. The worker starts on first use; requests are bounded and time out after 30 seconds. Python executes with the current account's filesystem and network permissions, not in a security sandbox. The Hindi statistics API and JSON-based `मानक.पाइथन.आह्वान` are library interfaces, not new grammar. See [Python interoperability](python-interop.en.md), [bindings](python-bindings.en.md), [Excel](python-excel.en.md) and [plotting](python-plot.en.md). CLR, browser and other host support shall not be inferred from JVM availability.
+**Released Python library support (0.31.0).** JVM and desktop CLR use trusted CPython 3.10+ selected by the absolute `BHASH_PYTHON` path. Their persistent worker starts on first use; bounded requests time out after 30 seconds by default. Python-enabled browser programs preload Pyodide and NumPy in the disposable execution worker before Bhash statements run; the host enforces a whole-run budget. Generated typed wrappers support scalars, recursive collections, keywords, constructors, methods and attributes. These are library/tooling interfaces, not new grammar. Desktop Python runs with the current account's permissions; browser execution has the capabilities of its separate-origin worker. Native and Android Python interoperability are unsupported. See [setup](python-interop.en.md), [wrappers](python-wrappers.en.md), [bindings](python-bindings.en.md), [Excel](python-excel.en.md) and [plotting](python-plot.en.md).
 
 <a id="section-23"></a>
 

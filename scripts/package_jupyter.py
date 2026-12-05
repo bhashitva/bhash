@@ -25,6 +25,7 @@ def main():
     shutil.copyfile(JAR, ASSETS / "bhash-compiler.jar")
     shutil.copyfile(PACKAGE / "पहली-नोटबुक.ipynb", ASSETS / "starter.ipynb")
     shutil.copyfile(PACKAGE / "compression.ipynb", ASSETS / "compression.ipynb")
+    shutil.copyfile(PACKAGE / "python.ipynb", ASSETS / "python.ipynb")
     for name in ("LICENSE", "NOTICE", "LICENSING.md", "THIRD_PARTY_NOTICES.md"):
         shutil.copyfile(ROOT / name, ASSETS / name)
     # setuptools' wheel staging paths are deep. A short temporary source tree
