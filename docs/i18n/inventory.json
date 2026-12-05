@@ -233,16 +233,16 @@
     },
     {
       "path": "book/05-libraries-and-resources.en.md",
-      "sha256": "629200832dfb6998ff672f10838b383b6382e3182b532dde6905b2c55660ede6",
-      "bytes": 4606,
+      "sha256": "344aa3486c1259ffebbee8f6541931a28c29cafc25b4f2b8565cea2444a1ff9b",
+      "bytes": 5142,
       "status": "paired",
       "language": "en",
       "counterpart": "book/05-libraries-and-resources.md"
     },
     {
       "path": "book/05-libraries-and-resources.md",
-      "sha256": "0ff62626362563a0395f68a2be51d45954a61fa241bbeb64382926f59592e20c",
-      "bytes": 7995,
+      "sha256": "32f8b0734e2e7246f24a5ccd5cea115a886f0225ed1cc26e6e6f50e8e6046859",
+      "bytes": 9007,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/05-libraries-and-resources.en.md"
@@ -1305,16 +1305,16 @@
     },
     {
       "path": "docs/python-bindings.en.md",
-      "sha256": "21a382fca455d5ebdd0b5b2eb9dced3973bb670fdb78842d75f35f6f695d939c",
-      "bytes": 2272,
+      "sha256": "89c868a133beeaa39012056dd3b02bea5e7b60e99a66fa6c188812bae61e24ba",
+      "bytes": 8290,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-bindings.md"
     },
     {
       "path": "docs/python-bindings.md",
-      "sha256": "3c04fa25f42caee2272d7e727f6dcd4d2a1be2fdc7f1277ddd1a5db5755b8009",
-      "bytes": 3892,
+      "sha256": "5c1bb865adffedcd7b5feb937195209906e3f05aca2e7c876b3db31d2e4dd8d5",
+      "bytes": 15548,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-bindings.en.md"
@@ -1337,16 +1337,16 @@
     },
     {
       "path": "docs/python-interop.en.md",
-      "sha256": "46a47d40d6510bd0cec7f75fe7985ad41487581ba4e54594eef19797b5ff1736",
-      "bytes": 6294,
+      "sha256": "3e7263361f7fb3c36c1f95da9180d964a791e6deb56a65691c3cc654763ae4da",
+      "bytes": 6542,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-interop.md"
     },
     {
       "path": "docs/python-interop.md",
-      "sha256": "55523644a10d9c2199889e44eefd0aa3aedcbbcaf25012e854a118402cffc452",
-      "bytes": 10450,
+      "sha256": "63de5b4ddb9b0cd96526ab3c056ca4e8eb683654d881dba3cb569a4d0bd67ca6",
+      "bytes": 10837,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-interop.en.md"
@@ -2825,16 +2825,16 @@
     },
     {
       "path": "tutorial/standard-library/reference/README.en.md",
-      "sha256": "c012a561e45a02aa30315bb314727c44fec184e14c62fadb72000569fcdf3f09",
-      "bytes": 31508,
+      "sha256": "9a5c53fce5a6c73b278d8a7060cccbf81551963af69105dc803f563f64eac8b3",
+      "bytes": 31546,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/README.md"
     },
     {
       "path": "tutorial/standard-library/reference/README.md",
-      "sha256": "db7a239e709420cf327e99e788366182d1e6b6bc9b91b08f6f930fd980be8e48",
-      "bytes": 46201,
+      "sha256": "bc1ca2494d2bbed8185f25ca46d1d642a75f3d66d514f03a338179888a660fd5",
+      "bytes": 46293,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/README.en.md"
@@ -3945,16 +3945,16 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md",
-      "sha256": "4140c0a44dd5bf96c1753871a5886844f325a2a4d7624da7a192d8a337bf6e6c",
-      "bytes": 2666,
+      "sha256": "cc0d10edb5478889c4559deec511af1bfb9b7daef865b93ac3be0aa0f67d78c7",
+      "bytes": 2758,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पाइथनबंधन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनबंधन.md",
-      "sha256": "0885d0190de815f6686d3beead91372da09c549b814acccff98772b71d9341db",
-      "bytes": 3536,
+      "sha256": "4ed8ad73e68cfdb0d2e0460f4d8a37bd1b4641bda8d8307f2d1eb25675e9b649",
+      "bytes": 3786,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md"

@@ -43,3 +43,11 @@ It reads an Excel sheet, filters numeric rows, groups totals and plots a chart.
 This requires the JVM target and the optional CPython `--plot` environment.
 Tables use `पाइथनवस्तु` handles; nested `अंततः` blocks release them on success and failure.
 Try changing the minimum from `७.०` to `१०.०` and compare the regional totals.
+
+To call a Python library's own constructors, methods and attributes, read
+[object bindings](../docs/python-bindings.en.md#keywords-and-objects) and run the
+[complete standard-library example](../src/test/resources/python/objects.bhash).
+Declarations specify positional and keyword arguments while the existing entry
+points return JSON, finite numbers or handles. Try changing the `reverse`
+argument in the sorting call and compare the result. These operations require
+the local JVM; release every returned handle in `अंततः`.

@@ -130,7 +130,7 @@
 इकाई|An immutable value without a payload; use it when a Result has no useful success value.
 सांख्यिकी|CPython and NumPy statistical calculations from the local JVM.
 पाइथन|Call an original Python function with JSON arguments.
-पाइथनबंधन|Define Python function argument and result contracts through a JSON declaration.
+पाइथनबंधन|Declare Python functions, constructors, methods and attributes with positional or keyword arguments and typed results.
 पाइथनवस्तु|A handle to an object in the local Python session.
 एक्सेल|Read Excel worksheets, filter numeric rows, calculate grouped totals and create new workbooks from the local JVM.
 चित्रण|Export a summary table's bar chart as a PNG from the local JVM.

@@ -54,8 +54,8 @@ jobs:
           else
             python_path="$PWD/target/python-ci/bin/python"
           fi
-          printf 'BHASH_TEST_PYTHON=%s\nBHASH_TEST_NUMPY=1\n' "$python_path" >> "$GITHUB_ENV"
-      - run: mvn --batch-mode --no-transfer-progress "-Dtest=PythonSessionTest" package
+          printf 'BHASH_TEST_PYTHON=%s\nBHASH_TEST_NUMPY=1\nBHASH_TEST_PANDAS=1\n' "$python_path" >> "$GITHUB_ENV"
+      - run: mvn --batch-mode --no-transfer-progress "-Dtest=PythonSessionTest,PythonObjectInteropTest" package
       - shell: bash
         run: |
           if [[ "$RUNNER_OS" == Windows ]]; then
