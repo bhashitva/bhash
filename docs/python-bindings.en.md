@@ -2,6 +2,8 @@
 
 [हिन्दी](python-bindings.md) · [Python setup](python-interop.en.md)
 
+Bindings also run in browser/Pyodide programs; see [browser execution](python-wrappers.en.md#browser-execution).
+
 For typed calls without handwritten JSON and handle lists, use
 [generated wrappers](python-wrappers.en.md). They compile as ordinary Bhash
 source and use the binding protocol described here.

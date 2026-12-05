@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
+import {preparePython} from './browser-python.js';
 import {runtimeBase} from './browser-host-config.js';
 self.onmessage = async ({data}) => {
   self.onmessage = null;
@@ -10,7 +11,8 @@ self.onmessage = async ({data}) => {
     let binary = '';
     for (let i=0; i<bytes.length; i+=8192) binary += String.fromCharCode(...bytes.subarray(i,i+8192));
     const {dotnet} = await import(new URL('_framework/dotnet.js', new URL(runtimeBase, import.meta.url)).href);
-    const {getAssemblyExports, getConfig} = await dotnet.create();
+    const {getAssemblyExports, getConfig, setModuleImports} = await dotnet.create();
+    await preparePython(setModuleImports);
     const api = (await getAssemblyExports(getConfig().mainAssemblyName)).BhashBrowser;
     api.Load(btoa(binary));
     self.onmessage = ({data: message}) => { if(message?.type === 'cancel') api.Cancel(); };

@@ -13,7 +13,7 @@ addEventListener('message', event => {
   nonce = event.data.nonce;
   try {
     worker = new Worker(new URL('./playground-worker.js', import.meta.url), {type: 'module'});
-    worker.onmessage = ({data}) => { if (data.type === 'running') { send(data); return; } clearTimeout(stopping);send({type: 'result', ...data}); worker.terminate(); worker = null; };
+    worker.onmessage = ({data}) => { if (data.type === 'running' || data.type === 'loading') { send(data); return; } clearTimeout(stopping);send({type: 'result', ...data}); worker.terminate(); worker = null; };
     worker.onerror = event => { clearTimeout(stopping);send({type: 'result', output: '', errors: event.message || 'WebAssembly failed to load', exitCode: 1}); worker.terminate(); worker = null; };
     worker.postMessage({input: event.data.input});
   } catch (error) { send({type: 'result', output: '', errors: String(error), exitCode: 1}); }

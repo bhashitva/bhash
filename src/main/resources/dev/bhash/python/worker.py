@@ -66,6 +66,49 @@ def validate_result_shape(value, containers):
         validate_result_shape(item, containers[1:])
 
 
+def dispatch(frame, state, providers):
+    handles = state["handles"]
+    created = None
+    try:
+        request = json.loads(frame)
+        if request["version"] != VERSION:
+            raise ValueError("Unsupported protocol version")
+        if request["op"] == "release":
+            del handles[request["handle"]]
+            value = None
+        elif request["op"] in ("call", "construct", "method", "getattr", "setattr"):
+            kind = request["result"]
+            if kind not in ("json", "number", "handle"):
+                raise ValueError("Unknown result type")
+            if kind == "handle" and len(handles) >= MAX_HANDLES:
+                raise ValueError("Python object limit reached")
+            value = invoke(request, handles, providers)
+            if "resultShape" in request:
+                containers = request["resultShape"].split("/")
+                if kind != "json" or not 1 <= len(containers) <= 6:
+                    raise ValueError("Invalid result shape")
+                validate_result_shape(value, containers)
+            if kind == "handle":
+                created = state["next_handle"]
+                handles[created] = value
+                state["next_handle"] += 1
+                value = created
+            elif kind == "number":
+                if isinstance(value, bool) or not isinstance(value, numbers.Real):
+                    raise TypeError("Expected a real number")
+                value = float(value)
+                if not math.isfinite(value):
+                    raise ValueError("Expected a finite number")
+        else:
+            raise ValueError("Unknown operation")
+        payload = encode({"value": value})
+    except Exception as error:
+        if created is not None:
+            del handles[created]
+        payload = encode({"error": type(error).__name__, "message": str(error)[:2048]})
+    return payload
+
+
 def serve():
     providers = {"_bhash_excel": EXCEL_BINDINGS, "_bhash_plot": PLOT_BINDINGS}
     # Keep library output and accidental reads away from the protocol pipes.
@@ -75,49 +118,11 @@ def serve():
         with open(os.devnull, "r+b") as discard:
             for fd in (0, 1, 2):
                 os.dup2(discard.fileno(), fd)
-        handles = {}
-        next_handle = 1
+        state = {"handles": {}, "next_handle": 1}
         while frame := requests.readline(MAX_FRAME + 1):
             if len(frame) > MAX_FRAME or not frame.endswith(b"\n"):
                 return
-            created = None
-            try:
-                request = json.loads(frame)
-                if request["version"] != VERSION:
-                    raise ValueError("Unsupported protocol version")
-                if request["op"] == "release":
-                    del handles[request["handle"]]
-                    value = None
-                elif request["op"] in ("call", "construct", "method", "getattr", "setattr"):
-                    kind = request["result"]
-                    if kind not in ("json", "number", "handle"):
-                        raise ValueError("Unknown result type")
-                    if kind == "handle" and len(handles) >= MAX_HANDLES:
-                        raise ValueError("Python object limit reached")
-                    value = invoke(request, handles, providers)
-                    if "resultShape" in request:
-                        containers = request["resultShape"].split("/")
-                        if kind != "json" or not 1 <= len(containers) <= 6:
-                            raise ValueError("Invalid result shape")
-                        validate_result_shape(value, containers)
-                    if kind == "handle":
-                        created = next_handle
-                        handles[created] = value
-                        next_handle += 1
-                        value = created
-                    elif kind == "number":
-                        if isinstance(value, bool) or not isinstance(value, numbers.Real):
-                            raise TypeError("Expected a real number")
-                        value = float(value)
-                        if not math.isfinite(value):
-                            raise ValueError("Expected a finite number")
-                else:
-                    raise ValueError("Unknown operation")
-                payload = encode({"value": value})
-            except Exception as error:
-                if created is not None:
-                    del handles[created]
-                payload = encode({"error": type(error).__name__, "message": str(error)[:2048]})
+            payload = dispatch(frame, state, providers)
             # A response must not retain an extra reference between requests.
             value = None
             responses.write(payload)

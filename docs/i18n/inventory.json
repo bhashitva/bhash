@@ -233,16 +233,16 @@
     },
     {
       "path": "book/05-libraries-and-resources.en.md",
-      "sha256": "ea67ab9a08e9c64a24cd68af05904c0aae7f10334ec487dcdef44fec00d08d9f",
-      "bytes": 5879,
+      "sha256": "50be400989d8549afff75019f4a87973a01b0272c09b1dea94622da50172cae7",
+      "bytes": 6085,
       "status": "paired",
       "language": "en",
       "counterpart": "book/05-libraries-and-resources.md"
     },
     {
       "path": "book/05-libraries-and-resources.md",
-      "sha256": "1f990a33ee86d02a25dda9f3fd86c3b3d92e6d7ec93a9a285f2f4435529649e7",
-      "bytes": 10417,
+      "sha256": "93fd086349052f18848c0f33725e99bd7643fb7645db522d3022af0022ea72d1",
+      "bytes": 10797,
       "status": "paired",
       "language": "hi",
       "counterpart": "book/05-libraries-and-resources.en.md"
@@ -361,16 +361,16 @@
     },
     {
       "path": "deploy/playground/README-hi.md",
-      "sha256": "5212bd86f02eca4cf3a8353fea0fbab7142aff38db2102567e42f355112f8ab3",
-      "bytes": 24950,
+      "sha256": "140035730dd6c8880470c2a5ba7cb46c8560ddc01e88eed1a61a8a13f6fce068",
+      "bytes": 25523,
       "status": "paired",
       "language": "hi",
       "counterpart": "deploy/playground/README.md"
     },
     {
       "path": "deploy/playground/README.md",
-      "sha256": "35cf263f848819443886864e704acfb6eecf7fcaa5d2502ffb1c6787eea23177",
-      "bytes": 12743,
+      "sha256": "89a8066c6efb3a4ccfa12467e9a056b48e5453fddfe31615940cf817dab57188",
+      "bytes": 13028,
       "status": "paired",
       "language": "en",
       "counterpart": "deploy/playground/README-hi.md"
@@ -505,16 +505,16 @@
     },
     {
       "path": "docs/browser-host-hi.md",
-      "sha256": "6db97db6886f72c6544bb5ecbbc1af9d08b5e9386b39c53c2c5b557cbeff839f",
-      "bytes": 12532,
+      "sha256": "1e3d6688262ece605d9a7de7da9148361f723a2ddbb8c0907969923fd2f6ba1e",
+      "bytes": 13288,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/browser-host.md"
     },
     {
       "path": "docs/browser-host.md",
-      "sha256": "ab403bcc7765de2c7bde41de33973943d7269d36f8f5c664a804c56c0a42b7b4",
-      "bytes": 5461,
+      "sha256": "3ee7557478f607fdf170fb87de8065c4ca633594763d681ab6fd7de1f2f09e1f",
+      "bytes": 5821,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/browser-host-hi.md"
@@ -1305,16 +1305,16 @@
     },
     {
       "path": "docs/python-bindings.en.md",
-      "sha256": "d13919ffb0264a8fdf7f7311cb3f049423d350bdeaea78d460b6d8f70ba83849",
-      "bytes": 9153,
+      "sha256": "634214fc297fd05ececa6295bdb9e6ce03475c53c918472688b4725830e421ae",
+      "bytes": 9267,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-bindings.md"
     },
     {
       "path": "docs/python-bindings.md",
-      "sha256": "2e888babc75bdfe93eb334e3495a8e40e5ecb78a65dd59a23643f66d8d2a182f",
-      "bytes": 17421,
+      "sha256": "a42dd00d83ac7313cb652e0db1ac06b23911889c49c692d88119a64f50f3e34d",
+      "bytes": 17646,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-bindings.en.md"
@@ -1337,16 +1337,16 @@
     },
     {
       "path": "docs/python-interop.en.md",
-      "sha256": "146e6fdb362f82d21f0da33b99074495ec5657468abd35e6b35b063a8b63f825",
-      "bytes": 7081,
+      "sha256": "3cf8d1b11a85e37d7d1c61c863f316d91c3df422bede941e4a1fa9a1c1f62abd",
+      "bytes": 7322,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-interop.md"
     },
     {
       "path": "docs/python-interop.md",
-      "sha256": "62065c775a22f65d1b5202cba30ec4f337ac75a93b2d8f2633786e4e9b820276",
-      "bytes": 11849,
+      "sha256": "c38dced3eb358f4b2c12512df3c62b2b2ff2c88f7cd38db13ccdf9a53e13019b",
+      "bytes": 12427,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-interop.en.md"
@@ -1369,16 +1369,16 @@
     },
     {
       "path": "docs/python-wrappers.en.md",
-      "sha256": "62b2474494bf79df977fa50c4bfffbb38b279e46acc50b60a01d2fd9749af651",
-      "bytes": 11314,
+      "sha256": "0ab3a4bdeebebe28703a7b8285e70d6b3be8b91e8b88b210a417dc09ce8c2fe2",
+      "bytes": 14386,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-wrappers.md"
     },
     {
       "path": "docs/python-wrappers.md",
-      "sha256": "204d5c8f60276258b845d7f76676fa078c2e79231f256426750bbaa402318f83",
-      "bytes": 21097,
+      "sha256": "2c39b75b140b63bb19693a459f139607c252323b6a503a522903a830cdfb4648",
+      "bytes": 27408,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-wrappers.en.md"
@@ -1673,16 +1673,16 @@
     },
     {
       "path": "docs/wasm-browser-hi.md",
-      "sha256": "a8d62e6f96339cd03bbc0b166bfd768c555a422f6cf71ef3bdf9d1dfd39d1a6e",
-      "bytes": 10895,
+      "sha256": "e5896770d21f1792ca4f9d1e2fa65b5e2a231aa5762e59a864d5a70cb2ce71a1",
+      "bytes": 11781,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/wasm-browser.md"
     },
     {
       "path": "docs/wasm-browser.md",
-      "sha256": "cb9563dbe3fe41c0e683dc3f33a7e3dd0fe1f8dec0dc50865b38f92725ea3705",
-      "bytes": 5590,
+      "sha256": "6ed21a165f0b281ce943859663ad7dcff4bb861a7e60a46890caf939eb7871fe",
+      "bytes": 6012,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/wasm-browser-hi.md"
@@ -2761,16 +2761,16 @@
     },
     {
       "path": "tutorial/standard-library/10-python.en.md",
-      "sha256": "63efa3156918a2e4e7d0034a0e8cc08e5a552af37bf4f7763f453ec10572141d",
-      "bytes": 2597,
+      "sha256": "07dd210d9a0d2a81828777f4dea562671e023a72106417c237a73d91f508fced",
+      "bytes": 2803,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/10-python.md"
     },
     {
       "path": "tutorial/standard-library/10-python.md",
-      "sha256": "0dbe9ed56eba3f2f4d030c890211abc81d97ada167d0a639aea4257f6852c14e",
-      "bytes": 3121,
+      "sha256": "9e10df756b6ee68c5fb6a5129204b35eb603bd5817047f9ca0e0d11daa95c853",
+      "bytes": 3440,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/10-python.en.md"
@@ -2841,16 +2841,16 @@
     },
     {
       "path": "tutorial/standard-library/reference/README.en.md",
-      "sha256": "b7837d7c5c408116077ff31f4b86952497835f4030b553fefda1f8636a95fef7",
-      "bytes": 31555,
+      "sha256": "b92e1504ee7f19c94e3ee67c3c02fbebfc8ec4c9dac2fba00dc767be4103dab3",
+      "bytes": 31551,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/README.md"
     },
     {
       "path": "tutorial/standard-library/reference/README.md",
-      "sha256": "e2fb81f6a30c79280d047fb7ce52a4f2d47b4350d002738d0cc930f1629490aa",
-      "bytes": 46326,
+      "sha256": "4232c0dbc1eb1e51da7bb11d7628737e521f301bf500f7a04ab255c39afdf3be",
+      "bytes": 46337,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/README.en.md"
@@ -3945,47 +3945,47 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथन.en.md",
-      "sha256": "e9af8748d7ba2da68453fe066e9d74b59f10fc23814368ce3534a63446e5ae49",
-      "bytes": 1844,
+      "sha256": "3e9f666270dba69df9aee05a4595815c359eaa60dc41693a2e1acdc3d3f4d701",
+      "bytes": 1836,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पाइथन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथन.md",
-      "sha256": "9361701e6fb775c6799501e534947ed98764df5ce9dc2f0c19e6f45ba5751255",
-      "bytes": 2609,
+      "sha256": "b9c44582d0ce9faf91f223d0f9803aacd32746763ea2c7a71e1603944ae762bc",
+      "bytes": 2619,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/पाइथन.en.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md",
-      "sha256": "2a649ee02b992b60ca17bf3835a8cec30385d1cd3ff9f79e9fd22d8d7d45cb38",
-      "bytes": 2761,
+      "sha256": "399ae3371a9445d6e9867310da47451cab54327e37de8c8ce91c3eda9cd0c598",
+      "bytes": 2772,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पाइथनबंधन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनबंधन.md",
-      "sha256": "a345a44973277e8a0a2346f6752dcfa70cd161105490dbb857d4a43164efa40f",
-      "bytes": 3784,
+      "sha256": "65b12457473adc79c56035ec4047b36ae532abe62caeb0d7377fe9be7f08fd3e",
+      "bytes": 3774,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनवस्तु.en.md",
-      "sha256": "223b34197576b13f69c842464ed64c5a46521b15bfb0555d59b4dc0fd9273836",
-      "bytes": 1802,
+      "sha256": "1cc66c38b9bd7b1c3f6b5e39d05720f2ccfc2fa1bd7e5f8b6d9ceccb1ff7fe0f",
+      "bytes": 1804,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पाइथनवस्तु.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनवस्तु.md",
-      "sha256": "2a3655888a18ec384a86c141543eb86e2eb9f66e228efec6417a06308c9f7bcd",
+      "sha256": "1f5d3aa095ffd146bc56d3aeb6c60e20f4a872eb5fc093a638b71b1be68a34c4",
       "bytes": 2589,
       "status": "paired",
       "language": "hi",
@@ -4953,16 +4953,16 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/सांख्यिकी.en.md",
-      "sha256": "11fe5b35ed29f28416bae3e3ff6b259a9bbf488cdbb249191054a04cb9d71397",
-      "bytes": 2447,
+      "sha256": "160674b46f51e1d1d7a87d00764ffc1cc8ca1164d173d1bc5e3a33eea9632a60",
+      "bytes": 2395,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/सांख्यिकी.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सांख्यिकी.md",
-      "sha256": "ad0d0eb59b12032f15cc3858dc944b2ff8e8719ad01ef675fb3e505653eb50b7",
-      "bytes": 3286,
+      "sha256": "df45de67cfdb6b462faed221d9c287a43d4aed068089364a565640ed306e7751",
+      "bytes": 3310,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/सांख्यिकी.en.md"

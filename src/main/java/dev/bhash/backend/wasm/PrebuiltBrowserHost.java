@@ -18,7 +18,8 @@ public final class PrebuiltBrowserHost {
     private final String id;
     private final Properties metadata;
     private static final List<String> SOURCES=List.of("/dev/bhash/backend/clr/BhashRuntime.cs.txt",
-            "/dev/bhash/backend/clr/BhashStandard.cs.txt", "/dev/bhash/backend/wasm/PrebuiltBrowserHost.cs.txt");
+            "/dev/bhash/backend/clr/BhashStandard.cs.txt", "/dev/bhash/backend/clr/BhashPython.cs.txt",
+            "/dev/bhash/backend/wasm/BhashPython.cs.txt", "/dev/bhash/backend/wasm/PrebuiltBrowserHost.cs.txt");
     private static final String PROJECT="""
             <Project Sdk="Microsoft.NET.Sdk.WebAssembly">
               <PropertyGroup>
@@ -146,6 +147,7 @@ public final class PrebuiltBrowserHost {
                     +(shared?"\"/browser-host/"+id+"/\"":"\"./\"")+";\nexport const reportRunning="+shared+";\n");
             for(String asset:List.of("index.html","main.js"))WasmCompiler.resource("/dev/bhash/backend/wasm/"+asset,stage.resolve(asset));
             WasmCompiler.resource("/dev/bhash/backend/wasm/prebuilt-worker.js",stage.resolve("worker.js"));
+            WasmCompiler.pythonAssets(code,stage);
             Licensing.copyTo(stage);
             Files.writeString(stage.resolve(".bhash-wasm-output"),WasmCompiler.manifest(stage));
             WasmCompiler.install(stage,destination);

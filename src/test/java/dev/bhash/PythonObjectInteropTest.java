@@ -245,7 +245,7 @@ class PythonObjectInteropTest {
         String fixture = Files.readString(Path.of("src/test/resources/python/objects.bhash"));
         var sources = List.of(new SourceFile("objects.bhash", fixture));
         assertDoesNotThrow(() -> ManagedEmitter.emit(sources, Target.CLR));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(sources));
+        assertDoesNotThrow(() -> ManagedEmitter.emitForBrowser(sources));
         assertThrows(CompilationException.class, () -> ManagedEmitter.core(sources));
         String interpreter = System.getenv("BHASH_TEST_PYTHON");
         assumeTrue(interpreter != null && !interpreter.isBlank(), "Set BHASH_TEST_PYTHON to opt in");

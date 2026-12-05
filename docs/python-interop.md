@@ -1,8 +1,10 @@
-# स्थानीय JVM और CLR पर पाइथन
+# JVM, CLR और ब्राउज़र में पाइथन
 
 [English](python-interop.en.md)
 
 [पाइथन बंधन और वस्तुएँ](python-bindings.md)
+
+ब्राउज़र में स्थानीय Python के बिना [Pyodide निष्पादन](python-wrappers.md#browser-execution) उपयोग करें।
 
 [एक्सेल पत्रक का सारांश](python-excel.md) · [Matplotlib आलेख](python-plot.md)
 
@@ -89,10 +91,11 @@ CLR संकलन के लिए [.NET 10 SDK](clr-target-hi.md) चाह�
 अपने-आप बनने वाले प्रकारयुक्त आवरण लागू हैं; प्रकारयुक्त अदिश, पुनरावर्ती संग्रह,
 नामित तर्क और वस्तु क्रियाओं के लिए [आवरण मार्गदर्शिका](python-wrappers.md) देखें।
 CLR समानता लागू है; वितरण, समय-सीमा और परीक्षण के लिए
-[CLR आवरण मार्गदर्शिका](python-wrappers.md#clr-execution) देखें। शेष चरणों में WASM/Pyodide
-और होस्टित Playground, फिर VS Code और Yantra कार्यप्रवाह हैं। वर्तमान प्रोटोकॉल
-सीमित JSON फ़्रेम देता है; बड़े सरणी स्थानांतरण तथा साझा/ब्राउज़र परिवेश के क्षमता
-नियंत्रण अलग कार्यान्वयन चाहते हैं।
+[CLR आवरण मार्गदर्शिका](python-wrappers.md#clr-execution) देखें। ब्राउज़र/Pyodide समर्थन होस्ट किए गए Playground और स्थिर ब्राउज़र आउटपुट में
+उपलब्ध है; [ब्राउज़र निष्पादन](python-wrappers.md#browser-execution) देखें। शेष चरणों
+में VS Code और Yantra कार्यप्रवाह, अधिक आवरण प्रकार और बड़े सरणियों का स्थानांतरण
+हैं। वर्तमान worker सीमित JSON फ़्रेम उपयोग करता है। बड़े सरणियों का स्थानांतरण और
+होस्ट क्षमताओं के अधिक सूक्ष्म नियंत्रण अलग कार्यान्वयन चाहते हैं।
 
 `BHASH_TEST_PYTHON` में व्याख्याकार का पथ देकर `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" test` चलाएँ। CLR परीक्षण के लिए .NET 10 SDK चाहिए; `BHASH_REQUIRE_CLR=true` देने पर SDK न होने से परीक्षण चुपचाप नहीं छूटते। NumPy परीक्षण के लिए `BHASH_TEST_NUMPY=1` और वैकल्पिक pandas वस्तु कार्यप्रवाह के लिए `BHASH_TEST_PANDAS=1` दें।
 

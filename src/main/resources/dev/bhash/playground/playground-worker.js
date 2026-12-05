@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
+import {preparePython} from './browser-python.js';
 import {dotnet} from './_framework/dotnet.js';
 self.onmessage = async ({data}) => {
   self.onmessage = null;
   try {
-    const {getAssemblyExports, getConfig} = await dotnet.create();
+    const {getAssemblyExports, getConfig, setModuleImports} = await dotnet.create();
+    await preparePython(setModuleImports);
     const api = (await getAssemblyExports(getConfig().mainAssemblyName)).BhashBrowser;
     self.onmessage = ({data: message}) => { if(message?.type === 'cancel') api.Cancel(); };
     self.postMessage({type: 'running'});

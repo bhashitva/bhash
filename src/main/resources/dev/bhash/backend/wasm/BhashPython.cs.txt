@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+using System.Runtime.InteropServices.JavaScript;
+internal static partial class BhashPython {
+    [JSImport("exchange", "bhash-python")]
+    internal static partial string BrowserExchange(string request);
+    [JSImport("close", "bhash-python")]
+    internal static partial void BrowserClose();
+}

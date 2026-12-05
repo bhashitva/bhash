@@ -40,6 +40,7 @@ const completionOptions = [...keywordData.map(({value}) => ({label: value, type:
   snippetCompletion(template, {label: english, type: 'keyword', detail: label})
 ])];
 const examples = {
+  python: {mode:'program', source:BHASH_PYTHON_EXAMPLE, input:''},
   hello: {mode: 'scratch', source: 'लिखो("नमस्ते, दुनिया!");', input: ''},
   factorial: {mode: 'program', input: '५', source: `फलन गुणनफल(अंक: पूर्णांक) -> पूर्णांक {
     यदि (अंक <= १) { लौटाओ १; }
@@ -231,6 +232,7 @@ addEventListener('message', event => {
   if (!frame || event.source !== frame.contentWindow || event.origin !== config.runOrigin || !event.data) return;
   if (event.data.type === 'ready') { frame.contentWindow.postMessage({type: 'start', input: $('stdin').value, nonce}, config.runOrigin); return; }
   if (event.data.nonce !== nonce) return;
+  if (event.data.type === 'loading') { if(!stoppingMessage)$('status').textContent=event.data.message; return; }
   if (event.data.type === 'running') { if(stoppingMessage)return; running = true; clearTimeout(timer); $('status').textContent = 'Running · चल रहा है…'; timer = setTimeout(() => stop('Execution stopped after 15 seconds.'), config.executionSeconds * 1000); return; }
   if (event.data.type === 'result') { track('playground_run_complete', {outcome: event.data.exitCode === 0 ? 'success' : 'error'}); $('output').textContent = event.data.output || ''; $('errors').textContent = event.data.errors || ''; finish(stoppingMessage || `Finished (exit ${event.data.exitCode}) · पूरा हुआ`); }
 });
