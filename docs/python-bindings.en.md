@@ -2,6 +2,10 @@
 
 [हिन्दी](python-bindings.md) · [Python setup](python-interop.en.md)
 
+For typed calls without handwritten JSON and handle lists, use
+[generated wrappers](python-wrappers.en.md). They compile as ordinary Bhash
+source and use the binding protocol described here.
+
 `पाइथनबंधन.घोषितकरो` reads a JSON declaration and returns a typed Bhash
 binding value. Keep the declaration in Bhash source or read it from a file.
 Declaring a binding checks its shape and does not start Python.

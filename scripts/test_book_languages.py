@@ -1,5 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 from build_book import Book, check_links
@@ -65,6 +69,23 @@ class BookLanguagesTest(unittest.TestCase):
             companion['assets/book.css'] = b''
             self.assertEqual(companion[path], files[path])
             check_links(companion, [p for p in companion if p.endswith('.html')])
+
+    def test_companion_python_generator_runs_with_packaged_dependencies(self):
+        root = Path(__file__).resolve().parents[1]
+        paths = ('scripts/generate_python_bindings.py', 'docs/identifier-profile.json',
+                 'src/main/antlr4/Bhash.g4',
+                 'src/test/resources/python/typed-wrappers/bindings.json',
+                 'src/test/resources/python/typed-wrappers/src/generated.bhash')
+        files = self.files() | {path: (root / path).read_bytes() for path in paths}
+        companion = Book(files, 'abc123', '1.1.0', 'en').companion()
+        with TemporaryDirectory() as directory:
+            for path in paths:
+                output = Path(directory) / path
+                output.parent.mkdir(parents=True, exist_ok=True)
+                output.write_bytes(companion[path])
+            result = subprocess.run([sys.executable, paths[0], paths[3], '--output', paths[4], '--check'],
+                                    cwd=directory, capture_output=True, timeout=20)
+            self.assertEqual(result.returncode, 0, result.stderr.decode())
 
 
 if __name__ == '__main__':

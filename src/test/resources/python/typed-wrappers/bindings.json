@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "class": "पाइउदाहरण",
+  "functions": [
+    {
+      "name": "वर्गमूल",
+      "module": "math",
+      "function": "sqrt",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "number"
+        }
+      ],
+      "result": "number"
+    },
+    {
+      "name": "योग",
+      "module": "builtins",
+      "function": "sum",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "list": "integer"
+          }
+        },
+        {
+          "name": "आरंभ",
+          "type": "integer",
+          "keyword": "start"
+        }
+      ],
+      "result": "integer"
+    },
+    {
+      "name": "क्रमित",
+      "module": "builtins",
+      "function": "sorted",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "list": "integer"
+          }
+        },
+        {
+          "name": "उलटा",
+          "type": "boolean",
+          "keyword": "reverse"
+        }
+      ],
+      "result": {
+        "list": "integer"
+      }
+    },
+    {
+      "name": "पाठलो",
+      "module": "builtins",
+      "function": "str",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "text"
+        }
+      ],
+      "result": "text"
+    },
+    {
+      "name": "सत्यतापाओ",
+      "module": "builtins",
+      "function": "bool",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "boolean"
+        }
+      ],
+      "result": "boolean"
+    },
+    {
+      "name": "प्रतिलिपि",
+      "module": "builtins",
+      "function": "dict",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "map": {
+              "list": "integer"
+            }
+          }
+        }
+      ],
+      "result": {
+        "map": {
+          "list": "integer"
+        }
+      }
+    },
+    {
+      "name": "सूचीबनाओ",
+      "operation": "construct",
+      "module": "builtins",
+      "function": "list",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "list": "integer"
+          }
+        }
+      ],
+      "result": "handle"
+    },
+    {
+      "name": "जोड़ो",
+      "operation": "method",
+      "function": "append",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        },
+        {
+          "name": "इनपुट",
+          "type": "integer"
+        }
+      ],
+      "result": "void"
+    },
+    {
+      "name": "सूचीपाओ",
+      "operation": "method",
+      "function": "copy",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        }
+      ],
+      "result": {
+        "list": "integer"
+      }
+    },
+    {
+      "name": "वस्तुबनाओ",
+      "operation": "construct",
+      "module": "types",
+      "function": "SimpleNamespace",
+      "parameters": [
+        {
+          "name": "गिनती",
+          "type": "integer",
+          "keyword": "count"
+        }
+      ],
+      "result": "handle"
+    },
+    {
+      "name": "गिनतीपाओ",
+      "operation": "getattr",
+      "function": "count",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        }
+      ],
+      "result": "integer"
+    },
+    {
+      "name": "गिनतीरखो",
+      "operation": "setattr",
+      "function": "count",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        },
+        {
+          "name": "गिनती",
+          "type": "integer"
+        }
+      ],
+      "result": "void"
+    },
+    {
+      "name": "जेसनसेअंक",
+      "module": "json",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "सामग्री",
+          "type": "text"
+        }
+      ],
+      "result": "integer"
+    },
+    {
+      "name": "जेसनसेसूची",
+      "module": "json",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "सामग्री",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "list": "integer"
+      }
+    },
+    {
+      "name": "जेसनसेदशमलवसूची",
+      "module": "json",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "सामग्री",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "list": "number"
+      }
+    },
+    {
+      "name": "जेसनसेमानचित्र",
+      "module": "json",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "सामग्री",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "map": "integer"
+      }
+    },
+    {
+      "name": "जेसनसेपाठ",
+      "module": "json",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "सामग्री",
+          "type": "text"
+        }
+      ],
+      "result": "text"
+    },
+    {
+      "name": "जेसनसेशून्य",
+      "module": "json",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "सामग्री",
+          "type": "text"
+        }
+      ],
+      "result": "void"
+    },
+    {
+      "name": "कुंजीबनाओ",
+      "module": "operator",
+      "function": "attrgetter",
+      "operation": "construct",
+      "parameters": [{"name":"गुण","type":"text"}],
+      "result": "handle"
+    },
+    {
+      "name": "क्रमलगाओ",
+      "function": "sort",
+      "operation": "method",
+      "parameters": [
+        {"name":"वस्तु","type":"handle"},
+        {"name":"कुंजी","type":"handle","keyword":"key"},
+        {"name":"उलटा","type":"boolean","keyword":"reverse"}
+      ],
+      "result": "void"
+    },
+    {
+      "name": "जेसनसेमान",
+      "module": "json",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "सामग्री",
+          "type": "text"
+        }
+      ],
+      "result": "json"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+# Generated typed Python wrappers
+
+[हिन्दी](python-wrappers.md) · [Python setup](python-interop.en.md) · [Binding protocol](python-bindings.en.md)
+
+Generate ordinary Bhash source from an explicit JSON mapping. Callers pass typed
+values; generated code supplies the binding declarations, JSON conversion and
+handle argument lists. The compiler checks arguments and return types through
+its normal resolver. Python results are checked at runtime, including nested
+collection elements.
+
+The generator does not import or inspect Python packages. Generation and JVM
+compilation work without Python installed. Execution requires the trusted local
+CPython environment described in [setup](python-interop.en.md), selected through
+`BHASH_PYTHON`. These wrappers support the local JVM and its Jupyter kernel.
+CLR, native and browser targets remain unsupported.
+
+## Generate and run
+
+Save this mapping as `bindings.json`:
+
+```json
+{"schema":1,"class":"पाइउदाहरण","functions":[{"name":"वर्गमूल","module":"math","function":"sqrt","parameters":[{"name":"इनपुट","type":"number"}],"result":"number"}]}
+```
+
+Run the [generator](../scripts/generate_python_bindings.py) from the repository root:
+
+```sh
+python scripts/generate_python_bindings.py bindings.json --output src/generated.bhash
+python scripts/generate_python_bindings.py bindings.json --output src/generated.bhash --check
+```
+
+The generated class exposes `वर्गमूल(इनपुट: दशमलव) -> दशमलव` as a public static
+method. Put the caller in the same multi-file project:
+
+```bhash
+फलन मुख्य() -> शून्य {
+    लिखो(पाइउदाहरण.वर्गमूल(९.०));
+}
+```
+
+Use a `bhash.project` with `sources=src`; see the complete runnable
+[standard-library project](../src/test/resources/python/typed-wrappers/bhash.project),
+its [mapping](../src/test/resources/python/typed-wrappers/bindings.json),
+[generated class](../src/test/resources/python/typed-wrappers/src/generated.bhash),
+[caller](../src/test/resources/python/typed-wrappers/src/main.bhash) and
+[expected output](../src/test/resources/python/typed-wrappers/expected.txt).
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers --target jvm -o target/typed-wrappers.jar
+java -jar target/typed-wrappers.jar
+```
+
+Check generated source into version control. Regenerate explicitly after editing
+the mapping; compilation does not run the generator. `--check` fails on missing
+or stale output. The output has a canonical manifest hash, no timestamp or local
+path, and stable UTF-8 content. Validation failures preserve existing output;
+successful writes replace it atomically.
+
+## Mapping and types
+
+The top-level fields are exactly `schema` (integer `1`), `class` (Bhash class name)
+and `functions` (nonempty array). Each function requires `name` (Bhash method),
+`function` (Python member), `parameters` and `result`; `module` and `operation`
+depend on the operation. Each parameter requires `name` and `type`, with an
+optional `keyword` specifying the Python keyword name.
+
+| Mapping type | Bhash type | Contract |
+| --- | --- | --- |
+| `text` | `पाठ` | Non-null text; callers pass text directly, without JSON quoting |
+| `integer` | `पूर्णांक` | Exact signed 64-bit integer; booleans and fractional JSON numbers are rejected |
+| `number` | `दशमलव` | Finite real number; use a decimal argument such as `९.०` |
+| `boolean` | `तार्किक` | Boolean only |
+| `{"list":T}` | `सूची<T>` | Non-null list; elements converted and checked recursively |
+| `{"map":T}` | `मानचित्र<पाठ,T>` | Non-null map with text keys; values converted and checked recursively |
+| `json` | `सर्ववस्तु` | Dynamic JSON-compatible value, including null; no inferred shape |
+| `handle` | `पाइथनवस्तु` | Non-null opaque handle in the current Python session |
+| `void` | `शून्य` | Result only; Python must return `None` |
+
+Returned lists and maps are rebuilt with their declared Bhash element types.
+For a `number` element, an integer JSON result is converted to `दशमलव`.
+Integer results do not accept `3.0`, even when mathematically integral, and
+out-of-range integers fail rather than round. JSON codec limits also apply to
+dynamic values, cycles, depth and non-finite numbers. Handles and `void` cannot
+appear inside JSON containers. A typed result mismatch raises a Bhash exception;
+it does not change the Python function's side effects.
+
+## Keywords and objects
+
+`operation` defaults to `call`. `call` and `construct` require a dotted `module`;
+other operations omit it. Python member and keyword names are single ASCII
+identifiers; each module component follows the same rule.
+
+| Operation | Parameters and result |
+| --- | --- |
+| `call` | Module function with positional arguments followed by keywords |
+| `construct` | Same arguments; result must be `handle` |
+| `method` | First positional parameter is the receiver `handle`, then method arguments |
+| `getattr` | Exactly one receiver `handle`; result has the declared type |
+| `setattr` | Receiver `handle`, then value; result must be `void` |
+
+For example, `{"name":"उलटा","type":"boolean","keyword":"reverse"}`
+generates a Bhash parameter called `उलटा` passed as Python's `reverse` keyword.
+Keyword handles use the same argument packing as positional handles. Attribute
+operations do not accept keyword parameters. Every generated method requires all
+of its declared parameters. To use a Python default, omit that parameter from
+the mapping. There are no generated overloads, defaults, records, nullable
+types, array types or Python-class-specific handle types in this milestone.
+
+The standard example exercises keywords, constructors, methods, attributes,
+mixed handle/JSON arguments and recursive collections. The optional pandas
+[mapping](../src/test/resources/python/typed-wrappers-pandas/bindings.json),
+[generated class](../src/test/resources/python/typed-wrappers-pandas/src/generated.bhash)
+and [caller](../src/test/resources/python/typed-wrappers-pandas/src/main.bhash)
+construct a DataFrame, read `shape`, sum columns and convert the result to a
+typed numeric list. Use the pandas environment from [Excel setup](python-excel.en.md)
+and compile its [project](../src/test/resources/python/typed-wrappers-pandas/bhash.project)
+with the same JVM command. Its [expected output](../src/test/resources/python/typed-wrappers-pandas/expected.txt)
+records the result.
+
+## Ownership and limits
+
+Callers own every returned handle. Release it with `पाइथनवस्तु.बंदकरो` in
+`अंततः`, including error paths. Input handles are borrowed. Releasing a handle
+drops the bridge reference; it does not call the Python object's `close()`.
+The existing session ownership, 1 MiB protocol frame, 1024-handle and default
+30-second request limits still apply. See [binding cleanup](python-bindings.en.md).
+
+Mappings are trusted code configuration: they select Python operations running
+with the user's permissions. Generation validates structure and identifiers,
+not whether a package provides a member or whether a handle has the expected
+Python class. Those errors occur at execution.
+
+The generator accepts up to 64 methods, 32 parameters per method, six nested
+container levels and 1 MiB each for the manifest and generated source. Duplicate
+JSON keys, unknown fields, duplicate method/parameter/keyword names and
+positional parameters after keywords are rejected. Bhash names must follow the
+repository's NFC identifier profile; keywords, imported/builtin type names and
+the private helper prefix `आंतरिकपाइ_` are reserved.
+
+CI checks reproducible generation, invalid mappings and output preservation,
+compiler rejection of incorrect arguments, strict result conversion, handle
+cleanup, Python error recovery, the standard and pandas projects, and typed
+wrapper calls across Jupyter cells and kernel restart.

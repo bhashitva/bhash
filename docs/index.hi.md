@@ -43,6 +43,7 @@
 - [प्रकारयुक्त C संहिता बंधन](typed-c-library-bindings.md)
 - [C अंतरसंचालन डिज़ाइन](typed-c-interop-design.md)
 - [पाइथन अंतरसंचालन](python-interop.md)
+- [अपने-आप बनने वाले प्रकारयुक्त पाइथन आवरण](python-wrappers.md)
 - [पाइथन बंधन और वस्तुएँ](python-bindings.md)
 - [एक्सेल पत्रक](python-excel.md)
 - [Matplotlib आलेख](python-plot.md)

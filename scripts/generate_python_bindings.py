@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Generate typed, local-JVM Bhash wrappers without importing Python packages."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import tempfile
+import unicodedata
+
+ROOT = Path(__file__).resolve().parents[1]
+PROFILE = json.loads((ROOT / "docs/identifier-profile.json").read_text(encoding="utf-8"))
+KEYWORDS = set(re.findall(r"'([^']+)'", (ROOT / "src/main/antlr4/Bhash.g4").read_text(encoding="utf-8")))
+PYTHON_NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
+PREFIX = "आंतरिकपाइ_"
+TYPES = {"text": "पाठ", "integer": "पूर्णांक", "number": "दशमलव",
+         "boolean": "तार्किक", "json": "सर्ववस्तु", "handle": "पाइथनवस्तु", "void": "शून्य"}
+RESERVED = set(TYPES.values()) | {"सूची", "मानचित्र", "जेसन", "पाइथनबंधन", "अपवाद"}
+MAX_BYTES = 1_048_576
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def keys(value, required, optional=()):
+    if not isinstance(value, dict) or not set(required) <= value.keys() or value.keys() - set(required) - set(optional):
+        raise ValueError(f"expected fields {required}, optional {optional}")
+
+
+def identifier(value):
+    if not isinstance(value, str) or not value or unicodedata.normalize("NFC", value) != value:
+        raise ValueError("expected a nonempty NFC Bhash identifier")
+    if value in KEYWORDS or value in RESERVED or value.startswith(PREFIX):
+        raise ValueError(f"reserved wrapper identifier: {value}")
+    for index, char in enumerate(value):
+        point = ord(char)
+        ascii_name = char == "_" or "A" <= char <= "Z" or "a" <= char <= "z" or index > 0 and "0" <= char <= "9"
+        if not ascii_name and not any(lo <= point <= hi for lo, hi in PROFILE["start" if index == 0 else "continue"]):
+            raise ValueError(f"unsupported wrapper identifier: {value!r}")
+    return value
+
+
+def python_name(value):
+    if not isinstance(value, str) or not PYTHON_NAME.fullmatch(value):
+        raise ValueError(f"expected a Python identifier: {value!r}")
+    return value
+
+
+def value_type(value, depth=0, nested=False):
+    if depth > 6:
+        raise ValueError("wrapper type nesting exceeds 6")
+    if isinstance(value, str) and value in TYPES:
+        if nested and value in ("handle", "void"):
+            raise ValueError("handles and void cannot be nested in JSON containers")
+        return (value,)
+    if isinstance(value, dict) and len(value) == 1 and next(iter(value)) in ("list", "map"):
+        kind = next(iter(value))
+        return (kind, value_type(value[kind], depth + 1, True))
+    raise ValueError(f"unsupported wrapper type: {value!r}")
+
+
+def bhash_type(kind):
+    if kind[0] == "list":
+        return f"सूची<{bhash_type(kind[1])}>"
+    if kind[0] == "map":
+        return f"मानचित्र<पाठ,{bhash_type(kind[1])}>"
+    return TYPES[kind[0]]
+
+
+def literal(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
+def validate(schema):
+    keys(schema, ("schema", "class", "functions"))
+    if type(schema["schema"]) is not int or schema["schema"] != 1:
+        raise ValueError("expected wrapper schema 1")
+    identifier(schema["class"])
+    if not isinstance(schema["functions"], list) or not 1 <= len(schema["functions"]) <= 64:
+        raise ValueError("expected 1 to 64 wrapper functions")
+    functions, names = [], set()
+    for item in schema["functions"]:
+        keys(item, ("name", "function", "parameters", "result"), ("module", "operation"))
+        name = identifier(item["name"])
+        if name in names:
+            raise ValueError(f"duplicate wrapper function: {name}")
+        names.add(name)
+        operation = item.get("operation", "call")
+        if operation not in ("call", "construct", "method", "getattr", "setattr"):
+            raise ValueError("unknown wrapper operation")
+        python_name(item["function"])
+        if operation in ("call", "construct"):
+            module = item.get("module")
+            if not isinstance(module, str):
+                raise ValueError("module is required for calls and constructors")
+            for component in module.split("."):
+                python_name(component)
+        elif "module" in item:
+            raise ValueError("object operations must omit module")
+        if not isinstance(item["parameters"], list) or len(item["parameters"]) > 32:
+            raise ValueError("expected at most 32 wrapper parameters")
+        parameters, parameter_names, keyword_names = [], set(), set()
+        named = False
+        for parameter in item["parameters"]:
+            keys(parameter, ("name", "type"), ("keyword",))
+            pname = identifier(parameter["name"])
+            if pname in parameter_names:
+                raise ValueError(f"duplicate wrapper parameter: {pname}")
+            parameter_names.add(pname)
+            kind = value_type(parameter["type"])
+            if kind[0] == "void":
+                raise ValueError("void is only a result type")
+            keyword = parameter.get("keyword")
+            if "keyword" in parameter:
+                python_name(keyword)
+                if keyword in keyword_names:
+                    raise ValueError(f"duplicate Python keyword: {keyword}")
+                keyword_names.add(keyword)
+                named = True
+            elif named:
+                raise ValueError("positional parameters must precede keywords")
+            parameters.append((pname, kind, keyword))
+        result = value_type(item["result"])
+        if operation in ("method", "getattr", "setattr"):
+            if not parameters or parameters[0][1] != ("handle",) or parameters[0][2] is not None:
+                raise ValueError("object operations require a first positional handle")
+        if operation == "construct" and result != ("handle",):
+            raise ValueError("constructors must return a handle")
+        if operation in ("getattr", "setattr"):
+            if len(parameters) != (1 if operation == "getattr" else 2) or keyword_names:
+                raise ValueError("invalid attribute parameter contract")
+            if operation == "setattr" and result != ("void",):
+                raise ValueError("attribute writes must return void")
+        binding = {"operation": operation, "function": item["function"], "parameters": [],
+                   "result": "handle" if result[0] == "handle" else "number" if result[0] == "number" else "json"}
+        if "module" in item:
+            binding["module"] = item["module"]
+        for _, kind, keyword in parameters:
+            wire = "handle" if kind[0] == "handle" else "json"
+            binding["parameters"].append(wire if keyword is None else {"name": keyword, "type": wire})
+        functions.append((name, parameters, result, binding))
+    return functions
+
+
+def generate(schema):
+    functions = validate(schema)
+    kinds = {}
+
+    def register(kind):
+        if len(kind) == 2:
+            register(kind[1])
+        if kind[0] not in ("handle", "void") and kind not in kinds:
+            kinds[kind] = len(kinds)
+
+    for _, parameters, result, _ in functions:
+        for _, kind, _ in parameters:
+            register(kind)
+        register(result)
+
+    def helper(mode, kind):
+        return f"{PREFIX}{mode}{kinds[kind]}"
+
+    digest = hashlib.sha256(literal(schema).encode("utf-8")).hexdigest()
+    lines = ["// SPDX-License-Identifier: Apache-2.0",
+             "// Generated by scripts/generate_python_bindings.py; do not edit.",
+             f"// Manifest SHA-256: {digest}",
+             "आयात मानक.जेसन;", "आयात मानक.पाइथनबंधन;", "आयात मानक.पाइथनवस्तु;", "",
+             f"सार्वजनिक वर्ग {schema['class']} {{", "    निजी निर्माता() {}"]
+    for name, parameters, result, binding in functions:
+        arguments = ", ".join(f"{n}: {bhash_type(t)}" for n, t, _ in parameters)
+        lines += ["", f"    सार्वजनिक साझा फलन {name}({arguments}) -> {bhash_type(result)} {{",
+                  f"        स्थिर {PREFIX}मान = नया सूची<सर्ववस्तु>();",
+                  f"        स्थिर {PREFIX}वस्तुएँ = नया सूची<पाइथनवस्तु>();"]
+        for pname, kind, _ in parameters:
+            if kind[0] == "handle":
+                lines += [f'        यदि ({pname} == रिक्त) {{ फेंको नया अपवाद("Python wrapper requires a non-null handle"); }}',
+                          f"        {PREFIX}वस्तुएँ.जोड़ो({pname});"]
+            else:
+                lines.append(f"        {PREFIX}मान.जोड़ो({helper('लिख', kind)}({pname}));")
+        lines.append(f"        स्थिर {PREFIX}बंधन = पाइथनबंधन.घोषितकरो({literal(literal(binding))});")
+        call_args = f"{PREFIX}बंधन, जेसन.पाठबनाओ({PREFIX}मान), {PREFIX}वस्तुएँ"
+        if result[0] in ("handle", "number"):
+            entry = "वस्तुपाओ" if result[0] == "handle" else "दशमलवपाओ"
+            lines.append(f"        लौटाओ पाइथनबंधन.{entry}({call_args});")
+        else:
+            parsed = f"जेसन.पढ़ो(पाइथनबंधन.पाठपाओ({call_args}))"
+            if result[0] == "void":
+                lines.append(f'        यदि ({parsed} != रिक्त) {{ फेंको नया अपवाद("Python wrapper expected None"); }}')
+            else:
+                lines.append(f"        लौटाओ {helper('पढ़', result)}({parsed});")
+        lines.append("    }")
+    for kind in kinds:
+        name, typ, value = kind[0], bhash_type(kind), PREFIX + "मान"
+        for mode in ("लिख", "पढ़"):
+            encode = mode == "लिख"
+            lines += ["", f"    निजी साझा फलन {helper(mode, kind)}({value}: {typ if encode else 'सर्ववस्तु'}) -> {'सर्ववस्तु' if encode else typ} {{"]
+            if name == "json":
+                lines.append(f"        लौटाओ {value};")
+            elif encode and name in ("integer", "number", "boolean", "text"):
+                if name == "text":
+                    lines.append(f'        यदि ({value} == रिक्त) {{ फेंको नया अपवाद("Python wrapper expected non-null text"); }}')
+                lines.append(f"        लौटाओ {value};")
+            elif not encode and name in ("integer", "number", "boolean", "text"):
+                if name == "number":
+                    lines.append(f"        यदि (प्रकारहै<पूर्णांक>({value})) {{ लौटाओ परिवर्तित<दशमलव>(परिवर्तित<पूर्णांक>({value})); }}")
+                lines += [f'        यदि (!प्रकारहै<{typ}>({value})) {{ फेंको नया अपवाद("Python wrapper expected {name}"); }}',
+                          f"        लौटाओ परिवर्तित<{typ}>({value});"]
+            else:
+                raw = typ if encode else ("सूची<सर्ववस्तु>" if name == "list" else "मानचित्र<पाठ,सर्ववस्तु>")
+                if encode:
+                    lines.append(f'        यदि ({value} == रिक्त) {{ फेंको नया अपवाद("Python wrapper expected non-null {name}"); }}')
+                else:
+                    lines.append(f'        यदि (!प्रकारहै<{raw}>({value})) {{ फेंको नया अपवाद("Python wrapper expected {name}"); }}')
+                source = value if encode else PREFIX + "कच्चा"
+                if not encode:
+                    lines.append(f"        स्थिर {source} = परिवर्तित<{raw}>({value});")
+                child = "सर्ववस्तु" if encode else bhash_type(kind[1])
+                out_type = f"सूची<{child}>" if name == "list" else f"मानचित्र<पाठ,{child}>"
+                lines.append(f"        स्थिर {PREFIX}फल = नया {out_type}();")
+                element_type = bhash_type(kind[1]) if encode else "सर्ववस्तु"
+                var = PREFIX + "तत्व"
+                item = f"{helper(mode, kind[1])}({var})"
+                if name == "list":
+                    lines.append(f"        प्रत्येक ({source} में {var}: {element_type}) {{ {PREFIX}फल.जोड़ो({item}); }}")
+                else:
+                    lines.append(f"        प्रत्येक ({source} में {PREFIX}कुंजी: पाठ, {var}: {element_type}) {{ {PREFIX}फल.रखो({PREFIX}कुंजी, {item}); }}")
+                lines += [f"        लौटाओ {PREFIX}फल;"]
+            lines.append("    }")
+    lines.append("}")
+    result = "\n".join(lines) + "\n"
+    if len(result.encode("utf-8")) > MAX_BYTES:
+        raise ValueError("generated wrapper source exceeds 1 MiB")
+    return result
+
+
+def load(path):
+    with path.open("rb") as stream:
+        data = stream.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES:
+        raise ValueError("wrapper manifest exceeds 1 MiB")
+    def invalid_constant(value):
+        raise ValueError(f"invalid JSON constant: {value}")
+    return json.loads(data.decode("utf-8"), object_pairs_hook=unique, parse_constant=invalid_constant)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", type=Path)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    try:
+        if args.manifest.resolve() == args.output.resolve():
+            raise ValueError("manifest and output must be different files")
+        source = generate(load(args.manifest))
+        if args.check:
+            if not args.output.is_file() or args.output.read_text(encoding="utf-8") != source:
+                raise ValueError("generated Python wrappers differ; regenerate them")
+        else:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            temporary = None
+            try:
+                with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=args.output.parent, delete=False) as stream:
+                    temporary = Path(stream.name)
+                    stream.write(source)
+                temporary.replace(args.output)
+            finally:
+                if temporary is not None:
+                    temporary.unlink(missing_ok=True)
+    except (ValueError, TypeError, OSError, RecursionError) as error:
+        parser.exit(1, f"Python wrapper manifest error: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

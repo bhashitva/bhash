@@ -46,6 +46,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Validate typed wrapper generation and checked-in source
+        shell: bash
+        run: python -m unittest discover -s scripts -p test_generate_python_bindings.py
       - shell: bash
         run: |
           python scripts/setup_python_interop.py target/python-ci --plot
@@ -55,7 +58,7 @@ jobs:
             python_path="$PWD/target/python-ci/bin/python"
           fi
           printf 'BHASH_TEST_PYTHON=%s\nBHASH_TEST_NUMPY=1\nBHASH_TEST_PANDAS=1\n' "$python_path" >> "$GITHUB_ENV"
-      - run: mvn --batch-mode --no-transfer-progress "-Dtest=PythonSessionTest,PythonObjectInteropTest" package
+      - run: mvn --batch-mode --no-transfer-progress "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest" package
       - shell: bash
         run: |
           if [[ "$RUNNER_OS" == Windows ]]; then
