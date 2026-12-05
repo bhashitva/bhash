@@ -9,11 +9,11 @@ its normal resolver. Python results are checked at runtime, including nested
 collection elements.
 
 The generator requires Python, but does not import or inspect target packages.
-JVM compilation of the generated source works without Python installed.
+JVM and CLR compilation of the generated source works without Python installed.
 Execution requires the trusted local
 CPython environment described in [setup](python-interop.en.md), selected through
-`BHASH_PYTHON`. These wrappers support the local JVM and its Jupyter kernel.
-CLR, native and browser targets remain unsupported.
+`BHASH_PYTHON`. These wrappers support local JVM and CLR programs, plus the JVM
+Jupyter kernel. Native and browser targets remain unsupported.
 In Jupyter, generated class declarations, scalar values and Python handles
 persist across cells. Lists and maps remain cell-local, as described in the
 [kernel's state model](../editors/jupyter/README.md).
@@ -74,6 +74,42 @@ the mapping; compilation does not run the generator. `--check` fails on missing
 or stale output. The output has a canonical manifest hash, no timestamp or local
 path, and stable UTF-8 content. Validation failures preserve existing output;
 successful writes replace it atomically.
+
+<a id="clr-execution"></a>
+
+## CLR/.NET execution
+
+Use the same manifests and generated source with the [CLR compiler](clr-target.md).
+Compilation requires the .NET 10 SDK; execution requires the .NET 10 runtime and
+the CPython environment selected by `BHASH_PYTHON`.
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers --target clr -o target/typed-wrappers-clr
+dotnet target/typed-wrappers-clr/BhashProgram.dll
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-pandas --target clr -o target/typed-wrappers-pandas-clr
+dotnet target/typed-wrappers-pandas-clr/BhashProgram.dll
+```
+
+The pandas project needs pandas in that interpreter. Copy the entire published
+output directory when deploying. Python-enabled assemblies embed the shared
+worker and helpers; runtime execution needs no Java installation, source
+checkout, generator or working-directory-relative Python script. CPython and
+its packages remain external dependencies. Ordinary programs omit the worker.
+
+On CLR, `BHASH_PYTHON_TIMEOUT_MS` sets a positive int32 per-request timeout in
+milliseconds, including worker startup for the first call; its default is
+`30000`. The JVM retains its `bhash.python.timeoutMillis` system property.
+Timeouts, worker exit and malformed transport responses close the session;
+restart the application to create another session. Ordinary Python exceptions
+and typed-result mismatches permit later calls. Normal CLR application exit
+stops the worker and its descendant processes. Explicit handle release remains
+idempotent and does not invoke the Python object's cleanup methods.
+
+CI executes the unchanged standard and pandas wrapper projects on both managed
+targets on Linux, Windows and macOS. CLR tests also cover configuration errors,
+bounded UTF-8 frames, recovery, timeout invalidation, worker/child cleanup and
+relocated deployment. Excel, PNG and combined pandas workflow tests accept
+`--target clr` as well as their default `--target jvm`.
 
 ## Mapping and types
 

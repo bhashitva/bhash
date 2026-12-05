@@ -701,7 +701,7 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
             }
             if(f.intrinsic!=null) {
                 if(f.intrinsic.startsWith("python"))
-                    throw new CompilationException(source(at)+": पाइथन बंधन स्थानीय JVM लक्ष्य पर उपलब्ध हैं। — Python bindings require the local JVM target.");
+                    throw new CompilationException(source(at)+": पाइथन बंधन स्थानीय JVM/CLR लक्ष्यों पर उपलब्ध हैं। — Python bindings require a local JVM or CLR target.");
                 TimeOperation time=switch(f.intrinsic){case "stdNow"->TimeOperation.NOW;case "stdTimeRead"->TimeOperation.READ;
                     case "stdTimeWrite"->TimeOperation.WRITE;case "stdYear"->TimeOperation.YEAR;case "stdMonth"->TimeOperation.MONTH;case "stdDay"->TimeOperation.DAY;default->null;};
                 if(time!=null)return new TimeCall(type(f.result,at),time,arguments(args),source(at));

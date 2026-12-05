@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from test_excel_interop import EXAMPLES, ROOT, make_input, run
+from test_excel_interop import EXAMPLES, ROOT, make_input, run, compile_program, target_arguments
 
 
 def verify_filter():
@@ -82,6 +82,7 @@ def main():
     parser.add_argument("--font", required=True, type=Path)
     parser.add_argument("--jar", type=Path, default=ROOT / "target/bhash-compiler-0.1.0-SNAPSHOT.jar")
     parser.add_argument("--java", default="java")
+    target_arguments(parser)
     args = parser.parse_args()
     verify_filter()
     with TemporaryDirectory(prefix="bhash-pandas-") as directory:
@@ -89,11 +90,9 @@ def main():
         source, summary, chart = (temp / name for name in ("sales.xlsx", "summary.xlsx", "sales.png"))
         make_input(source)
         original = source.read_bytes()
-        jar = temp / "workflow.jar"
-        run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(args.jar), "compile",
-            str(EXAMPLES / "pandas-workflow.bhash"), "--target", "jvm", "-o", str(jar))
+        program = compile_program(args, EXAMPLES / "pandas-workflow.bhash", temp / "workflow")
         env = {**os.environ, "BHASH_PYTHON": sys.executable, "MPLCONFIGDIR": str(temp / "matplotlib")}
-        run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(jar), str(source), str(summary),
+        run(*program, str(source), str(summary),
             str(chart), str(args.font.resolve()), env=env)
         verify_summary(summary)
         assert source.read_bytes() == original
@@ -109,7 +108,7 @@ def main():
         finally:
             workbook.close()
         try:
-            run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(jar), str(dates),
+            run(*program, str(dates),
                 str(temp / "invalid.xlsx"), str(temp / "invalid.png"),
                 str(args.font.resolve()), env=env)
         except RuntimeError as error:

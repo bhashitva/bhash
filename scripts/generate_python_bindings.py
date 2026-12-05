@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Generate typed, local-JVM Bhash wrappers without importing Python packages."""
+"""Generate typed, local JVM/CLR Bhash wrappers without importing Python packages."""
 import argparse
 import hashlib
 import json

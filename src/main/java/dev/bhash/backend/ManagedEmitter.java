@@ -421,26 +421,32 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
             }
         } else {
             output.append("using System;\ninternal static class BhashProgram {\n");
-            if(!browser && classOrder.stream().anyMatch(ClassInfo::foreign))output.append("public static int Main(string[] args){int exit=0;try{BhashStandard.appSetArguments(args);").append(main.java)
+            if(!browser && classOrder.stream().anyMatch(ClassInfo::foreign))output.append("private static int bhashMain(string[] args){int exit=0;try{BhashStandard.appSetArguments(args);").append(main.java)
                 .append('(').append(entryArgument(main,"args")).append(");}catch(Exception e) when(bhashFailure(e) is BhashRuntime.BException || bhashFailure(e) is ArithmeticException){BhashRuntime.report(bhashFailure(e).Message);exit=1;}finally{try{BhashForeign.shutdownCurrent();}catch(BhashForeign.Failure e){BhashRuntime.report(e.Message);exit=1;}}return exit;}\n");
-            else output.append("public static int Main(string[] args) { try { BhashStandard.appSetArguments(args); ").append(main.java)
+            else output.append("private static int bhashMain(string[] args) { try { BhashStandard.appSetArguments(args); ").append(main.java)
                     .append('(').append(entryArgument(main, "args")).append("); return 0; } catch (Exception e) when (bhashFailure(e) is BhashRuntime.BException || bhashFailure(e) is ArithmeticException) {")
                     .append(" BhashRuntime.report(bhashFailure(e).Message); return 1; } }\n");
             output.append("private static Exception bhashFailure(Exception e) { while(e is TypeInitializationException && e.InnerException!=null) e=e.InnerException; return e; }\n");
             var asyncStart=functions.get(AsyncSourceLowering.START);
             if(asyncStart!=null) {
-                output.append("public static async System.Threading.Tasks.Task<int> MainAsync(string[] args) { try { BhashStandard.appSetArguments(args); ")
+                output.append("private static async System.Threading.Tasks.Task<int> bhashMainAsync(string[] args) { try { BhashStandard.appSetArguments(args); ")
                     .append(asyncStart.get(0).java).append('(').append(entryArgument(asyncStart.get(0), "args"))
                     .append("); while(").append(functions.get(AsyncSourceLowering.STEP).get(0).java)
                     .append("()) await System.Threading.Tasks.Task.Delay(1); return 0; } catch(Exception e) when(bhashFailure(e) is BhashRuntime.BException || bhashFailure(e) is ArithmeticException) { BhashRuntime.report(bhashFailure(e).Message); return 1; } }\n")
                     .append("public static void CancelAsync() { ").append(functions.get(AsyncSourceLowering.CANCEL).get(0).java).append("(); }\n");
-            }else output.append("public static System.Threading.Tasks.Task<int> MainAsync(string[] args) => System.Threading.Tasks.Task.FromResult(Main(args)); public static void CancelAsync() {}\n");
+            }else output.append("private static System.Threading.Tasks.Task<int> bhashMainAsync(string[] args) => System.Threading.Tasks.Task.FromResult(bhashMain(args)); public static void CancelAsync() {}\n");
         }
         for (var overloads : functions.values()) for (var function : overloads) if (function.declaration!=null) recover(() -> emitFunction(function));
         for (ClassInfo definition : classOrder) recover(() -> emitClass(definition));
         if (!diagnostics.isEmpty()) throw new Invalid(String.join("\n", diagnostics));
         for (int i=0;i<constructorId;i++) output.append(target==Target.JVM?"public static final class ":"public sealed class ").append("CtorTag").append(i).append(" {}\n");
         for (var factory:arrayFactories.values()) output.append(factory.code.replace("() ->",target==Target.JVM?"() ->":"() =>"));
+        if(target==Target.CLR) {
+            output.append("public static int Main(string[] args) { try { return bhashMain(args); } finally { ")
+                .append(usesPythonRuntime?"BhashPython.shutdown();":"").append(" } }\n");
+            output.append("public static async System.Threading.Tasks.Task<int> MainAsync(string[] args) { try { return await bhashMainAsync(args); } finally { ")
+                .append(usesPythonRuntime?"BhashPython.shutdown();":"").append(" } }\n");
+        }
         output.append("}\n");
         return usesPythonRuntime ? PYTHON_RUNTIME_HEADER + output : output.toString();
     }
@@ -472,7 +478,7 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         if (name.startsWith("pythonBound")) {
             String call = "BhashPython." + name + "(" + pythonValue(arguments.get(0))
                 + "," + arguments.get(1).java + "," + arguments.get(2).java
-                + ",pythonObject->BhashRuntime.instance(pythonObject).pythonValue)";
+                + ",pythonObject" + (target==Target.JVM?"->":"=>") + "BhashRuntime.instance(pythonObject).pythonValue)";
             return name.equals("pythonBoundHandle") ? "new " + method.result.java + "(" + call + ")" : call;
         }
         return "BhashPython." + name + "(" + join(arguments) + ")";
@@ -882,9 +888,9 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         if (!definition.contracts.isEmpty()) output.append(target==Target.JVM?" implements ":definition.parent==null?" : ":",")
                 .append(String.join(",",definition.contracts.stream().map(c->c.java).toList()));
         output.append(" {\n");
-        if (target == Target.JVM && definition.opaquePython()) {
-            output.append("private Object pythonValue; private ").append(definition.java)
-                .append("(Object value) { pythonValue = value; }\n");
+        if (!browser && definition.opaquePython()) {
+            output.append(target==Target.JVM?"private Object pythonValue; private ":"internal object pythonValue; internal ").append(definition.java)
+                .append(target==Target.JVM?"(Object value) { pythonValue = value; }\n":"(object value) { pythonValue = value; }\n");
         }
         if(!browser && definition.foreign())output.append("public ").append(target==Target.JVM?"dev.bhash.ffi.NativeModules":"BhashForeign").append(".Resource foreignResource; public ")
             .append(definition.java).append('(').append(target==Target.JVM?"dev.bhash.ffi.NativeModules":"BhashForeign").append(".Resource value){foreignResource=value;value.bind(this);}\n");
@@ -1940,8 +1946,8 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         }
         if(method.intrinsic!=null){
             boolean python=method.intrinsic.startsWith("python");
-            if(python && target!=Target.JVM)
-                throw error(at,"पाइथन बंधन स्थानीय JVM लक्ष्य पर उपलब्ध हैं। — Python bindings require the local JVM target.");
+            if(python && browser)
+                throw error(at,"पाइथन बंधन स्थानीय JVM/CLR लक्ष्यों पर उपलब्ध हैं। — Python bindings require a local JVM or CLR target.");
             if ("pythonBarInline".equals(method.intrinsic) && notebook == null)
                 throw error(at, "Inline charts require the Bhash notebook kernel. Use स्तंभपीएनजी for file export.");
             usesPythonRuntime |= python;

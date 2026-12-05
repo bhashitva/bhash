@@ -130,8 +130,8 @@ the pandas test; run `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest" tes
 The [standard-library example](../src/test/resources/python/bindings.bhash)
 creates a Python list, uses it in two calls, and releases it with
 `पाइथनवस्तु.बंदकरो`. Use `अंततः` when cleanup must happen on errors.
-Closing is idempotent and invalidates every alias of the handle. The JVM
-program's shutdown hook closes the worker and frees its remaining objects.
+Closing is idempotent and invalidates every alias of the handle. JVM and CLR
+application cleanup closes the worker and frees its remaining objects.
 Receivers and keyword handles must be live handles from the same session.
 `पाइथनवस्तु.बंदकरो` releases a bridge handle; it does not invoke the Python
 object's `close` method. For an object that owns external resources, call its
@@ -153,6 +153,8 @@ timeout closes the worker and invalidates the session's handles. Bhash reports
 errors as exceptions. Restart the program to create a fresh session. The JVM
 system property `bhash.python.timeoutMillis` sets the positive per-call timeout
 in milliseconds and defaults to 30000.
+CLR uses `BHASH_PYTHON_TIMEOUT_MS` with the same default; see
+[CLR deployment and lifecycle](python-wrappers.en.md#clr-execution).
 
-These bindings run on the local JVM with an explicitly configured, trusted
+These bindings run on local JVM and CLR with an explicitly configured, trusted
 CPython interpreter. The worker has the local account's permissions.

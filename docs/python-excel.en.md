@@ -1,4 +1,4 @@
-# Summarize an Excel worksheet on the local JVM
+# Summarize an Excel worksheet on local JVM or CLR
 
 [हिन्दी](python-excel.md) · [CPython and handles](python-bindings.en.md)
 
@@ -7,6 +7,11 @@ install the pinned pandas and openpyxl wheels in a project-local environment.
 Set `BHASH_PYTHON` to the absolute interpreter path printed by the script.
 Workbooks and Python packages should come from trusted sources. The worker
 runs with the local account's permissions.
+
+The same calls run on desktop CLR with the .NET 10 SDK/runtime. Compile with
+`--target clr -o target/excel-summary-clr` and run
+`dotnet target/excel-summary-clr/BhashProgram.dll` with the same application
+arguments. See [CLR setup and deployment](python-wrappers.en.md#clr-execution).
 
 | Bhash API | Python equivalent |
 | --- | --- |

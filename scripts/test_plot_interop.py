@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Verify the local JVM Excel chart, Hindi shaping and Matplotlib figure cleanup."""
+"""Verify local JVM/CLR Excel charts, Hindi shaping and Matplotlib figure cleanup."""
 
 import argparse
 import os
@@ -8,7 +8,7 @@ import sys
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from test_excel_interop import EXAMPLES, ROOT, make_input, run
+from test_excel_interop import EXAMPLES, ROOT, make_input, run, compile_program, target_arguments
 
 
 def verify_cleanup(source, directory, font):
@@ -76,18 +76,17 @@ def main():
     parser.add_argument("--font", required=True, type=Path)
     parser.add_argument("--jar", type=Path, default=ROOT / "target/bhash-compiler-0.1.0-SNAPSHOT.jar")
     parser.add_argument("--java", default="java")
+    target_arguments(parser)
     args = parser.parse_args()
     with TemporaryDirectory(prefix="bhash-chart-") as directory:
         temp = Path(directory)
         source = temp / "sales.xlsx"
         png = temp / "sales.png"
-        jar = temp / "sales-chart.jar"
         font = args.font.resolve()
         os.environ["MPLCONFIGDIR"] = str(temp / "matplotlib")
         make_input(source)
-        run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(args.jar), "compile",
-            str(EXAMPLES / "excel-chart.bhash"), "--target", "jvm", "-o", str(jar))
-        run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(jar),
+        program = compile_program(args, EXAMPLES / "excel-chart.bhash", temp / "sales-chart")
+        run(*program,
             str(source), str(png), str(font), env={**os.environ, "BHASH_PYTHON": sys.executable})
         with Image.open(png) as image:
             assert image.format == "PNG" and image.size == (1152, 648)

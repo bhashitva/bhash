@@ -40,7 +40,7 @@ When storing or sending byte data, read the [compression tutorial](../tutorial/c
 For local Python data analysis, follow the [typed pandas workflow](../docs/python-excel.en.md#filter-group-and-plot)
 and run its [complete source](../src/test/resources/python/pandas-workflow.bhash).
 It reads an Excel sheet, filters numeric rows, groups totals and plots a chart.
-This requires the JVM target and the optional CPython `--plot` environment.
+This requires a local JVM or CLR target and the optional CPython `--plot` environment.
 Tables use `पाइथनवस्तु` handles; nested `अंततः` blocks release them on success and failure.
 Try changing the minimum from `७.०` to `१०.०` and compare the regional totals.
 
@@ -50,7 +50,7 @@ To call a Python library's own constructors, methods and attributes, read
 Declarations specify positional and keyword arguments while the existing entry
 points return JSON, finite numbers or handles. Try changing the `reverse`
 argument in the sorting call and compare the result. These operations require
-the local JVM; release every returned handle in `अंततः`.
+local JVM or CLR; release every returned handle in `अंततः`.
 
 Next, follow [generated typed wrappers](../docs/python-wrappers.en.md) and run
 the [typed project](../src/test/resources/python/typed-wrappers/bhash.project).
@@ -59,3 +59,5 @@ normal Bhash methods, so callers pass scalars, lists and maps directly.
 Change the boolean argument of `पाइउदाहरण.क्रमित` and compare the order.
 Try passing text to `पाइउदाहरण.वर्गमूल`: the compiler rejects it before Python
 starts. Restore `९.०` and rerun the program.
+Run the same project on [.NET/CLR](../docs/python-wrappers.en.md#clr-execution)
+with `--target clr` and compare its output with the JVM example.

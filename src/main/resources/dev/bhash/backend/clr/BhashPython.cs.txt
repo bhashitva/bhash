@@ -1,0 +1,346 @@
+// SPDX-License-Identifier: Apache-2.0
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Text;
+using System.Text.Json;
+using System.Text.Encodings.Web;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Runtime.InteropServices;
+using Microsoft.Win32.SafeHandles;
+
+// Local desktop CLR adapter for the same private CPython worker used by the JVM.
+internal static class BhashPython {
+    private const int MAX_FRAME = 1_048_576;
+    private static readonly UTF8Encoding UTF8 = new UTF8Encoding(false, true);
+    private static readonly Regex Identifier = new Regex(@"\A[A-Za-z_][A-Za-z_0-9]*\z", RegexOptions.CultureInvariant);
+    private static readonly JsonSerializerOptions Json = new JsonSerializerOptions {
+        // Transport envelopes add levels around the source JSON codec's bounded values.
+        Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping, MaxDepth = 256
+    };
+    private sealed record Parameter(string Type, string Keyword);
+    private sealed record Binding(string Module, string Function, string Operation, Parameter[] Parameters,
+                                  string Result, string Shape);
+    private sealed class Handle {
+        internal readonly Session Owner;
+        internal readonly long Id;
+        internal bool Released;
+        internal Handle(Session owner, long id) { Owner=owner; Id=id; }
+    }
+    private static readonly object SessionGate = new object();
+    private static Session current;
+
+    private static T protect<T>(Func<T> action) {
+        try { return action(); }
+        catch (BhashRuntime.BException) { throw; }
+        catch (Exception error) when (error is ArgumentException || error is JsonException || error is IOException
+            || error is InvalidOperationException || error is System.ComponentModel.Win32Exception
+            || error is UnauthorizedAccessException || error is OverflowException || error is FormatException) {
+            throw new BhashRuntime.BException(error.Message);
+        }
+    }
+    private static JsonDocument parse(string text) {
+        BhashRuntime.instance(text);
+        if (UTF8.GetByteCount(text)>MAX_FRAME) throw new ArgumentException("Python JSON input exceeds the frame limit");
+        return JsonDocument.Parse(text, new JsonDocumentOptions { MaxDepth=64 });
+    }
+    private static Dictionary<string,JsonElement> fields(JsonElement value) {
+        if(value.ValueKind!=JsonValueKind.Object)throw new ArgumentException("Expected a Python declaration object");
+        var result=new Dictionary<string,JsonElement>(StringComparer.Ordinal);
+        foreach(var item in value.EnumerateObject())
+            if(!result.TryAdd(item.Name,item.Value))throw new ArgumentException("Duplicate Python binding field: "+item.Name);
+        return result;
+    }
+    private static string text(JsonElement value) {
+        if(value.ValueKind!=JsonValueKind.String)throw new ArgumentException("Expected a string in the Python binding declaration");
+        return value.GetString();
+    }
+    private static void name(string value) {
+        if(!Identifier.IsMatch(value))throw new ArgumentException("Invalid Python module or function name");
+    }
+    private static Binding declare(string declaration) {
+        using var document=parse(declaration);
+        var data=fields(document.RootElement);
+        string operation=data.TryGetValue("operation",out var op)?text(op):"call";
+        if(operation!="call"&&operation!="construct"&&operation!="method"&&operation!="getattr"&&operation!="setattr")
+            throw new ArgumentException("Unknown Python binding operation");
+        bool receiver=operation=="method"||operation=="getattr"||operation=="setattr";
+        var keys=new HashSet<string>(data.Keys,StringComparer.Ordinal);
+        keys.Remove("operation");keys.Remove("resultShape");
+        if(!keys.SetEquals(receiver?new[]{"function","parameters","result"}:new[]{"module","function","parameters","result"}))
+            throw new ArgumentException("Invalid fields for the Python binding operation");
+        string module=receiver?"":text(data["module"]), function=text(data["function"]), result=text(data["result"]);
+        name(function);
+        if(!receiver)foreach(string part in module.Split('.'))name(part);
+        if(result!="json"&&result!="number"&&result!="handle")throw new ArgumentException("Python result must be json, number or handle");
+        if(data["parameters"].ValueKind!=JsonValueKind.Array)throw new ArgumentException("Python parameters must be an array");
+        var parameters=new List<Parameter>();var seen=new HashSet<string>(StringComparer.Ordinal);bool named=false;
+        foreach(var value in data["parameters"].EnumerateArray()) {
+            string keyword="";var type=value;
+            if(value.ValueKind==JsonValueKind.Object) {
+                var item=fields(value);
+                if(!new HashSet<string>(item.Keys).SetEquals(new[]{"name","type"}))
+                    throw new ArgumentException("Python keyword parameters require name and type");
+                keyword=text(item["name"]);name(keyword);
+                if(!seen.Add(keyword))throw new ArgumentException("Invalid or duplicate Python keyword name");
+                named=true;type=item["type"];
+            } else if(named)throw new ArgumentException("Positional Python parameters must precede keywords");
+            string kind=text(type);
+            if(kind!="json"&&kind!="handle")throw new ArgumentException("Python parameters must be json or handle");
+            parameters.Add(new Parameter(kind,keyword));
+        }
+        if(receiver&&(parameters.Count==0||parameters[0].Type!="handle"||parameters[0].Keyword!=""))
+            throw new ArgumentException("Python object operations require a first positional handle and no module");
+        if(operation=="construct"&&result!="handle")throw new ArgumentException("Python constructors must return a handle");
+        if((operation=="getattr"||operation=="setattr")&&(named||parameters.Count!=(operation=="getattr"?1:2)
+            ||operation=="setattr"&&result!="json"))throw new ArgumentException("Invalid Python attribute parameter or result contract");
+        string shape=data.TryGetValue("resultShape",out var s)?text(s):"";
+        if(data.ContainsKey("resultShape")) {
+            var containers=shape.Split('/');
+            if(result!="json"||shape.Length==0||containers.Length>6)throw new ArgumentException("Invalid Python result shape");
+            foreach(string container in containers)if(container!="map"&&container!="list")throw new ArgumentException("Result shape containers must be list or map");
+        }
+        return new Binding(module,function,operation,parameters.ToArray(),result,shape);
+    }
+    private static Session session() {
+        lock(SessionGate) {
+            if(current==null) {
+                var worker=new Session();
+                try { AppDomain.CurrentDomain.ProcessExit+=(_,_)=>worker.Close();current=worker; }
+                catch { worker.Close();throw; }
+            }
+            return current;
+        }
+    }
+    internal static void shutdown() { lock(SessionGate)current?.Close(); }
+    // Windows venv launchers can spawn another interpreter between a process-tree
+    // snapshot and termination. Job membership is inherited atomically by children.
+    // https://learn.microsoft.com/windows/win32/procthread/job-objects
+    private sealed class WindowsJob : IDisposable {
+        private sealed class JobHandle : SafeHandleZeroOrMinusOneIsInvalid {
+            public JobHandle() : base(true) {}
+            protected override bool ReleaseHandle()=>CloseHandle(handle);
+        }
+        [StructLayout(LayoutKind.Sequential)] private struct BasicLimits {
+            internal long ProcessTime, JobTime;
+            internal uint Flags;
+            internal UIntPtr MinimumWorkingSet, MaximumWorkingSet;
+            internal uint ActiveProcesses;
+            internal UIntPtr Affinity;
+            internal uint Priority, Scheduling;
+        }
+        [StructLayout(LayoutKind.Sequential)] private struct IoCounters {
+            internal ulong ReadOperations, WriteOperations, OtherOperations, ReadBytes, WriteBytes, OtherBytes;
+        }
+        [StructLayout(LayoutKind.Sequential)] private struct Limits {
+            internal BasicLimits Basic;
+            internal IoCounters Io;
+            internal UIntPtr ProcessMemory, JobMemory, PeakProcessMemory, PeakJobMemory;
+        }
+        [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
+        private static extern JobHandle CreateJobObjectW(IntPtr attributes,string name);
+        [DllImport("kernel32.dll",SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetInformationJobObject(JobHandle job,int kind,ref Limits limits,uint size);
+        [DllImport("kernel32.dll",SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
+        private static extern bool AssignProcessToJobObject(JobHandle job,IntPtr process);
+        [DllImport("kernel32.dll",SetLastError=true)] [return:MarshalAs(UnmanagedType.Bool)]
+        private static extern bool CloseHandle(IntPtr handle);
+        private readonly JobHandle handle;
+        internal WindowsJob() {
+            handle=CreateJobObjectW(IntPtr.Zero,null);
+            try {
+                if(handle.IsInvalid)throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+                var limits=new Limits();limits.Basic.Flags=0x2000; // JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+                if(!SetInformationJobObject(handle,9,ref limits,(uint)Marshal.SizeOf<Limits>()))
+                    throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+            }catch {handle.Dispose();throw;}
+        }
+        internal void Assign(Process process) {
+            if(!AssignProcessToJobObject(handle,process.Handle))
+                throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+        }
+        public void Dispose()=>handle.Dispose();
+    }
+    private sealed class Session {
+        private readonly object gate=new object();
+        private readonly Process process;
+        private readonly Stream input;
+        private readonly BufferedStream output;
+        private readonly int timeout;
+        private readonly WindowsJob job;
+        private int closed;
+        private bool started;
+        internal Session() {
+            string executable=Environment.GetEnvironmentVariable("BHASH_PYTHON");
+            if(string.IsNullOrWhiteSpace(executable))throw new ArgumentException("Set BHASH_PYTHON to the absolute path of a trusted CPython interpreter.");
+            if(!Path.IsPathFullyQualified(executable)||!File.Exists(executable))throw new ArgumentException("Expected an absolute path to CPython");
+            string configured=Environment.GetEnvironmentVariable("BHASH_PYTHON_TIMEOUT_MS");timeout=30000;
+            if(configured!=null&&(!int.TryParse(configured,NumberStyles.None,CultureInfo.InvariantCulture,out timeout)||timeout<1))
+                throw new ArgumentException("BHASH_PYTHON_TIMEOUT_MS must be a positive int32 number of milliseconds");
+            using var resource=typeof(BhashPython).Assembly.GetManifestResourceStream("BhashPython.worker");
+            if(resource==null)throw new IOException("Missing embedded CPython worker");
+            using var source=new MemoryStream();resource.CopyTo(source);
+            // The PID handshake identifies the real interpreter behind a Windows
+            // venv redirector, before any application request can spawn children.
+            string bootstrap="print(__import__('json').dumps({'version':1,'value':__import__('os').getpid()}),flush=True);"
+                +"exec(__import__('base64').b64decode('"+Convert.ToBase64String(source.ToArray())+"'))";
+            var start=new ProcessStartInfo(executable) {
+                UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true
+            };
+            foreach(string argument in new[]{"-I","-X","utf8","-c",bootstrap})start.ArgumentList.Add(argument);
+            process=Process.Start(start);
+            input=process.StandardInput.BaseStream;output=new BufferedStream(process.StandardOutput.BaseStream);
+            try {
+                if(OperatingSystem.IsWindows()) {job=new WindowsJob();job.Assign(process);}
+            }catch {Close();throw;}
+            _=Task.Run(async()=> {
+                try { var buffer=new byte[4096];while(await process.StandardError.BaseStream.ReadAsync(buffer)!=0){} }
+                catch(Exception error) when(error is IOException||error is ObjectDisposedException||error is InvalidOperationException){}
+            });
+        }
+        internal object Call(Binding binding, object[] arguments) {
+            lock(gate) {
+                if(arguments.Length!=binding.Parameters.Length)throw new ArgumentException("Incorrect number of Python arguments");
+                var positional=new List<object>();var keywords=new Dictionary<string,object>(StringComparer.Ordinal);
+                var request=new Dictionary<string,object> {
+                    ["version"]=1,["op"]=binding.Operation,["module"]=binding.Module,["function"]=binding.Function,
+                    ["args"]=positional,["kwargs"]=keywords,["result"]=binding.Result
+                };
+                for(int i=0;i<arguments.Length;i++) {
+                    var parameter=binding.Parameters[i];object item;
+                    if(parameter.Type=="handle") {
+                        if(arguments[i] is not Handle h||h.Owner!=this||h.Released)throw new ArgumentException("Expected a live handle from this session");
+                        item=new Dictionary<string,object>{["handle"]=h.Id};
+                    }else {
+                        if(arguments[i] is not JsonElement value)throw new ArgumentException("Expected a JSON value");
+                        item=new Dictionary<string,object>{["value"]=value};
+                    }
+                    if(i==0&&(binding.Operation=="method"||binding.Operation=="getattr"||binding.Operation=="setattr"))
+                        request["receiver"]=((Handle)arguments[i]).Id;
+                    else if(parameter.Keyword.Length==0)positional.Add(item);
+                    else keywords.Add(parameter.Keyword,item);
+                }
+                if(binding.Shape.Length!=0)request["resultShape"]=binding.Shape;
+                var result=Exchange(request);
+                if(binding.Result=="json")return result;
+                if(binding.Result=="number"&&result.ValueKind==JsonValueKind.Number&&result.TryGetDouble(out double number)&&double.IsFinite(number))return number;
+                if(binding.Result=="handle"&&result.ValueKind==JsonValueKind.Number&&result.TryGetInt64(out long id)&&id>0)return new Handle(this,id);
+                Close();throw new IOException("Invalid Python response result");
+            }
+        }
+        internal void Release(Handle handle) {
+            lock(gate) {
+                if(handle.Released)return;
+                if(Volatile.Read(ref closed)==0)Exchange(new Dictionary<string,object>{["version"]=1,["op"]="release",["handle"]=handle.Id});
+                handle.Released=true;
+            }
+        }
+        private JsonElement Exchange(Dictionary<string,object> request) {
+            if(Volatile.Read(ref closed)!=0)throw new IOException("Python session is closed");
+            byte[] data=JsonSerializer.SerializeToUtf8Bytes(request,Json);
+            if(data.Length>=MAX_FRAME)throw new IOException("Python request exceeds the frame limit");
+            var frame=new byte[data.Length+1];data.CopyTo(frame,0);frame[data.Length]=(byte)'\n';
+            var io=Task.Run(()=> {
+                if(!started) {
+                    var hello=ReadResponse();
+                    if(!hello.TryGetProperty("value",out var pid)||pid.ValueKind!=JsonValueKind.Number
+                        ||!pid.TryGetInt32(out int identity)||identity<=0)throw new IOException("Invalid Python startup handshake");
+                    if(job!=null&&identity!=process.Id) {using var interpreter=Process.GetProcessById(identity);job.Assign(interpreter);}
+                    started=true;
+                }
+                input.Write(frame);input.Flush();return ReadResponse();
+            });
+            _=io.ContinueWith(failed=>{_ = failed.Exception;},TaskContinuationOptions.OnlyOnFaulted|TaskContinuationOptions.ExecuteSynchronously);
+            JsonElement response;
+            try { response=io.WaitAsync(TimeSpan.FromMilliseconds(timeout)).GetAwaiter().GetResult(); }
+            catch(TimeoutException) { Close();throw new IOException("Python request timed out"); }
+            catch(Exception error) when(error is IOException||error is InvalidOperationException||error is JsonException||error is ArgumentException) {
+                Close();throw new IOException("Python worker is unavailable",error);
+            }
+            if(response.TryGetProperty("error",out var kind))
+                throw new BhashRuntime.BException(kind.GetString()+": "+response.GetProperty("message").GetString());
+            return response.GetProperty("value");
+        }
+        private JsonElement ReadResponse() {
+            using var frame=new MemoryStream();
+            for(int i=0;i<MAX_FRAME;i++) {
+                int next=output.ReadByte();if(next<0)throw new IOException("Python worker exited");
+                if(next=='\n') {
+                    using var document=JsonDocument.Parse(UTF8.GetString(frame.ToArray()),new JsonDocumentOptions{MaxDepth=256});
+                    var root=document.RootElement;var values=fields(root);
+                    if(!values.TryGetValue("version",out var version)||version.ValueKind!=JsonValueKind.Number||!version.TryGetInt64(out long v)||v!=1
+                        ||values.ContainsKey("value")==values.ContainsKey("error"))throw new IOException("Invalid Python response");
+                    if(values.ContainsKey("error")&&(!values.TryGetValue("message",out var message)||message.ValueKind!=JsonValueKind.String
+                        ||values["error"].ValueKind!=JsonValueKind.String))throw new IOException("Invalid Python error response");
+                    return root.Clone();
+                }
+                frame.WriteByte((byte)next);
+            }
+            throw new IOException("Python response exceeds the frame limit");
+        }
+        internal void Close() {
+            if(Interlocked.Exchange(ref closed,1)!=0)return;
+            try { job?.Dispose();process.Kill(entireProcessTree:true);process.WaitForExit(5000); }
+            catch(Exception error) when(error is InvalidOperationException||error is System.ComponentModel.Win32Exception){}
+            finally { process.Dispose(); }
+        }
+    }
+    internal static object pythonDeclare(string declaration)=>protect<object>(()=>declare(declaration));
+    private static JsonElement[] arguments(string json) {
+        using var document=parse(json);
+        if(document.RootElement.ValueKind!=JsonValueKind.Array)throw new ArgumentException("Python arguments must be a JSON array");
+        var values=new List<JsonElement>();foreach(var item in document.RootElement.EnumerateArray())values.Add(item.Clone());return values.ToArray();
+    }
+    private static string encode(JsonElement value)=>JsonSerializer.Serialize(value,Json);
+    internal static string pythonCall(string module,string function,string json)=>protect(()=> {
+        var values=arguments(json);var parameters=new Parameter[values.Length];var data=new object[values.Length];
+        for(int i=0;i<values.Length;i++){parameters[i]=new Parameter("json","");data[i]=values[i];}
+        name(BhashRuntime.instance(function));foreach(string part in BhashRuntime.instance(module).Split('.'))name(part);
+        return encode((JsonElement)session().Call(new Binding(module,function,"call",parameters,"json",""),data));
+    });
+    private static object invokeBound<T>(object declaration,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,string result)=>protect(()=> {
+        if(declaration is not Binding binding||binding.Result!=result)throw new ArgumentException("Python invocation does not match the declared result");
+        var values=arguments(json);var data=new List<object>();int index=0;
+        using var handles=BhashRuntime.instance(objects).GetEnumerator();
+        foreach(var parameter in binding.Parameters) {
+            if(parameter.Type=="handle"&&handles.MoveNext())data.Add(unwrap(handles.Current));
+            else if(parameter.Type=="json"&&index<values.Length)data.Add(values[index++]);
+            else throw new ArgumentException("Missing Python argument for declared parameter");
+        }
+        if(handles.MoveNext()||index!=values.Length)throw new ArgumentException("Too many arguments for the Python binding");
+        return session().Call(binding,data.ToArray());
+    });
+    internal static object pythonBoundHandle<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap)=>invokeBound(binding,json,objects,unwrap,"handle");
+    internal static double pythonBoundNumber<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap)=>(double)invokeBound(binding,json,objects,unwrap,"number");
+    internal static string pythonBoundJson<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap)=>encode((JsonElement)invokeBound(binding,json,objects,unwrap,"json"));
+    internal static void pythonRelease(object value) { protect(()=> { if(value is not Handle handle)throw new ArgumentException("Expected a Python handle");handle.Owner.Release(handle);return 0; }); }
+    private static double calculate(string module,string function,BhashRuntime.BList<double> input)=>protect(()=> {
+        var values=new List<double>();foreach(double value in BhashRuntime.instance(input)) {
+            if(!double.IsFinite(value))throw new ArgumentException("Expected a list of finite numbers");values.Add(value);
+        }
+        return (double)session().Call(new Binding(module,function,"call",new[]{new Parameter("json","")},"number",""),
+            new object[]{JsonSerializer.SerializeToElement(values,Json)});
+    });
+    internal static double pythonMean(BhashRuntime.BList<double> input)=>calculate("statistics","mean",input);
+    internal static double pythonMedian(BhashRuntime.BList<double> input)=>calculate("statistics","median",input);
+    internal static double pythonStdev(BhashRuntime.BList<double> input)=>calculate("statistics","stdev",input);
+    internal static double pythonNumpyMean(BhashRuntime.BList<double> input)=>calculate("numpy","mean",input);
+    internal static double pythonVariance(BhashRuntime.BList<double> input)=>calculate("numpy","var",input);
+    private static object dataCall(string module,string function,string result,params object[] values)=>protect(()=> {
+        var parameters=new Parameter[values.Length];
+        for(int i=0;i<values.Length;i++) {
+            parameters[i]=new Parameter(values[i] is Handle?"handle":"json","");
+            if(values[i] is not Handle)values[i]=JsonSerializer.SerializeToElement(values[i],Json);
+        }
+        return session().Call(new Binding(module,function,"call",parameters,result,""),values);
+    });
+    internal static object pythonExcelRead(string path,string sheet)=>dataCall("_bhash_excel","read_sheet","handle",BhashRuntime.instance(path),BhashRuntime.instance(sheet));
+    internal static object pythonExcelSum(object frame,string group,string amount)=>dataCall("_bhash_excel","group_sum","handle",frame,BhashRuntime.instance(group),BhashRuntime.instance(amount));
+    internal static object pythonExcelFilterMinimum(object frame,string column,double minimum)=>dataCall("_bhash_excel","filter_minimum","handle",frame,BhashRuntime.instance(column),minimum);
+    internal static void pythonExcelWrite(object frame,string path,string sheet) { dataCall("_bhash_excel","write_sheet","json",frame,BhashRuntime.instance(path),BhashRuntime.instance(sheet)); }
+    internal static void pythonBarPng(object frame,string path,string title,string font) { dataCall("_bhash_plot","bar_png","json",frame,BhashRuntime.instance(path),BhashRuntime.instance(title),BhashRuntime.instance(font)); }
+}

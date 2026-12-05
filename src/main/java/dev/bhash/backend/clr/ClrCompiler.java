@@ -63,6 +63,7 @@ public final class ClrCompiler {
         boolean sqlite=code.contains("BhashStandard.db");
         boolean postgres=(code.contains("BhashStandard.pg")||code.contains("BhashStandard.dbAsyncStart"));
         boolean ffi=code.contains("BhashForeign");
+        boolean python=code.startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER);
         Path destination = output.toAbsolutePath().normalize();
         validateDestination(destination);
         Files.createDirectories(destination.getParent());
@@ -71,6 +72,21 @@ public final class ClrCompiler {
         try {
             Files.writeString(work.resolve("Program.cs"), code, StandardCharsets.UTF_8);
             String project=ffi?PROJECT.replace("</ItemGroup>","<Compile Include=\"BhashForeign.cs\" /><Compile Include=\"BhashForeignModules.cs\" /></ItemGroup>"):PROJECT;
+            if(python) {
+                project=project.replace("</ItemGroup>","<Compile Include=\"BhashPython.cs\" /><EmbeddedResource Include=\"PythonWorker.py\" LogicalName=\"BhashPython.worker\" /></ItemGroup>");
+                try(var runtime=ClrCompiler.class.getResourceAsStream("BhashPython.cs.txt")) {
+                    if(runtime==null)throw new IOException("Missing CLR Python runtime source");
+                    Files.copy(runtime,work.resolve("BhashPython.cs"));
+                }
+                var worker=new java.io.ByteArrayOutputStream();
+                for(String name:dev.bhash.python.PythonSession.WORKER_RESOURCES) {
+                    try(var resource=ClrCompiler.class.getResourceAsStream("/dev/bhash/python/"+name)) {
+                        if(resource==null)throw new IOException("Missing CPython resource: "+name);
+                        resource.transferTo(worker);worker.write('\n');
+                    }
+                }
+                Files.write(work.resolve("PythonWorker.py"),worker.toByteArray());
+            }
             Files.writeString(work.resolve("BhashProgram.csproj"), project, StandardCharsets.UTF_8);
             if(ffi){
                 try(var input=ClrCompiler.class.getResourceAsStream("BhashForeign.cs.txt")){if(input==null)throw new IOException("Missing CLR FFI runtime");Files.copy(input,work.resolve("BhashForeign.cs"));}

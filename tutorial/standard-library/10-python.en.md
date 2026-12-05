@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](10-python.md)
 
-Complete [Python setup for the local JVM](../../docs/python-interop.en.md) and choose the NumPy option. The [complete program](examples/jvm/python.bhash) uses a sample containing १.०, २.० and ३.०. Run it on the JVM target.
+Complete [Python setup for local JVM or CLR](../../docs/python-interop.en.md) and choose the NumPy option. The [complete program](examples/jvm/python.bhash) uses a sample containing १.०, २.० and ३.०. Run it on the JVM or CLR target; [CLR execution](../../docs/python-wrappers.en.md#clr-execution) uses the same source.
 
 <a id="mean"></a>
 
