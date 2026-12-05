@@ -1,4 +1,4 @@
-# Export a Matplotlib bar chart on the local JVM
+# Export a Matplotlib bar chart on local JVM or CLR
 
 [हिन्दी](python-plot.md) · [Excel worksheet summary](python-excel.en.md)
 
@@ -6,6 +6,10 @@ With CPython 3.11 or newer, run
 `python scripts/setup_python_interop.py target/bhash-plot --plot` and set
 `BHASH_PYTHON` to the absolute executable path it prints. This optional
 environment includes the Excel workflow and Matplotlib 3.11.2.
+
+PNG export also runs on desktop CLR. Compile with `--target clr` and execute the
+published `BhashProgram.dll` with `dotnet`; see [CLR deployment](python-wrappers.en.md#clr-execution).
+Inline notebook display remains a feature of the JVM Jupyter kernel.
 
 `चित्रण.स्तंभपीएनजी(summary, path, title, fontPath)` takes the handle of a
 two-column worksheet summary. It uses the first column for the categories and

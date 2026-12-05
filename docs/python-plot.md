@@ -1,6 +1,10 @@
-# स्थानीय JVM पर स्तंभ आलेख
+# स्थानीय JVM या CLR पर स्तंभ आलेख
 
 [English](python-plot.en.md) · [एक्सेल पत्रक का सारांश](python-excel.md)
+
+PNG निर्यात डेस्कटॉप CLR पर भी चलता है। `--target clr` से संकलित करें और प्रकाशित
+`BhashProgram.dll` को `dotnet` से चलाएँ; [CLR वितरण](python-wrappers.md#clr-execution)
+देखें। नोटबुक में सीधे चित्र दिखाना JVM के Jupyter कर्नेल की सुविधा है।
 
 CPython 3.11 या नए संस्करण से
 `python scripts/setup_python_interop.py target/bhash-plot --plot` चलाएँ।

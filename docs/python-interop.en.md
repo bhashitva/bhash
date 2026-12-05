@@ -1,8 +1,8 @@
-# Python interoperability on the local JVM
+# Python interoperability on local JVM and CLR
 
 [हिन्दी](python-interop.md)
 
-Use the JVM target and set `BHASH_PYTHON` to the absolute path of a trusted
+Use the JVM or CLR target and set `BHASH_PYTHON` to the absolute path of a trusted
 CPython 3.10+ executable. Bhash starts one persistent worker on the first Python
 call. Other programs run without Python.
 
@@ -26,7 +26,8 @@ Provide the positional arguments as a JSON array in a string. The return value
 is a JSON string. For example, `पाइथन.आह्वान("math", "sqrt", "[9]")` returns
 the text `3.0`.
 
-Run the examples with `bhash run उदाहरण.bhash --target jvm`. This first program computes the mean and median of a sample:
+Run the examples with `bhash run उदाहरण.bhash --target jvm` or `--target clr`.
+CLR needs the [.NET 10 SDK for compilation](clr-target.md). This first program computes the mean and median of a sample:
 
 ```bhash
 आयात मानक.सांख्यिकी;
@@ -84,8 +85,8 @@ The [data science terminology](#data-science-terminology)
 records the names for future statistics and machine learning bindings.
 
 The standard-library catalog supplies signatures and types through the existing
-resolver and type checker. The JVM emitter binds the calls to a small runtime
-adapter. The JVM compiler packages the adapter and worker only when a program
+resolver and type checker. The managed emitters bind calls to target-specific
+adapters. The JVM and CLR compilers package the adapter and worker only when a program
 uses them. The existing typed C interop pipeline has separate manifests and
 target-specific native adapters.
 
@@ -96,7 +97,7 @@ See [Excel summaries with pandas and openpyxl](python-excel.en.md) for the
 optional spreadsheet workflow.
 
 See [Matplotlib chart export](python-plot.en.md) to turn a worksheet summary
-into a PNG on the local JVM.
+into a PNG on local JVM or CLR.
 
 Inline PNG display in Jupyter is implemented; see [notebook charts](python-plot.en.md#inline-charts-in-jupyter).
 The [typed pandas workflow](python-excel.en.md#filter-group-and-plot) reads a worksheet,
@@ -105,14 +106,17 @@ Keyword arguments, constructors, object methods and attribute reads/writes are
 implemented through [declarative bindings](python-bindings.en.md#keywords-and-objects).
 Generated typed wrappers are implemented; see the [wrapper guide](python-wrappers.en.md)
 for typed scalars, recursive collections, keywords and object operations.
-The remaining milestones include CLR,
+CLR parity is implemented; the [CLR wrapper guide](python-wrappers.en.md#clr-execution)
+covers deployment, timeouts and tests. The remaining milestones include
 WASM/Pyodide and the hosted Playground, then VS Code and Yantra workflows.
 The worker currently exposes bounded
 JSON frames. Bulk array transfer and host capability controls for shared or
 browser environments need separate implementations.
 
 Run the optional integration tests with `BHASH_TEST_PYTHON` set to the
-interpreter path and `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest" test`.
+interpreter path and `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" test`.
+CLR tests need the .NET 10 SDK; `BHASH_REQUIRE_CLR=true` prevents an absent SDK
+from silently skipping them.
 Set `BHASH_TEST_NUMPY=1` to include NumPy tests and `BHASH_TEST_PANDAS=1` to
 include the optional pandas object workflow.
 

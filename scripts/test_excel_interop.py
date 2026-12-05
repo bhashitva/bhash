@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Test the optional pandas/openpyxl workflow through packaged Bhash JVM programs."""
+"""Test the optional pandas/openpyxl workflow through packaged JVM or CLR programs."""
 
 import argparse
 import os
@@ -18,6 +18,20 @@ def run(*command, env=None):
     if result.returncode:
         raise RuntimeError(f"{command}\n{result.stdout}\n{result.stderr}")
     return result.stdout
+
+
+def compile_program(args, source, output):
+    destination = output.with_suffix(".jar") if args.target == "jvm" else output
+    environment = {**os.environ, "BHASH_DOTNET": args.dotnet} if args.target == "clr" else None
+    run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(args.jar), "compile",
+        str(source), "--target", args.target, "-o", str(destination), env=environment)
+    return ([args.java, "-Dfile.encoding=UTF-8", "-jar", str(destination)] if args.target == "jvm"
+            else [args.dotnet, str(destination / "BhashProgram.dll")])
+
+
+def target_arguments(parser):
+    parser.add_argument("--target", choices=("jvm", "clr"), default="jvm")
+    parser.add_argument("--dotnet", default=os.environ.get("BHASH_DOTNET", "dotnet"))
 
 
 def make_input(path):
@@ -42,6 +56,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jar", type=Path, default=ROOT / "target/bhash-compiler-0.1.0-SNAPSHOT.jar")
     parser.add_argument("--java", default="java")
+    target_arguments(parser)
     args = parser.parse_args()
 
     with TemporaryDirectory(prefix="bhash-excel-") as directory:
@@ -54,11 +69,9 @@ def main():
 
         jars = {}
         for fixture in ("excel-summary", "excel-failures"):
-            jars[fixture] = temp / f"{fixture}.jar"
-            run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(args.jar), "compile",
-                str(EXAMPLES / f"{fixture}.bhash"), "--target", "jvm", "-o", str(jars[fixture]))
+            jars[fixture] = compile_program(args, EXAMPLES / f"{fixture}.bhash", temp / fixture)
 
-        run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(jars["excel-summary"]),
+        run(*jars["excel-summary"],
             str(source), str(destination), env=env)
         result = load_workbook(destination, read_only=True, data_only=False)
         try:
@@ -72,7 +85,7 @@ def main():
         finally:
             result.close()
 
-        output = run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(jars["excel-failures"]),
+        output = run(*jars["excel-failures"],
                      str(source), str(source), env=env)
         assert output == "read failed\ninput released\nwrite failed\noutput released\n", output
         assert source.read_bytes() == original, "An existing workbook was modified"

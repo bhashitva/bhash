@@ -157,11 +157,10 @@ class PythonSessionTest {
     }
 
     @Test
-    void otherTargetsRejectLocalPythonBindings() {
+    void managedTargetsAcceptPythonAndUnsupportedTargetsRejectIt() {
         var source = List.of(new SourceFile("statistics.bhash", PROGRAM));
-        String message = "Python bindings require the local JVM target";
-        assertTrue(assertThrows(CompilationException.class,
-            () -> ManagedEmitter.emit(source, Target.CLR)).getMessage().contains(message));
+        String message = "Python bindings require a local JVM or CLR target";
+        assertDoesNotThrow(() -> ManagedEmitter.emit(source, Target.CLR));
         assertTrue(assertThrows(CompilationException.class,
             () -> ManagedEmitter.emitForBrowser(source)).getMessage().contains(message));
         assertTrue(assertThrows(CompilationException.class,
@@ -190,7 +189,7 @@ class PythonSessionTest {
     void excelCallsRejectNonJvmTargets() throws Exception {
         String fixture = Files.readString(Path.of("src/test/resources/python/excel-summary.bhash"));
         var source = List.of(new SourceFile("excel-summary.bhash", fixture));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.emit(source, Target.CLR));
+        assertDoesNotThrow(() -> ManagedEmitter.emit(source, Target.CLR));
         assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(source));
         assertThrows(CompilationException.class, () -> ManagedEmitter.core(source));
     }
@@ -212,7 +211,7 @@ class PythonSessionTest {
         assertThrows(CompilationException.class, () -> new JvmCompiler().compile("bad.bhash",
             filter.replace("७.०", "\"seven\""), temp.resolve("bad.jar")));
         var source = List.of(new SourceFile("filter.bhash", filter));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.emit(source, Target.CLR));
+        assertDoesNotThrow(() -> ManagedEmitter.emit(source, Target.CLR));
         assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(source));
         assertThrows(CompilationException.class, () -> ManagedEmitter.core(source));
     }
@@ -258,7 +257,7 @@ class PythonSessionTest {
     void opaqueHandlesRequireFactoryAndLocalTarget(@TempDir Path temp) throws Exception {
         String fixture = Files.readString(Path.of("src/test/resources/python/bindings.bhash"));
         var source = List.of(new SourceFile("bindings.bhash", fixture));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.emit(source, Target.CLR));
+        assertDoesNotThrow(() -> ManagedEmitter.emit(source, Target.CLR));
         assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(source));
         assertThrows(CompilationException.class, () -> ManagedEmitter.core(source));
         assertThrows(CompilationException.class, () -> new JvmCompiler().compile("construct.bhash", """

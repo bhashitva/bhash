@@ -1,4 +1,4 @@
-# स्थानीय JVM पर पाइथन
+# स्थानीय JVM और CLR पर पाइथन
 
 [English](python-interop.en.md)
 
@@ -6,7 +6,7 @@
 
 [एक्सेल पत्रक का सारांश](python-excel.md) · [Matplotlib आलेख](python-plot.md)
 
-JVM लक्ष्य चुनें और `BHASH_PYTHON` में विश्वसनीय CPython 3.10 या नए संस्करण
+JVM या CLR लक्ष्य चुनें और `BHASH_PYTHON` में विश्वसनीय CPython 3.10 या नए संस्करण
 की निष्पादन योग्य फ़ाइल का पूरा पथ दें। पहले पाइथन आह्वान पर भाष एक अलग
 प्रक्रिया शुरू करता है। अगली कॉल उसी प्रक्रिया में जाती हैं।
 
@@ -15,7 +15,8 @@ JVM लक्ष्य चुनें और `BHASH_PYTHON` में विश
 परियोजना के लिए अलग वातावरण बनाने हेतु
 `python scripts/setup_python_interop.py target/bhash-python` चलाएँ।
 NumPy के तय संस्करण के लिए `--numpy` जोड़ें। स्क्रिप्ट से मिले पूरे पथ
-को `BHASH_PYTHON` में रखें। उदाहरण को `bhash run उदाहरण.bhash --target jvm` से चलाएँ।
+को `BHASH_PYTHON` में रखें। उदाहरण को `bhash run उदाहरण.bhash --target jvm` या `--target clr` से चलाएँ।
+CLR संकलन के लिए [.NET 10 SDK](clr-target-hi.md) चाहिए।
 
 | हिन्दी API | पाइथन फलन | अर्थ |
 | --- | --- | --- |
@@ -78,7 +79,7 @@ NumPy के तय संस्करण के लिए `--numpy` जोड�
 
 [डेटा विज्ञान की शब्दावली](#data-science-terminology) में आगामी सांख्यिकी और यंत्र अधिगम (Machine learning) बंधनों के नाम हैं।
 
-मानक संहिता सूची वर्तमान समाधानकर्ता और प्रकार जाँचकर्ता को हस्ताक्षर तथा प्रकार देती है। JVM उत्सर्जक छोटे निष्पादनकाल अनुकूलक से आह्वान जोड़ता है। JVM संकलक अनुकूलक और कार्यकर्ता तभी संकुलबद्ध करता है जब प्रोग्राम उन्हें उपयोग करे। प्रकारयुक्त C अंतरसंचालन के अलग घोषणापत्र और लक्ष्य-विशिष्ट नेटिव अनुकूलक हैं।
+मानक संहिता सूची वर्तमान समाधानकर्ता और प्रकार जाँचकर्ता को हस्ताक्षर तथा प्रकार देती है। प्रबंधित उत्सर्जक लक्ष्य के निष्पादनकाल अनुकूलक से आह्वान जोड़ते हैं। JVM और CLR संकलक अनुकूलक और कार्यकर्ता तभी संकुलबद्ध करते हैं जब प्रोग्राम उन्हें उपयोग करे। प्रकारयुक्त C अंतरसंचालन के अलग घोषणापत्र और लक्ष्य-विशिष्ट नेटिव अनुकूलक हैं।
 
 जुपिटर में प्रकोष्ठ के नीचे PNG दिखाना लागू है; [नोटबुक आलेख](python-plot.md#inline-charts-in-jupyter)
 देखें। [प्रकारयुक्त pandas कार्यप्रवाह](python-excel.md#filter-group-and-plot) पत्रक पढ़ता,
@@ -87,12 +88,13 @@ NumPy के तय संस्करण के लिए `--numpy` जोड�
 [घोषणात्मक बंधनों](python-bindings.md#keywords-and-objects) से लागू हैं।
 अपने-आप बनने वाले प्रकारयुक्त आवरण लागू हैं; प्रकारयुक्त अदिश, पुनरावर्ती संग्रह,
 नामित तर्क और वस्तु क्रियाओं के लिए [आवरण मार्गदर्शिका](python-wrappers.md) देखें।
-शेष चरणों में CLR, WASM/Pyodide
+CLR समानता लागू है; वितरण, समय-सीमा और परीक्षण के लिए
+[CLR आवरण मार्गदर्शिका](python-wrappers.md#clr-execution) देखें। शेष चरणों में WASM/Pyodide
 और होस्टित Playground, फिर VS Code और Yantra कार्यप्रवाह हैं। वर्तमान प्रोटोकॉल
 सीमित JSON फ़्रेम देता है; बड़े सरणी स्थानांतरण तथा साझा/ब्राउज़र परिवेश के क्षमता
 नियंत्रण अलग कार्यान्वयन चाहते हैं।
 
-`BHASH_TEST_PYTHON` में व्याख्याकार का पथ देकर `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest" test` चलाएँ। NumPy परीक्षण के लिए `BHASH_TEST_NUMPY=1` और वैकल्पिक pandas वस्तु कार्यप्रवाह के लिए `BHASH_TEST_PANDAS=1` दें।
+`BHASH_TEST_PYTHON` में व्याख्याकार का पथ देकर `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" test` चलाएँ। CLR परीक्षण के लिए .NET 10 SDK चाहिए; `BHASH_REQUIRE_CLR=true` देने पर SDK न होने से परीक्षण चुपचाप नहीं छूटते। NumPy परीक्षण के लिए `BHASH_TEST_NUMPY=1` और वैकल्पिक pandas वस्तु कार्यप्रवाह के लिए `BHASH_TEST_PANDAS=1` दें।
 
 शब्दावली के लिए [NCERT की सांख्यिकी अभ्यास सामग्री](https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/mathematics%28hindi%29/khep215.pdf)
 और [CSTT की गणित शब्दावली](https://www.cstt.education.gov.in/sites/default/files/learners-glossary-mathematics-eng-hindi.pdf#page=84) देखें।

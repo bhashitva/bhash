@@ -244,7 +244,7 @@ class PythonObjectInteropTest {
     void sourceBindingsExecuteAndKeepLocalTargetRestrictions(@TempDir Path temp) throws Exception {
         String fixture = Files.readString(Path.of("src/test/resources/python/objects.bhash"));
         var sources = List.of(new SourceFile("objects.bhash", fixture));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.emit(sources, Target.CLR));
+        assertDoesNotThrow(() -> ManagedEmitter.emit(sources, Target.CLR));
         assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(sources));
         assertThrows(CompilationException.class, () -> ManagedEmitter.core(sources));
         String interpreter = System.getenv("BHASH_TEST_PYTHON");

@@ -5,6 +5,7 @@ import dev.bhash.backend.CompilationException;
 import dev.bhash.backend.ManagedEmitter;
 import dev.bhash.backend.Target;
 import dev.bhash.backend.jvm.JvmCompiler;
+import dev.bhash.backend.clr.ClrCompiler;
 import dev.bhash.frontend.ProjectLoader;
 import dev.bhash.frontend.SourceFile;
 import org.junit.jupiter.api.Test;
@@ -20,6 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class PythonTypedWrapperTest {
+    boolean clr() { return false; }
     private static final Path EXAMPLES = Path.of("src/test/resources/python");
 
     private List<SourceFile> sources(String body) throws Exception {
@@ -39,16 +41,21 @@ class PythonTypedWrapperTest {
                 "पाइउदाहरण.प्रतिलिपि(नया मानचित्र<पाठ,सूची<पाठ>>());",
                 "पाइउदाहरण.आंतरिकपाइ_लिख0(९.०);")) {
             assertThrows(CompilationException.class,
-                () -> new JvmCompiler().compile(sources(call), temp.resolve("bad.jar")), call);
+                () -> ManagedEmitter.emit(sources(call), clr()?Target.CLR:Target.JVM), call);
         }
     }
 
     @Test
-    void generatedProjectsCompileWithoutStartingPythonAndRejectNonJvmTargets(@TempDir Path temp) throws Exception {
+    void generatedProjectsCompileWithoutStartingPythonAndRejectUnsupportedTargets(@TempDir Path temp) throws Exception {
         var project = ProjectLoader.load(EXAMPLES.resolve("typed-wrappers"));
-        new JvmCompiler().compile(project.sources(), temp.resolve("valid.jar"));
-        assertTrue(Files.isRegularFile(temp.resolve("valid.jar")));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.emit(project.sources(), Target.CLR));
+        if(clr()) {
+            new ClrCompiler().compile(project.sources(),temp.resolve("clr"));
+            assertTrue(Files.isRegularFile(temp.resolve("clr/BhashProgram.dll")));
+        }else {
+            new JvmCompiler().compile(project.sources(), temp.resolve("valid.jar"));
+            assertTrue(Files.isRegularFile(temp.resolve("valid.jar")));
+        }
+        assertTrue(ManagedEmitter.emit(project.sources(),Target.CLR).startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER));
         assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(project.sources()));
         assertThrows(CompilationException.class, () -> ManagedEmitter.core(project.sources()));
     }
@@ -126,9 +133,17 @@ class PythonTypedWrapperTest {
 
     private String execute(Path directory, List<SourceFile> sources) throws Exception {
         Path jar = directory.resolve("typed-wrappers.jar");
-        new JvmCompiler().compile(sources, jar);
-        var builder = new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", "java").toString(),
-            "-Dfile.encoding=UTF-8", "-jar", jar.toString()).redirectErrorStream(true);
+        ProcessBuilder builder;
+        if(clr()) {
+            Path output=directory.resolve("clr");new ClrCompiler().compile(sources,output);
+            builder=new ProcessBuilder(ClrCompiler.executable(),output.resolve("BhashProgram.dll").toString());
+        }else {
+            new JvmCompiler().compile(sources, jar);
+            builder=new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", "java").toString(),
+                "-Dfile.encoding=UTF-8", "-jar", jar.toString());
+        }
+        builder.redirectErrorStream(true);
+        builder.environment().remove("BHASH_PYTHON_TIMEOUT_MS");
         builder.environment().put("BHASH_PYTHON", System.getenv("BHASH_TEST_PYTHON"));
         var process = builder.start();
         try {

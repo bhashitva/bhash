@@ -69,6 +69,13 @@ The same backend test corpus and packaged factorial checks run under .NET and
 Java on Windows and Linux in GitHub Actions. CLR tests skip locally when SDK 10
 is absent; `BHASH_REQUIRE_CLR=true` makes missing SDK support fail as it does in CI.
 
+Local CPython interoperability supports the same generated typed wrappers,
+declarative object bindings, statistics, Excel and PNG APIs as the JVM.
+Set `BHASH_PYTHON` to a trusted interpreter and follow the
+[CLR Python deployment guide](python-wrappers.en.md#clr-execution). Worker code
+is embedded only in Python-enabled assemblies; CPython and packages are external.
+Browser/Pyodide support remains separate work.
+
 Generated output also includes `LICENSE`, `NOTICE` and `LICENSING.md` for embedded Bhash code.
 The v2 ownership marker permits rebuilding earlier v1 outputs only when they contain no
 extra files; user-added licensing files in an older output are preserved by refusing replacement.
