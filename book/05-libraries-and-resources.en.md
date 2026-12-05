@@ -51,3 +51,11 @@ Declarations specify positional and keyword arguments while the existing entry
 points return JSON, finite numbers or handles. Try changing the `reverse`
 argument in the sorting call and compare the result. These operations require
 the local JVM; release every returned handle in `अंततः`.
+
+Next, follow [generated typed wrappers](../docs/python-wrappers.en.md) and run
+the [typed project](../src/test/resources/python/typed-wrappers/bhash.project).
+Its [mapping](../src/test/resources/python/typed-wrappers/bindings.json) generates
+normal Bhash methods, so callers pass scalars, lists and maps directly.
+Change the boolean argument of `पाइउदाहरण.क्रमित` and compare the order.
+Try passing text to `पाइउदाहरण.वर्गमूल`: the compiler rejects it before Python
+starts. Restore `९.०` and rerun the program.

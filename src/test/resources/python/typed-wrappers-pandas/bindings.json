@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "class": "पाइतालिका",
+  "functions": [
+    {"name":"बनाओ","operation":"construct","module":"pandas","function":"DataFrame","parameters":[{"name":"पंक्तियाँ","type":{"list":{"list":"number"}}},{"name":"स्तंभ","type":{"list":"text"},"keyword":"columns"}],"result":"handle"},
+    {"name":"आकार","operation":"getattr","function":"shape","parameters":[{"name":"तालिका","type":"handle"}],"result":{"list":"integer"}},
+    {"name":"योग","operation":"method","function":"sum","parameters":[{"name":"तालिका","type":"handle"},{"name":"दिशा","type":"integer","keyword":"axis"}],"result":"handle"},
+    {"name":"मानलो","operation":"method","function":"tolist","parameters":[{"name":"सारांश","type":"handle"}],"result":{"list":"number"}}
+  ]
+}

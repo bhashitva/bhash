@@ -103,14 +103,16 @@ The [typed pandas workflow](python-excel.en.md#filter-group-and-plot) reads a wo
 filters numeric rows, groups totals and plots them without handwritten JSON.
 Keyword arguments, constructors, object methods and attribute reads/writes are
 implemented through [declarative bindings](python-bindings.en.md#keywords-and-objects).
-The remaining milestones include generated typed wrappers, CLR,
+Generated typed wrappers are implemented; see the [wrapper guide](python-wrappers.en.md)
+for typed scalars, recursive collections, keywords and object operations.
+The remaining milestones include CLR,
 WASM/Pyodide and the hosted Playground, then VS Code and Yantra workflows.
 The worker currently exposes bounded
 JSON frames. Bulk array transfer and host capability controls for shared or
 browser environments need separate implementations.
 
 Run the optional integration tests with `BHASH_TEST_PYTHON` set to the
-interpreter path and `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest" test`.
+interpreter path and `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest" test`.
 Set `BHASH_TEST_NUMPY=1` to include NumPy tests and `BHASH_TEST_PANDAS=1` to
 include the optional pandas object workflow.
 

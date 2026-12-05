@@ -57,6 +57,16 @@ def main():
         client.start_channels()
         try:
             client.wait_for_ready(timeout=30)
+            generated = Path(__file__).resolve().parents[2] / "src/test/resources/python/typed-wrappers/src/generated.bhash"
+            execute(client, generated.read_text(encoding="utf-8"))
+            execute(client, "स्थिर लिपिफल = पाइउदाहरण.वर्गमूल(९.०);")
+            execute(client, "लिखो(लिपिफल);", streams="३.०\n")
+            execute(client, "स्थिर लिपिमान = नया सूची<पूर्णांक>{३,१,२}; लिखो(जेसन.पाठबनाओ(पाइउदाहरण.क्रमित(लिपिमान, सत्य)));", streams="[3,2,1]\n")
+            execute(client, 'पाइउदाहरण.वर्गमूल("nine");', status="error")
+            execute(client, "स्थिर लिपिवस्तु = पाइउदाहरण.वस्तुबनाओ(१);")
+            execute(client, "पाइउदाहरण.गिनतीरखो(लिपिवस्तु, ७); लिखो(पाइउदाहरण.गिनतीपाओ(लिपिवस्तु));", streams="७\n")
+            execute(client, "पाइथनवस्तु.बंदकरो(लिपिवस्तु);")
+            execute(client, "पाइउदाहरण.गिनतीपाओ(लिपिवस्तु);", status="error")
             execute(client, "आयात मानक.एक्सेल; आयात मानक.चित्रण; आयात मानक.पाइथनवस्तु; आयात मानक.पाइथन; आयात मानक.पाइथनबंधन;")
             declarations = {
                 "सूचीबनाओ": dict(operation="construct", module="builtins", function="list", parameters=["json"], result="handle"),
@@ -116,11 +126,12 @@ def main():
             client.wait_for_ready(timeout=30)
             execute(client, "सारांश", status="error")
             execute(client, "वस्तु", status="error")
+            execute(client, "पाइउदाहरण.वर्गमूल(९.०)", status="error")
             execute(client, "१ + २", expected="३")
         finally:
             client.stop_channels()
             manager.shutdown_kernel(now=True)
-    print("PASS Python constructors/keywords/methods/attributes across cells, pandas charts, release and restart")
+    print("PASS generated typed wrappers and Python objects across cells, pandas charts, release and restart")
 
 
 if __name__ == "__main__":

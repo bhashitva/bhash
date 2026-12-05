@@ -85,12 +85,14 @@ NumPy के तय संस्करण के लिए `--numpy` जोड�
 संख्यात्मक पंक्तियाँ छाँटता, समूह योग निकालता और आलेख बनाता है; हाथ से JSON लिखना आवश्यक नहीं है।
 नामित तर्क, निर्माता, वस्तु विधियाँ और गुण पढ़ना/लिखना
 [घोषणात्मक बंधनों](python-bindings.md#keywords-and-objects) से लागू हैं।
-शेष चरणों में अपने-आप बनने वाले प्रकारयुक्त आवरण, CLR, WASM/Pyodide
+अपने-आप बनने वाले प्रकारयुक्त आवरण लागू हैं; प्रकारयुक्त अदिश, पुनरावर्ती संग्रह,
+नामित तर्क और वस्तु क्रियाओं के लिए [आवरण मार्गदर्शिका](python-wrappers.md) देखें।
+शेष चरणों में CLR, WASM/Pyodide
 और होस्टित Playground, फिर VS Code और Yantra कार्यप्रवाह हैं। वर्तमान प्रोटोकॉल
 सीमित JSON फ़्रेम देता है; बड़े सरणी स्थानांतरण तथा साझा/ब्राउज़र परिवेश के क्षमता
 नियंत्रण अलग कार्यान्वयन चाहते हैं।
 
-`BHASH_TEST_PYTHON` में व्याख्याकार का पथ देकर `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest" test` चलाएँ। NumPy परीक्षण के लिए `BHASH_TEST_NUMPY=1` और वैकल्पिक pandas वस्तु कार्यप्रवाह के लिए `BHASH_TEST_PANDAS=1` दें।
+`BHASH_TEST_PYTHON` में व्याख्याकार का पथ देकर `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest" test` चलाएँ। NumPy परीक्षण के लिए `BHASH_TEST_NUMPY=1` और वैकल्पिक pandas वस्तु कार्यप्रवाह के लिए `BHASH_TEST_PANDAS=1` दें।
 
 शब्दावली के लिए [NCERT की सांख्यिकी अभ्यास सामग्री](https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/mathematics%28hindi%29/khep215.pdf)
 और [CSTT की गणित शब्दावली](https://www.cstt.education.gov.in/sites/default/files/learners-glossary-mathematics-eng-hindi.pdf#page=84) देखें।

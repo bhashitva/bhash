@@ -43,6 +43,7 @@ Explore the English edition by topic. Every listed document has a complete Hindi
 - [Typed C-library binding guide](typed-c-library-bindings.en.md)
 - [C interoperability design](typed-c-interop-design.en.md)
 - [Python interoperability](python-interop.en.md)
+- [Generated typed Python wrappers](python-wrappers.en.md)
 - [Python bindings and handles](python-bindings.en.md)
 - [Excel worksheets](python-excel.en.md)
 - [Matplotlib charts](python-plot.en.md)

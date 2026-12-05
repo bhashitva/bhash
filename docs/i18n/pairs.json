@@ -2,6 +2,10 @@
   "version": 1,
   "pairs": [
     {
+      "en": "docs/python-wrappers.en.md",
+      "hi": "docs/python-wrappers.md"
+    },
+    {
       "en": "README.md",
       "hi": "README-hi.md"
     },

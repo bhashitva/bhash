@@ -43,7 +43,12 @@ public final class PythonSession implements AutoCloseable {
 
     /** Empty keyword names mark positional parameters; object operations take the receiver first. */
     public record Binding(String module, String function, List<Argument> parameters, Result result,
-                          Operation operation, List<String> keywordNames) {
+                          Operation operation, List<String> keywordNames, String resultShape) {
+        public Binding(String module, String function, List<Argument> parameters, Result result,
+                       Operation operation, List<String> keywordNames) {
+            this(module, function, parameters, result, operation, keywordNames, "");
+        }
+
         public Binding(String module, String function, List<Argument> parameters, Result result) {
             this(module, function, parameters, result, Operation.CALL,
                 Collections.nCopies(parameters.size(), ""));
@@ -55,6 +60,15 @@ public final class PythonSession implements AutoCloseable {
             parameters = List.copyOf(parameters);
             Objects.requireNonNull(result);
             Objects.requireNonNull(operation);
+            Objects.requireNonNull(resultShape);
+            if (!resultShape.isEmpty()) {
+                String[] containers = resultShape.split("/", -1);
+                if (result != Result.JSON || containers.length > 6)
+                    throw new IllegalArgumentException("Result shapes require JSON and at most six container levels");
+                for (String container : containers)
+                    if (!container.equals("list") && !container.equals("map"))
+                        throw new IllegalArgumentException("Result shape containers must be list or map");
+            }
             keywordNames = List.copyOf(keywordNames);
             if (keywordNames.size() != parameters.size())
                 throw new IllegalArgumentException("Expected one keyword name per Python parameter");
@@ -209,6 +223,7 @@ public final class PythonSession implements AutoCloseable {
         request.put("args", encoded);
         request.put("kwargs", keywords);
         request.put("result", binding.result().name().toLowerCase(Locale.ROOT));
+        if (!binding.resultShape().isEmpty()) request.put("resultShape", binding.resultShape());
         if (receiver != null) request.put("receiver", receiver.get("handle"));
         JsonElement value = exchange(request);
         if (binding.result() == Result.NUMBER) return value.getAsDouble();

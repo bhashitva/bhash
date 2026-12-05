@@ -127,6 +127,7 @@ final class BhashPython {
                 || operation == PythonSession.Operation.GETATTR || operation == PythonSession.Operation.SETATTR;
             var keys = new java.util.HashSet<>(fields.keySet());
             keys.remove("operation");
+            keys.remove("resultShape");
             if (!keys.equals(object ? Set.of("function", "parameters", "result")
                     : Set.of("module", "function", "parameters", "result"))
                     || !fields.get("parameters").isJsonArray())
@@ -159,7 +160,10 @@ final class BhashPython {
                 case "handle" -> PythonSession.Result.HANDLE;
                 default -> throw new IllegalArgumentException("Python result must be json, number or handle");
             };
-            return new PythonSession.Binding(module, function, parameters, result, operation, names);
+            String shape = fields.has("resultShape") ? declarationText(fields.get("resultShape")) : "";
+            if (fields.has("resultShape") && shape.isEmpty())
+                throw new IllegalArgumentException("Expected a nonempty Python result shape");
+            return new PythonSession.Binding(module, function, parameters, result, operation, names, shape);
         } catch (IOException | IllegalArgumentException | JsonParseException error) {
             throw new BhashRuntime.BException(error.getMessage());
         }
