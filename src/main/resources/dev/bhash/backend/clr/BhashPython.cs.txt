@@ -258,7 +258,8 @@ internal static class BhashPython {
             JsonElement response;
             try { response=io.WaitAsync(TimeSpan.FromMilliseconds(timeout)).GetAwaiter().GetResult(); }
             catch(TimeoutException) { Close();throw new IOException("Python request timed out"); }
-            catch(Exception error) when(error is IOException||error is InvalidOperationException||error is JsonException||error is ArgumentException) {
+            catch(Exception error) when(error is IOException||error is InvalidOperationException||error is JsonException
+                ||error is ArgumentException||error is System.ComponentModel.Win32Exception) {
                 Close();throw new IOException("Python worker is unavailable",error);
             }
             if(response.TryGetProperty("error",out var kind))
