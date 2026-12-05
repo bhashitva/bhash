@@ -273,7 +273,7 @@ public final class PlaygroundServer implements AutoCloseable {
         exchange.getResponseHeaders().set("Content-Type",type+(type.startsWith("text/")?"; charset=utf-8":""));
         if(artifact) {
             exchange.getResponseHeaders().set("Cache-Control",browserHost!=null&&root.equals(browserHost.web())?"public, max-age=31536000, immutable":"public, max-age=300");
-            exchange.getResponseHeaders().set("Content-Security-Policy","default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; frame-ancestors "+origin+"; base-uri 'none'; object-src 'none'");
+            exchange.getResponseHeaders().set("Content-Security-Policy","default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' "+dev.bhash.backend.wasm.WasmCompiler.PYODIDE_BASE+"; worker-src 'self'; connect-src 'self' "+dev.bhash.backend.wasm.WasmCompiler.PYODIDE_BASE+"; frame-ancestors "+origin+"; base-uri 'none'; object-src 'none'");
         }
         boolean head=exchange.getRequestMethod().equals("HEAD");exchange.sendResponseHeaders(200,head?-1:Files.size(file));
         if(!head)Files.copy(file,exchange.getResponseBody());

@@ -78,3 +78,5 @@ NumPy से समष्टि प्रसरण निकालता है�
 ```bhash
 लिखो(पाइथन.आह्वान("math", "sqrt", "[9]"));
 ```
+
+स्थानीय CPython के बिना ब्राउज़र में चलाने के लिए [Pyodide और Playground](../../docs/python-wrappers.md#browser-execution) देखें। Playground की उदाहरण सूची में Python / NumPy उपलब्ध है।

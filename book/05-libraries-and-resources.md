@@ -80,3 +80,5 @@ desktop JVM, CLR या native पर करें।
 अस्वीकार करता है। `९.०` वापस रखकर प्रोग्राम फिर चलाएँ।
 उसी प्रकल्प को [.NET/CLR](../docs/python-wrappers.md#clr-execution) पर `--target clr`
 से चलाएँ और उसके परिणाम की JVM उदाहरण से तुलना करें।
+
+बने हुए आवरण [ब्राउज़र/Pyodide प्रोग्राम](../docs/python-wrappers.md#browser-execution) और होस्ट किए गए Playground में भी चलते हैं। स्थानीय Python स्थापना के बिना उसका Python / NumPy उदाहरण आज़माएँ।

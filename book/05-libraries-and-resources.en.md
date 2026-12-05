@@ -61,3 +61,5 @@ Try passing text to `पाइउदाहरण.वर्गमूल`: the com
 starts. Restore `९.०` and rerun the program.
 Run the same project on [.NET/CLR](../docs/python-wrappers.en.md#clr-execution)
 with `--target clr` and compare its output with the JVM example.
+
+Generated wrappers also run [in browser/Pyodide programs](../docs/python-wrappers.en.md#browser-execution), including the hosted Playground. Try its Python / NumPy example without installing local Python.

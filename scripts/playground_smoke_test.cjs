@@ -5,9 +5,10 @@ const path = require('node:path');
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
+const dataRoot=path.resolve(process.env.BHASH_PLAYGROUND_TEST_DATA||'target/playground-e2e');
 const server = spawn('java', ['-cp', 'target/bhash-compiler-0.1.0-SNAPSHOT.jar', 'dev.bhash.playground.PlaygroundServer'], {
   env: {...process.env, PORT:'0', BHASH_ORIGIN:'http://localhost:0', BHASH_RUN_ORIGIN:'http://127.0.0.1:0',
-    BHASH_DATA: path.resolve('target/playground-e2e'), BHASH_WASM_OFFLINE:'true', BHASH_REQUESTS_PER_MINUTE:'120'}, stdio:['ignore','pipe','pipe']
+    BHASH_DATA: dataRoot, BHASH_WASM_OFFLINE:'true', BHASH_REQUESTS_PER_MINUTE:'120'}, stdio:['ignore','pipe','pipe']
 });
 let logs=''; server.stderr.on('data', data => {logs+=data;});
 (async () => {
@@ -18,14 +19,15 @@ let logs=''; server.stderr.on('data', data => {logs+=data;});
       server.stdout.on('data',data=>{logs+=data; const match=logs.match(/listening at (http:\/\/localhost:\d+)/);if(match){clearTimeout(timer);resolve(match[1]);}});
       server.on('exit',code=>{clearTimeout(timer);reject(new Error(`Server exited ${code}: ${logs}`));});
     });
-    browser=await chromium.launch({headless:true});
+    browser=await chromium.launch({headless:true,...(process.env.BHASH_BROWSER_CHANNEL?{channel:process.env.BHASH_BROWSER_CHANNEL}:{})});
     const context=await browser.newContext({viewport:{width:1280,height:900}});
     const page=await context.newPage(); const pageErrors=[];page.on('pageerror',error=>pageErrors.push(error.message));
     await page.goto(origin);await page.waitForFunction(()=>!document.querySelector('#run').disabled);
     async function execute(expected, exit=0) {
       await page.click('#run');
-      await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Finished'),null,{timeout:240000});
-      assert.ok((await page.locator('#status').textContent()).startsWith(`Finished (exit ${exit})`));
+      await page.waitForFunction(()=>/^(Finished|Could not run|Execution stopped|Runtime loading timed out|Compilation timed out)/.test(document.querySelector('#status').textContent),null,{timeout:240000});
+      assert.ok((await page.locator('#status').textContent()).startsWith(`Finished (exit ${exit})`),
+        `${await page.locator('#status').textContent()}\n${await page.locator('#errors').textContent()}\n${pageErrors.join('\n')}`);
       assert.equal((await page.locator('#output').textContent()).replaceAll('\r\n','\n'),expected);
       if(exit===0)assert.equal(await page.locator('#errors').textContent(),'');
     }
@@ -42,6 +44,15 @@ let logs=''; server.stderr.on('data', data => {logs+=data;});
     await page.selectOption('#example','factorial');await execute('गुणनफल: १२०\n');console.log('PASS playground input factorial');
     await page.selectOption('#example','types');await execute('तैयार २ ३\nसत्य सत्य\n');console.log('PASS playground records enums');
     await page.selectOption('#mode','program');
+    await page.selectOption('#example','python');
+    await execute('3.0\n२.०\n२.०\n०.६६६६६६६६६६६६६६६६\n');
+    console.log('PASS hosted browser Python and NumPy');
+    const pythonFixture='src/test/resources/python/typed-wrappers';
+    // The Playground accepts one source file: imports must precede all declarations.
+    const pythonCaller=fs.readFileSync(`${pythonFixture}/src/main.bhash`,'utf8').replace(/^आयात[^;\n]+;\r?$/gm,'');
+    await page.locator('.cm-content').fill(fs.readFileSync(`${pythonFixture}/src/generated.bhash`,'utf8')+'\n'+pythonCaller);
+    await execute(fs.readFileSync(`${pythonFixture}/expected.txt`,'utf8').replaceAll('\r\n','\n'));
+    console.log('PASS hosted generated Python wrappers');
     await page.locator('.cm-content').fill(fs.readFileSync('src/test/resources/stdlib/formatting.bhash', 'utf8'));
     await execute('मीरा  |  2.62|{😀}\nरिक्त:सत्य:मीरा:मीरा\nस्वरूपण ठीक\n');
     console.log('PASS playground string formatting');
@@ -54,9 +65,9 @@ let logs=''; server.stderr.on('data', data => {logs+=data;});
       const responses=await page.request.get(origin+'/api/config');assert.equal(responses.status(),200);
       // Worker resources are not necessarily exposed in parent performance entries;
       // inspect the immutable configuration and validate origins through HTTP instead.
-      const artifacts=fs.readdirSync('target/playground-e2e/artifacts');
-      const directory=artifacts.find(id=>fs.existsSync(path.join('target/playground-e2e/artifacts',id,'browser-host-config.js')));
-      const config=fs.readFileSync(path.join('target/playground-e2e/artifacts',directory,'browser-host-config.js'),'utf8');
+      const artifacts=fs.readdirSync(path.join(dataRoot,'artifacts'));
+      const directory=artifacts.find(id=>fs.existsSync(path.join(dataRoot,'artifacts',id,'browser-host-config.js')));
+      const config=fs.readFileSync(path.join(dataRoot,'artifacts',directory,'browser-host-config.js'),'utf8');
       const runtimePath=config.match(/"(\/browser-host\/[a-f0-9]{64}\/)/)[1]+'_framework/dotnet.js';
       assert.equal((await page.request.get(origin+runtimePath)).status(),404);
       const runtime=await page.request.get(origin.replace('localhost','127.0.0.1')+runtimePath);

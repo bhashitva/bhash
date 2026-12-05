@@ -79,3 +79,10 @@ and a separate 90-second runtime-load deadline; it does not provide live stdin.
 Matching SDK/workload/reference packages must already be installed/restored.
 The deployment image warms those dependencies before disabling runtime egress.
 
+## Python
+
+Python bindings, generated typed wrappers and statistics run through Pyodide in the
+execution worker. See [browser Python](python-wrappers.en.md#browser-execution)
+for the NumPy example, pinned CDN loading, time budgets and capability limits.
+Python-enabled standalone builds retain JSON serialization metadata and are larger
+than ordinary builds. No local CPython or cross-origin isolation headers are needed.

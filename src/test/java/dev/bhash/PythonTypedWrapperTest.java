@@ -56,7 +56,7 @@ class PythonTypedWrapperTest {
             assertTrue(Files.isRegularFile(temp.resolve("valid.jar")));
         }
         assertTrue(ManagedEmitter.emit(project.sources(),Target.CLR).startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(project.sources()));
+        assertTrue(ManagedEmitter.emitForBrowser(project.sources()).startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER));
         assertThrows(CompilationException.class, () -> ManagedEmitter.core(project.sources()));
     }
 

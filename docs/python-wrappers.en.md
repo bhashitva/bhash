@@ -10,10 +10,10 @@ collection elements.
 
 The generator requires Python, but does not import or inspect target packages.
 JVM and CLR compilation of the generated source works without Python installed.
-Execution requires the trusted local
+Desktop execution requires the trusted local
 CPython environment described in [setup](python-interop.en.md), selected through
 `BHASH_PYTHON`. These wrappers support local JVM and CLR programs, plus the JVM
-Jupyter kernel. Native and browser targets remain unsupported.
+Jupyter kernel and browser/Pyodide execution. Native targets remain unsupported.
 In Jupyter, generated class declarations, scalar values and Python handles
 persist across cells. Lists and maps remain cell-local, as described in the
 [kernel's state model](../editors/jupyter/README.md).
@@ -110,6 +110,57 @@ targets on Linux, Windows and macOS. CLR tests also cover configuration errors,
 bounded UTF-8 frames, recovery, timeout invalidation, worker/child cleanup and
 relocated deployment. Excel, PNG and combined pandas workflow tests accept
 `--target clr` as well as their default `--target jvm`.
+
+<a id="browser-execution"></a>
+
+## Browser and Playground execution
+
+The same generated source and manifests run on `wasm-browser`, including typed
+scalars, recursive lists/maps, keywords, constructors, methods and attributes.
+Compile and serve the standard-library wrapper example:
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers --target wasm-browser -o target/typed-wrappers-web
+python -m http.server 8000 --directory target/typed-wrappers-web
+```
+
+Open <http://localhost:8000> and select **Run**. No local Python installation or
+`BHASH_PYTHON` is needed. Python-enabled programs download pinned Pyodide 0.29.3
+and NumPy from `https://cdn.jsdelivr.net/pyodide/v0.29.3/full/`. The loading status
+appears before execution. Ordinary programs skip Python downloads. Initial Python
+loading needs a network connection; browser caching does not promise offline use.
+The [NumPy example](../examples/python-browser.bhash) also compiles with the same
+browser target. In the hosted Playground, paste its source in program mode;
+generated wrapper declarations and their caller can likewise be submitted together,
+with all imports at the top of the single submitted source file.
+
+The existing execution Web Worker hosts both .NET and Pyodide, keeping synchronous
+wrapper calls off the UI thread. There is no extra worker or shared-memory bridge,
+so cross-origin isolation headers are unnecessary. **Stop** terminates a blocked
+worker after a short grace period. Standalone pages enforce a 30-second execution
+budget and 120-second loading budget; the Playground retains its 15-second execution
+and 90-second loading budgets. These are whole-run budgets, not per-call desktop
+timeouts. Run again creates a fresh interpreter, bindings and handle table.
+
+The 1 MiB JSON frame and 1024 live-handle limits remain. Python exceptions and typed
+result errors allow later calls; fatal runtime errors require Run again. Released
+handles cannot be reused, and repeated release is harmless. Closing or replacing
+the worker clears every remaining Python object.
+
+This milestone preloads only NumPy in addition to Pyodide's standard library.
+Desktop pandas/Excel and chart helpers, native extensions built for desktop Python,
+host filesystem/process access and arbitrary package installation are outside this
+browser contract. Python has a worker-local virtual filesystem. The worker is not
+a security sandbox for trusted Python code: Python/JavaScript interop can access
+browser worker capabilities. The Playground keeps execution on a separate origin;
+its CSP allows same-origin assets and only the pinned Pyodide CDN path for scripts
+and connections. It does not grant access to the compiler host or editor storage.
+Custom static deployments must permit those CDN script/fetch URLs and WebAssembly.
+
+CI runs `node scripts/browser_python_test.cjs` through standalone publishing and
+the prebuilt host. It checks wrapper parity, exact integers, Unicode, recursive
+types, Python-error recovery, released handles, bounded responses, NumPy, Stop,
+timeout and interpreter reset.
 
 ## Mapping and types
 

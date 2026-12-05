@@ -19,6 +19,7 @@ import java.util.concurrent.TimeUnit;
 
 /** Checked C# compiled into a browser application using the .NET WebAssembly runtime. */
 public final class WasmCompiler {
+    public static final String PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v0.29.3/full/";
     private static final String MARKER = ".bhash-wasm-output";
     private static final String STAMP = "Bhash browser WebAssembly output v1";
     private static final String PROJECT = """
@@ -60,7 +61,9 @@ public final class WasmCompiler {
         Path stage = Files.createTempDirectory(destination.getParent(), ".bhash-wasm-stage-");
         try {
             Files.writeString(work.resolve("Program.cs"), code, StandardCharsets.UTF_8);
-            Files.writeString(work.resolve("BhashProgram.csproj"), PROJECT, StandardCharsets.UTF_8);
+            Files.writeString(work.resolve("BhashProgram.csproj"), code.startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER)
+                    ? PROJECT.replace("</PropertyGroup>", "<PublishTrimmed>false</PublishTrimmed></PropertyGroup>")
+                    : PROJECT, StandardCharsets.UTF_8);
             // Runtime packs may need restoring; ignore machine/user NuGet configuration.
             Files.writeString(work.resolve("NuGet.Config"), Boolean.parseBoolean(System.getenv("BHASH_WASM_OFFLINE"))
                     ? "<configuration><packageSources><clear /></packageSources></configuration>" : """
@@ -71,6 +74,10 @@ public final class WasmCompiler {
             resource("/dev/bhash/backend/clr/BhashRuntime.cs.txt", work.resolve("BhashRuntime.cs"));
             resource("/dev/bhash/backend/clr/BhashStandard.cs.txt", work.resolve("BhashStandard.cs"));
             resource("/dev/bhash/backend/wasm/BrowserHost.cs.txt", work.resolve("BrowserHost.cs"));
+            if(code.startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER)) {
+                resource("/dev/bhash/backend/clr/BhashPython.cs.txt",work.resolve("BhashPython.cs"));
+                resource("/dev/bhash/backend/wasm/BhashPython.cs.txt",work.resolve("BrowserPython.cs"));
+            }
             var command = new ArrayList<>(List.of(ClrCompiler.executable(), "publish", "BhashProgram.csproj",
                     "-c", "Release", "-o", work.resolve("publish").toString(), "--nologo", "--verbosity", "quiet",
                     "--disable-build-servers", "-p:UseSharedCompilation=false",
@@ -117,6 +124,7 @@ public final class WasmCompiler {
             }
             for (String asset : List.of("index.html", "main.js", "worker.js"))
                 resource("/dev/bhash/backend/wasm/" + asset, stage.resolve(asset));
+            pythonAssets(code,stage);
             Licensing.copyTo(stage);
             Files.writeString(stage.resolve(MARKER), manifest(stage), StandardCharsets.UTF_8);
             install(stage, destination);
@@ -124,6 +132,13 @@ public final class WasmCompiler {
             ClrCompiler.deleteTree(stage);
             ClrCompiler.deleteTree(work);
         }
+    }
+
+    static void pythonAssets(String code,Path stage) throws IOException,CompilationException {
+        boolean enabled=code.startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER);
+        Files.writeString(stage.resolve("python-config.json"),"{\"enabled\":"+enabled+"}\n");
+        resource("/dev/bhash/backend/wasm/browser-python.js",stage.resolve("browser-python.js"));
+        if(enabled)resource("/dev/bhash/python/worker.py",stage.resolve("python-worker.py"));
     }
 
     private static String requirements() {

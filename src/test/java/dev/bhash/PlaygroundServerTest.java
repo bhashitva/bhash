@@ -56,6 +56,8 @@ class PlaygroundServerTest {
             var wasm=get(app.runOrigin().resolve("/artifacts/"+id+"/_framework/runtime.wasm"));assertEquals("application/wasm",wasm.headers().firstValue("Content-Type").orElseThrow());
             assertTrue(runner.headers().firstValue("Content-Security-Policy").orElseThrow().contains(app.origin().toString()));
             assertFalse(runner.headers().firstValue("Content-Security-Policy").orElseThrow().contains("google"));
+            assertTrue(runner.headers().firstValue("Content-Security-Policy").orElseThrow().contains(dev.bhash.backend.wasm.WasmCompiler.PYODIDE_BASE));
+            assertFalse(editorPolicy.contains("cdn.jsdelivr.net"));
             assertFalse(Files.exists(directory.resolve("data/work/"+id+"/playground.bhash")));
         }
     }

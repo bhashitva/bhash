@@ -3,6 +3,7 @@ import {build} from 'esbuild';
 import {readFile, mkdir, cp, rm, writeFile} from 'node:fs/promises';
 import {contextualKeywords} from './src/keywords.mjs';
 const grammar = await readFile('../src/main/antlr4/Bhash.g4', 'utf8');
+const pythonExample = await readFile('../examples/python-browser.bhash', 'utf8');
 const words = [...grammar.matchAll(/^([A-Z][A-Z_0-9]*)\s*:\s*'([^']+)'/gm)]
   .filter(([, , value]) => /\p{L}/u.test(value)).map(([, token, value]) => ({token, value}));
 words.push(...contextualKeywords);
@@ -11,7 +12,7 @@ await mkdir('dist', {recursive: true});
 await cp('public', 'dist', {recursive: true});
 await cp('../deploy/analytics/bhash-analytics.js', 'dist/bhash-analytics.js');
 await build({entryPoints: ['src/app.js'], bundle: true, minify: true, target: ['es2022'], outfile: 'dist/app.js',
-  define: {BHASH_KEYWORDS: JSON.stringify(words)}, legalComments: 'eof'});
+  define: {BHASH_KEYWORDS: JSON.stringify(words), BHASH_PYTHON_EXAMPLE: JSON.stringify(pythonExample)}, legalComments: 'eof'});
 const lock = JSON.parse(await readFile('package-lock.json', 'utf8'));
 const licenses = [];
 for (const [directory, info] of Object.entries(lock.packages)) {

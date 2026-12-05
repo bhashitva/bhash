@@ -77,3 +77,5 @@ Pass JSON-array arguments to an original Python function and return JSON text.
 ```bhash
 लिखो(पाइथन.आह्वान("math", "sqrt", "[9]"));
 ```
+
+For browser execution without local CPython, see [Pyodide and the Playground](../../docs/python-wrappers.en.md#browser-execution). The Python / NumPy example is available in the Playground example picker.

@@ -161,8 +161,7 @@ class PythonSessionTest {
         var source = List.of(new SourceFile("statistics.bhash", PROGRAM));
         String message = "Python bindings require a local JVM or CLR target";
         assertDoesNotThrow(() -> ManagedEmitter.emit(source, Target.CLR));
-        assertTrue(assertThrows(CompilationException.class,
-            () -> ManagedEmitter.emitForBrowser(source)).getMessage().contains(message));
+        assertDoesNotThrow(() -> ManagedEmitter.emitForBrowser(source));
         assertTrue(assertThrows(CompilationException.class,
             () -> ManagedEmitter.core(source)).getMessage().contains(message));
     }
@@ -258,7 +257,7 @@ class PythonSessionTest {
         String fixture = Files.readString(Path.of("src/test/resources/python/bindings.bhash"));
         var source = List.of(new SourceFile("bindings.bhash", fixture));
         assertDoesNotThrow(() -> ManagedEmitter.emit(source, Target.CLR));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(source));
+        assertDoesNotThrow(() -> ManagedEmitter.emitForBrowser(source));
         assertThrows(CompilationException.class, () -> ManagedEmitter.core(source));
         assertThrows(CompilationException.class, () -> new JvmCompiler().compile("construct.bhash", """
             आयात मानक.पाइथनवस्तु;

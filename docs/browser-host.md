@@ -94,3 +94,10 @@ uploaded with a generated comparison report as CI artifacts. Run
 `python3 scripts/analyze_playground_performance.py` to reproduce that report.
 Production measurements require a tested preview or
 a separately approved deployment.
+
+## Python in the execution worker
+
+Prepared hosts include the Python binding adapter. Python submissions add the
+shared protocol and enable [Pyodide loading](python-wrappers.en.md#browser-execution)
+in the disposable browser worker; the compiler host never runs Python. Ordinary
+submissions skip Pyodide. Prepare the host again after upgrading this compiler.

@@ -1,10 +1,12 @@
-# Python interoperability on local JVM and CLR
+# Python interoperability on JVM, CLR and browsers
 
 [हिन्दी](python-interop.md)
 
 Use the JVM or CLR target and set `BHASH_PYTHON` to the absolute path of a trusted
-CPython 3.10+ executable. Bhash starts one persistent worker on the first Python
-call. Other programs run without Python.
+CPython 3.10+ executable. For browser programs, use the
+[Pyodide execution guide](python-wrappers.en.md#browser-execution) without local Python. On desktop JVM/CLR, Bhash starts one persistent worker on the first Python
+call. Browser Python initializes during runtime loading, before any Bhash statement
+executes. Other programs run without Python.
 
 To create a project-local environment, run
 `python scripts/setup_python_interop.py target/bhash-python`. Add `--numpy`
@@ -107,11 +109,11 @@ implemented through [declarative bindings](python-bindings.en.md#keywords-and-ob
 Generated typed wrappers are implemented; see the [wrapper guide](python-wrappers.en.md)
 for typed scalars, recursive collections, keywords and object operations.
 CLR parity is implemented; the [CLR wrapper guide](python-wrappers.en.md#clr-execution)
-covers deployment, timeouts and tests. The remaining milestones include
-WASM/Pyodide and the hosted Playground, then VS Code and Yantra workflows.
+covers deployment, timeouts and tests. Browser/Pyodide support is implemented for the hosted Playground and static browser
+output; see [browser execution](python-wrappers.en.md#browser-execution). Remaining
+milestones include VS Code and Yantra workflows, richer wrapper types and bulk arrays.
 The worker currently exposes bounded
-JSON frames. Bulk array transfer and host capability controls for shared or
-browser environments need separate implementations.
+JSON frames. Bulk array transfer and finer host capability controls need separate implementations.
 
 Run the optional integration tests with `BHASH_TEST_PYTHON` set to the
 interpreter path and `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" test`.

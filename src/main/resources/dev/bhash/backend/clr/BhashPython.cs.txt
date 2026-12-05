@@ -14,7 +14,7 @@ using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
 // Local desktop CLR adapter for the same private CPython worker used by the JVM.
-internal static class BhashPython {
+internal static partial class BhashPython {
     private const int MAX_FRAME = 1_048_576;
     private static readonly UTF8Encoding UTF8 = new UTF8Encoding(false, true);
     private static readonly Regex Identifier = new Regex(@"\A[A-Za-z_][A-Za-z_0-9]*\z", RegexOptions.CultureInvariant);
@@ -110,7 +110,11 @@ internal static class BhashPython {
         lock(SessionGate) {
             if(current==null) {
                 var worker=new Session();
-                try { AppDomain.CurrentDomain.ProcessExit+=(_,_)=>worker.Close();current=worker; }
+                try {
+#if !BHASH_BROWSER
+                    AppDomain.CurrentDomain.ProcessExit+=(_,_)=>worker.Close();
+#endif
+                    current=worker; }
                 catch { worker.Close();throw; }
             }
             return current;
@@ -120,6 +124,7 @@ internal static class BhashPython {
     // Windows venv launchers can spawn another interpreter between a process-tree
     // snapshot and termination. Job membership is inherited atomically by children.
     // https://learn.microsoft.com/windows/win32/procthread/job-objects
+#if !BHASH_BROWSER
     private sealed class WindowsJob : IDisposable {
         private sealed class JobHandle : SafeHandleZeroOrMinusOneIsInvalid {
             public JobHandle() : base(true) {}
@@ -165,19 +170,27 @@ internal static class BhashPython {
         }
         public void Dispose()=>handle.Dispose();
     }
+#endif
     private sealed class Session {
+#if !BHASH_BROWSER
         [DllImport("libc",EntryPoint="kill",SetLastError=true)]
         private static extern int KillGroup(int group,int signal);
+#endif
         private readonly object gate=new object();
+#if !BHASH_BROWSER
         private readonly Process process;
         private readonly Stream input;
         private readonly BufferedStream output;
         private readonly int timeout;
         private readonly WindowsJob job;
+#endif
         private int closed;
+#if !BHASH_BROWSER
         private int unixGroup;
         private bool started;
+#endif
         internal Session() {
+#if !BHASH_BROWSER
             string executable=Environment.GetEnvironmentVariable("BHASH_PYTHON");
             if(string.IsNullOrWhiteSpace(executable))throw new ArgumentException("Set BHASH_PYTHON to the absolute path of a trusted CPython interpreter.");
             if(!Path.IsPathFullyQualified(executable)||!File.Exists(executable))throw new ArgumentException("Expected an absolute path to CPython");
@@ -207,6 +220,7 @@ internal static class BhashPython {
                 try { var buffer=new byte[4096];while(await process.StandardError.BaseStream.ReadAsync(buffer)!=0){} }
                 catch(Exception error) when(error is IOException||error is ObjectDisposedException||error is InvalidOperationException){}
             });
+#endif
         }
         internal object Call(Binding binding, object[] arguments) {
             lock(gate) {
@@ -249,6 +263,22 @@ internal static class BhashPython {
             if(Volatile.Read(ref closed)!=0)throw new IOException("Python session is closed");
             byte[] data=JsonSerializer.SerializeToUtf8Bytes(request,Json);
             if(data.Length>=MAX_FRAME)throw new IOException("Python request exceeds the frame limit");
+#if BHASH_BROWSER
+            JsonElement response;
+            try {
+                string reply=BrowserExchange(UTF8.GetString(data));
+                if(UTF8.GetByteCount(reply)>MAX_FRAME)throw new IOException("Python response exceeds the frame limit");
+                using var document=JsonDocument.Parse(reply,new JsonDocumentOptions{MaxDepth=256});
+                response=document.RootElement.Clone();
+                var values=fields(response);
+                if(!values.TryGetValue("version",out var version)||version.ValueKind!=JsonValueKind.Number||!version.TryGetInt32(out int v)||v!=1
+                    ||values.ContainsKey("value")==values.ContainsKey("error"))throw new IOException("Invalid Python response");
+                if(values.ContainsKey("error")&&(!values.TryGetValue("message",out var message)||message.ValueKind!=JsonValueKind.String
+                    ||values["error"].ValueKind!=JsonValueKind.String))throw new IOException("Invalid Python error response");
+            } catch(Exception error) when(error is IOException||error is JsonException||error is System.Runtime.InteropServices.JavaScript.JSException) {
+                Close();throw new IOException("Browser Python session failed: "+error.Message,error);
+            }
+#else
             var frame=new byte[data.Length+1];data.CopyTo(frame,0);frame[data.Length]=(byte)'\n';
             var io=Task.Run(()=> {
                 if(!started) {
@@ -269,10 +299,12 @@ internal static class BhashPython {
                 ||error is ArgumentException||error is System.ComponentModel.Win32Exception) {
                 Close();throw new IOException("Python worker is unavailable: "+error.Message,error);
             }
+#endif
             if(response.TryGetProperty("error",out var kind))
                 throw new BhashRuntime.BException(kind.GetString()+": "+response.GetProperty("message").GetString());
             return response.GetProperty("value");
         }
+#if !BHASH_BROWSER
         private JsonElement ReadResponse() {
             using var frame=new MemoryStream();
             for(int i=0;i<MAX_FRAME;i++) {
@@ -290,8 +322,12 @@ internal static class BhashPython {
             }
             throw new IOException("Python response exceeds the frame limit");
         }
+#endif
         internal void Close() {
             if(Interlocked.Exchange(ref closed,1)!=0)return;
+#if BHASH_BROWSER
+            BrowserClose();
+#else
             try {
                 job?.Dispose();
                 int group=Volatile.Read(ref unixGroup);
@@ -302,6 +338,7 @@ internal static class BhashPython {
             }
             catch(Exception error) when(error is InvalidOperationException||error is System.ComponentModel.Win32Exception){}
             finally { process.Dispose(); }
+#endif
         }
     }
     internal static object pythonDeclare(string declaration)=>protect<object>(()=>declare(declaration));

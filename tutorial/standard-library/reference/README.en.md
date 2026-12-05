@@ -52,7 +52,7 @@ Types marked **runtime** serve compiler or library internals.
 | --- | --- | --- |
 | [`पाठ्य` (Text)](types/पाठ्य.en.md) | class | Find, slice, split, join and convert Unicode text to UTF-8. |
 | [`गणित` (Math)](types/गणित.en.md) | class | Integer and decimal calculations, trigonometry and common mathematical constants. |
-| [`सांख्यिकी` (Statistics)](types/सांख्यिकी.en.md) | class | CPython and NumPy statistical calculations from local JVM or CLR. |
+| [`सांख्यिकी` (Statistics)](types/सांख्यिकी.en.md) | class | CPython and NumPy statistics on JVM/CLR or browser/Pyodide. |
 | [`पाइथन` (Python)](types/पाइथन.en.md) | class | Call an original Python function with JSON arguments. |
 | [`यादृच्छिक` (Seeded Random)](types/यादृच्छिक.en.md) | class | Repeatable pseudorandom values from a seed. Use सुरक्षा for secret tokens. |
 | [`जेसन` (JSON)](types/जेसन.en.md) | class | Convert between JSON and Bhash lists, maps, text, numbers and null values. |
@@ -69,7 +69,7 @@ Types marked **runtime** serve compiler or library internals.
 | [`सुरक्षाघड़ी` (Security Clock)](types/सुरक्षाघड़ी.en.md) | class · runtime | Real time for sessions and login-rate calculations. Supply your own सत्रघड़ी implementation in tests. |
 | [`असमडाटातंत्र` (Async Database Bindings)](types/असमडाटातंत्र.en.md) | class · runtime | Raw handles, results, cancellation and cleanup for background database operations. |
 | [`पाइथनबंधन` (Python Binding)](types/पाइथनबंधन.en.md) | class | Declare Python functions, constructors, methods and attributes with positional or keyword arguments and typed results. |
-| [`पाइथनवस्तु` (Python Object)](types/पाइथनवस्तु.en.md) | class | A handle to an object in the local Python session. |
+| [`पाइथनवस्तु` (Python Object)](types/पाइथनवस्तु.en.md) | class | A handle to an object in the current Python session. |
 | [`एक्सेल` (Excel)](types/एक्सेल.en.md) | class | Read Excel worksheets, filter numeric rows, calculate grouped totals and create new workbooks from local JVM or CLR. |
 | [`चित्रण` (Plotting)](types/चित्रण.en.md) | class | Export a summary table's bar chart as a PNG from local JVM or CLR. |
 

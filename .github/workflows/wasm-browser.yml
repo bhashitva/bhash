@@ -16,6 +16,8 @@ on:
       - 'playground/**'
       - 'examples/**'
       - 'scripts/browser_smoke_test.cjs'
+      - 'scripts/browser_python_test.cjs'
+      - 'src/test/resources/python/**'
       - 'scripts/playground_smoke_test.cjs'
       - 'scripts/playground_keyword*.cjs'
       - 'scripts/playground_library*.cjs'
@@ -35,7 +37,7 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
@@ -68,8 +70,14 @@ jobs:
         run: node scripts/browser_smoke_test.cjs
         env:
           BHASH_BROWSER_HOST: ${{ github.workspace }}/target/browser-publish-profile/host
+      - name: Validate Python wrappers and NumPy through the prebuilt host
+        run: node scripts/browser_python_test.cjs
+        env:
+          BHASH_BROWSER_HOST: ${{ github.workspace }}/target/browser-publish-profile/host
       - name: Validate original standalone browser publishing
         run: node scripts/browser_smoke_test.cjs
+      - name: Validate Python wrappers and NumPy through standalone publishing
+        run: node scripts/browser_python_test.cjs
       - run: node scripts/playground_smoke_test.cjs
         env:
           BHASH_BROWSER_HOST: ${{ github.workspace }}/target/browser-publish-profile/host

@@ -215,3 +215,7 @@ the new image, frontend or routing rules are active.
 
 The [live before/after comparison](../../benchmarks/playground-profiling/after-prebuilt/report.md)
 records both the changed-source improvement and the cached-run/startup tradeoff.
+
+Python-enabled submissions use the visitor's Pyodide worker, with NumPy preloaded.
+The browser needs access to the pinned CDN path in the execution origin's CSP;
+compiler-container networking remains disabled. See [browser Python](../../docs/python-wrappers.en.md#browser-execution).

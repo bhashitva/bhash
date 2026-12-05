@@ -888,7 +888,7 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         if (!definition.contracts.isEmpty()) output.append(target==Target.JVM?" implements ":definition.parent==null?" : ":",")
                 .append(String.join(",",definition.contracts.stream().map(c->c.java).toList()));
         output.append(" {\n");
-        if (!browser && definition.opaquePython()) {
+        if (definition.opaquePython()) {
             output.append(target==Target.JVM?"private Object pythonValue; private ":"internal object pythonValue; internal ").append(definition.java)
                 .append(target==Target.JVM?"(Object value) { pythonValue = value; }\n":"(object value) { pythonValue = value; }\n");
         }
@@ -1946,8 +1946,8 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         }
         if(method.intrinsic!=null){
             boolean python=method.intrinsic.startsWith("python");
-            if(python && browser)
-                throw error(at,"पाइथन बंधन स्थानीय JVM/CLR लक्ष्यों पर उपलब्ध हैं। — Python bindings require a local JVM or CLR target.");
+            if(python && browser && (method.intrinsic.startsWith("pythonExcel") || method.intrinsic.startsWith("pythonBar")))
+                throw error(at,"ब्राउज़र पर Python फ़ाइल और चित्र सहायक उपलब्ध नहीं हैं। — Python file and chart helpers require a local JVM or CLR target.");
             if ("pythonBarInline".equals(method.intrinsic) && notebook == null)
                 throw error(at, "Inline charts require the Bhash notebook kernel. Use स्तंभपीएनजी for file export.");
             usesPythonRuntime |= python;
