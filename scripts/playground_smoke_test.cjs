@@ -24,8 +24,9 @@ let logs=''; server.stderr.on('data', data => {logs+=data;});
     await page.goto(origin);await page.waitForFunction(()=>!document.querySelector('#run').disabled);
     async function execute(expected, exit=0) {
       await page.click('#run');
-      await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Finished'),null,{timeout:240000});
-      assert.ok((await page.locator('#status').textContent()).startsWith(`Finished (exit ${exit})`));
+      await page.waitForFunction(()=>/^(Finished|Could not run|Execution stopped|Runtime loading timed out|Compilation timed out)/.test(document.querySelector('#status').textContent),null,{timeout:240000});
+      assert.ok((await page.locator('#status').textContent()).startsWith(`Finished (exit ${exit})`),
+        `${await page.locator('#status').textContent()}\n${await page.locator('#errors').textContent()}\n${pageErrors.join('\n')}`);
       assert.equal((await page.locator('#output').textContent()).replaceAll('\r\n','\n'),expected);
       if(exit===0)assert.equal(await page.locator('#errors').textContent(),'');
     }
