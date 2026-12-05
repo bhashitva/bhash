@@ -68,7 +68,7 @@ Types marked **runtime** serve compiler or library internals.
 | [`सुरक्षा` (Security Utilities)](types/सुरक्षा.en.md) | class | Generate secret tokens and compare values while limiting timing information leakage. |
 | [`सुरक्षाघड़ी` (Security Clock)](types/सुरक्षाघड़ी.en.md) | class · runtime | Real time for sessions and login-rate calculations. Supply your own सत्रघड़ी implementation in tests. |
 | [`असमडाटातंत्र` (Async Database Bindings)](types/असमडाटातंत्र.en.md) | class · runtime | Raw handles, results, cancellation and cleanup for background database operations. |
-| [`पाइथनबंधन` (Python Binding)](types/पाइथनबंधन.en.md) | class | Define Python function argument and result contracts through a JSON declaration. |
+| [`पाइथनबंधन` (Python Binding)](types/पाइथनबंधन.en.md) | class | Declare Python functions, constructors, methods and attributes with positional or keyword arguments and typed results. |
 | [`पाइथनवस्तु` (Python Object)](types/पाइथनवस्तु.en.md) | class | A handle to an object in the local Python session. |
 | [`एक्सेल` (Excel)](types/एक्सेल.en.md) | class | Read Excel worksheets, filter numeric rows, calculate grouped totals and create new workbooks from the local JVM. |
 | [`चित्रण` (Plotting)](types/चित्रण.en.md) | class | Export a summary table's bar chart as a PNG from the local JVM. |

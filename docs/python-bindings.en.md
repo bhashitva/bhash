@@ -12,9 +12,10 @@ function runs with your account's permissions.
 {"module":"operator","function":"getitem","parameters":["handle","json"],"result":"json"}
 ```
 
-The four fields are required. `module` is a dotted Python module name and
-`function` is a function name. Each positional parameter is `json` or
-`handle`. The result is `json`, `number` or `handle`. Pass JSON values in
+These four fields describe a module function call; existing declarations keep
+working. `module` is a dotted Python module name and `function` is a function
+name. Each positional parameter is `json` or `handle`. The result is `json`,
+`number` or `handle`. Pass JSON values in
 one JSON array string and handles in a separate Bhash `सूची<पाइथनवस्तु>`.
 The binding consumes the next value from the appropriate input for each
 parameter. Choose the entry point that matches the declared result.
@@ -25,11 +26,115 @@ parameter. Choose the entry point that matches the declared result.
 | `पाइथनबंधन.दशमलवपाओ` | Finite `दशमलव` |
 | `पाइथनबंधन.पाठपाओ` | JSON `पाठ` |
 
+<a id="keywords-and-objects"></a>
+
+## Keyword arguments and object operations
+
+An optional `operation` selects the operation below. Its default is `call`.
+`function` names a single Python function, class, method or attribute, depending
+on that operation. Names use ASCII letters, digits and underscores, starting
+with a letter or underscore. Only `module` may contain dots. These names are
+looked up directly; they are not Python expressions.
+
+| Operation | Declaration contract |
+| --- | --- |
+| `call` | Requires `module`; calls the module's named callable |
+| `construct` | Requires `module` and `result: "handle"`; instantiates a Python class |
+| `method` | Omits `module`; the first parameter must be positional `handle`, the receiver |
+| `getattr` | Omits `module`; exactly one positional `handle`, the receiver; reads an attribute or property |
+| `setattr` | Omits `module`; positional receiver `handle` followed by `json` or `handle`; `result` must be `json` |
+
+All declarations require `function`, `parameters` and `result`. Unknown fields,
+duplicate fields, unknown operations and incompatible contracts are rejected
+when declared, without starting Python. `construct` checks that the target is a
+class when invoked; use `call` with a handle result for factory functions.
+
+In `parameters`, use `{"name":"reverse","type":"json"}` instead of a string
+to declare a keyword argument. The type can be `json` or `handle`. Put every
+positional parameter before keyword parameters, and give each keyword a unique
+name. Every declared parameter needs a value. To use a Python default, leave
+that parameter out of the declaration.
+
+```json
+{"operation":"method","function":"sort","parameters":["handle",{"name":"key","type":"handle"},{"name":"reverse","type":"json"}],"result":"json"}
+```
+
+The existing entry points still take a JSON array string and a handle list.
+Walk the declaration from left to right: each `json` consumes the next JSON-array
+value, and each `handle` consumes the next handle. Keyword names come from the
+declaration, not an extra JSON object. For this `sort` declaration, pass `[true]`
+as the JSON text and `[listHandle, keyHandle]` as the handles. This calls
+`listHandle.sort(key=keyHandle, reverse=True)`; the receiver is not passed again
+as a Python argument. Missing or extra inputs are rejected.
+
+```json
+{"operation":"construct","module":"types","function":"SimpleNamespace","parameters":[{"name":"label","type":"json"}],"result":"handle"}
+```
+
+Construct with JSON text `["नमस्ते"]` and an empty handle list. To read and
+change the resulting object's `label`, declare:
+
+```json
+{"operation":"getattr","function":"label","parameters":["handle"],"result":"json"}
+```
+
+```json
+{"operation":"setattr","function":"label","parameters":["handle","json"],"result":"json"}
+```
+
+Read with JSON text `[]` and the object handle. Write with JSON text `["नया"]`
+and the same handle. `setattr` returns JSON text `null`, matching Python's
+`None`; method calls that return `None` do too. Use a second handle parameter
+to assign a Python object, or a `handle` result to retain a non-JSON attribute.
+Attribute access follows Python descriptor/property behavior, so getters and
+setters may run Python code. Missing/read-only attributes, non-callable methods,
+unsupported keywords, constructor errors and non-JSON results become Bhash
+exceptions. Ordinary Python exceptions leave the session usable. Numeric results
+must be finite real numbers; booleans are not numeric results.
+
+The [complete object example](../src/test/resources/python/objects.bhash)
+combines constructors, keyword values and handles, methods, attribute reads and
+writes, and `अंततः` cleanup using only the Python standard library. The
+[pandas example](../src/test/resources/python/objects-pandas.bhash) constructs a
+`DataFrame`, calls `groupby`, `sum` and `to_dict` with keyword arguments, and
+reads `shape`. For pandas, prepare the optional `--excel` environment from the
+[Excel guide](python-excel.en.md).
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/objects.bhash --target jvm -o target/python-objects.jar
+java -jar target/python-objects.jar
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/objects-pandas.bhash --target jvm -o target/python-objects-pandas.jar
+java -jar target/python-objects-pandas.jar
+```
+
+The pandas example prints shape `[2,2]`, then regional totals of 20 for `उत्तर`
+and 5 for `दक्षिण`. The Python interoperability CI runs these examples on
+Windows, Linux and macOS and checks object use across Jupyter cells. Set
+`BHASH_TEST_PYTHON` to the interpreter path and `BHASH_TEST_PANDAS=1` to opt into
+the pandas test; run `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest" test`.
+
+## Ownership and limits
+
 The [standard-library example](../src/test/resources/python/bindings.bhash)
 creates a Python list, uses it in two calls, and releases it with
 `पाइथनवस्तु.बंदकरो`. Use `अंततः` when cleanup must happen on errors.
 Closing is idempotent and invalidates every alias of the handle. The JVM
 program's shutdown hook closes the worker and frees its remaining objects.
+Receivers and keyword handles must be live handles from the same session.
+`पाइथनवस्तु.बंदकरो` releases a bridge handle; it does not invoke the Python
+object's `close` method. For an object that owns external resources, call its
+Python cleanup method first, then release the handle in `अंततः`.
+Each newly returned handle has independent ownership, even when Python returns
+the same underlying object; close each one. Worker temporaries do not keep a
+receiver alive after the request; returned Python objects may themselves retain
+references, such as a bound method retaining its receiver. The existing 1 MiB frame, 1024-handle and
+request-timeout limits also apply to the new operations. A handle-producing
+operation is rejected before invocation if the handle table is full.
+
+Bindings and handles can be reused across cells of the same Bhash Jupyter
+kernel. Releasing a handle invalidates its aliases; restarting the kernel ends
+the session and requires recreating objects. After an early cell error, restart
+the kernel if the handles needed for cleanup were not all created.
 
 The [timeout example](../src/test/resources/python/timeout.bhash) shows that a
 timeout closes the worker and invalidates the session's handles. Bhash reports

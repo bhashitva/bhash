@@ -57,7 +57,28 @@ def main():
         client.start_channels()
         try:
             client.wait_for_ready(timeout=30)
-            execute(client, "आयात मानक.एक्सेल; आयात मानक.चित्रण; आयात मानक.पाइथनवस्तु; आयात मानक.पाइथन;")
+            execute(client, "आयात मानक.एक्सेल; आयात मानक.चित्रण; आयात मानक.पाइथनवस्तु; आयात मानक.पाइथन; आयात मानक.पाइथनबंधन;")
+            declarations = {
+                "सूचीबनाओ": dict(operation="construct", module="builtins", function="list", parameters=["json"], result="handle"),
+                "वस्तुबनाओ": dict(operation="construct", module="types", function="SimpleNamespace",
+                    parameters=[dict(name="data", type="handle"), dict(name="label", type="json")], result="handle"),
+                "गुणपढ़ो": dict(operation="getattr", function="data", parameters=["handle"], result="handle"),
+                "क्रमलगाओ": dict(operation="method", function="sort", parameters=["handle", dict(name="reverse", type="json")], result="json"),
+                "प्रतिपढ़ो": dict(operation="method", function="copy", parameters=["handle"], result="json"),
+                "नामलिखो": dict(operation="setattr", function="label", parameters=["handle", "json"], result="json"),
+                "नामपढ़ो": dict(operation="getattr", function="label", parameters=["handle"], result="json"),
+            }
+            execute(client, "\n".join(f'स्थिर {name} = पाइथनबंधन.घोषितकरो({literal(json.dumps(spec))});'
+                                      for name, spec in declarations.items()))
+            execute(client, 'स्थिर आँकड़े = पाइथनबंधन.वस्तुपाओ(सूचीबनाओ, "[[3,1,2]]", नया सूची<पाइथनवस्तु>());')
+            execute(client, 'स्थिर वस्तु = पाइथनबंधन.वस्तुपाओ(वस्तुबनाओ, "[\\"before\\"]", नया सूची<पाइथनवस्तु>{आँकड़े});')
+            execute(client, 'स्थिर प्रति = पाइथनबंधन.वस्तुपाओ(गुणपढ़ो, "[]", नया सूची<पाइथनवस्तु>{वस्तु});')
+            execute(client, 'पाइथनबंधन.पाठपाओ(क्रमलगाओ, "[true]", नया सूची<पाइथनवस्तु>{प्रति});')
+            execute(client, 'पाइथनबंधन.पाठपाओ(नामलिखो, "[\\"after\\"]", नया सूची<पाइथनवस्तु>{वस्तु});')
+            execute(client, 'लिखो(पाइथनबंधन.पाठपाओ(नामपढ़ो, "[]", नया सूची<पाइथनवस्तु>{वस्तु}));', streams='"after"\n')
+            execute(client, 'पाइथनवस्तु.बंदकरो(आँकड़े); लिखो(पाइथनबंधन.पाठपाओ(प्रतिपढ़ो, "[]", नया सूची<पाइथनवस्तु>{प्रति}));', streams="[3,2,1]\n")
+            execute(client, "पाइथनवस्तु.बंदकरो(प्रति); पाइथनवस्तु.बंदकरो(वस्तु);")
+            execute(client, 'पाइथनबंधन.पाठपाओ(क्रमलगाओ, "[false]", नया सूची<पाइथनवस्तु>{प्रति});', status="error")
             execute(client, f'स्थिर तालिका = एक्सेल.पत्रकपढ़ो({literal(source)}, "बिक्री");')
             execute(client, 'एक्सेल.न्यूनतमचुनो(तालिका, "missing", ७.०);', status="error")
             execute(client, 'स्थिर चुनी = एक्सेल.न्यूनतमचुनो(तालिका, "राशि", ७.०);')
@@ -94,11 +115,12 @@ def main():
                 raise AssertionError("Notebook Python worker survived restart") from error
             client.wait_for_ready(timeout=30)
             execute(client, "सारांश", status="error")
+            execute(client, "वस्तु", status="error")
             execute(client, "१ + २", expected="३")
         finally:
             client.stop_channels()
             manager.shutdown_kernel(now=True)
-    print("PASS pandas filtering across cells, inline Devanagari PNG, handle release and kernel restart")
+    print("PASS Python constructors/keywords/methods/attributes across cells, pandas charts, release and restart")
 
 
 if __name__ == "__main__":

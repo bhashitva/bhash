@@ -15,6 +15,40 @@ MAX_HANDLES = 1024
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
 
 
+def invoke(request, handles, providers):
+    # Locals, especially bound methods and their receivers, must not outlive a request.
+    def argument(item):
+        return handles[item["handle"]] if "handle" in item else item["value"]
+
+    operation = request["op"]
+    name = request["function"]
+    if not isinstance(name, str) or not IDENTIFIER.fullmatch(name):
+        raise ValueError("Expected a Python function or member identifier")
+    arguments = [argument(item) for item in request["args"]]
+    keywords = {key: argument(item) for key, item in request.get("kwargs", {}).items()}
+    if not all(IDENTIFIER.fullmatch(key) for key in keywords):
+        raise ValueError("Expected Python keyword identifiers")
+    if operation in ("call", "construct"):
+        module = request["module"].split(".")
+        if not all(IDENTIFIER.fullmatch(part) for part in module):
+            raise ValueError("Expected a dotted Python module identifier")
+        module_name = ".".join(module)
+        function = (providers[module_name][name] if module_name in providers
+                    else getattr(importlib.import_module(module_name), name))
+        if operation == "construct" and not isinstance(function, type):
+            raise TypeError("Expected a Python class constructor")
+        return function(*arguments, **keywords)
+    receiver = handles[request["receiver"]]
+    if operation == "method":
+        return getattr(receiver, name)(*arguments, **keywords)
+    if keywords or len(arguments) != (1 if operation == "setattr" else 0):
+        raise ValueError("Invalid Python attribute arguments")
+    if operation == "getattr":
+        return getattr(receiver, name)
+    setattr(receiver, name, arguments[0])
+    return None
+
+
 def serve():
     providers = {"_bhash_excel": EXCEL_BINDINGS, "_bhash_plot": PLOT_BINDINGS}
     # Keep library output and accidental reads away from the protocol pipes.
@@ -37,23 +71,13 @@ def serve():
                 if request["op"] == "release":
                     del handles[request["handle"]]
                     value = None
-                elif request["op"] == "call":
-                    module = request["module"].split(".")
-                    name = request["function"]
-                    if not all(IDENTIFIER.fullmatch(part) for part in [*module, name]):
-                        raise ValueError("Expected a dotted module and a function identifier")
+                elif request["op"] in ("call", "construct", "method", "getattr", "setattr"):
                     kind = request["result"]
                     if kind not in ("json", "number", "handle"):
                         raise ValueError("Unknown result type")
                     if kind == "handle" and len(handles) >= MAX_HANDLES:
                         raise ValueError("Python object limit reached")
-                    module_name = ".".join(module)
-                    function = (providers[module_name][name] if module_name in providers
-                                else getattr(importlib.import_module(module_name), name))
-                    value = function(*(
-                        handles[arg["handle"]] if "handle" in arg else arg["value"]
-                        for arg in request["args"]
-                    ))
+                    value = invoke(request, handles, providers)
                     if kind == "handle":
                         created = next_handle
                         handles[created] = value

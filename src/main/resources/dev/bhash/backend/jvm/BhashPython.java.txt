@@ -20,11 +20,9 @@ import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.function.Consumer;
 import java.util.function.Function;
-import java.util.regex.Pattern;
 
 final class BhashPython {
     private static final Gson JSON = new GsonBuilder().setStrictness(Strictness.STRICT).create();
-    private static final Pattern PYTHON_IDENTIFIER = Pattern.compile("[A-Za-z_][A-Za-z_0-9]*");
     private static final PythonSession.Argument VALUE = PythonSession.Argument.JSON;
     private static final PythonSession.Argument HANDLE = PythonSession.Argument.HANDLE;
     private static final PythonSession.Binding EXCEL_READ = new PythonSession.Binding(
@@ -117,16 +115,39 @@ final class BhashPython {
     static Object pythonDeclare(String declaration) {
         try {
             var fields = readDeclaration(declaration);
-            if (!fields.keySet().equals(Set.of("module", "function", "parameters", "result"))
+            var operation = fields.has("operation") ? switch (declarationText(fields.get("operation"))) {
+                case "call" -> PythonSession.Operation.CALL;
+                case "construct" -> PythonSession.Operation.CONSTRUCT;
+                case "method" -> PythonSession.Operation.METHOD;
+                case "getattr" -> PythonSession.Operation.GETATTR;
+                case "setattr" -> PythonSession.Operation.SETATTR;
+                default -> throw new IllegalArgumentException("Unknown Python binding operation");
+            } : PythonSession.Operation.CALL;
+            boolean object = operation == PythonSession.Operation.METHOD
+                || operation == PythonSession.Operation.GETATTR || operation == PythonSession.Operation.SETATTR;
+            var keys = new java.util.HashSet<>(fields.keySet());
+            keys.remove("operation");
+            if (!keys.equals(object ? Set.of("function", "parameters", "result")
+                    : Set.of("module", "function", "parameters", "result"))
                     || !fields.get("parameters").isJsonArray())
-                throw new IllegalArgumentException("A Python binding requires module, function, parameters and result");
-            String module = declarationText(fields.get("module"));
+                throw new IllegalArgumentException("Invalid fields for the Python binding operation");
+            String module = object ? "" : declarationText(fields.get("module"));
             String function = declarationText(fields.get("function"));
-            for (var component : module.split("\\.", -1)) requireIdentifier(component);
-            requireIdentifier(function);
             var parameters = new ArrayList<PythonSession.Argument>();
+            var names = new ArrayList<String>();
             for (var parameter : fields.getAsJsonArray("parameters")) {
-                parameters.add(switch (declarationText(parameter)) {
+                String name = "";
+                var type = parameter;
+                if (parameter.isJsonObject()) {
+                    var named = parameter.getAsJsonObject();
+                    if (!named.keySet().equals(Set.of("name", "type")))
+                        throw new IllegalArgumentException("Python keyword parameters require name and type");
+                    name = declarationText(named.get("name"));
+                    if (name.isEmpty()) throw new IllegalArgumentException("Expected a Python keyword name");
+                    type = named.get("type");
+                }
+                names.add(name);
+                parameters.add(switch (declarationText(type)) {
                     case "json" -> PythonSession.Argument.JSON;
                     case "handle" -> PythonSession.Argument.HANDLE;
                     default -> throw new IllegalArgumentException("Python parameters must be json or handle");
@@ -138,7 +159,7 @@ final class BhashPython {
                 case "handle" -> PythonSession.Result.HANDLE;
                 default -> throw new IllegalArgumentException("Python result must be json, number or handle");
             };
-            return new PythonSession.Binding(module, function, parameters, result);
+            return new PythonSession.Binding(module, function, parameters, result, operation, names);
         } catch (IOException | IllegalArgumentException | JsonParseException error) {
             throw new BhashRuntime.BException(error.getMessage());
         }
@@ -147,25 +168,35 @@ final class BhashPython {
     private static JsonObject readDeclaration(String declaration) throws IOException {
         var fields = new JsonObject();
         try (var reader = JSON.newJsonReader(new StringReader(BhashRuntime.instance(declaration)))) {
-            if (reader.peek() != JsonToken.BEGIN_OBJECT)
-                throw new IllegalArgumentException("Expected a Python binding declaration object");
-            reader.beginObject();
-            while (reader.hasNext()) {
-                String name = reader.nextName();
-                if (fields.has(name))
-                    throw new IllegalArgumentException("Duplicate Python binding field: " + name);
-                fields.add(name, JSON.fromJson(reader, JsonElement.class));
-            }
-            reader.endObject();
+            fields = declarationFields(reader, true);
             if (reader.peek() != JsonToken.END_DOCUMENT)
                 throw new IllegalArgumentException("Expected one Python binding declaration object");
         }
         return fields;
     }
 
-    private static void requireIdentifier(String name) {
-        if (!PYTHON_IDENTIFIER.matcher(name).matches())
-            throw new IllegalArgumentException("Invalid Python module or function name");
+    private static JsonObject declarationFields(com.google.gson.stream.JsonReader reader, boolean binding)
+            throws IOException {
+        if (reader.peek() != JsonToken.BEGIN_OBJECT)
+            throw new IllegalArgumentException("Expected a Python binding declaration object");
+        var fields = new JsonObject();
+        reader.beginObject();
+        while (reader.hasNext()) {
+            String name = reader.nextName();
+            if (fields.has(name)) throw new IllegalArgumentException("Duplicate Python binding field: " + name);
+            if (binding && name.equals("parameters")) {
+                if (reader.peek() != JsonToken.BEGIN_ARRAY)
+                    throw new IllegalArgumentException("Python parameters must be an array");
+                var parameters = new JsonArray();
+                reader.beginArray();
+                while (reader.hasNext()) parameters.add(reader.peek() == JsonToken.BEGIN_OBJECT
+                    ? declarationFields(reader, false) : JSON.fromJson(reader, JsonElement.class));
+                reader.endArray();
+                fields.add(name, parameters);
+            } else fields.add(name, JSON.fromJson(reader, JsonElement.class));
+        }
+        reader.endObject();
+        return fields;
     }
 
     private static <T> Object invokeBound(Object declaration, String json, BhashRuntime.BList<T> objects,
