@@ -48,8 +48,8 @@
 वेबसॉकेटपाठक|Its constructor takes no arguments. Pass bytes left after HTTP upgrade to नया असमसॉकेटधारा(संबंध, बचाखंड), then call पाठक.पढ़ो(धारा) so the frame's beginning is retained.
 वेबसॉकेटसंबंध|Await receive, send and close tasks. Distinguish text from binary messages. A new HTTP request is not created for every message.
 वेबसॉकेटमार्ग|Supply a session manager and role for session-protected routes. For a public service, see deployment guidance for TLS and correct upgrade forwarding.
-सांख्यिकी|On local JVM/CLR, set BHASH_PYTHON to trusted CPython; NumPy is optional. Browser/Pyodide preloads NumPy.
-पाइथन|Local JVM/CLR uses BHASH_PYTHON; browser programs use Pyodide. Supply the original Python name and JSON text for positional arguments.
+सांख्यिकी|On local JVM/CLR, set BHASH_PYTHON to the absolute path of trusted CPython. अंकगणितीयमाध्य and प्रसरण require NumPy; माध्य, माध्यिका and मानकविचलन do not. Browser/Pyodide preloads NumPy.
+पाइथन|Local JVM/CLR requires BHASH_PYTHON to be the absolute path of trusted CPython; browser programs use Pyodide. Supply the original Python name and JSON text for positional arguments.
 पाइथनबंधन|JVM, CLR and browser/Pyodide. Declarations order JSON values and handles; named parameters follow positional ones. Object operations take the receiver handle first.
 पाइथनवस्तु|Close handles after use. All objects become unusable when their session closes.
 एक्सेल|Requires pandas and openpyxl on local JVM or CLR. Close table handles after use. Writing fails if the file already exists.

@@ -4,8 +4,9 @@
 
 Use the JVM or CLR target and set `BHASH_PYTHON` to the absolute path of a trusted
 CPython 3.10+ executable. For browser programs, use the
-[Pyodide execution guide](python-wrappers.en.md#browser-execution) without local Python. Bhash starts one persistent worker on the first Python
-call. Other programs run without Python.
+[Pyodide execution guide](python-wrappers.en.md#browser-execution) without local Python. On desktop JVM/CLR, Bhash starts one persistent worker on the first Python
+call. Browser Python initializes during runtime loading, before any Bhash statement
+executes. Other programs run without Python.
 
 To create a project-local environment, run
 `python scripts/setup_python_interop.py target/bhash-python`. Add `--numpy`

@@ -1337,16 +1337,16 @@
     },
     {
       "path": "docs/python-interop.en.md",
-      "sha256": "3cf8d1b11a85e37d7d1c61c863f316d91c3df422bede941e4a1fa9a1c1f62abd",
-      "bytes": 7322,
+      "sha256": "d7cb72c5410dd596ed4781576d0b5d8cb69b562a68f43abca27dbed6170956c9",
+      "bytes": 7430,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-interop.md"
     },
     {
       "path": "docs/python-interop.md",
-      "sha256": "c38dced3eb358f4b2c12512df3c62b2b2ff2c88f7cd38db13ccdf9a53e13019b",
-      "bytes": 12427,
+      "sha256": "a718289f4d8977c3aa50655f891daa0b6ba03fe596ba876642e4c7d5e84951c5",
+      "bytes": 12677,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-interop.en.md"
@@ -3945,16 +3945,16 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथन.en.md",
-      "sha256": "3e9f666270dba69df9aee05a4595815c359eaa60dc41693a2e1acdc3d3f4d701",
-      "bytes": 1836,
+      "sha256": "ca84c78fc039e6b8f3570a181fbd1b7ea5ff9dd3b92d643eeee104e2d797d46f",
+      "bytes": 1883,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पाइथन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथन.md",
-      "sha256": "b9c44582d0ce9faf91f223d0f9803aacd32746763ea2c7a71e1603944ae762bc",
-      "bytes": 2619,
+      "sha256": "2826c63efea7c40b5a517cc9be7ca49dd5c8b88dc271f153151c59bb663d963d",
+      "bytes": 2663,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/पाइथन.en.md"
@@ -4953,16 +4953,16 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/सांख्यिकी.en.md",
-      "sha256": "160674b46f51e1d1d7a87d00764ffc1cc8ca1164d173d1bc5e3a33eea9632a60",
-      "bytes": 2395,
+      "sha256": "674bdcce287d43ca1173065b6fd247cddc54341bea77b83735b563ea3a1392b0",
+      "bytes": 2560,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/सांख्यिकी.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/सांख्यिकी.md",
-      "sha256": "df45de67cfdb6b462faed221d9c287a43d4aed068089364a565640ed306e7751",
-      "bytes": 3310,
+      "sha256": "ed92464c35a77a45a822b77dde83c8ae90dd7c251512ea884b783d880337045f",
+      "bytes": 3502,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/सांख्यिकी.en.md"
