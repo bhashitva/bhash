@@ -110,5 +110,38 @@ class PythonBinaryArrayTest(unittest.TestCase):
             finally:
                 if child.poll() is None:child.kill();child.wait()
 
+    def test_matrix_shape_layout_and_exact_values(self):
+        for kind,value in [('int64_matrix',np.array([[2**63-1,-2**63]],dtype='int64')),
+                           ('float64_matrix',np.array([[-0.0,2.5]],dtype='float64')),
+                           ('int64_matrix',np.arange(12,dtype='>i8').reshape(3,4).T[::-1]),
+                           ('int64_matrix',np.asfortranarray(np.arange(12,dtype='int64').reshape(3,4))),
+                           ('float64_matrix',np.arange(12,dtype='>f8').reshape(3,4)[:,::-2]),
+                           ('int64_matrix',np.empty((0,0),dtype='int64')),
+                           ('float64_matrix',np.empty((3,0),dtype='float64'))]:
+            with self.subTest(kind=kind,shape=value.shape):
+                header,body=self.call(value,kind)
+                self.assertNotIn('error',header)
+                self.assertEqual(list(value.shape),header['value']['shape'])
+                self.assertEqual(value.astype('<i8' if kind=='int64_matrix' else '<f8').tobytes(),body)
+                argument={'array':dict(dtype=header['value']['dtype'],shape=list(value.shape),offset=0)}
+                def owned_copy(value):
+                    self.assertTrue(value.flags.owndata and value.flags.writeable)
+                    return value
+                copied,raw=self.call(owned_copy,kind,arguments=[argument],payload=body)
+                self.assertEqual(header,copied);self.assertEqual(body,raw)
+
+    def test_matrix_bounds_rank_and_descriptor_validation_recover(self):
+        maximum=self.scope['MAX_BINARY']
+        header,body=self.call(np.zeros((1024,1024),dtype='int64'),'int64_matrix')
+        self.assertEqual(maximum,len(body));self.assertEqual([1024,1024],header['value']['shape'])
+        for shape in ([True,1],[-1,1],[1.0,1],[1],[1,1,1],[0,1],[2**63,0],[1024,1025]):
+            self.assertIn('error',self.call(lambda x:x,'int64_matrix',arguments=[{'array':dict(dtype='int64',shape=shape,offset=0)}])[0])
+        for value in (np.zeros((1024,1025),dtype='int64'),np.empty((0,2),dtype='int64'),
+                      np.empty((maximum//8+1,0),dtype='int64'),np.zeros((1,),dtype='int64'),
+                      np.zeros((1,1,1),dtype='int64'),np.zeros((1,1),dtype='int32')):
+            self.assertIn('error',self.call(value,'int64_matrix')[0])
+        self.assertIn('error',self.call(np.array([[float('inf')]]),'float64_matrix')[0])
+        self.assertNotIn('error',self.call(np.array([[7]],dtype='int64'),'int64_matrix')[0])
+
 
 if __name__=='__main__':unittest.main()

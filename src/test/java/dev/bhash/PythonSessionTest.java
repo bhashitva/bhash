@@ -28,6 +28,28 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class PythonSessionTest {
+    @Test
+    void matricesPreserveExactValuesShapeAndRecoverAfterInvalidInputs() throws Exception {
+        assumeTrue("1".equals(System.getenv("BHASH_TEST_NUMPY")), "Set BHASH_TEST_NUMPY=1 to opt in");
+        var integers=new PythonSession.Binding("numpy","copy",List.of(PythonSession.Argument.INT64_MATRIX),PythonSession.Result.INT64_MATRIX);
+        var numbers=new PythonSession.Binding("numpy","copy",List.of(PythonSession.Argument.FLOAT64_MATRIX),PythonSession.Result.FLOAT64_MATRIX);
+        try(var worker=session()) {
+            long[][] input={{Long.MIN_VALUE,Long.MAX_VALUE},{7,8}};
+            var result=(long[][])worker.call(integers,(Object)input);
+            assertArrayEquals(input[0],result[0]);assertArrayEquals(input[1],result[1]);
+            result[0][0]=9;assertEquals(Long.MIN_VALUE,input[0][0]);
+            var floats=(double[][])worker.call(numbers,(Object)new double[][]{{-0.0,2.5}});
+            assertEquals(Double.doubleToRawLongBits(-0.0),Double.doubleToRawLongBits(floats[0][0]));
+            assertEquals(0,((long[][])worker.call(integers,(Object)new long[0][0])).length);
+            assertEquals(3,((double[][])worker.call(numbers,(Object)new double[3][0])).length);
+            assertThrows(IllegalArgumentException.class,()->worker.call(integers,(Object)new long[][]{{1},{2,3}}));
+            assertThrows(IllegalArgumentException.class,()->worker.call(integers,(Object)new long[][]{null}));
+            assertThrows(IllegalArgumentException.class,()->worker.call(integers,(Object)new long[1024][1025]));
+            assertThrows(IllegalArgumentException.class,()->worker.call(numbers,(Object)new double[][]{{Double.NaN}}));
+            assertEquals(1024,((long[][])worker.call(integers,(Object)new long[1024][1024])).length);
+            assertArrayEquals(input[0],((long[][])worker.call(integers,(Object)input))[0]);
+        }
+    }
     private static final String PROGRAM = """
         आयात मानक.सांख्यिकी;
         आयात मानक.पाइथन;

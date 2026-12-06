@@ -60,10 +60,13 @@ def value_type(value, depth=0, nested=False):
         if nested and value in ("handle", "void"):
             raise ValueError("handles and void cannot be nested in JSON containers")
         return (value,)
-    if isinstance(value, dict) and set(value) == {"array"}:
+    if isinstance(value, dict) and set(value) in ({"array"}, {"array", "rank"}):
         if nested or value["array"] not in ("integer", "number"):
             raise ValueError("arrays require a top-level integer or number element type")
-        return ("array", (value["array"],))
+        rank = value.get("rank", 1)
+        if type(rank) is not int or rank not in (1, 2):
+            raise ValueError("array rank must be 1 or 2")
+        return ("matrix" if rank == 2 else "array", (value["array"],))
     if isinstance(value, dict) and len(value) == 1 and next(iter(value)) in ("list", "map", "nullable"):
         kind = next(iter(value))
         child = value_type(value[kind], depth + 1, True)
@@ -74,8 +77,8 @@ def value_type(value, depth=0, nested=False):
 
 
 def bhash_type(kind, json_type="सर्ववस्तु"):
-    if kind[0] == "array":
-        return bhash_type(kind[1], json_type) + "[]"
+    if kind[0] in ("array", "matrix"):
+        return bhash_type(kind[1], json_type) + ("[][]" if kind[0] == "matrix" else "[]")
     if kind[0] == "nullable":
         return bhash_type(kind[1], json_type) + "?"
     if kind[0] == "list":
@@ -92,8 +95,8 @@ def literal(value):
 
 
 def wire_type(kind):
-    if kind[0] == "array":
-        return "int64_array" if kind[1][0] == "integer" else "float64_array"
+    if kind[0] in ("array", "matrix"):
+        return ("int64_" if kind[1][0] == "integer" else "float64_") + kind[0]
     return "handle" if kind[0] == "handle" else "json"
 
 
@@ -195,7 +198,7 @@ def generate(schema):
     kinds = {}
 
     def register(kind):
-        if kind[0] == "array":
+        if kind[0] in ("array", "matrix"):
             return
         if len(kind) == 2:
             register(kind[1])
@@ -211,7 +214,7 @@ def generate(schema):
         return f"{PREFIX}{mode}{kinds[kind]}"
 
     strict_mode = any(kind[0] == "nullable" for kind in kinds) or any(
-        result[0] == "array" or any(t[0] == "array" for _, t, _ in parameters)
+        result[0] in ("array", "matrix") or any(t[0] in ("array", "matrix") for _, t, _ in parameters)
         for _, parameters, result, _ in functions)
     json_type = "सर्ववस्तु?" if strict_mode else "सर्ववस्तु"
     def typename(kind):
@@ -226,7 +229,7 @@ def generate(schema):
     if strict_mode:
         lines.insert(0, "// bhash:null-safety=strict")
     for name, parameters, result, binding in functions:
-        binary = result[0] == "array" or any(t[0] == "array" for _, t, _ in parameters)
+        binary = result[0] in ("array", "matrix") or any(t[0] in ("array", "matrix") for _, t, _ in parameters)
         arguments = ", ".join(f"{n}: {typename(t)}" for n, t, _ in parameters)
         lines += ["", f"    सार्वजनिक साझा फलन {name}({arguments}) -> {typename(result)} {{",
                   f"        स्थिर {PREFIX}मान = नया सूची<{json_type}>();",
@@ -234,7 +237,7 @@ def generate(schema):
         if binary:
             lines.append(f"        स्थिर {PREFIX}सरणियाँ = नया सूची<सर्ववस्तु>();")
         for pname, kind, _ in parameters:
-            if kind[0] == "array":
+            if kind[0] in ("array", "matrix"):
                 lines.append(f"        {PREFIX}सरणियाँ.जोड़ो({pname});")
             elif kind[0] == "handle":
                 lines += [f'        यदि ({pname} == रिक्त) {{ फेंको नया अपवाद("Python wrapper requires a non-null handle"); }}',
@@ -245,8 +248,8 @@ def generate(schema):
         call_args = f"{PREFIX}बंधन, जेसन.पाठबनाओ({PREFIX}मान), {PREFIX}वस्तुएँ"
         if binary:
             call_args += f", {PREFIX}सरणियाँ"
-        if result[0] == "array":
-            entry = "पूर्णांकसरणीपाओ" if result[1][0] == "integer" else "दशमलवसरणीपाओ"
+        if result[0] in ("array", "matrix"):
+            entry = ("पूर्णांक" if result[1][0] == "integer" else "दशमलव") + ("आव्यूहपाओ" if result[0] == "matrix" else "सरणीपाओ")
             lines.append(f"        लौटाओ पाइथनबंधन.{entry}({call_args});")
         elif result[0] in ("handle", "number"):
             entry = "वस्तुपाओ" if result[0] == "handle" else "दशमलवपाओ"

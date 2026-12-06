@@ -153,6 +153,8 @@ final class BhashPython {
                     case "handle" -> PythonSession.Argument.HANDLE;
                     case "int64_array" -> PythonSession.Argument.INT64_ARRAY;
                     case "float64_array" -> PythonSession.Argument.FLOAT64_ARRAY;
+                    case "int64_matrix" -> PythonSession.Argument.INT64_MATRIX;
+                    case "float64_matrix" -> PythonSession.Argument.FLOAT64_MATRIX;
                     default -> throw new IllegalArgumentException("Python parameters must be json, handle, int64_array or float64_array");
                 });
             }
@@ -162,6 +164,8 @@ final class BhashPython {
                 case "handle" -> PythonSession.Result.HANDLE;
                 case "int64_array" -> PythonSession.Result.INT64_ARRAY;
                 case "float64_array" -> PythonSession.Result.FLOAT64_ARRAY;
+                case "int64_matrix" -> PythonSession.Result.INT64_MATRIX;
+                case "float64_matrix" -> PythonSession.Result.FLOAT64_MATRIX;
                 default -> throw new IllegalArgumentException("Python result must be json, number, handle, int64_array or float64_array");
             };
             String shape = fields.has("resultShape") ? declarationText(fields.get("resultShape")) : "";
@@ -228,7 +232,7 @@ final class BhashPython {
                     arguments.add(unwrap.apply(handles.next()));
                 } else if (parameter == PythonSession.Argument.JSON && index < values.size()) {
                     arguments.add(values.get(index++));
-                } else if ((parameter == PythonSession.Argument.INT64_ARRAY || parameter == PythonSession.Argument.FLOAT64_ARRAY) && buffers.hasNext()) {
+                } else if (arrayKind(parameter) && buffers.hasNext()) {
                     arguments.add(buffers.next());
                 } else {
                     throw new IllegalArgumentException("Missing Python argument for declared parameter");
@@ -239,17 +243,43 @@ final class BhashPython {
             long total=0;
             for (int i=0;i<arguments.size();i++) {
                 var kind=binding.parameters().get(i);
-                if(kind!=PythonSession.Argument.INT64_ARRAY && kind!=PythonSession.Argument.FLOAT64_ARRAY)continue;
+                if(!arrayKind(kind))continue;
                 Object value=arguments.get(i);
-                String tag=kind==PythonSession.Argument.INT64_ARRAY?"ARRAY:[long]":"ARRAY:[double]";
+                String tag=integerKind(kind)?"ARRAY:[long]":"ARRAY:[double]";
+                if(matrixKind(kind))tag="ARRAY:["+tag+"]";
                 if(!BhashRuntime.isType(value,tag,BhashRuntime.BArray.class))throw new IllegalArgumentException("Expected the declared numeric array type");
                 long size=((BhashRuntime.BArray<?>)value).size();
+                if(matrixKind(kind)) {
+                    var matrix=(BhashRuntime.BArray<?>)value;
+                    if(size>PythonSession.MAX_BINARY/8)throw new IllegalArgumentException("Python matrix dimension limit exceeded");
+                    long columns=-1;
+                    for(long row=0;row<size;row++) {
+                        Object item=matrix.get(row);
+                        if(!BhashRuntime.isType(item,integerKind(kind)?"ARRAY:[long]":"ARRAY:[double]",BhashRuntime.BArray.class))throw new IllegalArgumentException("Expected a non-null numeric row");
+                        long count=((BhashRuntime.BArray<?>)item).size();
+                        if(columns<0)columns=count;
+                        if(columns!=count)throw new IllegalArgumentException("Expected a rectangular matrix");
+                    }
+                    if(columns>PythonSession.MAX_BINARY/8)throw new IllegalArgumentException("Python matrix dimension limit exceeded");
+                    size*=Math.max(0,columns);
+                }
                 if(size>(PythonSession.MAX_BINARY-total)/8)throw new IllegalArgumentException("Python binary limit exceeded");
                 total+=size*8;
             }
             for (int i=0;i<arguments.size();i++) {
                 var kind=binding.parameters().get(i);
-                if(kind==PythonSession.Argument.INT64_ARRAY) {
+                if(matrixKind(kind)) {
+                    var source=(BhashRuntime.BArray<?>)arguments.get(i);int rows=(int)source.size();
+                    if(integerKind(kind)) {
+                        var matrix=new long[rows][];
+                        for(int r=0;r<rows;r++){var row=(BhashRuntime.BArray<?>)source.get(r);matrix[r]=new long[(int)row.size()];for(int c=0;c<matrix[r].length;c++)matrix[r][c]=(Long)row.get(c);}
+                        arguments.set(i,matrix);
+                    }else {
+                        var matrix=new double[rows][];
+                        for(int r=0;r<rows;r++){var row=(BhashRuntime.BArray<?>)source.get(r);matrix[r]=new double[(int)row.size()];for(int c=0;c<matrix[r].length;c++)matrix[r][c]=(Double)row.get(c);}
+                        arguments.set(i,matrix);
+                    }
+                }else if(kind==PythonSession.Argument.INT64_ARRAY) {
                     var source=(BhashRuntime.BArray<?>)arguments.get(i);var array=new long[(int)source.size()];
                     for(int j=0;j<array.length;j++)array[j]=(Long)source.get(j);arguments.set(i,array);
                 }else if(kind==PythonSession.Argument.FLOAT64_ARRAY) {
@@ -304,6 +334,30 @@ final class BhashPython {
         var values=(double[])invokeBound(binding,json,objects,unwrap,arrays,PythonSession.Result.FLOAT64_ARRAY);
         var result=new BhashRuntime.BArray<Double>(values.length,0.0);
         for(int i=0;i<values.length;i++)result.set(i,values[i]);return result;
+    }
+
+    private static boolean arrayKind(PythonSession.Argument kind){return kind.name().endsWith("_ARRAY")||matrixKind(kind);}
+    private static boolean matrixKind(PythonSession.Argument kind){return kind.name().endsWith("_MATRIX");}
+    private static boolean integerKind(PythonSession.Argument kind){return kind.name().startsWith("INT64_");}
+    static <T> BhashRuntime.BArray<BhashRuntime.BArray<Long>> pythonBoundIntMatrix(Object binding,String json,BhashRuntime.BList<T> objects,
+            Function<T,Object> unwrap,BhashRuntime.BList<Object> arrays) {
+        var values=(long[][])invokeBound(binding,json,objects,unwrap,arrays,PythonSession.Result.INT64_MATRIX);
+        var result=new BhashRuntime.BArray<BhashRuntime.BArray<Long>>(values.length,(BhashRuntime.BArray<Long>)null);
+        for(int r=0;r<values.length;r++) {
+            var row=BhashRuntime.typed(new BhashRuntime.BArray<Long>(values[r].length,0L),"ARRAY:[long]");
+            for(int c=0;c<values[r].length;c++)row.set(c,values[r][c]);result.set(r,row);
+        }
+        return result;
+    }
+    static <T> BhashRuntime.BArray<BhashRuntime.BArray<Double>> pythonBoundFloatMatrix(Object binding,String json,BhashRuntime.BList<T> objects,
+            Function<T,Object> unwrap,BhashRuntime.BList<Object> arrays) {
+        var values=(double[][])invokeBound(binding,json,objects,unwrap,arrays,PythonSession.Result.FLOAT64_MATRIX);
+        var result=new BhashRuntime.BArray<BhashRuntime.BArray<Double>>(values.length,(BhashRuntime.BArray<Double>)null);
+        for(int r=0;r<values.length;r++) {
+            var row=BhashRuntime.typed(new BhashRuntime.BArray<Double>(values[r].length,0.0),"ARRAY:[double]");
+            for(int c=0;c<values[r].length;c++)row.set(c,values[r][c]);result.set(r,row);
+        }
+        return result;
     }
 
     static void pythonRelease(Object object) {

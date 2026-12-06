@@ -183,6 +183,8 @@ optional `keyword` specifying the Python keyword name and boolean `optional`
 | `{"nullable":T}` | `T?` | Python `None` ↔ Bhash `रिक्त`; otherwise the usual checked conversion for `T` |
 | `{"array":"integer"}` | `पूर्णांक[]` | Non-null 1D NumPy `int64`, exact signed 64-bit elements; copying binary transfer |
 | `{"array":"number"}` | `दशमलव[]` | Non-null 1D NumPy `float64`, finite elements; copying binary transfer |
+| `{"array":"integer","rank":2}` | `पूर्णांक[][]` | Rectangular 2D NumPy `int64`; bounded copying binary transfer |
+| `{"array":"number","rank":2}` | `दशमलव[][]` | Rectangular 2D finite NumPy `float64`; bounded copying binary transfer |
 | `handle` | `पाइथनवस्तु` | Non-null opaque handle in the current Python session |
 | `void` | `शून्य` | Result only; Python must return `None` |
 
@@ -328,7 +330,7 @@ printed absolute interpreter path. Browser Python already preloads NumPy.
 Array mappings are top-level parameters or results, including keyword arguments,
 optional parameters, calls, constructors and object operations where their
 existing contracts permit them. Arrays inside JSON containers, nullable arrays,
-nullable elements, multidimensional arrays and other element types are rejected.
+nullable elements, ranks above two and other element types are rejected.
 Generated array files also enable strict null safety. Callers receive ordinary
 Bhash arrays; no Python handle cleanup is needed for an array result.
 
@@ -340,7 +342,7 @@ integer elements never pass through JSON numbers or JavaScript `Number`.
 Signed zero is preserved. Float arrays reject NaN and infinities.
 
 Python receives a writable, owned ndarray copy. Returned arrays must be ordinary
-one-dimensional `numpy.ndarray` values with the declared signed-integer/float
+`numpy.ndarray` values of the declared rank (one or two), signed-integer/float
 kind and eight-byte dtype. Lists, scalar/zero-dimensional results, masked arrays,
 subclasses, bool, unsigned, object, int32 and float32 dtypes are rejected rather
 than silently coerced. Non-contiguous, reversed and opposite-endian ndarray views
@@ -377,6 +379,51 @@ CI runs the project on JVM and CLR on Windows, Linux and macOS, and in standalon
 prebuilt-host and hosted Playground browser flows. `scripts/test_python_arrays.py`
 additionally checks malformed descriptors, overlapping/gapped payloads, truncated
 frames, byte bounds, exact values and owned copies with the NumPy interpreter.
+
+<a id="typed-numpy-matrices"></a>
+
+## Typed 2D NumPy matrices
+
+Use `{"array":"integer","rank":2}` for `पूर्णांक[][]` and
+`{"array":"number","rank":2}` for `दशमलव[][]`. Omitting `rank` retains the
+existing 1D mapping; only integer ranks 1 and 2 are accepted. Matrices are
+top-level parameters/results and work with the existing keyword/default and
+object operations. Nested JSON containers and nullable rows/elements remain
+unsupported. Rows must be non-null, rectangular and of the declared element type.
+
+The same 8 MiB budget covers all 1D and 2D inputs together; results have a separate
+8 MiB budget. Shape dimensions are each limited to 1,048,576, and their product
+must not exceed 1,048,576 elements. Data is copied in row-major little-endian
+order. Exact int64 values, finite float64 values and signed zero retain the 1D
+contract. Strided, transposed, Fortran-order and opposite-endian NumPy results
+are normalized into independent Bhash rows. Ragged input and mismatched ranks,
+dtypes or shapes raise recoverable errors before returning an array.
+
+An empty outer Bhash array means shape `[0,0]`; N empty rows preserve `[N,0]`.
+Python `[0,N]` results with N > 0 are rejected because nested Bhash arrays cannot
+preserve their column count. The binary limit bounds transfer, not total memory.
+NumPy `matmul` retains NumPy arithmetic, including int64 overflow behavior.
+
+The [matrix multiplication project](../examples/python-matrices/bhash.project)
+contains an explicit [mapping](../examples/python-matrices/bindings.json),
+generated typed wrappers and a [caller](../examples/python-matrices/src/main.bhash)
+for a 2×3 by 3×2 integer product and a float64 product. Desktop execution uses the
+NumPy environment above; browser/Pyodide loads NumPy automatically.
+
+```sh
+python scripts/generate_python_bindings.py examples/python-matrices/bindings.json --output examples/python-matrices/src/generated.bhash --check
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target jvm -o target/python-matrices.jar
+java -jar target/python-matrices.jar
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target clr -o target/python-matrices-clr
+dotnet target/python-matrices-clr/BhashProgram.dll
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
+```
+
+The [matrix test project](../src/test/resources/python/typed-wrappers-matrices/bhash.project)
+runs on JVM/CLR and standalone, prebuilt and hosted browser paths. It covers
+multiplication, mixed 1D/2D inputs, exact bounds, shape rejection, independent
+copies, strided/endian results and recovery. Protocol tests also validate shape
+metadata, overflow, signed zero and empty dimensions.
 
 ## Ownership and limits
 
