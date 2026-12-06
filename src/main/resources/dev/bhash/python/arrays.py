@@ -59,7 +59,7 @@ def array_result(value, dtype):
         raise TypeError("Python array dtype does not match the binding")
     if value.size > MAX_BINARY // 8:
         raise ValueError("Python array exceeds the binary limit")
-    if dtype == "float64" and not np.isfinite(value).all():
-        raise ValueError("Expected finite float64 array elements")
     normalized = np.array(value, dtype="<i8" if dtype == "int64" else "<f8", order="C", copy=True, subok=False)
-    return {"dtype": dtype, "length": int(value.size)}, normalized.tobytes(order="C")
+    if dtype == "float64" and not np.isfinite(normalized).all():
+        raise ValueError("Expected finite float64 array elements")
+    return {"dtype": dtype, "length": int(normalized.size)}, normalized.tobytes(order="C")

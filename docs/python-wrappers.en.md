@@ -353,8 +353,10 @@ Desktop workers read a bounded JSON header and exact raw byte payload under the
 existing call deadline. Browser CLR passes byte spans through synchronous
 MemoryViews to Pyodide in the same disposable execution worker; no array element
 is marshaled as a JavaScript number. Stop, timeout and reset end that worker.
-Wrong dtype/shape/size and Python errors leave a correctly framed session usable;
-truncated or invalid transport data closes the session and invalidates its handles.
+Wrong dtype/shape/size, Python errors and request descriptor coverage errors leave
+a correctly framed session usable. Truncated frames, invalid frame byte counts,
+malformed responses, worker exit and timeouts close the session and invalidate
+its handles.
 
 The [array project](../src/test/resources/python/typed-wrappers-arrays/bhash.project)
 tests empty arrays, int64 extrema, signed zero, keywords/defaults, mixed handles,

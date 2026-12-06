@@ -6,6 +6,7 @@ import struct
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
@@ -69,6 +70,19 @@ class PythonBinaryArrayTest(unittest.TestCase):
         for value in (np.array([np.nan]),np.array([np.inf]),np.array([1],dtype='float32')):
             self.assertIn('error',self.call(value,'float64_array')[0])
         self.assertIn('error',self.call(lambda x:x,'float64_array',arguments=[{'array':dict(dtype='float64',length=1,offset=0)}],payload=struct.pack('<d',float('inf')))[0])
+
+    def test_finite_validation_checks_the_transmitted_copy(self):
+        source=np.array([1.0],dtype='float64')
+        copy_array=np.array
+        def changed_during_copy(*args,**kwargs):
+            result=copy_array(*args,**kwargs)
+            result[0]=np.nan
+            return result
+        with patch.object(np,'array',side_effect=changed_during_copy):
+            header,body=self.call(source,'float64_array')
+        self.assertEqual('ValueError',header['error'])
+        self.assertEqual(b'',body)
+        self.assertEqual(1.0,source[0])
 
     def test_binary_cap_and_malformed_metadata(self):
         maximum=self.scope['MAX_BINARY']
