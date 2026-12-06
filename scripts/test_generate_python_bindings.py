@@ -21,7 +21,7 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
              "parameters": [{"name": "इनपुट", "type": "number"}], "result": "number"}]}
 
     def test_checked_in_sources_are_reproducible(self):
-        for name in ("typed-wrappers", "typed-wrappers-pandas", "typed-wrappers-nullable"):
+        for name in ("typed-wrappers", "typed-wrappers-pandas", "typed-wrappers-nullable", "typed-wrappers-arrays"):
             root = EXAMPLES / name
             schema = generator.load(root / "bindings.json")
             self.assertEqual((root / "src/generated.bhash").read_text(encoding="utf-8"), generator.generate(schema))
@@ -65,7 +65,8 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
             with self.assertRaises(ValueError): generator.generate(schema)
 
     def test_invalid_types_and_complexity_are_rejected(self):
-        for kind in (None, "unknown", "void", {"list": "handle"}, {"map": "void"}, {"array": "integer"}):
+        for kind in (None, "unknown", "void", {"list": "handle"}, {"map": "void"}, {"array": "text"},
+                     {"array": {"nullable":"integer"}}, {"nullable":{"array":"integer"}}, {"list":{"array":"number"}}):
             schema = copy.deepcopy(self.schema)
             schema["functions"][0]["parameters"][0]["type"] = kind
             with self.subTest(kind=kind), self.assertRaises(ValueError): generator.generate(schema)

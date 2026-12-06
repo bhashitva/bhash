@@ -151,14 +151,18 @@ final class BhashPython {
                 parameters.add(switch (declarationText(type)) {
                     case "json" -> PythonSession.Argument.JSON;
                     case "handle" -> PythonSession.Argument.HANDLE;
-                    default -> throw new IllegalArgumentException("Python parameters must be json or handle");
+                    case "int64_array" -> PythonSession.Argument.INT64_ARRAY;
+                    case "float64_array" -> PythonSession.Argument.FLOAT64_ARRAY;
+                    default -> throw new IllegalArgumentException("Python parameters must be json, handle, int64_array or float64_array");
                 });
             }
             var result = switch (declarationText(fields.get("result"))) {
                 case "json" -> PythonSession.Result.JSON;
                 case "number" -> PythonSession.Result.NUMBER;
                 case "handle" -> PythonSession.Result.HANDLE;
-                default -> throw new IllegalArgumentException("Python result must be json, number or handle");
+                case "int64_array" -> PythonSession.Result.INT64_ARRAY;
+                case "float64_array" -> PythonSession.Result.FLOAT64_ARRAY;
+                default -> throw new IllegalArgumentException("Python result must be json, number, handle, int64_array or float64_array");
             };
             String shape = fields.has("resultShape") ? declarationText(fields.get("resultShape")) : "";
             if (fields.has("resultShape") && shape.isEmpty())
@@ -205,12 +209,18 @@ final class BhashPython {
 
     private static <T> Object invokeBound(Object declaration, String json, BhashRuntime.BList<T> objects,
                                           Function<T, Object> unwrap, PythonSession.Result result) {
+        return invokeBound(declaration,json,objects,unwrap,null,result);
+    }
+
+    private static <T> Object invokeBound(Object declaration, String json, BhashRuntime.BList<T> objects,
+                                          Function<T, Object> unwrap, BhashRuntime.BList<Object> arrays, PythonSession.Result result) {
         var binding = (PythonSession.Binding) declaration;
         try {
             if (binding.result() != result)
                 throw new IllegalArgumentException("Python invocation does not match the declared result");
             var values = jsonArguments(json);
             var handles = BhashRuntime.instance(objects).iterator();
+            var buffers = arrays == null ? Collections.emptyIterator() : BhashRuntime.instance(arrays).iterator();
             var arguments = new ArrayList<Object>();
             int index = 0;
             for (var parameter : binding.parameters()) {
@@ -218,12 +228,35 @@ final class BhashPython {
                     arguments.add(unwrap.apply(handles.next()));
                 } else if (parameter == PythonSession.Argument.JSON && index < values.size()) {
                     arguments.add(values.get(index++));
+                } else if ((parameter == PythonSession.Argument.INT64_ARRAY || parameter == PythonSession.Argument.FLOAT64_ARRAY) && buffers.hasNext()) {
+                    arguments.add(buffers.next());
                 } else {
                     throw new IllegalArgumentException("Missing Python argument for declared parameter");
                 }
             }
-            if (handles.hasNext() || index != values.size())
+            if (handles.hasNext() || buffers.hasNext() || index != values.size())
                 throw new IllegalArgumentException("Too many arguments for the Python binding");
+            long total=0;
+            for (int i=0;i<arguments.size();i++) {
+                var kind=binding.parameters().get(i);
+                if(kind!=PythonSession.Argument.INT64_ARRAY && kind!=PythonSession.Argument.FLOAT64_ARRAY)continue;
+                Object value=arguments.get(i);
+                String tag=kind==PythonSession.Argument.INT64_ARRAY?"ARRAY:[long]":"ARRAY:[double]";
+                if(!BhashRuntime.isType(value,tag,BhashRuntime.BArray.class))throw new IllegalArgumentException("Expected the declared numeric array type");
+                long size=((BhashRuntime.BArray<?>)value).size();
+                if(size>(PythonSession.MAX_BINARY-total)/8)throw new IllegalArgumentException("Python binary limit exceeded");
+                total+=size*8;
+            }
+            for (int i=0;i<arguments.size();i++) {
+                var kind=binding.parameters().get(i);
+                if(kind==PythonSession.Argument.INT64_ARRAY) {
+                    var source=(BhashRuntime.BArray<?>)arguments.get(i);var array=new long[(int)source.size()];
+                    for(int j=0;j<array.length;j++)array[j]=(Long)source.get(j);arguments.set(i,array);
+                }else if(kind==PythonSession.Argument.FLOAT64_ARRAY) {
+                    var source=(BhashRuntime.BArray<?>)arguments.get(i);var array=new double[(int)source.size()];
+                    for(int j=0;j<array.length;j++)array[j]=(Double)source.get(j);arguments.set(i,array);
+                }
+            }
             return session().call(binding, arguments.toArray());
         } catch (InterruptedException error) {
             Thread.currentThread().interrupt();
@@ -246,6 +279,31 @@ final class BhashPython {
     static <T> double pythonBoundNumber(Object binding, String json, BhashRuntime.BList<T> objects,
                                        Function<T, Object> unwrap) {
         return (double) invokeBound(binding, json, objects, unwrap, PythonSession.Result.NUMBER);
+    }
+
+    static <T> Object pythonBoundHandleArrays(Object binding,String json,BhashRuntime.BList<T> objects,
+                                              Function<T,Object> unwrap,BhashRuntime.BList<Object> arrays) {
+        return invokeBound(binding,json,objects,unwrap,arrays,PythonSession.Result.HANDLE);
+    }
+    static <T> String pythonBoundJsonArrays(Object binding,String json,BhashRuntime.BList<T> objects,
+                                            Function<T,Object> unwrap,BhashRuntime.BList<Object> arrays) {
+        return invokeBound(binding,json,objects,unwrap,arrays,PythonSession.Result.JSON).toString();
+    }
+    static <T> double pythonBoundNumberArrays(Object binding,String json,BhashRuntime.BList<T> objects,
+                                              Function<T,Object> unwrap,BhashRuntime.BList<Object> arrays) {
+        return (double)invokeBound(binding,json,objects,unwrap,arrays,PythonSession.Result.NUMBER);
+    }
+    static <T> BhashRuntime.BArray<Long> pythonBoundIntArray(Object binding,String json,BhashRuntime.BList<T> objects,
+                                                            Function<T,Object> unwrap,BhashRuntime.BList<Object> arrays) {
+        var values=(long[])invokeBound(binding,json,objects,unwrap,arrays,PythonSession.Result.INT64_ARRAY);
+        var result=new BhashRuntime.BArray<Long>(values.length,0L);
+        for(int i=0;i<values.length;i++)result.set(i,values[i]);return result;
+    }
+    static <T> BhashRuntime.BArray<Double> pythonBoundFloatArray(Object binding,String json,BhashRuntime.BList<T> objects,
+                                                               Function<T,Object> unwrap,BhashRuntime.BList<Object> arrays) {
+        var values=(double[])invokeBound(binding,json,objects,unwrap,arrays,PythonSession.Result.FLOAT64_ARRAY);
+        var result=new BhashRuntime.BArray<Double>(values.length,0.0);
+        for(int i=0;i<values.length;i++)result.set(i,values[i]);return result;
     }
 
     static void pythonRelease(Object object) {

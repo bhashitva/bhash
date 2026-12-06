@@ -11,6 +11,8 @@ import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Duration;
@@ -33,11 +35,12 @@ import java.util.concurrent.TimeoutException;
 
 /** One opt-in CPython process for trusted local code. Closing cancels in-flight work. */
 public final class PythonSession implements AutoCloseable {
-    public static final List<String> WORKER_RESOURCES = List.of("files.py", "excel.py", "plot.py", "worker.py");
+    public static final List<String> WORKER_RESOURCES = List.of("files.py", "excel.py", "plot.py", "arrays.py", "worker.py");
     private static final int MAX_FRAME = 1_048_576;
+    public static final int MAX_BINARY = 8 * 1024 * 1024;
     private static final Gson JSON = new GsonBuilder().serializeNulls().create();
 
-    public enum Result { JSON, NUMBER, HANDLE }
+    public enum Result { JSON, NUMBER, HANDLE, INT64_ARRAY, FLOAT64_ARRAY }
     public enum Operation { CALL, CONSTRUCT, METHOD, GETATTR, SETATTR }
     private static final Pattern IDENTIFIER = Pattern.compile("[A-Za-z_][A-Za-z_0-9]*");
 
@@ -108,7 +111,7 @@ public final class PythonSession implements AutoCloseable {
         }
     }
 
-    public enum Argument { JSON, NUMBER_LIST, HANDLE }
+    public enum Argument { JSON, NUMBER_LIST, HANDLE, INT64_ARRAY, FLOAT64_ARRAY }
 
     public static final class PythonError extends IOException {
         private PythonError(String message) {
@@ -186,6 +189,18 @@ public final class PythonSession implements AutoCloseable {
             throw new IllegalArgumentException("Incorrect number of Python arguments");
         }
         var encoded = new ArrayList<JsonObject>(arguments.length);
+        int total = 0;
+        for (int i = 0; i < arguments.length; i++) {
+            var kind = binding.parameters().get(i);
+            if (kind == Argument.INT64_ARRAY || kind == Argument.FLOAT64_ARRAY) {
+                int length = kind == Argument.INT64_ARRAY && arguments[i] instanceof long[] values ? values.length
+                    : kind == Argument.FLOAT64_ARRAY && arguments[i] instanceof double[] values ? values.length : -1;
+                if (length < 0 || length > (MAX_BINARY - total) / 8)
+                    throw new IllegalArgumentException("Invalid array type or Python binary limit exceeded");
+                total += length * 8;
+            }
+        }
+        var binary = ByteBuffer.allocate(total).order(ByteOrder.LITTLE_ENDIAN);
         var keywords = new LinkedHashMap<String, JsonObject>();
         JsonObject receiver = null;
         boolean object = binding.operation() == Operation.METHOD || binding.operation() == Operation.GETATTR
@@ -194,7 +209,23 @@ public final class PythonSession implements AutoCloseable {
             var argument = arguments[index];
             var item = new JsonObject();
             var parameter = binding.parameters().get(index);
-            if (parameter == Argument.HANDLE) {
+            if (parameter == Argument.INT64_ARRAY || parameter == Argument.FLOAT64_ARRAY) {
+                var descriptor = new JsonObject();
+                descriptor.addProperty("dtype", parameter == Argument.INT64_ARRAY ? "int64" : "float64");
+                descriptor.addProperty("offset", binary.position());
+                if (argument instanceof long[] values) {
+                    descriptor.addProperty("length", values.length);
+                    for (long value : values) binary.putLong(value);
+                } else {
+                    var values = (double[]) argument;
+                    descriptor.addProperty("length", values.length);
+                    for (double value : values) {
+                        if (!Double.isFinite(value)) throw new IllegalArgumentException("Expected finite float64 array elements");
+                        binary.putDouble(value);
+                    }
+                }
+                item.add("array", descriptor);
+            } else if (parameter == Argument.HANDLE) {
                 if (!(argument instanceof Handle handle) || handle.owner() != this || handle.released) {
                     throw new IllegalArgumentException("Expected a live handle from this session");
                 }
@@ -225,27 +256,60 @@ public final class PythonSession implements AutoCloseable {
         request.put("result", binding.result().name().toLowerCase(Locale.ROOT));
         if (!binding.resultShape().isEmpty()) request.put("resultShape", binding.resultShape());
         if (receiver != null) request.put("receiver", receiver.get("handle"));
-        JsonElement value = exchange(request);
+        if (total != 0) request.put("binary", total);
+        var reply = exchangeBinary(request, binary.array());
+        JsonElement value = reply.header().get("value");
+        if (binding.result() == Result.INT64_ARRAY || binding.result() == Result.FLOAT64_ARRAY) {
+            try {
+                var descriptor = value.getAsJsonObject();
+                String expected = binding.result() == Result.INT64_ARRAY ? "int64" : "float64";
+                int length = boundedCount(descriptor.get("length"), MAX_BINARY / 8);
+                if (!descriptor.keySet().equals(java.util.Set.of("dtype", "length"))
+                        || !expected.equals(descriptor.get("dtype").getAsString()) || reply.binary().length != length * 8
+                        || !reply.header().has("binary")) throw new IllegalArgumentException("Invalid array result");
+                var bytes = ByteBuffer.wrap(reply.binary()).order(ByteOrder.LITTLE_ENDIAN);
+                if (binding.result() == Result.INT64_ARRAY) {
+                    var result = new long[length];for (int i = 0; i < length; i++) result[i] = bytes.getLong();return result;
+                }
+                var result = new double[length];
+                for (int i = 0; i < length; i++) {
+                    result[i] = bytes.getDouble();
+                    if (!Double.isFinite(result[i])) throw new IllegalArgumentException("Invalid non-finite array response");
+                }
+                return result;
+            } catch (RuntimeException | IOException error) { close(); throw new IOException("Invalid Python array response", error); }
+        }
+        if (reply.header().has("binary")) { close(); throw new IOException("Unexpected Python binary response"); }
         if (binding.result() == Result.NUMBER) return value.getAsDouble();
         if (binding.result() == Result.HANDLE) return new Handle(value.getAsLong());
         return value;
     }
 
     private JsonElement exchange(Map<String, ?> request) throws IOException, InterruptedException {
+        var reply = exchangeBinary(request, new byte[0]);
+        if (reply.header().has("binary")) { close(); throw new IOException("Unexpected Python binary response"); }
+        return reply.header().get("value");
+    }
+
+    private record Reply(JsonObject header, byte[] binary) {}
+
+    private Reply exchangeBinary(Map<String, ?> request, byte[] binary) throws IOException, InterruptedException {
         if (closed) throw new IOException("Python session is closed");
         var frame = (JSON.toJson(request) + "\n").getBytes(StandardCharsets.UTF_8);
         if (frame.length > MAX_FRAME) throw new IOException("Python request exceeds the frame limit");
         try {
             var response = io.submit(() -> {
                 process.getOutputStream().write(frame);
+                process.getOutputStream().write(binary);
                 process.getOutputStream().flush();
                 return readResponse();
             }).get(timeoutMillis, TimeUnit.MILLISECONDS);
-            if (response.has("error")) {
-                throw new PythonError(response.get("error").getAsString() + ": "
-                    + response.get("message").getAsString());
+            if (response.header().has("error")) {
+                if (response.header().has("binary")) { close(); throw new IOException("Invalid Python error response"); }
+                throw new PythonError(response.header().get("error").getAsString() + ": "
+                    + response.header().get("message").getAsString());
             }
-            return response.get("value");
+            return response;
         } catch (TimeoutException error) {
             close();
             throw new IOException("Python request timed out", error);
@@ -258,7 +322,15 @@ public final class PythonSession implements AutoCloseable {
         }
     }
 
-    private JsonObject readResponse() throws IOException {
+    private static int boundedCount(JsonElement value, int maximum) throws IOException {
+        if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isNumber()
+                || !value.getAsString().matches("0|[1-9][0-9]{0,7}")) throw new IOException("Invalid Python binary size");
+        long count = value.getAsLong();
+        if (count > maximum) throw new IOException("Python binary limit exceeded");
+        return (int) count;
+    }
+
+    private Reply readResponse() throws IOException {
         var frame = new ByteArrayOutputStream();
         for (int index = 0; index < MAX_FRAME; index++) {
             int value = input.read();
@@ -269,7 +341,10 @@ public final class PythonSession implements AutoCloseable {
                         || response.has("value") == response.has("error")) {
                     throw new IOException("Invalid Python response");
                 }
-                return response;
+                int count = response.has("binary") ? boundedCount(response.get("binary"), MAX_BINARY) : 0;
+                byte[] binary = input.readNBytes(count);
+                if (binary.length != count) throw new IOException("Truncated Python binary payload");
+                return new Reply(response, binary);
             }
             frame.write(value);
         }

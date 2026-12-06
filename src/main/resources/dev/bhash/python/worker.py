@@ -15,9 +15,11 @@ MAX_HANDLES = 1024
 IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
 
 
-def invoke(request, handles, providers):
+def invoke(request, handles, providers, binary=b""):
     # Locals, especially bound methods and their receivers, must not outlive a request.
     def argument(item):
+        if "array" in item:
+            return array_argument(item["array"], binary)
         return handles[item["handle"]] if "handle" in item else item["value"]
 
     operation = request["op"]
@@ -70,30 +72,34 @@ def validate_result_shape(value, containers):
         validate_result_shape(item, containers[1:])
 
 
-def dispatch(frame, state, providers):
+def dispatch_binary(frame, state, providers, binary=b""):
     handles = state["handles"]
     created = None
     try:
         request = json.loads(frame)
         if request["version"] != VERSION:
             raise ValueError("Unsupported protocol version")
+        validate_binary_request(request, binary)
+        output = b""
         if request["op"] == "release":
             del handles[request["handle"]]
             value = None
         elif request["op"] in ("call", "construct", "method", "getattr", "setattr"):
             kind = request["result"]
-            if kind not in ("json", "number", "handle"):
+            if kind not in ("json", "number", "handle", *ARRAY_TYPES):
                 raise ValueError("Unknown result type")
             if kind == "handle" and len(handles) >= MAX_HANDLES:
                 raise ValueError("Python object limit reached")
-            value = invoke(request, handles, providers)
+            value = invoke(request, handles, providers, binary)
             if "resultShape" in request:
                 containers = request["resultShape"].split("/")
                 if kind != "json" or not 1 <= len(containers) <= 6 or any(
                         step not in ("list", "map", "nullable") for step in containers):
                     raise ValueError("Invalid result shape")
                 validate_result_shape(value, containers)
-            if kind == "handle":
+            if kind in ARRAY_TYPES:
+                value, output = array_result(value, ARRAY_TYPES[kind])
+            elif kind == "handle":
                 created = state["next_handle"]
                 handles[created] = value
                 state["next_handle"] += 1
@@ -106,12 +112,17 @@ def dispatch(frame, state, providers):
                     raise ValueError("Expected a finite number")
         else:
             raise ValueError("Unknown operation")
-        payload = encode({"value": value})
+        payload = encode({"value": value, **({"binary": len(output)} if output or request.get("result") in ARRAY_TYPES else {})})
     except Exception as error:
         if created is not None:
             del handles[created]
         payload = encode({"error": type(error).__name__, "message": str(error)[:2048]})
-    return payload
+        output = b""
+    return payload, output
+
+
+def dispatch(frame, state, providers):
+    return dispatch_binary(frame, state, providers)[0]
 
 
 def serve():
@@ -127,11 +138,23 @@ def serve():
         while frame := requests.readline(MAX_FRAME + 1):
             if len(frame) > MAX_FRAME or not frame.endswith(b"\n"):
                 return
-            payload = dispatch(frame, state, providers)
+            try:
+                count = binary_count(json.loads(frame).get("binary", 0))
+            except (ValueError, TypeError, AttributeError):
+                return
+            binary = bytearray()
+            while len(binary) < count:
+                chunk = requests.read(count - len(binary))
+                if not chunk:
+                    return
+                binary.extend(chunk)
+            payload, output = dispatch_binary(frame, state, providers, binary)
             # A response must not retain an extra reference between requests.
             value = None
             responses.write(payload)
+            responses.write(output)
             responses.flush()
+            binary = output = None
 
 
 def encode(body):

@@ -50,7 +50,7 @@
 वेबसॉकेटमार्ग|Supply a session manager and role for session-protected routes. For a public service, see deployment guidance for TLS and correct upgrade forwarding.
 सांख्यिकी|On local JVM/CLR, set BHASH_PYTHON to the absolute path of trusted CPython. अंकगणितीयमाध्य and प्रसरण require NumPy; माध्य, माध्यिका and मानकविचलन do not. Browser/Pyodide preloads NumPy.
 पाइथन|Local JVM/CLR requires BHASH_PYTHON to be the absolute path of trusted CPython; browser programs use Pyodide. Supply the original Python name and JSON text for positional arguments.
-पाइथनबंधन|JVM, CLR and browser/Pyodide. Declarations order JSON values and handles; named parameters follow positional ones. Object operations take the receiver handle first.
+पाइथनबंधन|JVM, CLR and browser/Pyodide. Declarations order JSON values, handles and numeric arrays; named parameters follow positional ones. Object operations take the receiver handle first. Array overloads use copying binary transfer with an 8 MiB limit in each direction per call.
 पाइथनवस्तु|Close handles after use. All objects become unusable when their session closes.
 एक्सेल|Requires pandas and openpyxl on local JVM or CLR. Close table handles after use. Writing fails if the file already exists.
 चित्रण|PNG export supports local JVM and CLR with Matplotlib and a Devanagari font. Inline display requires the JVM Jupyter kernel. Existing PNG files are preserved.

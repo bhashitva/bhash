@@ -60,6 +60,10 @@ def value_type(value, depth=0, nested=False):
         if nested and value in ("handle", "void"):
             raise ValueError("handles and void cannot be nested in JSON containers")
         return (value,)
+    if isinstance(value, dict) and set(value) == {"array"}:
+        if nested or value["array"] not in ("integer", "number"):
+            raise ValueError("arrays require a top-level integer or number element type")
+        return ("array", (value["array"],))
     if isinstance(value, dict) and len(value) == 1 and next(iter(value)) in ("list", "map", "nullable"):
         kind = next(iter(value))
         child = value_type(value[kind], depth + 1, True)
@@ -70,6 +74,8 @@ def value_type(value, depth=0, nested=False):
 
 
 def bhash_type(kind, json_type="सर्ववस्तु"):
+    if kind[0] == "array":
+        return bhash_type(kind[1], json_type) + "[]"
     if kind[0] == "nullable":
         return bhash_type(kind[1], json_type) + "?"
     if kind[0] == "list":
@@ -83,6 +89,12 @@ def bhash_type(kind, json_type="सर्ववस्तु"):
 
 def literal(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
+def wire_type(kind):
+    if kind[0] == "array":
+        return "int64_array" if kind[1][0] == "integer" else "float64_array"
+    return "handle" if kind[0] == "handle" else "json"
 
 
 def validate(schema):
@@ -160,7 +172,7 @@ def validate(schema):
             if operation == "setattr" and result != ("void",):
                 raise ValueError("attribute writes must return void")
         binding = {"operation": operation, "function": item["function"], "parameters": [],
-                   "result": "handle" if result[0] == "handle" else "number" if result[0] == "number" else "json"}
+                   "result": "number" if result[0] == "number" else wire_type(result)}
         if "module" in item:
             binding["module"] = item["module"]
         containers, leaf = [], result
@@ -170,7 +182,7 @@ def validate(schema):
         if containers:
             binding["resultShape"] = "/".join(containers)
         for _, kind, keyword in parameters:
-            wire = "handle" if kind[0] == "handle" else "json"
+            wire = wire_type(kind)
             binding["parameters"].append(wire if keyword is None else {"name": keyword, "type": wire})
         for count in range(required, len(parameters) + 1):
             functions.append((name, parameters[:count], result,
@@ -183,6 +195,8 @@ def generate(schema):
     kinds = {}
 
     def register(kind):
+        if kind[0] == "array":
+            return
         if len(kind) == 2:
             register(kind[1])
         if kind[0] not in ("handle", "void") and kind not in kinds:
@@ -196,8 +210,10 @@ def generate(schema):
     def helper(mode, kind):
         return f"{PREFIX}{mode}{kinds[kind]}"
 
-    nullable_mode = any(kind[0] == "nullable" for kind in kinds)
-    json_type = "सर्ववस्तु?" if nullable_mode else "सर्ववस्तु"
+    strict_mode = any(kind[0] == "nullable" for kind in kinds) or any(
+        result[0] == "array" or any(t[0] == "array" for _, t, _ in parameters)
+        for _, parameters, result, _ in functions)
+    json_type = "सर्ववस्तु?" if strict_mode else "सर्ववस्तु"
     def typename(kind):
         return bhash_type(kind, json_type)
 
@@ -207,22 +223,32 @@ def generate(schema):
              f"// Manifest SHA-256: {digest}",
              "आयात मानक.जेसन;", "आयात मानक.पाइथनबंधन;", "आयात मानक.पाइथनवस्तु;", "",
              f"सार्वजनिक वर्ग {schema['class']} {{", "    निजी निर्माता() {}"]
-    if nullable_mode:
+    if strict_mode:
         lines.insert(0, "// bhash:null-safety=strict")
     for name, parameters, result, binding in functions:
+        binary = result[0] == "array" or any(t[0] == "array" for _, t, _ in parameters)
         arguments = ", ".join(f"{n}: {typename(t)}" for n, t, _ in parameters)
         lines += ["", f"    सार्वजनिक साझा फलन {name}({arguments}) -> {typename(result)} {{",
                   f"        स्थिर {PREFIX}मान = नया सूची<{json_type}>();",
                   f"        स्थिर {PREFIX}वस्तुएँ = नया सूची<पाइथनवस्तु>();"]
+        if binary:
+            lines.append(f"        स्थिर {PREFIX}सरणियाँ = नया सूची<सर्ववस्तु>();")
         for pname, kind, _ in parameters:
-            if kind[0] == "handle":
+            if kind[0] == "array":
+                lines.append(f"        {PREFIX}सरणियाँ.जोड़ो({pname});")
+            elif kind[0] == "handle":
                 lines += [f'        यदि ({pname} == रिक्त) {{ फेंको नया अपवाद("Python wrapper requires a non-null handle"); }}',
                           f"        {PREFIX}वस्तुएँ.जोड़ो({pname});"]
             else:
                 lines.append(f"        {PREFIX}मान.जोड़ो({helper('लिख', kind)}({pname}));")
         lines.append(f"        स्थिर {PREFIX}बंधन = पाइथनबंधन.घोषितकरो({literal(literal(binding))});")
         call_args = f"{PREFIX}बंधन, जेसन.पाठबनाओ({PREFIX}मान), {PREFIX}वस्तुएँ"
-        if result[0] in ("handle", "number"):
+        if binary:
+            call_args += f", {PREFIX}सरणियाँ"
+        if result[0] == "array":
+            entry = "पूर्णांकसरणीपाओ" if result[1][0] == "integer" else "दशमलवसरणीपाओ"
+            lines.append(f"        लौटाओ पाइथनबंधन.{entry}({call_args});")
+        elif result[0] in ("handle", "number"):
             entry = "वस्तुपाओ" if result[0] == "handle" else "दशमलवपाओ"
             lines.append(f"        लौटाओ पाइथनबंधन.{entry}({call_args});")
         else:

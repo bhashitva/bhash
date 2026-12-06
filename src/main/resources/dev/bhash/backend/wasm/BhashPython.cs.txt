@@ -2,7 +2,9 @@
 using System.Runtime.InteropServices.JavaScript;
 internal static partial class BhashPython {
     [JSImport("exchange", "bhash-python")]
-    internal static partial string BrowserExchange(string request);
+    internal static partial string BrowserExchange(string request,
+        [JSMarshalAs<JSType.MemoryView>] System.Span<byte> input,
+        [JSMarshalAs<JSType.MemoryView>] System.Span<byte> output);
     [JSImport("close", "bhash-python")]
     internal static partial void BrowserClose();
 }

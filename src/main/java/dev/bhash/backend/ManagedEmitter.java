@@ -478,8 +478,9 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         if (name.startsWith("pythonBound")) {
             String call = "BhashPython." + name + "(" + pythonValue(arguments.get(0))
                 + "," + arguments.get(1).java + "," + arguments.get(2).java
-                + ",pythonObject" + (target==Target.JVM?"->":"=>") + "BhashRuntime.instance(pythonObject).pythonValue)";
-            return name.equals("pythonBoundHandle") ? "new " + method.result.java + "(" + call + ")" : call;
+                + ",pythonObject" + (target==Target.JVM?"->":"=>") + "BhashRuntime.instance(pythonObject).pythonValue"
+                + (arguments.size()==4?","+arguments.get(3).java:"") + ")";
+            return name.startsWith("pythonBoundHandle") ? "new " + method.result.java + "(" + call + ")" : call;
         }
         return "BhashPython." + name + "(" + join(arguments) + ")";
     }

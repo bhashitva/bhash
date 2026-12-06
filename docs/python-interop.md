@@ -94,12 +94,15 @@ CLR संकलन के लिए [.NET 10 SDK](clr-target-hi.md) चाह�
 CLR समानता लागू है; वितरण, समय-सीमा और परीक्षण के लिए
 [CLR आवरण मार्गदर्शिका](python-wrappers.md#clr-execution) देखें। ब्राउज़र/Pyodide समर्थन होस्ट किए गए Playground और स्थिर ब्राउज़र आउटपुट में
 उपलब्ध है; [ब्राउज़र निष्पादन](python-wrappers.md#browser-execution) देखें। शेष चरणों
-में VS Code और Yantra कार्यप्रवाह, अधिक आवरण प्रकार और बड़े सरणियों का स्थानांतरण
+में VS Code और Yantra कार्यप्रवाह, अधिक आवरण प्रकार और बहु-आयामी सरणियाँ
 हैं। 0.31.0 के बाद के विकास स्रोत में JVM, CLR और ब्राउज़र/Pyodide के लिए
 [रिक्त-योग्य आवरण मान और पाइथन के पूर्वनिर्धारित मान लेने वाले वैकल्पिक तर्क](python-wrappers.md#nullable-values-and-python-defaults)
 जुड़े हैं। इनके लिए एक ही स्रोत संस्करण का जनक और संकलक लें।
-वर्तमान worker सीमित JSON फ़्रेम उपयोग करता है। बड़े सरणियों का स्थानांतरण और
-होस्ट क्षमताओं के अधिक सूक्ष्म नियंत्रण अलग कार्यान्वयन चाहते हैं।
+वर्तमान worker सीमित JSON फ़्रेम उपयोग करता है। विकास स्रोत JVM, CLR और
+ब्राउज़र/Pyodide में [प्रकारयुक्त एक-आयामी NumPy सरणियाँ](python-wrappers.md#typed-numpy-arrays)
+भी देता है, जिनके लिए हर दिशा में अलग 8 MiB प्रतिलिपि वाला बाइनरी स्थानांतरण है।
+JSON की 1 MiB सीमा बनी रहती है। बहु-आयामी/साझा स्मृति सरणियाँ और होस्ट क्षमताओं
+के अधिक सूक्ष्म नियंत्रण अलग कार्यान्वयन चाहते हैं।
 
 `BHASH_TEST_PYTHON` में व्याख्याकार का पथ देकर `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" test` चलाएँ। CLR परीक्षण के लिए .NET 10 SDK चाहिए; `BHASH_REQUIRE_CLR=true` देने पर SDK न होने से परीक्षण चुपचाप नहीं छूटते। NumPy परीक्षण के लिए `BHASH_TEST_NUMPY=1` और वैकल्पिक pandas वस्तु कार्यप्रवाह के लिए `BHASH_TEST_PANDAS=1` दें।
 

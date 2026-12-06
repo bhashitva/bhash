@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "class": "पाइसरणी",
+  "functions": [
+    {
+      "name": "पूर्णांकप्रतिलिपि",
+      "function": "copy",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "integer"
+          },
+          "keyword": "a"
+        },
+        {
+          "name": "क्रम",
+          "type": "text",
+          "keyword": "order",
+          "optional": true
+        }
+      ],
+      "result": {
+        "array": "integer"
+      },
+      "module": "numpy"
+    },
+    {
+      "name": "दशमलवप्रतिलिपि",
+      "function": "copy",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "number"
+          }
+        }
+      ],
+      "result": {
+        "array": "number"
+      },
+      "module": "numpy"
+    },
+    {
+      "name": "योग",
+      "function": "add",
+      "parameters": [
+        {
+          "name": "एक",
+          "type": {
+            "array": "integer"
+          }
+        },
+        {
+          "name": "दो",
+          "type": {
+            "array": "integer"
+          }
+        }
+      ],
+      "result": {
+        "array": "integer"
+      },
+      "module": "numpy"
+    },
+    {
+      "name": "गुणा",
+      "function": "multiply",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "number"
+          }
+        },
+        {
+          "name": "गुणक",
+          "type": "number"
+        }
+      ],
+      "result": {
+        "array": "number"
+      },
+      "module": "numpy"
+    },
+    {
+      "name": "माध्य",
+      "function": "mean",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "number"
+          }
+        }
+      ],
+      "result": "number",
+      "module": "numpy"
+    },
+    {
+      "name": "अभिव्यक्तिअंक",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "अभिव्यक्ति",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "array": "integer"
+      },
+      "module": "builtins"
+    },
+    {
+      "name": "अभिव्यक्तिदशमलव",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "अभिव्यक्ति",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "array": "number"
+      },
+      "module": "builtins"
+    },
+    {
+      "name": "वस्तुबनाओ",
+      "function": "asarray",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "integer"
+          }
+        }
+      ],
+      "result": "handle",
+      "module": "numpy"
+    },
+    {
+      "name": "भरो",
+      "function": "fill",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        },
+        {
+          "name": "अंक",
+          "type": "integer"
+        }
+      ],
+      "result": "void",
+      "operation": "method"
+    },
+    {
+      "name": "वस्तुसरणी",
+      "function": "copy",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        }
+      ],
+      "result": {
+        "array": "integer"
+      },
+      "operation": "method"
+    },
+    {
+      "name": "वस्तुजोड़ो",
+      "function": "__add__",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        },
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "integer"
+          }
+        }
+      ],
+      "result": {
+        "array": "integer"
+      },
+      "operation": "method"
+    },
+    {
+      "name": "वास्तविक",
+      "function": "real",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        }
+      ],
+      "result": {
+        "array": "integer"
+      },
+      "operation": "getattr"
+    },
+    {
+      "name": "चिह्नबनाओ",
+      "function": "signbit",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "number"
+          }
+        }
+      ],
+      "result": "handle",
+      "module": "numpy"
+    },
+    {
+      "name": "चिह्नसूची",
+      "function": "tolist",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        }
+      ],
+      "result": {
+        "list": "boolean"
+      },
+      "operation": "method"
+    }
+  ]
+}
