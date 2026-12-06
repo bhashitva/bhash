@@ -350,6 +350,8 @@
 पाइथनबंधन.वस्तुपाओ|Call the binding and return a result handle.
 पाइथनबंधन.पाठपाओ|Call the binding and return JSON text.
 पाइथनबंधन.दशमलवपाओ|Call the binding and return a finite decimal.
+पाइथनबंधन.पूर्णांकसरणीपाओ|Copy a one-dimensional NumPy int64 array into an independent Bhash पूर्णांक[] through bounded binary transfer.
+पाइथनबंधन.दशमलवसरणीपाओ|Copy a one-dimensional finite NumPy float64 array into an independent Bhash दशमलव[] through bounded binary transfer.
 पाइथनवस्तु.बंदकरो|Release an object handle in the session.
 एक्सेल.पत्रकपढ़ो|Return a Python table handle for a named sheet in a local .xlsx file.
 एक्सेल.न्यूनतमचुनो|Copy rows whose numeric column is at least the minimum, excluding blank values.

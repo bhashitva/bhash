@@ -20,8 +20,8 @@ function runs with your account's permissions.
 
 These four fields describe a module function call; existing declarations keep
 working. `module` is a dotted Python module name and `function` is a function
-name. Each positional parameter is `json` or `handle`. The result is `json`,
-`number` or `handle`. Pass JSON values in
+name. Scalar/object parameters use `json` or `handle`; their results use `json`,
+`number` or `handle`. Array kinds are described below. Pass JSON values in
 one JSON array string and handles in a separate Bhash `सूची<पाइथनवस्तु>`.
 The binding consumes the next value from the appropriate input for each
 parameter. Choose the entry point that matches the declared result.
@@ -31,6 +31,26 @@ parameter. Choose the entry point that matches the declared result.
 | `पाइथनबंधन.वस्तुपाओ` | Opaque `पाइथनवस्तु` |
 | `पाइथनबंधन.दशमलवपाओ` | Finite `दशमलव` |
 | `पाइथनबंधन.पाठपाओ` | JSON `पाठ` |
+| `पाइथनबंधन.पूर्णांकसरणीपाओ` | Copying 1D int64 `पूर्णांक[]` |
+| `पाइथनबंधन.दशमलवसरणीपाओ` | Copying 1D finite float64 `दशमलव[]` |
+
+Development after 0.31.0 adds `int64_array` and `float64_array` parameter/result
+kinds. Bindings with array parameters use a fourth argument,
+`सूची<सर्ववस्तु>`, containing the typed Bhash arrays in declaration order.
+The JSON-value and handle lists remain separate. The three existing call methods
+have corresponding four-argument overloads for array inputs; the two array-result
+methods always take four arguments. No JSON serialization of array elements occurs.
+
+Desktop control frames remain JSON lines bounded to 1 MiB. A `binary` byte count
+announces raw bytes immediately after that line, bounded to 8 MiB in each direction
+per call. Array argument items have an `array` descriptor with exactly `dtype`
+(`int64` or `float64`), element `length` and byte `offset`. Eight-byte-aligned,
+contiguous, disjoint ranges must cover the input payload exactly. Results have
+a `value` descriptor containing dtype and length, plus the outer `binary` count.
+All array bytes are little-endian, with no element conversion to JSON numbers.
+Zero-length arrays remain typed. Browser CLR/Pyodide uses synchronous byte-span
+MemoryViews for the equivalent bounded payload, not base64 or numeric JSON arrays.
+See [typed NumPy array setup, contracts and tests](python-wrappers.en.md#typed-numpy-arrays).
 
 Generated wrappers can add optional `resultShape` metadata for `result: "json"`.
 It is a slash-separated chain of one to six steps, `list`, `map` or `nullable`;

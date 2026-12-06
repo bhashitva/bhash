@@ -74,6 +74,28 @@ class PythonTypedWrapperTest {
     }
 
     @Test
+    void typedNumpyArraysExecuteWithBinaryBoundsAndCopying(@TempDir Path temp) throws Exception {
+        requirePython();
+        assumeTrue("1".equals(System.getenv("BHASH_TEST_NUMPY")), "Set BHASH_TEST_NUMPY=1 to opt in");
+        assertEquals(expected("typed-wrappers-arrays"),
+            execute(temp,ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-arrays")).sources()));
+    }
+
+    @Test
+    void typedArraysRejectWrongElementTypesAndNestedOrNullableInputs() throws Exception {
+        var generated=ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-arrays")).sources().stream()
+            .filter(s->s.name().endsWith("generated.bhash")).findFirst().orElseThrow();
+        for(String call:List.of("पाइसरणी.पूर्णांकप्रतिलिपि(नया दशमलव[०]);",
+                "पाइसरणी.पूर्णांकप्रतिलिपि(नया पूर्णांक[०][०]);",
+                "पाइसरणी.पूर्णांकप्रतिलिपि(नया सूची<पूर्णांक>());",
+                "पाइसरणी.पूर्णांकप्रतिलिपि(रिक्त);",
+                "पाइसरणी.दशमलवप्रतिलिपि(नया पूर्णांक[०]);")) {
+            var sources=List.of(generated,new SourceFile("main.bhash","फलन मुख्य()->शून्य {"+call+"}",true));
+            assertThrows(CompilationException.class,()->ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM),call);
+        }
+    }
+
+    @Test
     void nullableSignaturesAndOptionalOverloadsRejectIncorrectCalls() throws Exception {
         var generated=ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-nullable")).sources().stream()
             .filter(s->s.name().endsWith("generated.bhash")).findFirst().orElseThrow();

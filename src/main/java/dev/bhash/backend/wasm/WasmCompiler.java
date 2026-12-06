@@ -138,7 +138,16 @@ public final class WasmCompiler {
         boolean enabled=code.startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER);
         Files.writeString(stage.resolve("python-config.json"),"{\"enabled\":"+enabled+"}\n");
         resource("/dev/bhash/backend/wasm/browser-python.js",stage.resolve("browser-python.js"));
-        if(enabled)resource("/dev/bhash/python/worker.py",stage.resolve("python-worker.py"));
+        if(enabled) {
+            try(var output=Files.newOutputStream(stage.resolve("python-worker.py"))) {
+                for(String name:List.of("arrays.py","worker.py")) {
+                    try(var input=WasmCompiler.class.getResourceAsStream("/dev/bhash/python/"+name)) {
+                        if(input==null)throw new IOException("Missing browser Python resource: "+name);
+                        input.transferTo(output);output.write('\n');
+                    }
+                }
+            }
+        }
     }
 
     private static String requirements() {

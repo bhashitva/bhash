@@ -33,6 +33,8 @@ function build(name,source) {
 build('typed',project);
 const nullableFixture='src/test/resources/python/typed-wrappers-nullable';
 build('nullable',nullableFixture);
+const arrayFixture='src/test/resources/python/typed-wrappers-arrays';
+build('arrays',arrayFixture);
 build('numpy','examples/python-browser.bhash');
 const control=path.join(root,'control.bhash');
 fs.writeFileSync(control, `आयात मानक.पाइथन;
@@ -70,7 +72,7 @@ const server=http.createServer((request,response)=>{
             await page.goto(`${base}/${name}/`);await page.fill('#input',input);await page.click('#run');
         }
         async function finished(expected) {
-            await page.waitForFunction(()=>document.querySelector('#status').textContent.startsWith('Finished'),null,{timeout:150000});
+            await page.waitForFunction(()=>{const status=document.querySelector('#status').textContent;return status.startsWith('Finished')||status==='Timed out'||status==='Stopped';},null,{timeout:150000});
             assert.equal(await page.textContent('#status'),'Finished (exit 0)',await page.textContent('#errors'));
             assert.equal((await page.textContent('#output')).replaceAll('\r\n','\n'),expected);
             assert.equal(await page.textContent('#errors'),'');
@@ -83,6 +85,10 @@ const server=http.createServer((request,response)=>{
         const nullableExpected=fs.readFileSync(`${nullableFixture}/expected.txt`,'utf8').replaceAll('\r\n','\n');
         await start('nullable');await finished(nullableExpected);
         await page.click('#run');await finished(nullableExpected);
+        const arrayExpected=fs.readFileSync(`${arrayFixture}/expected.txt`,'utf8').replaceAll('\r\n','\n');
+        await start('arrays');await finished(arrayExpected);
+        await page.click('#run');await finished(arrayExpected);
+        console.log('PASS browser int64/float64 arrays, raw binary limits, exact integers, signed zero and copying');
         await start('numpy');await finished('3.0\n२.०\n२.०\n०.६६६६६६६६६६६६६६६६\n');
         await start('control','0');await finished('bounded\n3.0\n');
         await start('control','1');
@@ -102,6 +108,6 @@ const server=http.createServer((request,response)=>{
         await page.context().unroute('**/pyodide.mjs');
         await page.click('#run');await finished('bounded\n3.0\n');
         assert.deepEqual(errors,[]);
-        console.log('PASS browser Python typed wrappers, nullable values, omitted defaults, NumPy, limits, recovery, Stop, timeout, loading failure and reset');
+        console.log('PASS browser Python typed wrappers, nullable values, omitted defaults, binary arrays, NumPy, limits, recovery, Stop, timeout, loading failure and reset');
     } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

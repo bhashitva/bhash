@@ -181,6 +181,8 @@ optional `keyword` specifying the Python keyword name and boolean `optional`
 | `{"map":T}` | `मानचित्र<पाठ,T>` | Non-null map with text keys; values converted and checked recursively |
 | `json` | `सर्ववस्तु` (`सर्ववस्तु?` in strict generated files) | Dynamic JSON-compatible value, including null; no inferred shape |
 | `{"nullable":T}` | `T?` | Python `None` ↔ Bhash `रिक्त`; otherwise the usual checked conversion for `T` |
+| `{"array":"integer"}` | `पूर्णांक[]` | Non-null 1D NumPy `int64`, exact signed 64-bit elements; copying binary transfer |
+| `{"array":"number"}` | `दशमलव[]` | Non-null 1D NumPy `float64`, finite elements; copying binary transfer |
 | `handle` | `पाइथनवस्तु` | Non-null opaque handle in the current Python session |
 | `void` | `शून्य` | Result only; Python must return `None` |
 
@@ -216,8 +218,8 @@ generates a Bhash parameter called `उलटा` passed as Python's `reverse` k
 Keyword handles use the same argument packing as positional handles. Attribute
 operations do not accept keyword parameters. Required parameters need values;
 optional parameters generate the overloads described below. To always use a
-Python default, leave that parameter out of the mapping entirely. Records,
-array types and Python-class-specific handle types are not generated.
+Python default, leave that parameter out of the mapping entirely. Records and
+Python-class-specific handle types are not generated.
 
 <a id="nullable-values-and-python-defaults"></a>
 
@@ -299,12 +301,89 @@ and compile its [project](../src/test/resources/python/typed-wrappers-pandas/bha
 with the same JVM command. Its [expected output](../src/test/resources/python/typed-wrappers-pandas/expected.txt)
 records the result.
 
+<a id="typed-numpy-arrays"></a>
+
+## Typed NumPy arrays and bounded binary transfer
+
+This is development support after 0.31.0. Use matching generator/compiler source;
+the published 0.31.0 packages do not include it. Array wrappers work on JVM,
+desktop CLR and browser/Pyodide. Compilation and generation do not import NumPy.
+For desktop execution, prepare the [optional NumPy environment](python-interop.en.md)
+with `scripts/setup_python_interop.py ... --numpy`, then set `BHASH_PYTHON` to the
+printed absolute interpreter path. Browser Python already preloads NumPy.
+
+```json
+{"schema":1,"class":"पाइसरणी","functions":[{"name":"पूर्णांकप्रतिलिपि","module":"numpy","function":"copy","parameters":[{"name":"इनपुट","type":{"array":"integer"}}],"result":{"array":"integer"}}]}
+```
+
+```bhash
+// bhash:null-safety=strict
+फलन मुख्य() -> शून्य {
+    स्थिर अंक = नया पूर्णांक[]{९२२३३७२०३६८५४७७५८०७,-९२२३३७२०३६८५४७७५८०८};
+    स्थिर प्रति = पाइसरणी.पूर्णांकप्रतिलिपि(अंक);
+    लिखो(प्रति[०] == ९२२३३७२०३६८५४७७५८०७, प्रति[१] == -९२२३३७२०३६८५४७७५८०८);
+}
+```
+
+Array mappings are top-level parameters or results, including keyword arguments,
+optional parameters, calls, constructors and object operations where their
+existing contracts permit them. Arrays inside JSON containers, nullable arrays,
+nullable elements, multidimensional arrays and other element types are rejected.
+Generated array files also enable strict null safety. Callers receive ordinary
+Bhash arrays; no Python handle cleanup is needed for an array result.
+
+Each direction of a call permits **8 MiB of raw array data**, or 1,048,576
+eight-byte elements. All input arrays share that budget; it is not a per-array
+allowance. JSON control metadata keeps its separate 1 MiB limit. Empty arrays
+retain their dtype. Binary payloads are little-endian int64 or IEEE-754 float64;
+integer elements never pass through JSON numbers or JavaScript `Number`.
+Signed zero is preserved. Float arrays reject NaN and infinities.
+
+Python receives a writable, owned ndarray copy. Returned arrays must be ordinary
+one-dimensional `numpy.ndarray` values with the declared signed-integer/float
+kind and eight-byte dtype. Lists, scalar/zero-dimensional results, masked arrays,
+subclasses, bool, unsigned, object, int32 and float32 dtypes are rejected rather
+than silently coerced. Non-contiguous, reversed and opposite-endian ndarray views
+are copied into contiguous little-endian storage. Mutating a Python argument or
+a returned Bhash array does not mutate the original array on the other side.
+This is copying transfer, not shared memory or zero-copy access; intermediate
+copies mean that the transport cap is not a whole-program memory quota.
+
+Desktop workers read a bounded JSON header and exact raw byte payload under the
+existing call deadline. Browser CLR passes byte spans through synchronous
+MemoryViews to Pyodide in the same disposable execution worker; no array element
+is marshaled as a JavaScript number. Stop, timeout and reset end that worker.
+Wrong dtype/shape/size, Python errors and request descriptor coverage errors leave
+a correctly framed session usable. Truncated frames, invalid frame byte counts,
+malformed responses, worker exit and timeouts close the session and invalidate
+its handles.
+
+The [array project](../src/test/resources/python/typed-wrappers-arrays/bhash.project)
+tests empty arrays, int64 extrema, signed zero, keywords/defaults, mixed handles,
+copy isolation, non-contiguous/endian results, the exact binary cap and recovery.
+Its 200,000-element int64 example transfers 1,600,000 raw bytes, exceeding the
+JSON frame limit without increasing that limit. Run it on all three targets:
+
+```sh
+python scripts/generate_python_bindings.py src/test/resources/python/typed-wrappers-arrays/bindings.json --output src/test/resources/python/typed-wrappers-arrays/src/generated.bhash --check
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-arrays --target jvm -o target/python-arrays.jar
+java -jar target/python-arrays.jar
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-arrays --target clr -o target/python-arrays-clr
+dotnet target/python-arrays-clr/BhashProgram.dll
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-arrays --target wasm-browser -o target/python-arrays-web
+```
+
+CI runs the project on JVM and CLR on Windows, Linux and macOS, and in standalone,
+prebuilt-host and hosted Playground browser flows. `scripts/test_python_arrays.py`
+additionally checks malformed descriptors, overlapping/gapped payloads, truncated
+frames, byte bounds, exact values and owned copies with the NumPy interpreter.
+
 ## Ownership and limits
 
 Callers own every returned handle. Release it with `पाइथनवस्तु.बंदकरो` in
 `अंततः`, including error paths. Input handles are borrowed. Releasing a handle
 drops the bridge reference; it does not call the Python object's `close()`.
-The existing session ownership, 1 MiB protocol frame, 1024-handle and default
+The existing session ownership, 1 MiB JSON control frame, 1024-handle and default
 30-second request limits still apply. Nullable markers count toward the six-level
 mapping/shape depth limit. Each optional parameter adds one overload; generated
 source still has a 1 MiB limit. See [binding cleanup](python-bindings.en.md).

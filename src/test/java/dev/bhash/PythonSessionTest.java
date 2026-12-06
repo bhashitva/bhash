@@ -52,6 +52,37 @@ class PythonSessionTest {
     }
 
     @Test
+    void numpyArraysUseBoundedRawFramesWithExactIntegersAndSignedZero() throws Exception {
+        assumeTrue("1".equals(System.getenv("BHASH_TEST_NUMPY")), "Set BHASH_TEST_NUMPY=1 to opt in");
+        var integers=new PythonSession.Binding("numpy","copy",List.of(PythonSession.Argument.INT64_ARRAY),PythonSession.Result.INT64_ARRAY);
+        var decimals=new PythonSession.Binding("numpy","copy",List.of(PythonSession.Argument.FLOAT64_ARRAY),PythonSession.Result.FLOAT64_ARRAY);
+        try(var worker=session()) {
+            long[] exact={Long.MIN_VALUE,Long.MAX_VALUE,0,-1};
+            assertArrayEquals(exact,(long[])worker.call(integers,exact));
+            assertArrayEquals(new long[0],(long[])worker.call(integers,new long[0]));
+            var result=(double[])worker.call(decimals,new double[]{-0.0,2.5});
+            assertEquals(Double.doubleToRawLongBits(-0.0),Double.doubleToRawLongBits(result[0]));
+            assertEquals(2.5,result[1]);
+            long[] large=new long[200000];java.util.Arrays.fill(large,Long.MAX_VALUE);
+            assertArrayEquals(large,(long[])worker.call(integers,large));
+            assertThrows(IllegalArgumentException.class,()->worker.call(integers,new long[PythonSession.MAX_BINARY/8+1]));
+            assertThrows(IllegalArgumentException.class,()->worker.call(decimals,new double[]{Double.NaN}));
+            var wrong=new PythonSession.Binding("numpy","arange",List.of(JSON),PythonSession.Result.FLOAT64_ARRAY);
+            assertThrows(PythonSession.PythonError.class,()->worker.call(wrong,new JsonPrimitive(2)));
+            assertArrayEquals(exact,(long[])worker.call(integers,exact));
+        }
+    }
+
+    @Test
+    void arrayResultTimeoutInvalidatesTheTransport() throws Exception {
+        try(var worker=new PythonSession(python(),Duration.ofSeconds(2))) {
+            var slow=new PythonSession.Binding("builtins","eval",List.of(JSON),PythonSession.Result.INT64_ARRAY);
+            assertThrows(IOException.class,()->worker.call(slow,new JsonPrimitive("(__import__('time').sleep(30), None)[1]")));
+            assertThrows(IOException.class,()->worker.call(slow,new JsonPrimitive("None")));
+        }
+    }
+
+    @Test
     void hindiStatisticsAndOptionalEnglishAliases() throws Exception {
         try (var worker = session()) {
             assertEquals(3, StatisticsBindings.calculate(worker, "माध्य", List.of(1, 2, 6), false));

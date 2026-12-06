@@ -75,6 +75,7 @@ jobs:
           else
             interpreter=target/python-ci/bin/python
           fi
+          "$interpreter" -m unittest discover -s scripts -p test_python_arrays.py
           "$interpreter" scripts/test_excel_interop.py
           curl --fail --retry 3 --silent --show-error -o target/NotoSansDevanagari.ttf 'https://raw.githubusercontent.com/google/fonts/a3ce071dcb9e6fee84b92523b8064a9eee8742ad/ofl/notosansdevanagari/NotoSansDevanagari%5Bwdth%2Cwght%5D.ttf'
           python -c "import hashlib; from pathlib import Path; assert hashlib.sha256(Path('target/NotoSansDevanagari.ttf').read_bytes()).hexdigest() == '14ec4af41f27482216d1c2229f417ff9b1425e1babb014e57d1d40d03229853e'"

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 using System;
+using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -16,6 +17,7 @@ using Microsoft.Win32.SafeHandles;
 // Local desktop CLR adapter for the same private CPython worker used by the JVM.
 internal static partial class BhashPython {
     private const int MAX_FRAME = 1_048_576;
+    private const int MAX_BINARY = 8 * 1024 * 1024;
     private static readonly UTF8Encoding UTF8 = new UTF8Encoding(false, true);
     private static readonly Regex Identifier = new Regex(@"\A[A-Za-z_][A-Za-z_0-9]*\z", RegexOptions.CultureInvariant);
     private static readonly JsonSerializerOptions Json = new JsonSerializerOptions {
@@ -76,7 +78,7 @@ internal static partial class BhashPython {
         string module=receiver?"":text(data["module"]), function=text(data["function"]), result=text(data["result"]);
         name(function);
         if(!receiver)foreach(string part in module.Split('.'))name(part);
-        if(result!="json"&&result!="number"&&result!="handle")throw new ArgumentException("Python result must be json, number or handle");
+        if(result!="json"&&result!="number"&&result!="handle"&&!isArray(result))throw new ArgumentException("Invalid Python result type");
         if(data["parameters"].ValueKind!=JsonValueKind.Array)throw new ArgumentException("Python parameters must be an array");
         var parameters=new List<Parameter>();var seen=new HashSet<string>(StringComparer.Ordinal);bool named=false;
         foreach(var value in data["parameters"].EnumerateArray()) {
@@ -90,7 +92,7 @@ internal static partial class BhashPython {
                 named=true;type=item["type"];
             } else if(named)throw new ArgumentException("Positional Python parameters must precede keywords");
             string kind=text(type);
-            if(kind!="json"&&kind!="handle")throw new ArgumentException("Python parameters must be json or handle");
+            if(kind!="json"&&kind!="handle"&&kind!="int64_array"&&kind!="float64_array")throw new ArgumentException("Invalid Python parameter type");
             parameters.Add(new Parameter(kind,keyword));
         }
         if(receiver&&(parameters.Count==0||parameters[0].Type!="handle"||parameters[0].Keyword!=""))
@@ -171,6 +173,19 @@ internal static partial class BhashPython {
         public void Dispose()=>handle.Dispose();
     }
 #endif
+    private static bool isArray(string kind)=>kind=="int64_array"||kind=="float64_array";
+    private static int arrayLength(object value,string kind) {
+        long size=kind=="int64_array"&&value is BhashRuntime.BArray<long> integers?integers.size()
+            :kind=="float64_array"&&value is BhashRuntime.BArray<double> numbers?numbers.size():-1;
+        if(size<0||size>MAX_BINARY/8)throw new ArgumentException("Invalid array type or Python binary limit exceeded");
+        return (int)size;
+    }
+    private static int byteCount(JsonElement value,int maximum) {
+        if(value.ValueKind!=JsonValueKind.Number||!value.TryGetInt32(out int count)||count<0||count>maximum)
+            throw new IOException("Invalid Python binary size");
+        return count;
+    }
+    private sealed record Reply(JsonElement Header,byte[] Binary);
     private sealed class Session {
 #if !BHASH_BROWSER
         [DllImport("libc",EntryPoint="kill",SetLastError=true)]
@@ -225,6 +240,13 @@ internal static partial class BhashPython {
         internal object Call(Binding binding, object[] arguments) {
             lock(gate) {
                 if(arguments.Length!=binding.Parameters.Length)throw new ArgumentException("Incorrect number of Python arguments");
+                int total=0;
+                for(int i=0;i<arguments.Length;i++)if(isArray(binding.Parameters[i].Type)) {
+                    int length=arrayLength(arguments[i],binding.Parameters[i].Type);
+                    if(length>(MAX_BINARY-total)/8)throw new ArgumentException("Python binary limit exceeded");
+                    total+=length*8;
+                }
+                byte[] binary=new byte[total];int offset=0;
                 var positional=new List<object>();var keywords=new Dictionary<string,object>(StringComparer.Ordinal);
                 var request=new Dictionary<string,object> {
                     ["version"]=1,["op"]=binding.Operation,["module"]=binding.Module,["function"]=binding.Function,
@@ -232,7 +254,22 @@ internal static partial class BhashPython {
                 };
                 for(int i=0;i<arguments.Length;i++) {
                     var parameter=binding.Parameters[i];object item;
-                    if(parameter.Type=="handle") {
+                    if(isArray(parameter.Type)) {
+                        int length=arrayLength(arguments[i],parameter.Type);
+                        item=new Dictionary<string,object>{["array"]=new Dictionary<string,object>{
+                            ["dtype"]=parameter.Type=="int64_array"?"int64":"float64",["length"]=length,["offset"]=offset}};
+                        for(int j=0;j<length;j++) {
+                            long bits;
+                            if(parameter.Type=="int64_array")bits=((BhashRuntime.BArray<long>)arguments[i]).get(j);
+                            else {
+                                double value=((BhashRuntime.BArray<double>)arguments[i]).get(j);
+                                if(!double.IsFinite(value))throw new ArgumentException("Expected finite float64 array elements");
+                                bits=BitConverter.DoubleToInt64Bits(value);
+                            }
+                            BinaryPrimitives.WriteInt64LittleEndian(binary.AsSpan(offset+j*8,8),bits);
+                        }
+                        offset+=length*8;
+                    }else if(parameter.Type=="handle") {
                         if(arguments[i] is not Handle h||h.Owner!=this||h.Released)throw new ArgumentException("Expected a live handle from this session");
                         item=new Dictionary<string,object>{["handle"]=h.Id};
                     }else {
@@ -245,7 +282,33 @@ internal static partial class BhashPython {
                     else keywords.Add(parameter.Keyword,item);
                 }
                 if(binding.Shape.Length!=0)request["resultShape"]=binding.Shape;
-                var result=Exchange(request);
+                if(total!=0)request["binary"]=total;
+                var reply=Exchange(request,binary);var result=reply.Header.GetProperty("value");
+                if(isArray(binding.Result)) {
+                    try {
+                        var descriptor=fields(result);
+                        if(!new HashSet<string>(descriptor.Keys).SetEquals(new[]{"dtype","length"})
+                            ||text(descriptor["dtype"])!=(binding.Result=="int64_array"?"int64":"float64")
+                            ||!reply.Header.TryGetProperty("binary",out _))throw new IOException("Invalid Python array descriptor");
+                        int length=byteCount(descriptor["length"],MAX_BINARY/8);
+                        if(reply.Binary.Length!=length*8)throw new IOException("Python array length mismatch");
+                        if(binding.Result=="int64_array") {
+                            var array=new BhashRuntime.BArray<long>(length,0L);
+                            for(int j=0;j<length;j++)array.set(j,BinaryPrimitives.ReadInt64LittleEndian(reply.Binary.AsSpan(j*8,8)));
+                            return array;
+                        }else {
+                            var array=new BhashRuntime.BArray<double>(length,0.0);
+                            for(int j=0;j<length;j++) {
+                                double value=BitConverter.Int64BitsToDouble(BinaryPrimitives.ReadInt64LittleEndian(reply.Binary.AsSpan(j*8,8)));
+                                if(!double.IsFinite(value))throw new IOException("Invalid non-finite array response");
+                                array.set(j,value);
+                            }
+                            return array;
+                        }
+                    }catch(Exception error) when(error is IOException||error is ArgumentException||error is KeyNotFoundException) {
+                        Close();throw new IOException("Invalid Python array response: "+error.Message,error);
+                    }
+                }
                 if(binding.Result=="json")return result;
                 if(binding.Result=="number"&&result.ValueKind==JsonValueKind.Number&&result.TryGetDouble(out double number)&&double.IsFinite(number))return number;
                 if(binding.Result=="handle"&&result.ValueKind==JsonValueKind.Number&&result.TryGetInt64(out long id)&&id>0)return new Handle(this,id);
@@ -259,22 +322,26 @@ internal static partial class BhashPython {
                 handle.Released=true;
             }
         }
-        private JsonElement Exchange(Dictionary<string,object> request) {
+        private Reply Exchange(Dictionary<string,object> request,byte[] binary=null) {
             if(Volatile.Read(ref closed)!=0)throw new IOException("Python session is closed");
             byte[] data=JsonSerializer.SerializeToUtf8Bytes(request,Json);
             if(data.Length>=MAX_FRAME)throw new IOException("Python request exceeds the frame limit");
 #if BHASH_BROWSER
-            JsonElement response;
+            Reply reply;
             try {
-                string reply=BrowserExchange(UTF8.GetString(data));
-                if(UTF8.GetByteCount(reply)>MAX_FRAME)throw new IOException("Python response exceeds the frame limit");
-                using var document=JsonDocument.Parse(reply,new JsonDocumentOptions{MaxDepth=256});
-                response=document.RootElement.Clone();
-                var values=fields(response);
+                byte[] destination=request.TryGetValue("result",out var requested)&&requested is string resultKind&&isArray(resultKind)?new byte[MAX_BINARY]:Array.Empty<byte>();
+                string header=BrowserExchange(UTF8.GetString(data),(binary??Array.Empty<byte>()).AsSpan(),destination.AsSpan());
+                if(UTF8.GetByteCount(header)>MAX_FRAME)throw new IOException("Python response exceeds the frame limit");
+                using var document=JsonDocument.Parse(header,new JsonDocumentOptions{MaxDepth=256});
+                var browserResponse=document.RootElement.Clone();
+                var values=fields(browserResponse);
                 if(!values.TryGetValue("version",out var version)||version.ValueKind!=JsonValueKind.Number||!version.TryGetInt32(out int v)||v!=1
                     ||values.ContainsKey("value")==values.ContainsKey("error"))throw new IOException("Invalid Python response");
                 if(values.ContainsKey("error")&&(!values.TryGetValue("message",out var message)||message.ValueKind!=JsonValueKind.String
                     ||values["error"].ValueKind!=JsonValueKind.String))throw new IOException("Invalid Python error response");
+                int count=values.TryGetValue("binary",out var size)?byteCount(size,MAX_BINARY):0;
+                if(count>destination.Length)throw new IOException("Unexpected Python binary payload");
+                reply=new Reply(browserResponse,destination.AsSpan(0,count).ToArray());
             } catch(Exception error) when(error is IOException||error is JsonException||error is System.Runtime.InteropServices.JavaScript.JSException) {
                 Close();throw new IOException("Browser Python session failed: "+error.Message,error);
             }
@@ -283,29 +350,34 @@ internal static partial class BhashPython {
             var io=Task.Run(()=> {
                 if(!started) {
                     var hello=ReadResponse();
-                    if(!hello.TryGetProperty("value",out var pid)||pid.ValueKind!=JsonValueKind.Number
+                    if(hello.Header.TryGetProperty("binary",out _)||!hello.Header.TryGetProperty("value",out var pid)||pid.ValueKind!=JsonValueKind.Number
                         ||!pid.TryGetInt32(out int identity)||identity<=0)throw new IOException("Invalid Python startup handshake");
                     if(job!=null) {using var interpreter=Process.GetProcessById(identity);job.Assign(interpreter);}
                     else Volatile.Write(ref unixGroup,identity);
                     started=true;
                 }
-                input.Write(frame);input.Flush();return ReadResponse();
+                input.Write(frame);if(binary!=null)input.Write(binary);input.Flush();return ReadResponse();
             });
             _=io.ContinueWith(failed=>{_ = failed.Exception;},TaskContinuationOptions.OnlyOnFaulted|TaskContinuationOptions.ExecuteSynchronously);
-            JsonElement response;
-            try { response=io.WaitAsync(TimeSpan.FromMilliseconds(timeout)).GetAwaiter().GetResult(); }
+            Reply reply;
+            try { reply=io.WaitAsync(TimeSpan.FromMilliseconds(timeout)).GetAwaiter().GetResult(); }
             catch(TimeoutException) { Close();throw new IOException("Python request timed out"); }
             catch(Exception error) when(error is IOException||error is InvalidOperationException||error is JsonException
                 ||error is ArgumentException||error is System.ComponentModel.Win32Exception) {
                 Close();throw new IOException("Python worker is unavailable: "+error.Message,error);
             }
 #endif
+            var response=reply.Header;
+            bool binaryExpected=request.TryGetValue("result",out var kindValue)&&kindValue is string expectedKind&&isArray(expectedKind);
+            if(response.TryGetProperty("binary",out _)&&(!binaryExpected||response.TryGetProperty("error",out _))) {
+                Close();throw new IOException("Unexpected Python binary response");
+            }
             if(response.TryGetProperty("error",out var kind))
                 throw new BhashRuntime.BException(kind.GetString()+": "+response.GetProperty("message").GetString());
-            return response.GetProperty("value");
+            return reply;
         }
 #if !BHASH_BROWSER
-        private JsonElement ReadResponse() {
+        private Reply ReadResponse() {
             using var frame=new MemoryStream();
             for(int i=0;i<MAX_FRAME;i++) {
                 int next=output.ReadByte();if(next<0)throw new IOException("Python worker exited");
@@ -316,7 +388,9 @@ internal static partial class BhashPython {
                         ||values.ContainsKey("value")==values.ContainsKey("error"))throw new IOException("Invalid Python response");
                     if(values.ContainsKey("error")&&(!values.TryGetValue("message",out var message)||message.ValueKind!=JsonValueKind.String
                         ||values["error"].ValueKind!=JsonValueKind.String))throw new IOException("Invalid Python error response");
-                    return root.Clone();
+                    int count=values.TryGetValue("binary",out var size)?byteCount(size,MAX_BINARY):0;
+                    byte[] binary=new byte[count];output.ReadExactly(binary);
+                    return new Reply(root.Clone(),binary);
                 }
                 frame.WriteByte((byte)next);
             }
@@ -354,21 +428,28 @@ internal static partial class BhashPython {
         name(BhashRuntime.instance(function));foreach(string part in BhashRuntime.instance(module).Split('.'))name(part);
         return encode((JsonElement)session().Call(new Binding(module,function,"call",parameters,"json",""),data));
     });
-    private static object invokeBound<T>(object declaration,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,string result)=>protect(()=> {
+    private static object invokeBound<T>(object declaration,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,string result,BhashRuntime.BList<object> arrays=null)=>protect(()=> {
         if(declaration is not Binding binding||binding.Result!=result)throw new ArgumentException("Python invocation does not match the declared result");
         var values=arguments(json);var data=new List<object>();int index=0;
         using var handles=BhashRuntime.instance(objects).GetEnumerator();
+        using var buffers=(arrays??new BhashRuntime.BList<object>()).GetEnumerator();
         foreach(var parameter in binding.Parameters) {
             if(parameter.Type=="handle"&&handles.MoveNext())data.Add(unwrap(handles.Current));
             else if(parameter.Type=="json"&&index<values.Length)data.Add(values[index++]);
+            else if(isArray(parameter.Type)&&buffers.MoveNext())data.Add(buffers.Current);
             else throw new ArgumentException("Missing Python argument for declared parameter");
         }
-        if(handles.MoveNext()||index!=values.Length)throw new ArgumentException("Too many arguments for the Python binding");
+        if(handles.MoveNext()||buffers.MoveNext()||index!=values.Length)throw new ArgumentException("Too many arguments for the Python binding");
         return session().Call(binding,data.ToArray());
     });
     internal static object pythonBoundHandle<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap)=>invokeBound(binding,json,objects,unwrap,"handle");
     internal static double pythonBoundNumber<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap)=>(double)invokeBound(binding,json,objects,unwrap,"number");
     internal static string pythonBoundJson<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap)=>encode((JsonElement)invokeBound(binding,json,objects,unwrap,"json"));
+    internal static object pythonBoundHandleArrays<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,BhashRuntime.BList<object> arrays)=>invokeBound(binding,json,objects,unwrap,"handle",arrays);
+    internal static double pythonBoundNumberArrays<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,BhashRuntime.BList<object> arrays)=>(double)invokeBound(binding,json,objects,unwrap,"number",arrays);
+    internal static string pythonBoundJsonArrays<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,BhashRuntime.BList<object> arrays)=>encode((JsonElement)invokeBound(binding,json,objects,unwrap,"json",arrays));
+    internal static BhashRuntime.BArray<long> pythonBoundIntArray<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,BhashRuntime.BList<object> arrays)=>(BhashRuntime.BArray<long>)invokeBound(binding,json,objects,unwrap,"int64_array",arrays);
+    internal static BhashRuntime.BArray<double> pythonBoundFloatArray<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,BhashRuntime.BList<object> arrays)=>(BhashRuntime.BArray<double>)invokeBound(binding,json,objects,unwrap,"float64_array",arrays);
     internal static void pythonRelease(object value) { protect(()=> { if(value is not Handle handle)throw new ArgumentException("Expected a Python handle");handle.Owner.Release(handle);return 0; }); }
     private static double calculate(string module,string function,BhashRuntime.BList<double> input)=>protect(()=> {
         var values=new List<double>();foreach(double value in BhashRuntime.instance(input)) {
