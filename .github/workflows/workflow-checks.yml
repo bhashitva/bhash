@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Verify Python release publication tooling
+        run: python -m unittest discover -s scripts -p test_publish_python_release.py
       - name: Validate workflow definitions
         run: |
           archive="$RUNNER_TEMP/actionlint.tar.gz"
