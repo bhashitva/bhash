@@ -9,6 +9,7 @@
 - [स्वतंत्र संकलक](#standalone-compiler)
 - [VS Code विस्तार](#vs-code-extension)
 - [Jupyter कर्नेल](#jupyter-kernel)
+- [अंग्रेज़ी प्रोग्रामिंग पुस्तक](#english-programming-book)
 - [हिन्दी प्रोग्रामिंग पुस्तक](#hindi-programming-book)
 - [Playground कंटेनर](#playground-container)
 - [C संहिता प्रदाता](#c-library-providers)
@@ -21,6 +22,7 @@
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.31.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.31.0) | 2026-12-06 02:00 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-compiler-0.31.0.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-compiler-0.31.0.jar.sha256) · [पाइथन उदाहरण](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-python-examples-0.31.0.zip) |
 | [0.30.1](https://github.com/bhashitva/bhash/releases/tag/bhash-0.30.1) | 2026-12-01 08:26 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.1/bhash-compiler-0.30.1.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.1/bhash-compiler-0.30.1.jar.sha256) |
 | [0.30.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.30.0) | 2026-11-24 02:29 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.0/bhash-compiler-0.30.0.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.0/bhash-compiler-0.30.0.jar.sha256) |
 | [0.28.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.28.0) | 2026-11-20 12:27 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.28.0/bhash-compiler-0.28.0.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.28.0/bhash-compiler-0.28.0.jar.sha256) |
@@ -48,6 +50,7 @@
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.31.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.31.0) | 2026-12-06 02:00 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.31.0/bhash-vscode-0.31.0.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.31.0/bhash-vscode-0.31.0.vsix.sha256) |
 | [0.30.2](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.2) | 2026-12-02 07:13 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.2/bhash-vscode-0.30.2.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.2/bhash-vscode-0.30.2.vsix.sha256) |
 | [0.30.1](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.1) | 2026-12-01 08:26 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.1/bhash-vscode-0.30.1.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.1/bhash-vscode-0.30.1.vsix.sha256) |
 | [0.30.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.0) | 2026-11-24 02:29 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.0/bhash-vscode-0.30.0.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.0/bhash-vscode-0.30.0.vsix.sha256) |
@@ -87,6 +90,7 @@ Jupyter सर्वर चलाने वाले पाइथन परि�
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.1.19](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.19) | 2026-12-06 02:00 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/bhash_jupyter-0.1.19-py3-none-any.whl) · [हिन्दी नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/hindi-starter.ipynb) · [संपीड़न नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/compression.ipynb) · [पाइथन नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/python.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/SHA256SUMS) |
 | [0.1.18](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.18) | 2026-12-01 08:26 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/bhash_jupyter-0.1.18-py3-none-any.whl) · [हिन्दी नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/hindi-starter.ipynb) · [संपीड़न नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/compression.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/SHA256SUMS) |
 | [0.1.17](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.17) | 2026-11-24 02:29 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/bhash_jupyter-0.1.17-py3-none-any.whl) · [हिन्दी नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/hindi-starter.ipynb) · [संपीड़न नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/compression.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/SHA256SUMS) |
 | [0.1.16](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.16) | 2026-11-21 19:34 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.16/bhash_jupyter-0.1.16-py3-none-any.whl) · [हिन्दी नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.16/hindi-starter.ipynb) · [संपीड़न नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.16/compression.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.16/SHA256SUMS) |
@@ -107,6 +111,16 @@ Jupyter सर्वर चलाने वाले पाइथन परि�
 | [0.1.1](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.1) | 2026-11-04 17:08 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.1/bhash_jupyter-0.1.1-py3-none-any.whl) · [हिन्दी नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.1/hindi-starter.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.1/SHA256SUMS) |
 | [0.1.0](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.0) | 2026-11-04 16:23 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.0/bhash_jupyter-0.1.0-py3-none-any.whl) · [हिन्दी नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.0/hindi-starter.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.0/SHA256SUMS) |
 
+<a id="english-programming-book"></a>
+
+## अंग्रेज़ी प्रोग्रामिंग पुस्तक
+
+[ऑनलाइन अंग्रेज़ी संस्करण](https://github.com/bhashitva/bhash/blob/book-en-1.4.0/book/README.en.md) पढ़ें, PDF लें या ऑफ़लाइन उपयोग के लिए साथी ZIP लें।
+
+| संस्करण | प्रकाशित (UTC) | डाउनलोड |
+| --- | --- | --- |
+| [1.4.0](https://github.com/bhashitva/bhash/releases/tag/book-en-1.4.0) | 2026-12-06 02:00 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/SHA256SUMS) |
+
 <a id="hindi-programming-book"></a>
 
 ## हिन्दी प्रोग्रामिंग पुस्तक
@@ -115,6 +129,7 @@ Jupyter सर्वर चलाने वाले पाइथन परि�
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [1.4.0](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.4.0) | 2026-12-06 02:00 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/SHA256SUMS) |
 | [1.3.2](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.3.2) | 2026-12-01 08:20 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/SHA256SUMS) |
 | [1.3.1](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.3.1) | 2026-11-15 15:10 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/bhash-book-1.3.1-hi.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/bhash-book-1.3.1-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/SHA256SUMS) |
 | [1.3.0](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.3.0) | 2026-11-09 03:04 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.0/bhash-book-1.3.0-hi.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.0/bhash-book-1.3.0-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.0/SHA256SUMS) |
@@ -128,6 +143,7 @@ Jupyter सर्वर चलाने वाले पाइथन परि�
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.31.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.31.0) | 2026-12-06 02:00 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.31.0/bhash-playground-0.31.0-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.31.0/SHA256SUMS) |
 | [0.30.1](https://github.com/bhashitva/bhash/releases/tag/playground-0.30.1) | 2026-12-01 08:22 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.30.1/bhash-playground-0.30.1-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.30.1/SHA256SUMS) |
 
 <a id="c-library-providers"></a>

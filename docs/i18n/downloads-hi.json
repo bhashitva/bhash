@@ -19,6 +19,12 @@
       "description": "Jupyter सर्वर चलाने वाले पाइथन परिवेश में wheel स्थापित करें; सर्वर पुनः आरंभ कर पृष्ठ पुनः लोड करें। हिन्दी आरंभिक नोटबुक खोलें। **⌨ शब्द/ढाँचे** से आरक्षित शब्द/संरचनाएँ और **📚 संहिता** से मानक संहिता API खोजें। दोनों हिन्दी/अंग्रेज़ी खोज और कोड समावेश देते हैं। [कर्नेल स्थापना](editors/jupyter/README-hi.md) और [खोज अभ्यास](tutorial/jupyter-library-lookup/README.md) देखें।"
     },
     {
+      "en": "English programming book",
+      "anchor": "english-programming-book",
+      "hi": "अंग्रेज़ी प्रोग्रामिंग पुस्तक",
+      "description": "[ऑनलाइन अंग्रेज़ी संस्करण](https://github.com/bhashitva/bhash/blob/book-en-1.4.0/book/README.en.md) पढ़ें, PDF लें या ऑफ़लाइन उपयोग के लिए साथी ZIP लें।"
+    },
+    {
       "en": "Hindi programming book",
       "anchor": "hindi-programming-book",
       "hi": "हिन्दी प्रोग्रामिंग पुस्तक",
@@ -42,6 +48,8 @@
     "Compression notebook": "संपीड़न नोटबुक",
     "Offline ZIP": "ऑफ़लाइन ZIP",
     "Linux x64 container": "Linux x64 कंटेनर",
-    "Provider ZIP": "प्रदाता ZIP"
+    "Provider ZIP": "प्रदाता ZIP",
+    "Python examples": "पाइथन उदाहरण",
+    "Python notebook": "पाइथन नोटबुक"
   }
 }

@@ -4,7 +4,7 @@
 
 Each section lists published releases newest first by publication time (UTC).
 
-[Standalone compiler](#standalone-compiler) · [VS Code extension](#vs-code-extension) · [Jupyter kernel](#jupyter-kernel) · [Hindi programming book](#hindi-programming-book) · [C-library providers](#c-library-providers)
+[Standalone compiler](#standalone-compiler) · [VS Code extension](#vs-code-extension) · [Jupyter kernel](#jupyter-kernel) · [English programming book](#english-programming-book) · [Hindi programming book](#hindi-programming-book) · [Playground container](#playground-container) · [C-library providers](#c-library-providers)
 
 <!-- For new releases, use published_at from the GitHub Releases API and add the row to its section in descending order. Then run python scripts/sync_downloads_hi.py and commit both files. -->
 
@@ -14,6 +14,7 @@ Run the compiler JAR with a full JDK 17 or newer. See the [command-line guide](d
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
+| [0.31.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.31.0) | 2026-12-06 02:00 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-compiler-0.31.0.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-compiler-0.31.0.jar.sha256) · [Python examples](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-python-examples-0.31.0.zip) |
 | [0.30.1](https://github.com/bhashitva/bhash/releases/tag/bhash-0.30.1) | 2026-12-01 08:26 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.1/bhash-compiler-0.30.1.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.1/bhash-compiler-0.30.1.jar.sha256) |
 | [0.30.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.30.0) | 2026-11-24 02:29 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.0/bhash-compiler-0.30.0.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.0/bhash-compiler-0.30.0.jar.sha256) |
 | [0.28.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.28.0) | 2026-11-20 12:27 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.28.0/bhash-compiler-0.28.0.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.28.0/bhash-compiler-0.28.0.jar.sha256) |
@@ -39,6 +40,7 @@ Install or update from the [Visual Studio Marketplace](https://marketplace.visua
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
+| [0.31.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.31.0) | 2026-12-06 02:00 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.31.0/bhash-vscode-0.31.0.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.31.0/bhash-vscode-0.31.0.vsix.sha256) |
 | [0.30.2](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.2) | 2026-12-02 07:13 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.2/bhash-vscode-0.30.2.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.2/bhash-vscode-0.30.2.vsix.sha256) |
 | [0.30.1](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.1) | 2026-12-01 08:26 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.1/bhash-vscode-0.30.1.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.1/bhash-vscode-0.30.1.vsix.sha256) |
 | [0.30.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.0) | 2026-11-24 02:29 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.0/bhash-vscode-0.30.0.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.0/bhash-vscode-0.30.0.vsix.sha256) |
@@ -76,6 +78,7 @@ Install the wheel in the Python environment running the Jupyter server, then res
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
+| [0.1.19](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.19) | 2026-12-06 02:00 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/bhash_jupyter-0.1.19-py3-none-any.whl) · [Hindi notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/hindi-starter.ipynb) · [Compression notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/compression.ipynb) · [Python notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/python.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/SHA256SUMS) |
 | [0.1.18](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.18) | 2026-12-01 08:26 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/bhash_jupyter-0.1.18-py3-none-any.whl) · [Hindi notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/hindi-starter.ipynb) · [Compression notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/compression.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/SHA256SUMS) |
 | [0.1.17](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.17) | 2026-11-24 02:29 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/bhash_jupyter-0.1.17-py3-none-any.whl) · [Hindi notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/hindi-starter.ipynb) · [Compression notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/compression.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/SHA256SUMS) |
 | [0.1.16](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.16) | 2026-11-21 19:34 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.16/bhash_jupyter-0.1.16-py3-none-any.whl) · [Hindi notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.16/hindi-starter.ipynb) · [Compression notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.16/compression.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.16/SHA256SUMS) |
@@ -96,12 +99,21 @@ Install the wheel in the Python environment running the Jupyter server, then res
 | [0.1.1](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.1) | 2026-11-04 17:08 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.1/bhash_jupyter-0.1.1-py3-none-any.whl) · [Hindi notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.1/hindi-starter.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.1/SHA256SUMS) |
 | [0.1.0](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.0) | 2026-11-04 16:23 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.0/bhash_jupyter-0.1.0-py3-none-any.whl) · [Hindi notebook](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.0/hindi-starter.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.0/SHA256SUMS) |
 
-## Hindi programming book
+## English programming book
 
-Read the [online edition](book/README.en.md), download the PDF, or get the companion ZIP for offline use.
+Read the [online edition](book/README.en.md), download the PDF, or use the companion ZIP offline.
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
+| [1.4.0](https://github.com/bhashitva/bhash/releases/tag/book-en-1.4.0) | 2026-12-06 02:00 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/SHA256SUMS) |
+
+## Hindi programming book
+
+Read the [online Hindi edition](https://github.com/bhashitva/bhash/blob/book-hi-1.4.0/book/README.md), download the PDF, or get the companion ZIP for offline use.
+
+| Version | Published (UTC) | Downloads |
+| --- | --- | --- |
+| [1.4.0](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.4.0) | 2026-12-06 02:00 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/SHA256SUMS) |
 | [1.3.2](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.3.2) | 2026-12-01 08:20 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/SHA256SUMS) |
 | [1.3.1](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.3.1) | 2026-11-15 15:10 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/bhash-book-1.3.1-hi.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/bhash-book-1.3.1-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/SHA256SUMS) |
 | [1.3.0](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.3.0) | 2026-11-09 03:04 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.0/bhash-book-1.3.0-hi.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.0/bhash-book-1.3.0-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.0/SHA256SUMS) |
@@ -113,6 +125,7 @@ Read the [online edition](book/README.en.md), download the PDF, or get the compa
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
+| [0.31.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.31.0) | 2026-12-06 02:00 | [Linux x64 container](https://github.com/bhashitva/bhash/releases/download/playground-0.31.0/bhash-playground-0.31.0-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.31.0/SHA256SUMS) |
 | [0.30.1](https://github.com/bhashitva/bhash/releases/tag/playground-0.30.1) | 2026-12-01 08:22 | [Linux x64 container](https://github.com/bhashitva/bhash/releases/download/playground-0.30.1/bhash-playground-0.30.1-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.30.1/SHA256SUMS) |
 
 ## C-library providers
