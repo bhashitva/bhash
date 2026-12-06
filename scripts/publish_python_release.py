@@ -40,6 +40,12 @@ def recoverable_starter(release, asset):
     assert release["draft"] and asset["state"] == "starter" and asset["size"] == 0 and type(asset["id"]) is int and asset["id"] > 0, f"Unsafe incomplete asset: {asset['name']}"
     return True
 
+def release_metadata(tag):
+    # The by-tag REST endpoint excludes drafts. gh resolves both draft and
+    # published releases and supplies their stable numeric REST URL.
+    view=json.loads(run("gh","release","view",tag,"--json","apiUrl").stdout)
+    return json.loads(run("gh","api",view["apiUrl"]).stdout)
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory",type=Path)
@@ -86,7 +92,7 @@ def main():
                 note=work/(tag+".md");note.write_text(notes,encoding="utf-8")
                 run("gh","release","create",tag,"--verify-tag","--draft","--title",title,"--notes-file",str(note))
             # REST exposes upload state, which gh release view omits.
-            release=json.loads(run("gh","api",f"repos/{{owner}}/{{repo}}/releases/tags/{tag}").stdout)
+            release=release_metadata(tag)
             assets=release["assets"]
             expected={p.name for p in directory.iterdir()}
             saved=work/(tag+"-remote");saved.mkdir()
@@ -99,7 +105,7 @@ def main():
         # A 502 can leave an empty starter. Recheck before deleting only that
         # unfinished draft upload; completed assets always require equal bytes.
         for tag,asset_id,name,directory,saved in starters:
-            release=json.loads(run("gh","api",f"repos/{{owner}}/{{repo}}/releases/tags/{tag}").stdout)
+            release=release_metadata(tag)
             asset=next((a for a in release["assets"] if a["id"]==asset_id),None)
             if asset is None:continue
             assert asset["name"]==name

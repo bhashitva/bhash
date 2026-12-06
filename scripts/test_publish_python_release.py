@@ -15,6 +15,14 @@ spec=importlib.util.spec_from_file_location('publisher',SCRIPT)
 publisher=importlib.util.module_from_spec(spec);spec.loader.exec_module(publisher)
 
 class ReleasePublicationTest(unittest.TestCase):
+    def test_draft_metadata_uses_the_numeric_release_url(self):
+        url='https://api.github.com/repos/bhashitva/bhash/releases/123'
+        responses=[subprocess.CompletedProcess([],0,json.dumps({'apiUrl':url}),''),
+                   subprocess.CompletedProcess([],0,json.dumps({'draft':True,'assets':[]}), '')]
+        with patch.object(publisher,'run',side_effect=responses) as command:
+            self.assertEqual({'draft':True,'assets':[]},publisher.release_metadata('bhash-0.31.0'))
+            self.assertEqual(('gh','api',url),command.call_args.args)
+
     def test_only_empty_draft_starters_can_be_recovered(self):
         asset={'name':'payload','state':'starter','size':0,'id':123}
         self.assertTrue(publisher.recoverable_starter({'draft':True},asset))
