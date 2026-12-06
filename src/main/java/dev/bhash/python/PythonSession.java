@@ -66,8 +66,8 @@ public final class PythonSession implements AutoCloseable {
                 if (result != Result.JSON || containers.length > 6)
                     throw new IllegalArgumentException("Result shapes require JSON and at most six container levels");
                 for (String container : containers)
-                    if (!container.equals("list") && !container.equals("map"))
-                        throw new IllegalArgumentException("Result shape containers must be list or map");
+                    if (!container.equals("list") && !container.equals("map") && !container.equals("nullable"))
+                        throw new IllegalArgumentException("Result shape steps must be list, map or nullable");
             }
             keywordNames = List.copyOf(keywordNames);
             if (keywordNames.size() != parameters.size())

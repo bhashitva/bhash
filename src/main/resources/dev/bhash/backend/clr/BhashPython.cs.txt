@@ -102,7 +102,7 @@ internal static partial class BhashPython {
         if(data.ContainsKey("resultShape")) {
             var containers=shape.Split('/');
             if(result!="json"||shape.Length==0||containers.Length>6)throw new ArgumentException("Invalid Python result shape");
-            foreach(string container in containers)if(container!="map"&&container!="list")throw new ArgumentException("Result shape containers must be list or map");
+            foreach(string container in containers)if(container!="map"&&container!="list"&&container!="nullable")throw new ArgumentException("Result shape steps must be list, map or nullable");
         }
         return new Binding(module,function,operation,parameters.ToArray(),result,shape);
     }
