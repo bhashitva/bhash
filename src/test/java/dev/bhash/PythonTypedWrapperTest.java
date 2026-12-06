@@ -74,6 +74,27 @@ class PythonTypedWrapperTest {
     }
 
     @Test
+    void structuredRecordsCopyDictionariesAndReadDataclassesWithRecovery(@TempDir Path temp) throws Exception {
+        requirePython();
+        assertEquals(expected("typed-wrappers-records"),
+            execute(temp,ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-records")).sources()));
+    }
+
+    @Test
+    void namedRecordsRejectMapsWrongRecordsAndNullAtCompileTime() throws Exception {
+        var generated=ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-records")).sources().stream()
+            .filter(s->s.name().endsWith("generated.bhash")).findFirst().orElseThrow();
+        for(String call:List.of("पाइअभिलेख.प्रतिलिपि(नया मानचित्र<पाठ,सर्ववस्तु>());",
+                "पाइअभिलेख.प्रतिलिपि(नया बिंदु(१.०,२.०));", "पाइअभिलेख.प्रतिलिपि(रिक्त);",
+                "स्थिर फल:बिंदु=पाइअभिलेख.पढ़ो(\"{}\");")) {
+            var sources=List.of(generated,new SourceFile("main.bhash","फलन मुख्य()->शून्य {"+call+"}",true));
+            assertThrows(CompilationException.class,()->ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM),call);
+        }
+        assertTrue(ManagedEmitter.emitForBrowser(ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-records")).sources())
+            .startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER));
+    }
+
+    @Test
     void typedNumpyArraysExecuteWithBinaryBoundsAndCopying(@TempDir Path temp) throws Exception {
         requirePython();
         assumeTrue("1".equals(System.getenv("BHASH_TEST_NUMPY")), "Set BHASH_TEST_NUMPY=1 to opt in");

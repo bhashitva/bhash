@@ -65,12 +65,18 @@ public final class PythonSession implements AutoCloseable {
             Objects.requireNonNull(operation);
             Objects.requireNonNull(resultShape);
             if (!resultShape.isEmpty()) {
-                String[] containers = resultShape.split("/", -1);
-                if (result != Result.JSON || containers.length > 6)
-                    throw new IllegalArgumentException("Result shapes require JSON and at most six container levels");
-                for (String container : containers)
-                    if (!container.equals("list") && !container.equals("map") && !container.equals("nullable"))
-                        throw new IllegalArgumentException("Result shape steps must be list, map or nullable");
+                if (resultShape.startsWith("{")) {
+                    if (result != Result.JSON || resultShape.getBytes(StandardCharsets.UTF_8).length > 16_384)
+                        throw new IllegalArgumentException("Invalid structured result shape");
+                    validateRecordShape(JsonParser.parseString(resultShape), 0, new int[]{0});
+                } else {
+                    String[] containers = resultShape.split("/", -1);
+                    if (result != Result.JSON || containers.length > 6)
+                        throw new IllegalArgumentException("Result shapes require JSON and at most six container levels");
+                    for (String container : containers)
+                        if (!container.equals("list") && !container.equals("map") && !container.equals("nullable"))
+                            throw new IllegalArgumentException("Result shape steps must be list, map or nullable");
+                }
             }
             keywordNames = List.copyOf(keywordNames);
             if (keywordNames.size() != parameters.size())
@@ -112,6 +118,27 @@ public final class PythonSession implements AutoCloseable {
     }
 
     public enum Argument { JSON, NUMBER_LIST, HANDLE, INT64_ARRAY, FLOAT64_ARRAY, INT64_MATRIX, FLOAT64_MATRIX }
+
+    private static void validateRecordShape(JsonElement shape, int depth, int[] budget) {
+        if (depth > 6 || ++budget[0] > 512)
+            throw new IllegalArgumentException("Structured result shape exceeds limits");
+        if (shape.isJsonPrimitive() && shape.getAsJsonPrimitive().isString()
+                && List.of("text", "integer", "number", "boolean", "json").contains(shape.getAsString())) return;
+        if (!shape.isJsonObject() || shape.getAsJsonObject().size() != 1)
+            throw new IllegalArgumentException("Invalid structured result shape");
+        var entry = shape.getAsJsonObject().entrySet().iterator().next();
+        if (entry.getKey().equals("record")) {
+            if (!entry.getValue().isJsonObject()) throw new IllegalArgumentException("Invalid record fields");
+            var fields = entry.getValue().getAsJsonObject();
+            if (fields.size() < 1 || fields.size() > 32) throw new IllegalArgumentException("Invalid record fields");
+            for (var field : fields.entrySet()) {
+                if (!IDENTIFIER.matcher(field.getKey()).matches()) throw new IllegalArgumentException("Invalid record field name");
+                validateRecordShape(field.getValue(), depth + 1, budget);
+            }
+        } else if (List.of("list", "map", "nullable").contains(entry.getKey())) {
+            validateRecordShape(entry.getValue(), depth + 1, budget);
+        } else throw new IllegalArgumentException("Invalid structured result kind");
+    }
 
     public static final class PythonError extends IOException {
         private PythonError(String message) {
@@ -185,9 +212,13 @@ public final class PythonSession implements AutoCloseable {
                 source.write('\n');
             }
         }
-        // A single ASCII argument avoids Windows command-line quoting of embedded Python source.
-        var worker = Base64.getEncoder().encodeToString(source.toByteArray());
-        String bootstrap = "exec(__import__('base64').b64decode('" + worker + "'))";
+        // Compression keeps the ASCII bootstrap below Windows' command-line limit.
+        var compressed = new ByteArrayOutputStream();
+        try (var deflater = new java.util.zip.DeflaterOutputStream(compressed)) {
+            source.writeTo(deflater);
+        }
+        var worker = Base64.getEncoder().encodeToString(compressed.toByteArray());
+        String bootstrap = "exec(__import__('zlib').decompress(__import__('base64').b64decode('" + worker + "')))";
         var launcher = new ProcessBuilder(executable.toString(), "-I", "-X", "utf8", "-c", bootstrap)
             .redirectError(ProcessBuilder.Redirect.DISCARD);
         process = launcher.start();

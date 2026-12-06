@@ -165,8 +165,8 @@ timeout and interpreter reset.
 
 ## Mapping and types
 
-The top-level fields are exactly `schema` (integer `1`), `class` (Bhash class name)
-and `functions` (nonempty array). Each function requires `name` (Bhash method),
+The required top-level fields are `schema` (integer `1`), `class` (Bhash class name)
+and `functions` (nonempty array); `records` is optional. Each function requires `name` (Bhash method),
 `function` (Python member), `parameters` and `result`; `module` and `operation`
 depend on the operation. Each parameter requires `name` and `type`, with an
 optional `keyword` specifying the Python keyword name and boolean `optional`
@@ -180,6 +180,7 @@ optional `keyword` specifying the Python keyword name and boolean `optional`
 | `boolean` | `तार्किक` | Boolean only |
 | `{"list":T}` | `सूची<T>` | Non-null list; elements converted and checked recursively |
 | `{"map":T}` | `मानचित्र<पाठ,T>` | Non-null map with text keys; values converted and checked recursively |
+| `{"record":"Reading"}` | `Reading` | Named record declared in `records`; dictionary inputs, dictionary/dataclass outputs |
 | `json` | `सर्ववस्तु` (`सर्ववस्तु?` in strict generated files) | Dynamic JSON-compatible value, including null; no inferred shape |
 | `{"nullable":T}` | `T?` | Python `None` ↔ Bhash `रिक्त`; otherwise the usual checked conversion for `T` |
 | `{"array":"integer"}` | `पूर्णांक[]` | Non-null 1D NumPy `int64`, exact signed 64-bit elements; copying binary transfer |
@@ -425,6 +426,67 @@ runs on JVM/CLR and standalone, prebuilt and hosted browser paths. It covers
 multiplication, mixed 1D/2D inputs, exact bounds, shape rejection, independent
 copies, strided/endian results and recovery. Protocol tests also validate shape
 metadata, overflow, signed zero and empty dimensions.
+
+<a id="named-records"></a>
+
+## Named records and structured Python values
+
+Development after 0.31.0 supports named Bhash records on JVM, CLR and
+browser/Pyodide. Add optional top-level `records` definitions and reference them
+with `{"record":"Reading"}` in parameters, results or nested JSON-compatible
+types. Generation remains offline and does not import the target package.
+
+```json
+{"schema":1,"class":"Readings","records":[{"name":"Reading","fields":[{"name":"label","python":"label","type":"text"},{"name":"count","python":"count","type":"integer"},{"name":"note","python":"note","type":{"nullable":"text"}}]}],"functions":[{"name":"copy","module":"builtins","function":"dict","parameters":[{"name":"input","type":{"record":"Reading"}}],"result":{"record":"Reading"}}]}
+```
+
+This generates a public `अभिलेख Reading(label: पाठ, count: पूर्णांक, note: पाठ?);`
+and enables strict null safety. Call it with a named record, not a map:
+
+```bhash
+फलन मुख्य() -> शून्य {
+    स्थिर input = नया Reading("भारत😀", २, रिक्त);
+    स्थिर output = Readings.copy(input);
+    लिखो(output.label, output.count, output.note == रिक्त);
+}
+```
+
+Each field requires a Bhash `name`, an ASCII Python identifier `python` and a
+`type`. Record names share the generated class's top-level namespace. Forward
+references work; recursive record definitions do not. Fields can contain named
+records, scalars, dynamic `json`, lists, text-keyed maps and nullable values.
+Handles, `void` and NumPy arrays cannot occur inside records.
+
+Inputs become newly serialized dictionaries using the declared Python field
+names; this does not instantiate a Python dataclass. Results can be dictionaries
+or dataclass **instances**, including frozen/slotted dataclasses. The mapping is
+structural and does not require a particular Python class. Every declared field
+must be present, including nullable fields; extra fields are rejected. Dataclass
+fields follow `dataclasses.fields` (excluding `ClassVar` and `InitVar`). Arbitrary
+objects, named tuples and dataclass classes are not record results. Attribute
+access on a trusted dataclass can execute its Python code.
+
+The worker converts only declared fields, recursively, before JSON encoding;
+it does not call `dataclasses.asdict`. Errors identify the Python field path,
+such as `result.customer.age` or `result.items[0].count`. Integers are exact signed
+64-bit values, booleans are distinct from integers, and numbers must be finite.
+Ordinary conversion failures preserve the session. Python side effects already
+performed by the call are not rolled back.
+
+Returned collections are independent copies. Bhash records have immutable fields;
+collections inside them retain their normal mutable behavior. The 1 MiB JSON frame,
+8 MiB separate binary budget and handle limits are unchanged. A manifest permits
+32 records, each with 1–32 fields. Expanded types permit six nesting levels and
+512 nodes; structured result metadata is limited to 16 KiB. Existing mappings
+without `records` keep their generated output unchanged. Use matching development
+generator/compiler versions for this feature.
+
+The [complete record project](../src/test/resources/python/typed-wrappers-records/bhash.project)
+includes [mapping](../src/test/resources/python/typed-wrappers-records/bindings.json),
+dictionary input, nested dictionary/dataclass outputs, Unicode, exact integer
+bounds, collection copies, nullable fields, lists/maps of records, invalid-field
+recovery and expected output. CI runs the same project on JVM, CLR and both
+standalone and prebuilt browser paths; no third-party Python package is needed.
 
 ## Ownership and limits
 

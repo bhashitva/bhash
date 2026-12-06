@@ -217,6 +217,9 @@ JSON की 1 MiB सीमा बनी रहती है। [प्रका
 भी int64/float64, वही साझा 8 MiB इनपुट सीमा, अलग परिणाम सीमा, आकार जाँच और
 आव्यूह गुणन उदाहरण देते हैं। अधिक आयाम/साझा स्मृति सरणियाँ और होस्ट क्षमताओं
 के अधिक सूक्ष्म नियंत्रण अलग कार्यान्वयन चाहते हैं।
+विकास स्रोत [नामित अभिलेख आवरण](python-wrappers.md#named-records) भी देते हैं:
+भाष अभिलेख शब्दकोश इनपुट बनते हैं तथा शब्दकोश/dataclass परिणाम जाँचे हुए
+अभिलेख बनते हैं। JVM, CLR और browser/Pyodide पर समान व्यवहार है।
 
 `BHASH_TEST_PYTHON` में व्याख्याकार का पथ देकर `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" test` चलाएँ। CLR परीक्षण के लिए .NET 10 SDK चाहिए; `BHASH_REQUIRE_CLR=true` देने पर SDK न होने से परीक्षण चुपचाप नहीं छूटते। NumPy परीक्षण के लिए `BHASH_TEST_NUMPY=1` और वैकल्पिक pandas वस्तु कार्यप्रवाह के लिए `BHASH_TEST_PANDAS=1` दें।
 

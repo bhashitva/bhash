@@ -33,6 +33,8 @@ function build(name,source) {
 build('typed',project);
 const nullableFixture='src/test/resources/python/typed-wrappers-nullable';
 build('nullable',nullableFixture);
+const recordsFixture='src/test/resources/python/typed-wrappers-records';
+build('records',recordsFixture);
 const arrayFixture='src/test/resources/python/typed-wrappers-arrays';
 build('arrays',arrayFixture);
 const matrixFixture='src/test/resources/python/typed-wrappers-matrices';
@@ -89,6 +91,10 @@ const server=http.createServer((request,response)=>{
         const nullableExpected=fs.readFileSync(`${nullableFixture}/expected.txt`,'utf8').replaceAll('\r\n','\n');
         await start('nullable');await finished(nullableExpected);
         await page.click('#run');await finished(nullableExpected);
+        const recordsExpected=fs.readFileSync(`${recordsFixture}/expected.txt`,'utf8').replaceAll('\r\n','\n');
+        await start('records');await finished(recordsExpected);
+        await page.click('#run');await finished(recordsExpected);
+        console.log('PASS browser named records, dictionary inputs, nested dataclass outputs and field-error recovery');
         const arrayExpected=fs.readFileSync(`${arrayFixture}/expected.txt`,'utf8').replaceAll('\r\n','\n');
         await start('arrays');await finished(arrayExpected);
         await page.click('#run');await finished(arrayExpected);
