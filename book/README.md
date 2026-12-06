@@ -14,8 +14,10 @@
 
 ## ऑफ़लाइन संस्करण
 
-- [हिन्दी पुस्तक डाउनलोड करें (PDF)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi.pdf)
-- [ट्यूटोरियल, उदाहरण और नोटबुक डाउनलोड करें (ZIP)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi-offline.zip)
+- [अंग्रेज़ी पुस्तक (PDF)](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en.pdf)
+- [अंग्रेज़ी ऑफ़लाइन साथी (ZIP)](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en-offline.zip)
+- [हिन्दी पुस्तक डाउनलोड करें (PDF)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi.pdf)
+- [ट्यूटोरियल, उदाहरण और नोटबुक डाउनलोड करें (ZIP)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi-offline.zip)
 
 PDF में अध्यायों के साथ उनके संदर्भ, हिन्दी API संदर्भ, ट्यूटोरियल और पूरे कोड उदाहरण हैं।
 अध्यायों के लिंक सीधे परिशिष्ट में सही अनुभाग या फ़ाइल पर ले जाते हैं।

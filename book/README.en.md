@@ -12,10 +12,12 @@ If you are programming for the first time, read the chapters in order. In each c
 
 ## Offline edition
 
-- [Download the Hindi book (PDF)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi.pdf)
-- [Download the Hindi tutorials, examples, and notebooks (ZIP)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi-offline.zip)
+- [Download the English book (PDF)](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en.pdf)
+- [Download the English offline companion (ZIP)](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en-offline.zip)
+- [Download the Hindi book (PDF)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi.pdf)
+- [Download the Hindi tutorials, examples, and notebooks (ZIP)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi-offline.zip)
 
-These published downloads are the Hindi edition. The PDF contains chapters and their references, the Hindi API reference, tutorials, and complete code examples. Chapter links lead directly to the correct appendix section or file. For original runnable files, extract the ZIP and open `index.html` in a browser.
+Both editions include the Python interoperability release. The PDF contains chapters and their references, the API reference in the corresponding language, tutorials, and complete code examples. Chapter links lead directly to the correct appendix section or file. For original runnable files, extract the ZIP and open `index.html` in a browser.
 
 <a id="विषय-सूची"></a>
 

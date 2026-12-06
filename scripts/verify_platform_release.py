@@ -3,6 +3,7 @@
 """Validate shipped compiler bytes on a consumer host without a producer build."""
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
 import platform
@@ -17,7 +18,8 @@ def main():
     for row in (args.directory / "SHA256SUMS").read_text().splitlines():
         expected, name = row.split()
         assert hashlib.sha256((args.directory / name).read_bytes()).hexdigest() == expected, name
-    jar = (args.directory / "bhash-compiler-0.30.1.jar").resolve()
+    version=json.loads((args.directory / "release-info.json").read_text())["compiler_version"]
+    jar = (args.directory / f"bhash-compiler-{version}.jar").resolve()
     command = ["java", "-jar", str(jar)]
     subprocess.run(command + ["ffi", "verify", "compression", "--offline"], check=True)
     sdk, archive, digest = {
