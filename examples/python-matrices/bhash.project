@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
+name=python-matrix-multiplication
+sources=src
+nullSafety=strict

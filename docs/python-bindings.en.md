@@ -52,6 +52,17 @@ Zero-length arrays remain typed. Browser CLR/Pyodide uses synchronous byte-span
 MemoryViews for the equivalent bounded payload, not base64 or numeric JSON arrays.
 See [typed NumPy array setup, contracts and tests](python-wrappers.en.md#typed-numpy-arrays).
 
+Development also adds `int64_matrix` and `float64_matrix` parameter/result kinds.
+Use `पाइथनबंधन.पूर्णांकआव्यूहपाओ` / `पाइथनबंधन.दशमलवआव्यूहपाओ` to return
+`पूर्णांक[][]` / `दशमलव[][]`; both take the same four arguments. Matrices share
+the numeric-array input list and aggregate 8 MiB budget with 1D arrays. A matrix
+descriptor uses `shape: [rows, columns]` instead of `length`, with exactly
+`dtype`, `shape`, `offset` on input and `dtype`, `shape` on output. Each dimension
+and their product are bounded to 1,048,576. `[0,0]` and `[N,0]` are supported;
+`[0,N]` for N > 0 is rejected. Shape metadata counts toward the JSON frame limit.
+Bytes are row-major, little-endian, without strides on the wire. See the
+[matrix guide and example](python-wrappers.en.md#typed-numpy-matrices).
+
 Generated wrappers can add optional `resultShape` metadata for `result: "json"`.
 It is a slash-separated chain of one to six steps, `list`, `map` or `nullable`;
 for example `list/map` checks a sequence of dictionaries before JSON encoding.

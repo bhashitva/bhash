@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "class": "पाइआव्यूह",
+  "functions": [
+    {
+      "name": "अंकप्रतिलिपि",
+      "module": "numpy",
+      "function": "copy",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "integer",
+            "rank": 2
+          },
+          "keyword": "a"
+        },
+        {
+          "name": "क्रम",
+          "type": "text",
+          "keyword": "order",
+          "optional": true
+        }
+      ],
+      "result": {
+        "array": "integer",
+        "rank": 2
+      }
+    },
+    {
+      "name": "दशमलवप्रतिलिपि",
+      "module": "numpy",
+      "function": "copy",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "number",
+            "rank": 2
+          }
+        }
+      ],
+      "result": {
+        "array": "number",
+        "rank": 2
+      }
+    },
+    {
+      "name": "अंकगुणन",
+      "module": "numpy",
+      "function": "matmul",
+      "parameters": [
+        {
+          "name": "एक",
+          "type": {
+            "array": "integer",
+            "rank": 2
+          }
+        },
+        {
+          "name": "दो",
+          "type": {
+            "array": "integer",
+            "rank": 2
+          }
+        }
+      ],
+      "result": {
+        "array": "integer",
+        "rank": 2
+      }
+    },
+    {
+      "name": "दशमलवगुणन",
+      "module": "numpy",
+      "function": "matmul",
+      "parameters": [
+        {
+          "name": "एक",
+          "type": {
+            "array": "number",
+            "rank": 2
+          }
+        },
+        {
+          "name": "दो",
+          "type": {
+            "array": "number",
+            "rank": 2
+          }
+        }
+      ],
+      "result": {
+        "array": "number",
+        "rank": 2
+      }
+    },
+    {
+      "name": "माध्य",
+      "module": "numpy",
+      "function": "mean",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "number",
+            "rank": 2
+          }
+        }
+      ],
+      "result": "number"
+    },
+    {
+      "name": "अंकअभिव्यक्ति",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "पाठमान",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "array": "integer",
+        "rank": 2
+      }
+    },
+    {
+      "name": "दशमलवअभिव्यक्ति",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "पाठमान",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "array": "number",
+        "rank": 2
+      }
+    },
+    {
+      "name": "विकर्ण",
+      "module": "numpy",
+      "function": "diag",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "integer"
+          }
+        }
+      ],
+      "result": {
+        "array": "integer",
+        "rank": 2
+      }
+    },
+    {
+      "name": "जोड़ो",
+      "module": "numpy",
+      "function": "add",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "integer",
+            "rank": 2
+          }
+        },
+        {
+          "name": "सदिश",
+          "type": {
+            "array": "integer"
+          }
+        }
+      ],
+      "result": {
+        "array": "integer",
+        "rank": 2
+      }
+    },
+    {
+      "name": "चिह्न",
+      "module": "math",
+      "function": "copysign",
+      "parameters": [
+        {
+          "name": "एक",
+          "type": "number"
+        },
+        {
+          "name": "दो",
+          "type": "number"
+        }
+      ],
+      "result": "number"
+    },
+    {
+      "name": "वस्तुबनाओ",
+      "module": "numpy",
+      "function": "asarray",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "integer",
+            "rank": 2
+          }
+        }
+      ],
+      "result": "handle"
+    },
+    {
+      "name": "भरो",
+      "operation": "method",
+      "function": "fill",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        },
+        {
+          "name": "अंक",
+          "type": "integer"
+        }
+      ],
+      "result": "void"
+    },
+    {
+      "name": "वस्तुआव्यूह",
+      "operation": "getattr",
+      "function": "real",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        }
+      ],
+      "result": {
+        "array": "integer",
+        "rank": 2
+      }
+    }
+  ]
+}

@@ -1305,16 +1305,16 @@
     },
     {
       "path": "docs/python-bindings.en.md",
-      "sha256": "d31a27cd473f7b78128cc7795fa32c2bd0b0fe03dc6af5c54584e25d71588609",
-      "bytes": 11282,
+      "sha256": "6216d3682368257034bdd099a89fe7625c002697e49f9a7f0053244e62fc987e",
+      "bytes": 12187,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-bindings.md"
     },
     {
       "path": "docs/python-bindings.md",
-      "sha256": "fc1d8fa8e0e8c64bbd1814284dfdb0cd38dc7f9b32c70960889abca934bf83e4",
-      "bytes": 21717,
+      "sha256": "d65c11e94eb2916144669f7b936f1f5c75d93e8a22aa280e7add216bcbf7e88e",
+      "bytes": 23223,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-bindings.en.md"
@@ -1337,16 +1337,16 @@
     },
     {
       "path": "docs/python-interop.en.md",
-      "sha256": "1c210ec6e6d763b53722abf1bcd8471492e10fd46562be4c1308dfb4081ed64c",
-      "bytes": 7949,
+      "sha256": "f3c55a0c1a70f303c3c69e9b69f097a9d9ac53c7b59ed09386eb99e32afc7348",
+      "bytes": 8167,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-interop.md"
     },
     {
       "path": "docs/python-interop.md",
-      "sha256": "93a2506d618284de2e4183848d5eb09e41d7a852f0e584c4591df3bd035a29e1",
-      "bytes": 13697,
+      "sha256": "7f08521818d66c31eb21fb9d33e1711d672b53d036f84c0faccfef32bec10a25",
+      "bytes": 14071,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-interop.en.md"
@@ -1369,16 +1369,16 @@
     },
     {
       "path": "docs/python-wrappers.en.md",
-      "sha256": "929b4a3b4a3ca116448bfd86032907bc3d6efc9d6927b8093a34793f57bdb481",
-      "bytes": 24465,
+      "sha256": "c7005255436c96522a3c265cad53175433bb593a90bffcda196182daee13a56e",
+      "bytes": 27531,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-wrappers.md"
     },
     {
       "path": "docs/python-wrappers.md",
-      "sha256": "0f8a8fbe3df606736ca49731a2576d0229e1cfda72aa1396cae5c3a06d837704",
-      "bytes": 45785,
+      "sha256": "176178a5d215e1515d0fe0d49d315a46a3f3dd2004548792bee1957f7e5a262d",
+      "bytes": 51181,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-wrappers.en.md"
@@ -3961,16 +3961,16 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md",
-      "sha256": "e55ada8699e0724e3d9533ce6c1ef1a71fcddce94f0264c8a9b8864abef8e556",
-      "bytes": 4753,
+      "sha256": "d6d23a488e61007a1c42c243c1d645581611fc60dba1333c4ad5f061b7dd59fe",
+      "bytes": 5671,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पाइथनबंधन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनबंधन.md",
-      "sha256": "119967cd87e0f954ae7c2f26ec4376cf21cf8b60e95d7f734c34575349b03691",
-      "bytes": 6361,
+      "sha256": "7c752364706840eed84f7745d5af286ba9a531c86d7093b80cec0d8b04583699",
+      "bytes": 7568,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md"

@@ -359,3 +359,5 @@
 एक्सेल.पुस्तिकालिखो|Write the table into a new .xlsx workbook with a named sheet.
 चित्रण.स्तंभपीएनजी|Create a PNG from two columns of categories and numeric values.
 चित्रण.स्तंभदिखाओ|Display the summary's bar chart below a Jupyter cell.
+पाइथनबंधन.पूर्णांकआव्यूहपाओ|Copy a rectangular 2D NumPy int64 matrix into an independent Bhash पूर्णांक[][] within the shared binary limit.
+पाइथनबंधन.दशमलवआव्यूहपाओ|Copy a rectangular 2D NumPy float64 matrix with finite elements into an independent Bhash दशमलव[][] within the shared binary limit.

@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "class": "पाइगुणन",
+  "functions": [
+    {
+      "name": "अंकगुणन",
+      "module": "numpy",
+      "function": "matmul",
+      "parameters": [
+        {
+          "name": "एक",
+          "type": {
+            "array": "integer",
+            "rank": 2
+          }
+        },
+        {
+          "name": "दो",
+          "type": {
+            "array": "integer",
+            "rank": 2
+          }
+        }
+      ],
+      "result": {
+        "array": "integer",
+        "rank": 2
+      }
+    },
+    {
+      "name": "दशमलवगुणन",
+      "module": "numpy",
+      "function": "matmul",
+      "parameters": [
+        {
+          "name": "एक",
+          "type": {
+            "array": "number",
+            "rank": 2
+          }
+        },
+        {
+          "name": "दो",
+          "type": {
+            "array": "number",
+            "rank": 2
+          }
+        }
+      ],
+      "result": {
+        "array": "number",
+        "rank": 2
+      }
+    }
+  ]
+}

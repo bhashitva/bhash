@@ -96,6 +96,31 @@ class PythonTypedWrapperTest {
     }
 
     @Test
+    void typedNumpyMatricesExecuteAcrossShapesAndBinaryBounds(@TempDir Path temp) throws Exception {
+        requirePython();
+        assumeTrue("1".equals(System.getenv("BHASH_TEST_NUMPY")), "Set BHASH_TEST_NUMPY=1 to opt in");
+        assertEquals(expected("typed-wrappers-matrices"),
+            execute(temp,ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-matrices")).sources()));
+        var example=Path.of("examples/python-matrices");
+        assertEquals(Files.readString(example.resolve("expected.txt")).replace("\r\n","\n"),
+            execute(Files.createDirectories(temp.resolve("example")),ProjectLoader.load(example).sources()));
+    }
+
+    @Test
+    void typedMatricesRejectWrongRankElementsAndNullRows() throws Exception {
+        var generated=ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-matrices")).sources().stream()
+            .filter(s->s.name().endsWith("generated.bhash")).findFirst().orElseThrow();
+        for(String call:List.of("पाइआव्यूह.अंकप्रतिलिपि(नया पूर्णांक[०]);",
+                "पाइआव्यूह.अंकप्रतिलिपि(नया दशमलव[][]{});",
+                "पाइआव्यूह.अंकप्रतिलिपि(नया पूर्णांक[][][]{});",
+                "पाइआव्यूह.अंकप्रतिलिपि(रिक्त);",
+                "पाइआव्यूह.अंकप्रतिलिपि(नया पूर्णांक[][]{रिक्त});")) {
+            var sources=List.of(generated,new SourceFile("main.bhash","फलन मुख्य()->शून्य {"+call+"}",true));
+            assertThrows(CompilationException.class,()->ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM),call);
+        }
+    }
+
+    @Test
     void nullableSignaturesAndOptionalOverloadsRejectIncorrectCalls() throws Exception {
         var generated=ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-nullable")).sources().stream()
             .filter(s->s.name().endsWith("generated.bhash")).findFirst().orElseThrow();

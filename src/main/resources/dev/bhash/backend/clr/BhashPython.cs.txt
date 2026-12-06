@@ -92,7 +92,7 @@ internal static partial class BhashPython {
                 named=true;type=item["type"];
             } else if(named)throw new ArgumentException("Positional Python parameters must precede keywords");
             string kind=text(type);
-            if(kind!="json"&&kind!="handle"&&kind!="int64_array"&&kind!="float64_array")throw new ArgumentException("Invalid Python parameter type");
+            if(kind!="json"&&kind!="handle"&&!isArray(kind))throw new ArgumentException("Invalid Python parameter type");
             parameters.Add(new Parameter(kind,keyword));
         }
         if(receiver&&(parameters.Count==0||parameters[0].Type!="handle"||parameters[0].Keyword!=""))
@@ -173,8 +173,25 @@ internal static partial class BhashPython {
         public void Dispose()=>handle.Dispose();
     }
 #endif
-    private static bool isArray(string kind)=>kind=="int64_array"||kind=="float64_array";
+    private static bool isArray(string kind)=>kind=="int64_array"||kind=="float64_array"||isMatrix(kind);
+    private static bool isMatrix(string kind)=>kind=="int64_matrix"||kind=="float64_matrix";
+    private static bool isInteger(string kind)=>kind.StartsWith("int64_",StringComparison.Ordinal);
+    private static int[] matrixShape<T>(BhashRuntime.BArray<BhashRuntime.BArray<T>> matrix) {
+        if(matrix==null||matrix.size()>MAX_BINARY/8)throw new ArgumentException("Invalid matrix or dimension limit exceeded");
+        int rows=(int)matrix.size();long columns=rows==0?0:matrix.get(0)?.size()??-1;
+        if(columns<0||columns>MAX_BINARY/8||(long)rows*columns>MAX_BINARY/8)throw new ArgumentException("Python matrix binary limit exceeded");
+        for(int r=0;r<rows;r++)if(matrix.get(r)==null||matrix.get(r).size()!=columns)throw new ArgumentException("Expected a rectangular non-null matrix");
+        return new[]{rows,(int)columns};
+    }
+    private static int[] matrixShape(object value,string kind)=>kind=="int64_matrix"&&value is BhashRuntime.BArray<BhashRuntime.BArray<long>> integers?matrixShape(integers)
+        :kind=="float64_matrix"&&value is BhashRuntime.BArray<BhashRuntime.BArray<double>> numbers?matrixShape(numbers):throw new ArgumentException("Expected the declared matrix type");
+    private static BhashRuntime.BArray<BhashRuntime.BArray<T>> matrixResult<T>(BhashRuntime.BArray<T> flat,int rows,int columns,T initial) {
+        var result=new BhashRuntime.BArray<BhashRuntime.BArray<T>>(rows,(BhashRuntime.BArray<T>)null);
+        for(int r=0;r<rows;r++){var row=new BhashRuntime.BArray<T>(columns,initial);for(int c=0;c<columns;c++)row.set(c,flat.get((long)r*columns+c));result.set(r,row);}
+        return result;
+    }
     private static int arrayLength(object value,string kind) {
+        if(isMatrix(kind)){var shape=matrixShape(value,kind);return shape[0]*shape[1];}
         long size=kind=="int64_array"&&value is BhashRuntime.BArray<long> integers?integers.size()
             :kind=="float64_array"&&value is BhashRuntime.BArray<double> numbers?numbers.size():-1;
         if(size<0||size>MAX_BINARY/8)throw new ArgumentException("Invalid array type or Python binary limit exceeded");
@@ -256,13 +273,15 @@ internal static partial class BhashPython {
                     var parameter=binding.Parameters[i];object item;
                     if(isArray(parameter.Type)) {
                         int length=arrayLength(arguments[i],parameter.Type);
-                        item=new Dictionary<string,object>{["array"]=new Dictionary<string,object>{
-                            ["dtype"]=parameter.Type=="int64_array"?"int64":"float64",["length"]=length,["offset"]=offset}};
+                        bool matrix=isMatrix(parameter.Type);int columns=0;
+                        var descriptor=new Dictionary<string,object>{["dtype"]=isInteger(parameter.Type)?"int64":"float64",["offset"]=offset};
+                        if(matrix){var shape=matrixShape(arguments[i],parameter.Type);descriptor["shape"]=shape;columns=shape[1];}else descriptor["length"]=length;
+                        item=new Dictionary<string,object>{["array"]=descriptor};
                         for(int j=0;j<length;j++) {
                             long bits;
-                            if(parameter.Type=="int64_array")bits=((BhashRuntime.BArray<long>)arguments[i]).get(j);
+                            if(isInteger(parameter.Type))bits=matrix?((BhashRuntime.BArray<BhashRuntime.BArray<long>>)arguments[i]).get(j/columns).get(j%columns):((BhashRuntime.BArray<long>)arguments[i]).get(j);
                             else {
-                                double value=((BhashRuntime.BArray<double>)arguments[i]).get(j);
+                                double value=matrix?((BhashRuntime.BArray<BhashRuntime.BArray<double>>)arguments[i]).get(j/columns).get(j%columns):((BhashRuntime.BArray<double>)arguments[i]).get(j);
                                 if(!double.IsFinite(value))throw new ArgumentException("Expected finite float64 array elements");
                                 bits=BitConverter.DoubleToInt64Bits(value);
                             }
@@ -287,15 +306,20 @@ internal static partial class BhashPython {
                 if(isArray(binding.Result)) {
                     try {
                         var descriptor=fields(result);
-                        if(!new HashSet<string>(descriptor.Keys).SetEquals(new[]{"dtype","length"})
-                            ||text(descriptor["dtype"])!=(binding.Result=="int64_array"?"int64":"float64")
+                        bool matrix=isMatrix(binding.Result);int rows=0,columns=0;
+                        if(!new HashSet<string>(descriptor.Keys).SetEquals(new[]{"dtype",matrix?"shape":"length"})
+                            ||text(descriptor["dtype"])!=(isInteger(binding.Result)?"int64":"float64")
                             ||!reply.Header.TryGetProperty("binary",out _))throw new IOException("Invalid Python array descriptor");
-                        int length=byteCount(descriptor["length"],MAX_BINARY/8);
+                        int length;
+                        if(matrix){var shape=descriptor["shape"];if(shape.ValueKind!=JsonValueKind.Array||shape.GetArrayLength()!=2)throw new IOException("Invalid matrix shape");
+                            rows=byteCount(shape[0],MAX_BINARY/8);columns=byteCount(shape[1],MAX_BINARY/8);
+                            if((long)rows*columns>MAX_BINARY/8||rows==0&&columns!=0)throw new IOException("Invalid matrix dimensions");length=rows*columns;
+                        }else length=byteCount(descriptor["length"],MAX_BINARY/8);
                         if(reply.Binary.Length!=length*8)throw new IOException("Python array length mismatch");
-                        if(binding.Result=="int64_array") {
+                        if(isInteger(binding.Result)) {
                             var array=new BhashRuntime.BArray<long>(length,0L);
                             for(int j=0;j<length;j++)array.set(j,BinaryPrimitives.ReadInt64LittleEndian(reply.Binary.AsSpan(j*8,8)));
-                            return array;
+                            return matrix?(object)matrixResult(array,rows,columns,default):array;
                         }else {
                             var array=new BhashRuntime.BArray<double>(length,0.0);
                             for(int j=0;j<length;j++) {
@@ -303,7 +327,7 @@ internal static partial class BhashPython {
                                 if(!double.IsFinite(value))throw new IOException("Invalid non-finite array response");
                                 array.set(j,value);
                             }
-                            return array;
+                            return matrix?(object)matrixResult(array,rows,columns,default):array;
                         }
                     }catch(Exception error) when(error is IOException||error is ArgumentException||error is KeyNotFoundException) {
                         Close();throw new IOException("Invalid Python array response: "+error.Message,error);
@@ -450,6 +474,8 @@ internal static partial class BhashPython {
     internal static string pythonBoundJsonArrays<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,BhashRuntime.BList<object> arrays)=>encode((JsonElement)invokeBound(binding,json,objects,unwrap,"json",arrays));
     internal static BhashRuntime.BArray<long> pythonBoundIntArray<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,BhashRuntime.BList<object> arrays)=>(BhashRuntime.BArray<long>)invokeBound(binding,json,objects,unwrap,"int64_array",arrays);
     internal static BhashRuntime.BArray<double> pythonBoundFloatArray<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,BhashRuntime.BList<object> arrays)=>(BhashRuntime.BArray<double>)invokeBound(binding,json,objects,unwrap,"float64_array",arrays);
+    internal static BhashRuntime.BArray<BhashRuntime.BArray<long>> pythonBoundIntMatrix<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,BhashRuntime.BList<object> arrays)=>(BhashRuntime.BArray<BhashRuntime.BArray<long>>)invokeBound(binding,json,objects,unwrap,"int64_matrix",arrays);
+    internal static BhashRuntime.BArray<BhashRuntime.BArray<double>> pythonBoundFloatMatrix<T>(object binding,string json,BhashRuntime.BList<T> objects,Func<T,object> unwrap,BhashRuntime.BList<object> arrays)=>(BhashRuntime.BArray<BhashRuntime.BArray<double>>)invokeBound(binding,json,objects,unwrap,"float64_matrix",arrays);
     internal static void pythonRelease(object value) { protect(()=> { if(value is not Handle handle)throw new ArgumentException("Expected a Python handle");handle.Owner.Release(handle);return 0; }); }
     private static double calculate(string module,string function,BhashRuntime.BList<double> input)=>protect(()=> {
         var values=new List<double>();foreach(double value in BhashRuntime.instance(input)) {

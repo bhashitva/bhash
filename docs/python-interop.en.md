@@ -111,7 +111,7 @@ for typed scalars, recursive collections, keywords and object operations.
 CLR parity is implemented; the [CLR wrapper guide](python-wrappers.en.md#clr-execution)
 covers deployment, timeouts and tests. Browser/Pyodide support is implemented for the hosted Playground and static browser
 output; see [browser execution](python-wrappers.en.md#browser-execution). Remaining
-milestones include VS Code and Yantra workflows, richer wrapper types and multidimensional arrays.
+milestones include VS Code and Yantra workflows, richer wrapper types and arrays above rank two.
 Development after 0.31.0 adds [nullable wrapper values and optional arguments
 using Python defaults](python-wrappers.en.md#nullable-values-and-python-defaults)
 on JVM, CLR and browser/Pyodide; these additions require matching source versions
@@ -119,8 +119,10 @@ of the generator and compiler.
 The worker currently exposes bounded
 JSON frames. Development also supports [typed 1D NumPy arrays](python-wrappers.en.md#typed-numpy-arrays)
 with a separate 8 MiB copying binary payload in each direction on JVM, CLR and
-browser/Pyodide. The JSON limit stays 1 MiB. Multidimensional/shared-memory arrays
-and finer host capability controls need separate implementations.
+browser/Pyodide. The JSON limit stays 1 MiB. [Typed 2D matrices](python-wrappers.en.md#typed-numpy-matrices) also support
+int64/float64 with the same shared 8 MiB input budget and independent output
+budget, explicit shape checks and a matrix multiplication example. Higher-rank
+and shared-memory arrays and finer host capability controls need separate implementations.
 
 Run the optional integration tests with `BHASH_TEST_PYTHON` set to the
 interpreter path and `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" test`.

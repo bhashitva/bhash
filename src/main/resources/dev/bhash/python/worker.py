@@ -98,7 +98,7 @@ def dispatch_binary(frame, state, providers, binary=b""):
                     raise ValueError("Invalid result shape")
                 validate_result_shape(value, containers)
             if kind in ARRAY_TYPES:
-                value, output = array_result(value, ARRAY_TYPES[kind])
+                value, output = array_result(value, ARRAY_TYPES[kind], 2 if kind.endswith("_matrix") else 1)
             elif kind == "handle":
                 created = state["next_handle"]
                 handles[created] = value

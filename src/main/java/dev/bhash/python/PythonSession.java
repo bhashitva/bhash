@@ -40,7 +40,7 @@ public final class PythonSession implements AutoCloseable {
     public static final int MAX_BINARY = 8 * 1024 * 1024;
     private static final Gson JSON = new GsonBuilder().serializeNulls().create();
 
-    public enum Result { JSON, NUMBER, HANDLE, INT64_ARRAY, FLOAT64_ARRAY }
+    public enum Result { JSON, NUMBER, HANDLE, INT64_ARRAY, FLOAT64_ARRAY, INT64_MATRIX, FLOAT64_MATRIX }
     public enum Operation { CALL, CONSTRUCT, METHOD, GETATTR, SETATTR }
     private static final Pattern IDENTIFIER = Pattern.compile("[A-Za-z_][A-Za-z_0-9]*");
 
@@ -111,7 +111,7 @@ public final class PythonSession implements AutoCloseable {
         }
     }
 
-    public enum Argument { JSON, NUMBER_LIST, HANDLE, INT64_ARRAY, FLOAT64_ARRAY }
+    public enum Argument { JSON, NUMBER_LIST, HANDLE, INT64_ARRAY, FLOAT64_ARRAY, INT64_MATRIX, FLOAT64_MATRIX }
 
     public static final class PythonError extends IOException {
         private PythonError(String message) {
@@ -183,6 +183,22 @@ public final class PythonSession implements AutoCloseable {
         });
     }
 
+    private static boolean arrayKind(Enum<?> kind) { return kind.name().endsWith("_ARRAY") || kind.name().endsWith("_MATRIX"); }
+    private static boolean matrixKind(Enum<?> kind) { return kind.name().endsWith("_MATRIX"); }
+    private static boolean integerKind(Enum<?> kind) { return kind.name().startsWith("INT64_"); }
+    private static int[] matrixShape(Object value, boolean integers) {
+        if (!(integers ? value instanceof long[][] : value instanceof double[][]))
+            throw new IllegalArgumentException("Expected the declared matrix type");
+        var rows=(Object[])value;
+        if(rows.length>MAX_BINARY/8)throw new IllegalArgumentException("Python matrix dimension limit exceeded");
+        int columns=rows.length==0?0:rows[0]==null?-1:java.lang.reflect.Array.getLength(rows[0]);
+        if(columns<0||columns>MAX_BINARY/8||(long)rows.length*columns>MAX_BINARY/8)
+            throw new IllegalArgumentException("Python matrix binary limit exceeded");
+        for(Object row:rows)if(row==null||java.lang.reflect.Array.getLength(row)!=columns)
+            throw new IllegalArgumentException("Expected a rectangular non-null matrix");
+        return new int[]{rows.length,columns};
+    }
+
     public synchronized Object call(Binding binding, Object... arguments)
             throws IOException, InterruptedException {
         if (binding.parameters().size() != arguments.length) {
@@ -192,8 +208,9 @@ public final class PythonSession implements AutoCloseable {
         int total = 0;
         for (int i = 0; i < arguments.length; i++) {
             var kind = binding.parameters().get(i);
-            if (kind == Argument.INT64_ARRAY || kind == Argument.FLOAT64_ARRAY) {
-                int length = kind == Argument.INT64_ARRAY && arguments[i] instanceof long[] values ? values.length
+            if (arrayKind(kind)) {
+                int length = matrixKind(kind) ? java.util.Arrays.stream(matrixShape(arguments[i],integerKind(kind))).reduce(1,(a,b)->a*b)
+                    : kind == Argument.INT64_ARRAY && arguments[i] instanceof long[] values ? values.length
                     : kind == Argument.FLOAT64_ARRAY && arguments[i] instanceof double[] values ? values.length : -1;
                 if (length < 0 || length > (MAX_BINARY - total) / 8)
                     throw new IllegalArgumentException("Invalid array type or Python binary limit exceeded");
@@ -209,11 +226,19 @@ public final class PythonSession implements AutoCloseable {
             var argument = arguments[index];
             var item = new JsonObject();
             var parameter = binding.parameters().get(index);
-            if (parameter == Argument.INT64_ARRAY || parameter == Argument.FLOAT64_ARRAY) {
+            if (arrayKind(parameter)) {
                 var descriptor = new JsonObject();
-                descriptor.addProperty("dtype", parameter == Argument.INT64_ARRAY ? "int64" : "float64");
+                descriptor.addProperty("dtype", integerKind(parameter) ? "int64" : "float64");
                 descriptor.addProperty("offset", binary.position());
-                if (argument instanceof long[] values) {
+                if (matrixKind(parameter)) {
+                    int[] shape=matrixShape(argument,integerKind(parameter));
+                    descriptor.add("shape",JSON.toJsonTree(shape));
+                    if(integerKind(parameter))for(long[] row:(long[][])argument)for(long number:row)binary.putLong(number);
+                    else for(double[] row:(double[][])argument)for(double number:row) {
+                        if(!Double.isFinite(number))throw new IllegalArgumentException("Expected finite float64 matrix elements");
+                        binary.putDouble(number);
+                    }
+                } else if (argument instanceof long[] values) {
                     descriptor.addProperty("length", values.length);
                     for (long value : values) binary.putLong(value);
                 } else {
@@ -259,23 +284,35 @@ public final class PythonSession implements AutoCloseable {
         if (total != 0) request.put("binary", total);
         var reply = exchangeBinary(request, binary.array());
         JsonElement value = reply.header().get("value");
-        if (binding.result() == Result.INT64_ARRAY || binding.result() == Result.FLOAT64_ARRAY) {
+        if (arrayKind(binding.result())) {
             try {
                 var descriptor = value.getAsJsonObject();
-                String expected = binding.result() == Result.INT64_ARRAY ? "int64" : "float64";
-                int length = boundedCount(descriptor.get("length"), MAX_BINARY / 8);
-                if (!descriptor.keySet().equals(java.util.Set.of("dtype", "length"))
+                String expected = integerKind(binding.result()) ? "int64" : "float64";
+                boolean matrix=matrixKind(binding.result());int rows=0,columns=0;
+                int length;
+                if(matrix) {
+                    var shape=descriptor.getAsJsonArray("shape");
+                    if(shape.size()!=2)throw new IllegalArgumentException("Invalid matrix shape");
+                    rows=boundedCount(shape.get(0),MAX_BINARY/8);columns=boundedCount(shape.get(1),MAX_BINARY/8);
+                    long count=(long)rows*columns;
+                    if(count>MAX_BINARY/8||rows==0&&columns!=0)throw new IllegalArgumentException("Invalid matrix dimensions");
+                    length=(int)count;
+                }else length=boundedCount(descriptor.get("length"), MAX_BINARY / 8);
+                if (!descriptor.keySet().equals(java.util.Set.of("dtype", matrix?"shape":"length"))
                         || !expected.equals(descriptor.get("dtype").getAsString()) || reply.binary().length != length * 8
                         || !reply.header().has("binary")) throw new IllegalArgumentException("Invalid array result");
                 var bytes = ByteBuffer.wrap(reply.binary()).order(ByteOrder.LITTLE_ENDIAN);
-                if (binding.result() == Result.INT64_ARRAY) {
-                    var result = new long[length];for (int i = 0; i < length; i++) result[i] = bytes.getLong();return result;
+                if (integerKind(binding.result())) {
+                    var result = new long[length];for (int i = 0; i < length; i++) result[i] = bytes.getLong();
+                    if(matrix) {var output=new long[rows][columns];for(int i=0;i<rows;i++)System.arraycopy(result,i*columns,output[i],0,columns);return output;}
+                    return result;
                 }
                 var result = new double[length];
                 for (int i = 0; i < length; i++) {
                     result[i] = bytes.getDouble();
                     if (!Double.isFinite(result[i])) throw new IllegalArgumentException("Invalid non-finite array response");
                 }
+                if(matrix) {var output=new double[rows][columns];for(int i=0;i<rows;i++)System.arraycopy(result,i*columns,output[i],0,columns);return output;}
                 return result;
             } catch (RuntimeException | IOException error) { close(); throw new IOException("Invalid Python array response", error); }
         }
