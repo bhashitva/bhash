@@ -3961,16 +3961,16 @@
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md",
-      "sha256": "0f6eb36ff6291277da70eebee569c36f0a2f358f1c3ec731178c9a152978ddb7",
-      "bytes": 5650,
+      "sha256": "d6d23a488e61007a1c42c243c1d645581611fc60dba1333c4ad5f061b7dd59fe",
+      "bytes": 5671,
       "status": "paired",
       "language": "en",
       "counterpart": "tutorial/standard-library/reference/types/पाइथनबंधन.md"
     },
     {
       "path": "tutorial/standard-library/reference/types/पाइथनबंधन.md",
-      "sha256": "bbad3a263561deddc3d99268af9466151e9d2a82052a12f9048b5323eb71796d",
-      "bytes": 7520,
+      "sha256": "7c752364706840eed84f7745d5af286ba9a531c86d7093b80cec0d8b04583699",
+      "bytes": 7568,
       "status": "paired",
       "language": "hi",
       "counterpart": "tutorial/standard-library/reference/types/पाइथनबंधन.en.md"

@@ -11,6 +11,8 @@
 सत्य
 सत्य
 सत्य
+सत्य
+सत्य
 ragged
 input-limit
 aggregate-limit

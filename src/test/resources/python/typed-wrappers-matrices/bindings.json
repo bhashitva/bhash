@@ -196,6 +196,52 @@
         }
       ],
       "result": "number"
+    },
+    {
+      "name": "वस्तुबनाओ",
+      "module": "numpy",
+      "function": "asarray",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "array": "integer",
+            "rank": 2
+          }
+        }
+      ],
+      "result": "handle"
+    },
+    {
+      "name": "भरो",
+      "operation": "method",
+      "function": "fill",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        },
+        {
+          "name": "अंक",
+          "type": "integer"
+        }
+      ],
+      "result": "void"
+    },
+    {
+      "name": "वस्तुआव्यूह",
+      "operation": "getattr",
+      "function": "real",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        }
+      ],
+      "result": {
+        "array": "integer",
+        "rank": 2
+      }
     }
   ]
 }
