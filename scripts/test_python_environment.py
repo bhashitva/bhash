@@ -30,6 +30,13 @@ class PythonEnvironmentTest(unittest.TestCase):
     def test_interpreter_minor_is_checked(self):
         with self.assertRaisesRegex(RuntimeError,'interpreter mismatch'):
             self.scope['environment_report']({'version':'3.99','packages':{}})
+    def test_supported_version_spellings_use_installer_equivalence(self):
+        for expected,actual in [('025.0','25.0'),('25','25.0.0'),('01.2RC01.post00.dev000','1.2rc1.post0.dev0')]:
+            with patch.object(importlib.metadata,'version',return_value=actual):
+                self.scope['environment_report']({'packages':{'package':expected}})
+        for actual in ('25.1','25.0rc1','25.0.post0','25.0.dev0','25.0+local'):
+            with patch.object(importlib.metadata,'version',return_value=actual),self.assertRaisesRegex(RuntimeError,'package mismatch'):
+                self.scope['environment_report']({'packages':{'package':'25.0'}})
     def test_worker_frames_environment_errors_and_remains_usable(self):
         state={'handles':{},'next_handle':1}
         bad={'version':1,'op':'environment','environment':{'version':'3.99','packages':{}}}

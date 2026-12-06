@@ -6,12 +6,28 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
+import java.util.regex.Pattern;
+import java.math.BigInteger;
 
 /** Exact project requirements. Also packaged into Python-enabled JVM applications. */
 public record PythonRequirements(String version, SortedMap<String,String> packages, SortedMap<String,String> browser) {
     public static final String ENVIRONMENT=".bhash/python", MARKER="bhash-python.json";
     public static final String RESOURCE="/dev/bhash/python/project.json";
     private static final Gson JSON=new GsonBuilder().disableHtmlEscaping().create();
+    private static final Pattern VERSION=Pattern.compile("([0-9]+(?:\\.[0-9]+)*)(?:(a|b|rc)([0-9]+))?(?:\\.post([0-9]+))?(?:\\.dev([0-9]+))?");
+    public static String canonicalVersion(String value) {
+        if(value==null||value.length()>64)return null;
+        String lower=value.toLowerCase(Locale.ROOT);
+        if(!VERSION.matcher(lower).matches())return null;
+        return Pattern.compile("[0-9]+").matcher(lower).replaceAll(match->new BigInteger(match.group()).toString());
+    }
+    public static boolean versionsEqual(String left,String right){String key=versionKey(left);return key!=null&&key.equals(versionKey(right));}
+    private static String versionKey(String value) {
+        String canonical=canonicalVersion(value);if(canonical==null)return null;
+        var match=VERSION.matcher(canonical);match.matches();var release=new ArrayList<>(List.of(match.group(1).split("\\.")));
+        while(release.size()>1&&release.get(release.size()-1).equals("0"))release.remove(release.size()-1);
+        return String.join(".",release)+canonical.substring(match.end(1));
+    }
     public PythonRequirements {
         version=version==null?"":version;
         if(!version.isEmpty()&&!version.matches("3\\.(?:1[0-9]|[2-9][0-9])"))throw new IllegalArgumentException("python.version must pin CPython major.minor, at least 3.10");
@@ -26,9 +42,10 @@ public record PythonRequirements(String version, SortedMap<String,String> packag
         if(values.size()>64)throw new IllegalArgumentException("At most 64 Python package requirements are supported per target");
         var result=new TreeMap<String,String>();
         values.forEach((key,value)->{
-            if(value==null||value.length()>64||!value.matches("[0-9]+(?:\\.[0-9]+)*(?:(?:a|b|rc)[0-9]+)?(?:\\.post[0-9]+)?(?:\\.dev[0-9]+)?"))
+            String canonical=canonicalVersion(value);
+            if(canonical==null)
                 throw new IllegalArgumentException("Python packages require an exact release version, without URLs, ranges or extras: "+key);
-            if(result.putIfAbsent(name(key),value)!=null)throw new IllegalArgumentException("Duplicate normalized Python package: "+key);
+            if(result.putIfAbsent(name(key),canonical)!=null)throw new IllegalArgumentException("Duplicate normalized Python package: "+key);
         });
         return Collections.unmodifiableSortedMap(result);
     }
@@ -53,7 +70,7 @@ public record PythonRequirements(String version, SortedMap<String,String> packag
         return present?new PythonRequirements(version,desktop,browser):null;
     }
     private static void merge(Map<String,String> result,Map<String,String> values) {
-        values.forEach((name,version)->{var previous=result.putIfAbsent(name,version);if(previous!=null&&!previous.equals(version))throw new IllegalArgumentException("Conflicting Python package versions: "+name);});
+        values.forEach((name,version)->{var previous=result.putIfAbsent(name,version);if(previous!=null&&!versionsEqual(previous,version))throw new IllegalArgumentException("Conflicting Python package versions: "+name);});
     }
     public SortedMap<String,String> browserPackages(){var result=new TreeMap<>(packages);result.putAll(browser);return Collections.unmodifiableSortedMap(result);}
     public JsonObject json(){var value=new JsonObject();value.addProperty("schema",1);value.addProperty("version",version);value.add("packages",JSON.toJsonTree(packages));value.add("browser",JSON.toJsonTree(browser));return value;}

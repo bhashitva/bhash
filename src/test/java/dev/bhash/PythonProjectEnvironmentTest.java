@@ -27,11 +27,14 @@ class PythonProjectEnvironmentTest {
         Files.writeString(directory.resolve("bhash.project"),"name=python-environment\nsources=src\n"+requirements);return directory;
     }
     @Test void validatesExactPinsAndNormalizesDistributionNames(@TempDir Path temp) throws Exception {
-        var root=project(temp,"python.version=3.11\npython.package.Some_Package=1.2.3\npython.browser.package.numpy=2.2.5\n");
+        var root=project(temp,"python.version=3.11\npython.package.Some_Package=01.02.003\npython.browser.package.numpy=2.2.5\n");
         var spec=PythonProjects.requirements(root);
         assertEquals("1.2.3",spec.packages().get("some-package"));assertEquals("2.2.5",spec.browser().get("numpy"));
         assertEquals(spec,PythonRequirements.parse(spec.json().toString()));
         assertEquals(spec,ProjectLoader.load(root).sources().get(0).python());
+        assertTrue(PythonRequirements.versionsEqual("025.0","25.0.0"));
+        assertTrue(PythonRequirements.versionsEqual("01.2RC01.post00.dev000","1.2rc1.post0.dev0"));
+        for(String other:List.of("25.1","25.0rc1","25.0.post0","25.0.dev0","25.0+local"))assertFalse(PythonRequirements.versionsEqual("25.0",other));
         for(String invalid:List.of("python.version=\n","python.version=3.9\n","python.version=>=3.11\n","python.package.numpy=>=2\n",
                 "python.package.numpy=https://example.org/package.whl\n","python.package.numpy=2.2.6\npython.package.NumPy=2.2.6\n",
                 "python.unknown=1\n","python.package.=1.0.0\n","python.package.numpy=1.0.0\npython.package.numpy=2.0.0\n")) {
@@ -79,7 +82,7 @@ class PythonProjectEnvironmentTest {
         var bad=cli("python","doctor",root.toString(),"--target","wasm-browser");
         assertEquals(2,bad.status);assertTrue(bad.output.contains("python.browser.package.numpy=2.2.5"),bad.output);
         assertFalse(Files.exists(root.resolve(".bhash")));
-        Files.writeString(root.resolve("bhash.project"),"name=browser\nsources=src\npython.package.numpy=2.2.6\npython.browser.package.numpy=2.2.5\n");
+        Files.writeString(root.resolve("bhash.project"),"name=browser\nsources=src\npython.package.numpy=2.2.6\npython.browser.package.numpy=02.02.005.0\n");
         assertEquals(0,cli("python","setup",root.toString(),"--target","wasm-browser","--offline").status);
         Path receipt=root.resolve(".bhash/python-browser.json");var before=Files.readString(receipt);
         assertEquals(0,cli("python","doctor",root.toString(),"--target","wasm-browser","--json").status);assertEquals(before,Files.readString(receipt));
@@ -93,7 +96,7 @@ class PythonProjectEnvironmentTest {
     }
     @Test void desktopSetupIsOfflineReusableAndRunsBothManagedTargets(@TempDir Path temp) throws Exception {
         String base=System.getenv("BHASH_TEST_PYTHON");assumeTrue(base!=null&&!base.isBlank(),"Set BHASH_TEST_PYTHON to opt in");
-        var root=project(temp.resolve("project"),"python.version=3.11\npython.package.bhash-env-fixture=1.0.0\n");
+        var root=project(temp.resolve("project"),"python.version=3.11\npython.package.bhash-env-fixture=01.00.000\n");
         Path wheels=Files.createDirectories(temp.resolve("wheels"));wheel(wheels,"1.0.0",false);
         var setup=cli("python","setup",root.toString(),"--python",base,"--offline","--wheelhouse",wheels.toString());
         assertEquals(0,setup.status,setup.output);
@@ -121,6 +124,27 @@ class PythonProjectEnvironmentTest {
         wheel(wheels,"1.0.1",true);
         var broken=cli("python","setup",root.toString(),"--python",base,"--offline","--wheelhouse",wheels.toString());assertEquals(2,broken.status);assertTrue(broken.output.contains("missing"),broken.output);
         assertThrows(IOException.class,()->PythonProjects.requirements(root).ready(root.resolve(PythonRequirements.ENVIRONMENT)));
+        Files.writeString(root.resolve("bhash.project"),"name=empty\nsources=src\npython.version=3.11\n");
+        var emptyDoctor=cli("python","doctor",root.toString(),"--python",executable.toString());assertEquals(2,emptyDoctor.status);assertTrue(emptyDoctor.output.contains("missing-bhash-dependency"),emptyDoctor.output);
+        var emptySetup=cli("python","setup",root.toString(),"--python",base,"--offline");assertEquals(2,emptySetup.status);assertTrue(emptySetup.output.contains("missing-bhash-dependency"),emptySetup.output);
+        assertThrows(IOException.class,()->PythonProjects.requirements(root).ready(root.resolve(PythonRequirements.ENVIRONMENT)));
+        Files.writeString(root.resolve("bhash.project"),"name=recovered\nsources=src\npython.version=3.11\npython.package.bhash-env-fixture=1.0.0\n");
+        var recovered=cli("python","setup",root.toString(),"--python",base,"--offline","--wheelhouse",wheels.toString());assertEquals(0,recovered.status,recovered.output);
+        PythonProjects.requirements(root).ready(root.resolve(PythonRequirements.ENVIRONMENT));
+    }
+    @Test void interruptedVenvRepairsPipAndProbeFailuresInvalidateReadiness(@TempDir Path temp) throws Exception {
+        String base=System.getenv("BHASH_TEST_PYTHON");assumeTrue(base!=null&&!base.isBlank(),"Set BHASH_TEST_PYTHON to opt in");
+        var root=project(temp.resolve("partial"),"python.version=3.11\npython.package.bhash-env-fixture=1.0.0\n");
+        var spec=PythonProjects.requirements(root);Path environment=root.resolve(PythonRequirements.ENVIRONMENT);
+        // This is the interpreter-without-pip state left by failed/interrupted ensurepip.
+        var creation=run(temp,null,base,"-I","-B","-m","venv","--without-pip",environment.toString());assertEquals(0,creation.status,creation.output);
+        Files.writeString(environment.resolve(PythonRequirements.MARKER),"{\"managedBy\":\"bhash-python\",\"ready\":false,\"requirements\":"+spec.desktop()+"}");
+        Path wheels=Files.createDirectories(temp.resolve("wheels"));wheel(wheels,"1.0.0",false);
+        var recovered=cli("python","setup",root.toString(),"--python",base,"--offline","--wheelhouse",wheels.toString());assertEquals(0,recovered.status,recovered.output);
+        spec.ready(environment);
+        Files.writeString(root.resolve("bhash.project"),"name=mismatch\nsources=src\npython.version=3.99\npython.package.bhash-env-fixture=1.0.0\n");
+        var mismatch=cli("python","setup",root.toString(),"--python",base,"--offline","--wheelhouse",wheels.toString());assertEquals(2,mismatch.status);assertTrue(mismatch.output.contains("interpreter mismatch"),mismatch.output);
+        assertThrows(IOException.class,()->spec.ready(environment));
     }
     @Test void setupRefusesUnmanagedEnvironmentsAndDoctorDoesNotCreateThem(@TempDir Path temp) throws Exception {
         var root=project(temp,"python.version=3.11\n");

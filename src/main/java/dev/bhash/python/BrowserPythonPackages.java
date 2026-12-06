@@ -20,7 +20,7 @@ public final class BrowserPythonPackages {
                 var available=packages.getAsJsonObject(entry.getKey());
                 if(available==null)throw new IOException("Python package "+entry.getKey()+" is not bundled with Pyodide "+PYODIDE+"; desktop wheels cannot run in browsers.");
                 String version=available.get("version").getAsString();
-                if(!version.equals(entry.getValue()))throw new IOException("Browser Python package mismatch: "+entry.getKey()+" requires "+entry.getValue()+", Pyodide "+PYODIDE+" provides "+version+". Set python.browser.package."+entry.getKey()+"="+version);
+                if(!PythonRequirements.versionsEqual(version,entry.getValue()))throw new IOException("Browser Python package mismatch: "+entry.getKey()+" requires "+entry.getValue()+", Pyodide "+PYODIDE+" provides "+version+". Set python.browser.package."+entry.getKey()+"="+version);
                 resolved.add(entry.getKey(),available.deepCopy());
             }
             var result=new JsonObject();result.addProperty("schema",1);result.addProperty("pyodide",PYODIDE);result.addProperty("python",catalog.get("python").getAsString());result.add("packages",resolved);return result;

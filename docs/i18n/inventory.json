@@ -1337,16 +1337,16 @@
     },
     {
       "path": "docs/python-interop.en.md",
-      "sha256": "4cee6f60404dd426a2f4c07ca34b94be4ac6d23ff982070418706d3ecb130e77",
-      "bytes": 14565,
+      "sha256": "0ca2b0389ced0e0b29ac4540277ea68b2f05dc4b0a7547c3086cb8cef8bd411c",
+      "bytes": 15118,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-interop.md"
     },
     {
       "path": "docs/python-interop.md",
-      "sha256": "a0dae1ee4760917acc1a60a0d705afe7b9892b26dcdb4fa1d1cc6e9962bfc26c",
-      "bytes": 25232,
+      "sha256": "b19517f7384ca7478eaa5dc69554b5b873f03d0179ef1c1a1fb801e51804ca6a",
+      "bytes": 26356,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-interop.en.md"

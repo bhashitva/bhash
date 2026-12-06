@@ -37,6 +37,9 @@ duplicates, unknown keys, URLs, extras and version ranges are rejected. Up to 64
 requirements per target are supported. Explicit release, prerelease, post and
 development versions are accepted; local/epoch versions are not. Source-library
 requirements are merged, and conflicting interpreter or package pins fail.
+Supported version spellings follow installer equivalence: numeric leading zeros
+and suffix case normalize, and `25`, `25.0` and `25.0.0` compare equally.
+Prerelease, post and development releases remain distinct from a final release.
 If the project already has a Bhash source-package lock, changing its manifest
 also requires the existing explicit `deps lock` workflow.
 
@@ -60,7 +63,8 @@ need other distributions. `pip check` detects missing/incompatible transitive
 dependencies. There are no source builds or manifest lifecycle commands. Setup
 is the only installation command; compilation and doctor do not install or
 download packages. Doctor checks interpreter/version, declared package versions,
-setup state and installed dependency health. `--json` gives a machine-readable
+setup state and all installed dependency health, even with no declared packages.
+Doctor requires pip in the selected desktop interpreter. `--json` gives a machine-readable
 success report; errors return exit code 2 with a diagnostic.
 
 For offline setup, provide compatible wheels for every declared distribution:
@@ -71,7 +75,10 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-
 
 Repeated setup reuses a Bhash-managed environment and applies the declared pins.
 It refuses directories it does not own. Failed installation leaves setup marked
-incomplete; correct the declaration/wheels and rerun setup. Changing the required
+incomplete; correct the declaration/wheels and rerun setup. A retry repairs missing
+pip through CPython's `ensurepip`; if the OS lacks venv/ensurepip support, install
+that OS component and retry. A failed interpreter probe also invalidates readiness
+in an existing managed environment. Changing the required
 Python minor needs a fresh environment: move the old `.bhash/python` aside before
 setup. Existing undeclared packages are not pruned. Pins constrain versions,
 not identical wheel bytes across operating systems; this is not a general pip

@@ -47,10 +47,11 @@ public final class PythonCommands {
                 report.addProperty("downloads","Bundled packages load when the browser program starts; no desktop wheels are installed.");
             }else {
                 Path selected;
-                if(setup)selected=setup(root,requirements,executable,offline,wheels);
-                else selected=requirements.interpreter(root,executable!=null?executable:System.getenv("BHASH_PYTHON"));
-                report=probe(selected.toString(),requirements);
-                if(!requirements.packages().isEmpty())process(List.of(selected.toString(),"-I","-B","-m","pip","--isolated","--disable-pip-version-check","check"),120);
+                if(setup){var result=setup(root,requirements,executable,offline,wheels);selected=result.interpreter();report=result.report();}
+                else {
+                    selected=requirements.interpreter(root,executable!=null?executable:System.getenv("BHASH_PYTHON"));
+                    report=probe(selected.toString(),requirements);health(selected);
+                }
                 report.addProperty("target",target);report.addProperty("interpreter",selected.toString());
             }
             report.addProperty("status","ok");
@@ -65,7 +66,11 @@ public final class PythonCommands {
         if(Files.exists(cache,LinkOption.NOFOLLOW_LINKS)&&(!Files.isDirectory(cache,LinkOption.NOFOLLOW_LINKS)||!cache.toRealPath().startsWith(root.toRealPath())))throw new IOException("Python setup cache must remain inside the project");
         Files.createDirectories(cache);
     }
-    private static Path setup(Path root,PythonRequirements requirements,String requested,boolean offline,Path wheels) throws IOException {
+    private record DesktopSetup(Path interpreter,JsonObject report){}
+    private static void health(Path executable) throws IOException {
+        process(List.of(executable.toString(),"-I","-B","-m","pip","--isolated","--disable-pip-version-check","check"),120);
+    }
+    private static DesktopSetup setup(Path root,PythonRequirements requirements,String requested,boolean offline,Path wheels) throws IOException {
         cache(root);Path environment=root.resolve(PythonRequirements.ENVIRONMENT);
         try(var channel=FileChannel.open(root.resolve(".bhash/python-setup.lock"),StandardOpenOption.CREATE,StandardOpenOption.WRITE)){
             FileLock lock;try{lock=channel.tryLock();}catch(OverlappingFileLockException busy){lock=null;}
@@ -85,18 +90,24 @@ public final class PythonCommands {
                 String base=requested!=null?PythonRequirements.absolute(requested).toString():System.getenv("BHASH_PYTHON");
                 if(base!=null&&!base.isBlank())base=PythonRequirements.absolute(base).toString();
                 else base=System.getProperty("os.name").startsWith("Windows")?"python":"python3";
-                // Probe the base before changing a project; an existing managed venv keeps its interpreter.
+                // Invalidate an owned environment before any operation that can fail.
+                if(exists)stamp(environment,requirements,false);
+                // A new environment probes its base before creating the directory.
                 if(!Files.isRegularFile(executable))probe(base,new PythonRequirements(requirements.version(),new TreeMap<>(),new TreeMap<>()));
                 else if(Files.isRegularFile(executable))probe(executable.toString(),new PythonRequirements(requirements.version(),new TreeMap<>(),new TreeMap<>()));
-                Files.createDirectories(environment);stamp(environment,requirements,false);
+                if(!exists){Files.createDirectories(environment);stamp(environment,requirements,false);}
                 if(!Files.isRegularFile(executable))process(List.of(base,"-I","-B","-m","venv",environment.toString()),300);
+                // A failed/interrupted ensurepip can leave a valid interpreter without pip.
+                String available=process(List.of(executable.toString(),"-I","-B","-c","import importlib.util;print(importlib.util.find_spec('pip') is not None)"),60).strip();
+                if(!available.equals("True"))process(List.of(executable.toString(),"-I","-B","-m","ensurepip","--upgrade"),300);
                 if(!requirements.packages().isEmpty()) {
                     var command=new ArrayList<>(List.of(executable.toString(),"-I","-B","-m","pip","--isolated","--disable-pip-version-check","install","--only-binary=:all:","--no-deps"));
                     if(offline){command.add("--no-index");if(wheels!=null){command.add("--find-links");command.add(wheels.toString());}}
                     requirements.packages().forEach((name,version)->command.add(name+"=="+version));
-                    process(command,600);process(List.of(executable.toString(),"-I","-B","-m","pip","--isolated","--disable-pip-version-check","check"),120);
+                    process(command,600);
                 }
-                probe(executable.toString(),requirements);stamp(environment,requirements,true);return executable;
+                var report=probe(executable.toString(),requirements);health(executable);
+                stamp(environment,requirements,true);return new DesktopSetup(executable,report);
             }
         }
     }
