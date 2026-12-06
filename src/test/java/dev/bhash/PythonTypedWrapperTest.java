@@ -67,6 +67,27 @@ class PythonTypedWrapperTest {
     }
 
     @Test
+    void nullableValuesAndPythonDefaultsExecuteWithStrictTypes(@TempDir Path temp) throws Exception {
+        requirePython();
+        assertEquals(expected("typed-wrappers-nullable"),
+            execute(temp, ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-nullable")).sources()));
+    }
+
+    @Test
+    void nullableSignaturesAndOptionalOverloadsRejectIncorrectCalls() throws Exception {
+        var generated=ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-nullable")).sources().stream()
+            .filter(s->s.name().endsWith("generated.bhash")).findFirst().orElseThrow();
+        for(String call:List.of("पाइवैकल्पिक.अंक();", "पाइवैकल्पिक.पाठबनाओ(१);",
+                "पाइवैकल्पिक.जटिल(रिक्त);", "पाइवैकल्पिक.जटिल(१.०,२.०,३.०);",
+                "पाइवैकल्पिक.क्रमित(नया सूची<पूर्णांक>(),रिक्त);",
+                "पाइवैकल्पिक.निकालो();", "स्थिर अंक:पूर्णांक=पाइवैकल्पिक.अंक(\"null\");")) {
+            var sources=List.of(generated,new SourceFile("main.bhash",
+                "फलन मुख्य()->शून्य {"+call+"}",true));
+            assertThrows(CompilationException.class,()->ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM),call);
+        }
+    }
+
+    @Test
     void typedPandasExampleExecutes(@TempDir Path temp) throws Exception {
         requirePython();
         assumeTrue("1".equals(System.getenv("BHASH_TEST_PANDAS")), "Set BHASH_TEST_PANDAS=1 to opt in");

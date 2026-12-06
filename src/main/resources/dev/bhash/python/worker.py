@@ -52,6 +52,10 @@ def invoke(request, handles, providers):
 def validate_result_shape(value, containers):
     if not containers:
         return
+    if containers[0] == "nullable":
+        if value is not None:
+            validate_result_shape(value, containers[1:])
+        return
     if containers[0] == "map":
         if not isinstance(value, dict) or not all(isinstance(key, str) for key in value):
             raise TypeError("Expected a Python dictionary with text keys")
@@ -85,7 +89,8 @@ def dispatch(frame, state, providers):
             value = invoke(request, handles, providers)
             if "resultShape" in request:
                 containers = request["resultShape"].split("/")
-                if kind != "json" or not 1 <= len(containers) <= 6:
+                if kind != "json" or not 1 <= len(containers) <= 6 or any(
+                        step not in ("list", "map", "nullable") for step in containers):
                     raise ValueError("Invalid result shape")
                 validate_result_shape(value, containers)
             if kind == "handle":

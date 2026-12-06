@@ -168,7 +168,8 @@ The top-level fields are exactly `schema` (integer `1`), `class` (Bhash class na
 and `functions` (nonempty array). Each function requires `name` (Bhash method),
 `function` (Python member), `parameters` and `result`; `module` and `operation`
 depend on the operation. Each parameter requires `name` and `type`, with an
-optional `keyword` specifying the Python keyword name.
+optional `keyword` specifying the Python keyword name and boolean `optional`
+(default false) requesting overloads that omit this trailing parameter.
 
 | Mapping type | Bhash type | Contract |
 | --- | --- | --- |
@@ -178,7 +179,8 @@ optional `keyword` specifying the Python keyword name.
 | `boolean` | `तार्किक` | Boolean only |
 | `{"list":T}` | `सूची<T>` | Non-null list; elements converted and checked recursively |
 | `{"map":T}` | `मानचित्र<पाठ,T>` | Non-null map with text keys; values converted and checked recursively |
-| `json` | `सर्ववस्तु` | Dynamic JSON-compatible value, including null; no inferred shape |
+| `json` | `सर्ववस्तु` (`सर्ववस्तु?` in strict generated files) | Dynamic JSON-compatible value, including null; no inferred shape |
+| `{"nullable":T}` | `T?` | Python `None` ↔ Bhash `रिक्त`; otherwise the usual checked conversion for `T` |
 | `handle` | `पाइथनवस्तु` | Non-null opaque handle in the current Python session |
 | `void` | `शून्य` | Result only; Python must return `None` |
 
@@ -212,10 +214,79 @@ identifiers; each module component follows the same rule.
 For example, `{"name":"उलटा","type":"boolean","keyword":"reverse"}`
 generates a Bhash parameter called `उलटा` passed as Python's `reverse` keyword.
 Keyword handles use the same argument packing as positional handles. Attribute
-operations do not accept keyword parameters. Every generated method requires all
-of its declared parameters. To use a Python default, omit that parameter from
-the mapping. There are no generated overloads, defaults, records, nullable
-types, array types or Python-class-specific handle types in this milestone.
+operations do not accept keyword parameters. Required parameters need values;
+optional parameters generate the overloads described below. To always use a
+Python default, leave that parameter out of the mapping entirely. Records,
+array types and Python-class-specific handle types are not generated.
+
+<a id="nullable-values-and-python-defaults"></a>
+
+## Nullable values and Python defaults
+
+These additions are available in the development source after 0.31.0; the
+published 0.31.0 generator and compiler do not implement them. Use the generator
+and compiler from the same checkout. JVM, desktop CLR and browser/Pyodide use
+the same mapping and generated source.
+
+Wrap `text`, `integer`, `number`, `boolean`, `list` or `map` with
+`{"nullable":T}`. It accepts and returns `None` as `रिक्त`, while non-null values
+retain their existing type, integer-range and finite-number checks. Nullability
+is recursive: `{"list":{"nullable":"integer"}}` allows null elements;
+`{"nullable":{"list":"integer"}}` allows a null list but rejects null elements.
+Map keys remain non-null text. `json` already permits null; wrapping `json`,
+`void`, `handle` or an already nullable type is rejected. Handles remain non-null
+and retain their explicit ownership rules.
+
+Generated files containing nullable types start with `// bhash:null-safety=strict`
+and use nullable dynamic JSON intermediates. Use `nullSafety=strict` in the
+calling project or the same directive at the start of a single-file/browser
+program for static null checks. Guard nullable results or use `??` before passing
+them to a non-null parameter. Combine browser sources with the generated file
+first so the directive remains at the start.
+
+Mark a trailing group of parameters `"optional":true`. The generator emits one
+overload for each supplied prefix, including the full parameter list. Shorter
+overloads send only supplied arguments; Python applies its own defaults.
+The generator never imports the library, inspects signatures or copies default
+values. This works for positional and keyword arguments on `call`, `construct`
+and `method`. Required parameters cannot follow optional ones; receivers and
+attribute parameters cannot be optional. Omit only a trailing suffix: choosing
+arbitrary subsets of optional keywords is not supported. A manifest that marks
+a required Python argument optional fails in Python when that overload is called.
+
+```json
+{"schema":1,"class":"पाइपाठ","functions":[{"name":"बनाओ","module":"builtins","function":"str","parameters":[{"name":"इनपुट","type":{"nullable":"text"},"optional":true}],"result":"text"}]}
+```
+
+```bhash
+// bhash:null-safety=strict
+फलन मुख्य() -> शून्य {
+    लिखो(पाइपाठ.बनाओ() == "");
+    लिखो(पाइपाठ.बनाओ(रिक्त) == "None");
+    लिखो(पाइपाठ.बनाओ("नमस्ते") == "नमस्ते");
+}
+```
+
+All three comparisons print true: omitted, explicit null and a supplied value
+are distinct. The [complete strict project](../src/test/resources/python/typed-wrappers-nullable/bhash.project)
+also covers nested nullable containers, keyword defaults, constructor overloads,
+method omission versus explicit null, invalid results and session recovery.
+`PythonTypedWrapperTest` and `ClrPythonTypedWrapperTest` execute it on desktop;
+`scripts/browser_python_test.cjs` executes it in standalone and prebuilt browser
+hosts, and the hosted Playground smoke test executes the combined source.
+
+From a built checkout, verify generation and compile the same strict project
+for each target. Set `BHASH_PYTHON` before desktop execution; serve the browser
+output over HTTP as described under browser execution.
+
+```sh
+python scripts/generate_python_bindings.py src/test/resources/python/typed-wrappers-nullable/bindings.json --output src/test/resources/python/typed-wrappers-nullable/src/generated.bhash --check
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-nullable --target jvm -o target/python-nullable.jar
+java -jar target/python-nullable.jar
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-nullable --target clr -o target/python-nullable-clr
+dotnet target/python-nullable-clr/BhashProgram.dll
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-nullable --target wasm-browser -o target/python-nullable-web
+```
 
 The standard example exercises keywords, constructors, methods, attributes,
 mixed handle/JSON arguments and recursive collections. The optional pandas
@@ -234,15 +305,17 @@ Callers own every returned handle. Release it with `पाइथनवस्त�
 `अंततः`, including error paths. Input handles are borrowed. Releasing a handle
 drops the bridge reference; it does not call the Python object's `close()`.
 The existing session ownership, 1 MiB protocol frame, 1024-handle and default
-30-second request limits still apply. See [binding cleanup](python-bindings.en.md).
+30-second request limits still apply. Nullable markers count toward the six-level
+mapping/shape depth limit. Each optional parameter adds one overload; generated
+source still has a 1 MiB limit. See [binding cleanup](python-bindings.en.md).
 
 Mappings are trusted code configuration: they select Python operations running
 with the user's permissions. Generation validates structure and identifiers,
 not whether a package provides a member or whether a handle has the expected
 Python class. Those errors occur at execution.
 
-The generator accepts up to 64 methods, 32 parameters per method, six nested
-container levels and 1 MiB each for the manifest and generated source. Duplicate
+The generator accepts up to 64 mapped methods, 32 parameters per method, six nested
+type wrappers (including nullable markers) and 1 MiB each for the manifest and generated source. Duplicate
 JSON keys, unknown fields, duplicate method/parameter/keyword names and
 positional parameters after keywords are rejected. Bhash names must follow the
 repository's NFC identifier profile; keywords, imported/builtin type names and

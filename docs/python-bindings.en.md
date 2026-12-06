@@ -33,12 +33,18 @@ parameter. Choose the entry point that matches the declared result.
 | `पाइथनबंधन.पाठपाओ` | JSON `पाठ` |
 
 Generated wrappers can add optional `resultShape` metadata for `result: "json"`.
-It is a slash-separated chain of one to six container names, `list` or `map`;
+It is a slash-separated chain of one to six steps, `list`, `map` or `nullable`;
 for example `list/map` checks a sequence of dictionaries before JSON encoding.
 `list` accepts Python lists and tuples; `map` requires dictionaries whose keys
 are already text, preventing JSON's numeric-key coercion. Each level checks all
 items or dictionary values. Leaf scalar checks belong to the generated wrapper.
 Omitting this field preserves the existing JSON behavior.
+
+The development version after 0.31.0 adds `nullable`: `None` stops validation
+at that step, while a non-null value must satisfy the remaining steps.
+For example, `list/nullable/map` accepts null list elements and otherwise checks
+text-keyed dictionaries. A nullable outer container is different from nullable
+elements. See [nullable wrappers and defaults](python-wrappers.en.md#nullable-values-and-python-defaults).
 
 <a id="keywords-and-objects"></a>
 

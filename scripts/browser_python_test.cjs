@@ -31,6 +31,8 @@ function build(name,source) {
     assert.equal(result.status,0,`${result.stdout}\n${result.stderr}\n${result.error||''}`);
 }
 build('typed',project);
+const nullableFixture='src/test/resources/python/typed-wrappers-nullable';
+build('nullable',nullableFixture);
 build('numpy','examples/python-browser.bhash');
 const control=path.join(root,'control.bhash');
 fs.writeFileSync(control, `आयात मानक.पाइथन;
@@ -78,6 +80,9 @@ const server=http.createServer((request,response)=>{
         await start('typed');await finished(expected);
         // Run again starts a fresh interpreter, bindings and handle table.
         await page.click('#run');await finished(expected);
+        const nullableExpected=fs.readFileSync(`${nullableFixture}/expected.txt`,'utf8').replaceAll('\r\n','\n');
+        await start('nullable');await finished(nullableExpected);
+        await page.click('#run');await finished(nullableExpected);
         await start('numpy');await finished('3.0\n२.०\n२.०\n०.६६६६६६६६६६६६६६६६\n');
         await start('control','0');await finished('bounded\n3.0\n');
         await start('control','1');
@@ -97,6 +102,6 @@ const server=http.createServer((request,response)=>{
         await page.context().unroute('**/pyodide.mjs');
         await page.click('#run');await finished('bounded\n3.0\n');
         assert.deepEqual(errors,[]);
-        console.log('PASS browser Python typed wrappers, NumPy, limits, recovery, Stop, timeout, loading failure and reset');
+        console.log('PASS browser Python typed wrappers, nullable values, omitted defaults, NumPy, limits, recovery, Stop, timeout, loading failure and reset');
     } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

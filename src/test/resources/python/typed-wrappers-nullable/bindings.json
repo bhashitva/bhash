@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "class": "पाइवैकल्पिक",
+  "functions": [
+    {
+      "name": "अंक",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "जेसनपाठ",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "nullable": "integer"
+      },
+      "module": "json"
+    },
+    {
+      "name": "दशमलवमान",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "जेसनपाठ",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "nullable": "number"
+      },
+      "module": "json"
+    },
+    {
+      "name": "सत्यता",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "जेसनपाठ",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "nullable": "boolean"
+      },
+      "module": "json"
+    },
+    {
+      "name": "पाठमान",
+      "function": "loads",
+      "parameters": [
+        {
+          "name": "जेसनपाठ",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "nullable": "text"
+      },
+      "module": "json"
+    },
+    {
+      "name": "प्रतिलिपि",
+      "function": "deepcopy",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "nullable": {
+              "list": {
+                "nullable": {
+                  "map": {
+                    "nullable": "integer"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "result": {
+        "nullable": {
+          "list": {
+            "nullable": {
+              "map": {
+                "nullable": "integer"
+              }
+            }
+          }
+        }
+      },
+      "module": "copy"
+    },
+    {
+      "name": "संरचना",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "अभिव्यक्ति",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "nullable": {
+          "list": {
+            "nullable": {
+              "map": {
+                "nullable": "integer"
+              }
+            }
+          }
+        }
+      },
+      "module": "builtins"
+    },
+    {
+      "name": "पाठबनाओ",
+      "function": "str",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "nullable": "text"
+          },
+          "optional": true
+        }
+      ],
+      "result": "text",
+      "module": "builtins"
+    },
+    {
+      "name": "क्रमित",
+      "function": "sorted",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "list": "integer"
+          }
+        },
+        {
+          "name": "उलटा",
+          "type": "boolean",
+          "keyword": "reverse",
+          "optional": true
+        }
+      ],
+      "result": {
+        "list": "integer"
+      },
+      "module": "builtins"
+    },
+    {
+      "name": "जटिल",
+      "function": "complex",
+      "parameters": [
+        {
+          "name": "वास्तविक",
+          "type": "number",
+          "optional": true
+        },
+        {
+          "name": "काल्पनिक",
+          "type": "number",
+          "optional": true
+        }
+      ],
+      "result": "handle",
+      "operation": "construct",
+      "module": "builtins"
+    },
+    {
+      "name": "वास्तविक",
+      "function": "real",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        }
+      ],
+      "result": "number",
+      "operation": "getattr"
+    },
+    {
+      "name": "काल्पनिक",
+      "function": "imag",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        }
+      ],
+      "result": "number",
+      "operation": "getattr"
+    },
+    {
+      "name": "मानचित्रबनाओ",
+      "function": "dict",
+      "parameters": [],
+      "result": "handle",
+      "operation": "construct",
+      "module": "builtins"
+    },
+    {
+      "name": "निकालो",
+      "function": "pop",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        },
+        {
+          "name": "कुंजी",
+          "type": "text"
+        },
+        {
+          "name": "वैकल्पिक",
+          "type": {
+            "nullable": "text"
+          },
+          "optional": true
+        }
+      ],
+      "result": {
+        "nullable": "text"
+      },
+      "operation": "method"
+    }
+  ]
+}

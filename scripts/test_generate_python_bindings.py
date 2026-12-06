@@ -21,7 +21,7 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
              "parameters": [{"name": "इनपुट", "type": "number"}], "result": "number"}]}
 
     def test_checked_in_sources_are_reproducible(self):
-        for name in ("typed-wrappers", "typed-wrappers-pandas"):
+        for name in ("typed-wrappers", "typed-wrappers-pandas", "typed-wrappers-nullable"):
             root = EXAMPLES / name
             schema = generator.load(root / "bindings.json")
             self.assertEqual((root / "src/generated.bhash").read_text(encoding="utf-8"), generator.generate(schema))
@@ -33,6 +33,25 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
         self.schema["functions"][0]["module"] = "missing_python_package_for_offline_generation"
         self.assertIn("सार्वजनिक साझा फलन वर्गमूल(इनपुट: दशमलव)", generator.generate(self.schema))
         self.assertNotIn("missing_python_package_for_offline_generation", sys.modules)
+
+    def test_nullable_types_reject_unrepresentable_or_redundant_wrappers(self):
+        for kind in ({"nullable":"void"},{"nullable":"handle"},{"nullable":"json"},
+                     {"nullable":{"nullable":"text"}},{"list":{"nullable":"handle"}}):
+            schema=copy.deepcopy(self.schema)
+            schema["functions"][0]["result"]=kind
+            with self.subTest(kind=kind),self.assertRaises(ValueError):generator.generate(schema)
+
+    def test_optional_parameters_must_be_a_boolean_trailing_suffix(self):
+        for parameters in ([dict(name="एक",type="number",optional=1)],
+                           [dict(name="एक",type="number",optional=None)],
+                           [dict(name="एक",type="number",optional=True),dict(name="दो",type="number")]):
+            schema=copy.deepcopy(self.schema);schema["functions"][0]["parameters"]=parameters
+            with self.subTest(parameters=parameters),self.assertRaises(ValueError):generator.generate(schema)
+        for operation in ("method","getattr","setattr"):
+            params=[dict(name="वस्तु",type="handle",optional=True)]
+            if operation=="setattr":params=[dict(name="वस्तु",type="handle"),dict(name="इनपुट",type="text",optional=True)]
+            schema=dict(schema=1,**{"class":"पाइजाँच"},functions=[dict(name="लो",function="value",operation=operation,parameters=params,result="void" if operation=="setattr" else "text")])
+            with self.subTest(operation=operation),self.assertRaises(ValueError):generator.generate(schema)
 
     def test_invalid_names_and_injection_are_rejected(self):
         for name in ("", "x; लिखो(1)", "मान", "सरणी", "बाइटबफ़र", "जेसन", "आंतरिकपाइ_लिख0", "e\u0301", "x\u200dy"):
@@ -100,7 +119,8 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
             def run(*extra): return subprocess.run(command + list(extra), capture_output=True, timeout=20)
             self.assertNotEqual(0, run("--check").returncode)
             self.assertFalse(output.exists())
-            self.assertEqual(0, run().returncode)
+            generated = run()
+            self.assertEqual(0, generated.returncode, generated.stderr.decode('utf-8', errors='replace'))
             self.assertEqual(0, run("--check").returncode)
             original = output.read_bytes()
             output.write_bytes(original + b"// drift\n")
