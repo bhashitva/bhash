@@ -94,6 +94,9 @@ public final class JvmCompiler {
                     Files.copy(input, helper);
                 }
                 copyPythonRuntime(classes);
+                copyRuntimeClass(dev.bhash.python.PythonRequirements.class,classes);
+                var requirements=dev.bhash.python.PythonProjects.requirements(sources);
+                if(requirements!=null)Files.writeString(classes.resolve("dev/bhash/python/project.json"),requirements.json()+"\n");
                 javaFiles.add(helper);
             }
             if(java.contains("dev.bhash.ffi.NativeModules")){

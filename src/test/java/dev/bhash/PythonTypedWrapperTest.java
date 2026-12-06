@@ -107,6 +107,13 @@ class PythonTypedWrapperTest {
     }
 
     @Test
+    void projectRequirementsAreEmbeddedAndCheckedOnExecution(@TempDir Path temp) throws Exception {
+        requirePython();
+        assumeTrue("1".equals(System.getenv("BHASH_TEST_PANDAS")), "Use the pinned plotting environment with packaging==25.0");
+        assertEquals(expected("project-environment"),execute(temp,ProjectLoader.load(EXAMPLES.resolve("project-environment")).sources()));
+    }
+
+    @Test
     void typedMatricesRejectWrongRankElementsAndNullRows() throws Exception {
         var generated=ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-matrices")).sources().stream()
             .filter(s->s.name().endsWith("generated.bhash")).findFirst().orElseThrow();

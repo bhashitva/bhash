@@ -78,6 +78,11 @@ public final class ClrCompiler {
                     if(runtime==null)throw new IOException("Missing CLR Python runtime source");
                     Files.copy(runtime,work.resolve("BhashPython.cs"));
                 }
+                var requirements=dev.bhash.python.PythonProjects.requirements(sources);
+                if(requirements!=null){
+                    project=project.replace("</ItemGroup>","<EmbeddedResource Include=\"PythonProject.json\" LogicalName=\"BhashPython.project\" /></ItemGroup>");
+                    Files.writeString(work.resolve("PythonProject.json"),requirements.json()+"\n");
+                }
                 var worker=new java.io.ByteArrayOutputStream();
                 for(String name:dev.bhash.python.PythonSession.WORKER_RESOURCES) {
                     try(var resource=ClrCompiler.class.getResourceAsStream("/dev/bhash/python/"+name)) {

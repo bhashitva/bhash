@@ -47,6 +47,11 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/multi-file -
 
 ## पैकेज और निर्यात घोषणाएँ (Packages and Exported Declarations)
 
+पाइथन लेने वाली परियोजना `python.version`, ठीक `python.package.<distribution>`
+संस्करण और `python.browser.package.<distribution>` बदलाव भी दे सकती है।
+[परियोजना पाइथन setup और doctor](python-interop.md#project-python-environments) देखें।
+ये भाष के स्रोत-संकुल निर्भरता से अलग हैं और संकलन में कुछ स्थापित नहीं करते।
+
 फ़ाइल ठीक एक पैकेज घोषणा से शुरू हो सकती है:
 
 ```text

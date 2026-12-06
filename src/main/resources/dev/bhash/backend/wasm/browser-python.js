@@ -6,17 +6,29 @@ const utf8 = new TextEncoder();
 export async function preparePython(setModuleImports) {
     const config = await fetch(new URL('./python-config.json', import.meta.url));
     if (!config.ok) throw new Error('Missing browser Python configuration');
-    if (!(await config.json()).enabled) return;
+    const configuration=await config.json();
+    if (!configuration.enabled) return;
     self.postMessage({type:'loading', message:'Loading Python / पाइथन लोड हो रहा है…'});
     const {loadPyodide} = await import(pythonBase + 'pyodide.mjs');
     const python = await loadPyodide({indexURL:pythonBase, stdout:()=>{}, stderr:()=>{}});
     self.postMessage({type:'loading', message:'Loading NumPy / NumPy लोड हो रहा है…'});
-    await python.loadPackage('numpy');
+    const requirements=configuration.environment;
+    if(requirements && python.version!==requirements.pyodide)throw new Error('Python runtime does not match the project Pyodide version');
+    const requested=Object.values(requirements?.packages??{}).map(value=>value.load);
+    await python.loadPackage([...new Set(['numpy',...requested])]);
     const response = await fetch(new URL('./python-worker.py', import.meta.url));
     if (!response.ok) throw new Error('Missing browser Python protocol');
     const scope = python.toPy({__name__:'bhash_browser'});
     python.runPython(await response.text(), {globals:scope});
     python.runPython('_browser_state = {"handles": {}, "next_handle": 1}', {globals:scope});
+    if(requirements) {
+        const packages=Object.fromEntries(Object.entries(requirements.packages).map(([name,value])=>[name,value.version]));
+        const expected=python.toPy({version:'',packages});
+        try {
+            try {scope.set('_browser_environment',expected);python.runPython('environment_report(_browser_environment); None',{globals:scope});}
+            finally {scope.delete('_browser_environment');expected.destroy();}
+        } catch(error) {scope.destroy();throw error;}
+    }
     let closed = false, disposed = false;
     setModuleImports('bhash-python', {
         exchange(request, input, output) {

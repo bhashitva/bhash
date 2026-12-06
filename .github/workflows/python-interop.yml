@@ -58,6 +58,8 @@ jobs:
       - name: Validate typed wrapper generation and checked-in source
         shell: bash
         run: python -m unittest discover -s scripts -p test_generate_python_bindings.py
+      - name: Validate Python environment inspection protocol
+        run: python -m unittest discover -s scripts -p test_python_environment.py
       - shell: bash
         run: |
           python scripts/setup_python_interop.py target/python-ci --plot
@@ -67,7 +69,7 @@ jobs:
             python_path="$PWD/target/python-ci/bin/python"
           fi
           printf 'BHASH_TEST_PYTHON=%s\nBHASH_TEST_NUMPY=1\nBHASH_TEST_PANDAS=1\n' "$python_path" >> "$GITHUB_ENV"
-      - run: mvn --batch-mode --no-transfer-progress "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" package
+      - run: mvn --batch-mode --no-transfer-progress "-Dtest=PythonProjectEnvironmentTest,PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" package
       - shell: bash
         run: |
           if [[ "$RUNNER_OS" == Windows ]]; then
@@ -75,6 +77,10 @@ jobs:
           else
             interpreter=target/python-ci/bin/python
           fi
+          java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --python "$BHASH_TEST_PYTHON" --target jvm
+          java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --python "$BHASH_TEST_PYTHON" --target clr
+          java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --target wasm-browser --offline
+          java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target wasm-browser
           "$interpreter" -m unittest discover -s scripts -p test_python_arrays.py
           "$interpreter" scripts/test_excel_interop.py
           curl --fail --retry 3 --silent --show-error -o target/NotoSansDevanagari.ttf 'https://raw.githubusercontent.com/google/fonts/a3ce071dcb9e6fee84b92523b8064a9eee8742ad/ofl/notosansdevanagari/NotoSansDevanagari%5Bwdth%2Cwght%5D.ttf'

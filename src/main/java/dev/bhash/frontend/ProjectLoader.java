@@ -101,7 +101,7 @@ public final class ProjectLoader {
             Path previous = logicalPaths.putIfAbsent(logical, path);
             if (previous != null)
                 throw new IOException("[BH6002] इन स्रोत फ़ाइलों के नाम एक ही पहचान दर्शाते हैं। — " + previous + " / " + path);
-            sources.add(new SourceFile(path.toString(),read(path,overlays),metadata.strictNulls()));
+            sources.add(new SourceFile(path.toString(),read(path,overlays),metadata.strictNulls(),null,metadata.python()));
         }
         var paths = new ArrayList<Path>(files);
         Path binding = metadata.foreignPath();
@@ -109,7 +109,7 @@ public final class ProjectLoader {
             if(Files.size(binding)>262144)throw new IOException("[BH8101] बाहरी संहिता का अनुबंध 256 KiB से बड़ा है।");
             String text=read(binding,overlays);
             var foreign=dev.bhash.ffi.ForeignManifest.parse(text,false).at(root);
-            paths.add(binding);sources.add(new SourceFile(binding.toString(),text,metadata.strictNulls(),foreign));manifests.add(binding);
+            paths.add(binding);sources.add(new SourceFile(binding.toString(),text,metadata.strictNulls(),foreign,metadata.python()));manifests.add(binding);
             for(var artifact:foreign.artifacts()) {
                 manifests.add(root.resolve(artifact.path()));manifests.add(root.resolve(artifact.license()));
             }

@@ -36,6 +36,49 @@ internal static partial class BhashPython {
     private static readonly object SessionGate = new object();
     private static Session current;
 
+#if !BHASH_BROWSER
+    private static JsonElement? projectRequirements() {
+        using var input=typeof(BhashPython).Assembly.GetManifestResourceStream("BhashPython.project");
+        if(input==null)return null;
+        using var document=JsonDocument.Parse(input);return document.RootElement.Clone();
+    }
+    private static bool sameRequirements(JsonElement left,JsonElement right) {
+        var a=fields(left);var b=fields(right);
+        if(a.Count!=4||b.Count!=2||text(a["version"])!=text(b["version"]))return false;
+        foreach(string key in new[]{"packages"}) {
+            var x=fields(a[key]);var y=fields(b[key]);if(x.Count!=y.Count)return false;
+            foreach(var item in x)if(!y.TryGetValue(item.Key,out var value)||text(item.Value)!=text(value))return false;
+        }
+        return true;
+    }
+    private static string configuredInterpreter(JsonElement? requirements) {
+        string selected=Environment.GetEnvironmentVariable("BHASH_PYTHON");
+        if(!string.IsNullOrWhiteSpace(selected))return selected;
+        if(requirements==null)throw new ArgumentException("Set BHASH_PYTHON to the absolute path of a trusted CPython interpreter.");
+        string start=Environment.GetEnvironmentVariable("BHASH_PYTHON_PROJECT");
+        if(string.IsNullOrWhiteSpace(start))start=AppContext.BaseDirectory;
+        if(!Path.IsPathFullyQualified(start)||!Directory.Exists(start))throw new IOException("Invalid Python project location");
+        for(var directory=new DirectoryInfo(start);directory!=null;directory=directory.Parent) {
+            string environment=Path.Combine(directory.FullName,".bhash","python");
+            if(!Directory.Exists(environment)){
+                if(File.Exists(Path.Combine(directory.FullName,"bhash.project")))break;
+                continue;
+            }
+            string marker=Path.Combine(environment,"bhash-python.json");
+            if(!File.Exists(marker)||new FileInfo(marker).Length>65536)throw new IOException("Python environment is unmanaged; run bhash python setup.");
+            try {
+                if(new FileInfo(marker).LinkTarget!=null)throw new IOException("Python environment marker must not be a symbolic link");
+                using var document=JsonDocument.Parse(File.ReadAllText(marker,UTF8));var value=document.RootElement;
+                if(text(value.GetProperty("managedBy"))!="bhash-python"||value.GetProperty("ready").ValueKind!=JsonValueKind.True
+                    ||!sameRequirements(requirements.Value,value.GetProperty("requirements")))throw new IOException("Python environment is incomplete or requirements changed; run bhash python setup.");
+            }catch(Exception error) when(error is KeyNotFoundException||error is JsonException||error is InvalidOperationException||error is ArgumentException) {
+                throw new IOException("Invalid Python environment marker; run bhash python setup.",error);
+            }
+            return Path.Combine(environment,OperatingSystem.IsWindows()?"Scripts":"bin",OperatingSystem.IsWindows()?"python.exe":"python");
+        }
+        throw new IOException("Python environment is missing; run bhash python setup or set BHASH_PYTHON.");
+    }
+#endif
     private static T protect<T>(Func<T> action) {
         try { return action(); }
         catch (BhashRuntime.BException) { throw; }
@@ -223,7 +266,8 @@ internal static partial class BhashPython {
 #endif
         internal Session() {
 #if !BHASH_BROWSER
-            string executable=Environment.GetEnvironmentVariable("BHASH_PYTHON");
+            var requirements=projectRequirements();
+            string executable=configuredInterpreter(requirements);
             if(string.IsNullOrWhiteSpace(executable))throw new ArgumentException("Set BHASH_PYTHON to the absolute path of a trusted CPython interpreter.");
             if(!Path.IsPathFullyQualified(executable)||!File.Exists(executable))throw new ArgumentException("Expected an absolute path to CPython");
             string configured=Environment.GetEnvironmentVariable("BHASH_PYTHON_TIMEOUT_MS");timeout=30000;
@@ -252,6 +296,11 @@ internal static partial class BhashPython {
                 try { var buffer=new byte[4096];while(await process.StandardError.BaseStream.ReadAsync(buffer)!=0){} }
                 catch(Exception error) when(error is IOException||error is ObjectDisposedException||error is InvalidOperationException){}
             });
+            if(requirements!=null) {
+                try {Exchange(new Dictionary<string,object>{["version"]=1,["op"]="environment",["environment"]=new Dictionary<string,object>{
+                    ["version"]=requirements.Value.GetProperty("version"),["packages"]=requirements.Value.GetProperty("packages")}});}
+                catch{Close();throw;}
+            }
 #endif
         }
         internal object Call(Binding binding, object[] arguments) {

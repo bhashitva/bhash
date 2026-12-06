@@ -4,7 +4,9 @@ package dev.bhash.frontend;
 import java.util.Objects;
 
 /** One independently parsed UTF-8 compilation unit. */
-public record SourceFile(String name, String text, boolean strictNulls, dev.bhash.ffi.ForeignManifest foreign) {
+public record SourceFile(String name, String text, boolean strictNulls, dev.bhash.ffi.ForeignManifest foreign,
+        dev.bhash.python.PythonRequirements python) {
+    public SourceFile(String name,String text,boolean strictNulls,dev.bhash.ffi.ForeignManifest foreign) {this(name,text,strictNulls,foreign,null);}
     public SourceFile(String name,String text,boolean strictNulls) { this(name,text,strictNulls,null); }
     public SourceFile(String name,String text) { this(name,text,false); }
     public SourceFile { Objects.requireNonNull(name); Objects.requireNonNull(text);strictNulls|=strictDirective(text); }

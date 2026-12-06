@@ -35,7 +35,7 @@ import java.util.concurrent.TimeoutException;
 
 /** One opt-in CPython process for trusted local code. Closing cancels in-flight work. */
 public final class PythonSession implements AutoCloseable {
-    public static final List<String> WORKER_RESOURCES = List.of("files.py", "excel.py", "plot.py", "arrays.py", "worker.py");
+    public static final List<String> WORKER_RESOURCES = List.of("files.py", "excel.py", "plot.py", "environment.py", "arrays.py", "worker.py");
     private static final int MAX_FRAME = 1_048_576;
     public static final int MAX_BINARY = 8 * 1024 * 1024;
     private static final Gson JSON = new GsonBuilder().serializeNulls().create();
@@ -148,11 +148,27 @@ public final class PythonSession implements AutoCloseable {
     private volatile boolean closed;
 
     public static PythonSession openConfigured() throws IOException {
-        String interpreter = System.getenv("BHASH_PYTHON");
-        if (interpreter == null || interpreter.isBlank())
-            throw new IOException("Set BHASH_PYTHON to the absolute path of a trusted CPython interpreter.");
-        long timeout = Long.parseLong(System.getProperty("bhash.python.timeoutMillis", "30000"));
-        return new PythonSession(Path.of(interpreter), Duration.ofMillis(timeout));
+        var requirements=PythonRequirements.embedded();
+        Path application;
+        try{application=Path.of(PythonSession.class.getProtectionDomain().getCodeSource().getLocation().toURI());if(!Files.isDirectory(application))application=application.getParent();}
+        catch(java.net.URISyntaxException error){throw new IOException("Cannot locate the Python-enabled application",error);}
+        String override=System.getenv("BHASH_PYTHON"),project=System.getenv("BHASH_PYTHON_PROJECT");
+        if((override==null||override.isBlank())&&project!=null&&!project.isBlank()){
+            application=Path.of(project);if(!application.isAbsolute()||!Files.isDirectory(application))throw new IOException("Invalid Python project location");
+        }
+        return openConfigured(requirements,application,override);
+    }
+
+    public static PythonSession openConfigured(PythonRequirements requirements,Path application,String override) throws IOException {
+        if(requirements==null&&(override==null||override.isBlank()))throw new IOException("Set BHASH_PYTHON to the absolute path of a trusted CPython interpreter.");
+        Path interpreter=requirements==null?PythonRequirements.absolute(override==null?"":override):requirements.interpreter(application,override);
+        long timeout=Long.parseLong(System.getProperty("bhash.python.timeoutMillis","30000"));
+        var worker=new PythonSession(interpreter,Duration.ofMillis(timeout));
+        try {
+            if(requirements!=null)worker.exchange(Map.of("version",1,"op","environment","environment",requirements.desktop()));
+            return worker;
+        }catch(IOException|RuntimeException error){worker.close();throw error;}
+        catch(InterruptedException interrupted){worker.close();Thread.currentThread().interrupt();throw new IOException("Python environment inspection interrupted",interrupted);}
     }
 
     public PythonSession(Path executable, Duration timeout) throws IOException {

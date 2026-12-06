@@ -117,6 +117,9 @@ public final class PrebuiltBrowserHost {
     }
 
     void compile(String code, Path output) throws IOException, CompilationException {
+        compile(code,output,null);
+    }
+    void compile(String code, Path output, dev.bhash.python.PythonRequirements requirements) throws IOException, CompilationException {
         Path destination=output.toAbsolutePath().normalize();
         Path existing=destination;
         while(!Files.exists(existing,LinkOption.NOFOLLOW_LINKS)) {
@@ -147,7 +150,7 @@ public final class PrebuiltBrowserHost {
                     +(shared?"\"/browser-host/"+id+"/\"":"\"./\"")+";\nexport const reportRunning="+shared+";\n");
             for(String asset:List.of("index.html","main.js"))WasmCompiler.resource("/dev/bhash/backend/wasm/"+asset,stage.resolve(asset));
             WasmCompiler.resource("/dev/bhash/backend/wasm/prebuilt-worker.js",stage.resolve("worker.js"));
-            WasmCompiler.pythonAssets(code,stage);
+            WasmCompiler.pythonAssets(code,stage,requirements);
             Licensing.copyTo(stage);
             Files.writeString(stage.resolve(".bhash-wasm-output"),WasmCompiler.manifest(stage));
             WasmCompiler.install(stage,destination);

@@ -47,11 +47,13 @@ public final class WasmCompiler {
 
     public void compile(List<SourceFile> sources, Path output) throws IOException, CompilationException {
         long started = System.nanoTime();
+        var requirements=dev.bhash.python.PythonProjects.requirements(sources);
+        if(requirements!=null)dev.bhash.python.BrowserPythonPackages.resolve(requirements);
         String code = ManagedEmitter.emitForBrowser(sources);
         long emitted = System.nanoTime();
         String host = System.getenv("BHASH_BROWSER_HOST");
         if (host != null && !host.isBlank()) {
-            PrebuiltBrowserHost.open(Path.of(host)).compile(code, output);
+            PrebuiltBrowserHost.open(Path.of(host)).compile(code, output,requirements);
             return;
         }
         Path destination = output.toAbsolutePath().normalize();
@@ -124,7 +126,7 @@ public final class WasmCompiler {
             }
             for (String asset : List.of("index.html", "main.js", "worker.js"))
                 resource("/dev/bhash/backend/wasm/" + asset, stage.resolve(asset));
-            pythonAssets(code,stage);
+            pythonAssets(code,stage,requirements);
             Licensing.copyTo(stage);
             Files.writeString(stage.resolve(MARKER), manifest(stage), StandardCharsets.UTF_8);
             install(stage, destination);
@@ -135,12 +137,18 @@ public final class WasmCompiler {
     }
 
     static void pythonAssets(String code,Path stage) throws IOException,CompilationException {
+        pythonAssets(code,stage,null);
+    }
+
+    static void pythonAssets(String code,Path stage,dev.bhash.python.PythonRequirements requirements) throws IOException,CompilationException {
         boolean enabled=code.startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER);
-        Files.writeString(stage.resolve("python-config.json"),"{\"enabled\":"+enabled+"}\n");
+        var config=new com.google.gson.JsonObject();config.addProperty("enabled",enabled);
+        if(requirements!=null)config.add("environment",dev.bhash.python.BrowserPythonPackages.resolve(requirements));
+        Files.writeString(stage.resolve("python-config.json"),config+"\n");
         resource("/dev/bhash/backend/wasm/browser-python.js",stage.resolve("browser-python.js"));
         if(enabled) {
             try(var output=Files.newOutputStream(stage.resolve("python-worker.py"))) {
-                for(String name:List.of("arrays.py","worker.py")) {
+                for(String name:List.of("environment.py","arrays.py","worker.py")) {
                     try(var input=WasmCompiler.class.getResourceAsStream("/dev/bhash/python/"+name)) {
                         if(input==null)throw new IOException("Missing browser Python resource: "+name);
                         input.transferTo(output);output.write('\n');
