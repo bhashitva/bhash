@@ -1,0 +1,24 @@
+सत्य ४
+https example.org /भारत सत्य
+सत्य ४०४
+सत्य असत्य असत्य
+सत्य सत्य
+सत्य २ सत्य सत्य
+सत्य २
+२ ३
+tuple-error
+tuple-error
+tuple-error
+tuple-error
+tuple-error
+tuple-error
+tuple-error
+tuple-error
+tuple-error
+enum-error
+enum-type-error
+namedtuple-error
+४ २००
+schema-error
+schema-error
+schema-error

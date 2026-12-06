@@ -21,7 +21,7 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
              "parameters": [{"name": "इनपुट", "type": "number"}], "result": "number"}]}
 
     def test_checked_in_sources_are_reproducible(self):
-        for name in ("typed-wrappers", "typed-wrappers-pandas", "typed-wrappers-nullable", "typed-wrappers-arrays", "typed-wrappers-matrices", "typed-wrappers-records", "matrix-example"):
+        for name in ("typed-wrappers", "typed-wrappers-pandas", "typed-wrappers-nullable", "typed-wrappers-arrays", "typed-wrappers-matrices", "typed-wrappers-records", "typed-wrappers-tuples-enums", "matrix-example"):
             root = ROOT / "examples/python-matrices" if name == "matrix-example" else EXAMPLES / name
             schema = generator.load(root / "bindings.json")
             self.assertEqual((root / "src/generated.bhash").read_text(encoding="utf-8"), generator.generate(schema))
@@ -52,11 +52,45 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
 
     def test_unused_records_are_validated_and_expansion_is_bounded(self):
         schema=copy.deepcopy(self.schema)
-        schema['records']=[{'name':'Data','fields':[{'name':'field','python':'field','type':{'record':'Missing'}}]}]
+        schema['records']=[{'name':'डेटा','fields':[{'name':'फ़ील्ड','python':'field','type':{'record':'Missing'}}]}]
         with self.assertRaises(ValueError):generator.generate(schema)
-        schema['records']=[{'name':f'R{i}','fields':[{'name':f'f{j}','python':f'f{j}',
-            'type':{'record':f'R{i+1}'} if i<4 else 'integer'} for j in range(8)]} for i in range(5)]
+        schema['records']=[{'name':f'अभिलेख{i}','fields':[{'name':f'फ़ील्ड{j}','python':f'f{j}',
+            'type':{'record':f'अभिलेख{i+1}'} if i<4 else 'integer'} for j in range(8)]} for i in range(5)]
         with self.assertRaisesRegex(ValueError,'512 nodes'):generator.generate(schema)
+
+    def test_tuple_namedtuple_and_enum_declarations_are_explicit_and_bounded(self):
+        base=generator.load(EXAMPLES/'typed-wrappers-tuples-enums/bindings.json')
+        invalid=[]
+        def change(edit):
+            schema=copy.deepcopy(base);edit(schema);invalid.append(schema)
+        change(lambda s:s['records'][0].update(kind='unknown'))
+        change(lambda s:s['records'][0]['fields'][0].update(python='x'))
+        change(lambda s:s['records'][0].update(fields=[]))
+        change(lambda s:s['records'][1].pop('module'))
+        change(lambda s:s['records'][1].update(module='bad..module'))
+        change(lambda s:s['records'][1].update(**{'class':'a.b'}))
+        change(lambda s:s['enums'][0].update(name=s['records'][0]['name']))
+        change(lambda s:s['enums'][0].update(members=[]))
+        change(lambda s:s['enums'][0].update(members=65*[s['enums'][0]['members'][0]]))
+        change(lambda s:s.update(enums=33*[s['enums'][0]]))
+        change(lambda s:s['enums'][0]['members'][1].update(python='OK'))
+        change(lambda s:s['enums'][0]['members'][1].update(name='सफल'))
+        change(lambda s:s['enums'][0]['members'][0].update(python='a.b'))
+        change(lambda s:s['functions'][0].update(result={'enum':'Missing'}))
+        change(lambda s:s['records'][0]['fields'][0].update(type={'record':'उत्तर'}))
+        for schema in invalid:
+            with self.subTest(schema=schema),self.assertRaises(ValueError):generator.generate(schema)
+
+    def test_argument_shapes_follow_optional_overloads_and_do_not_import_targets(self):
+        schema=generator.load(EXAMPLES/'typed-wrappers-tuples-enums/bindings.json')
+        functions=generator.validate(schema)
+        defaults=[binding for name,_,_,binding in functions if name=='सत्यहै']
+        self.assertEqual(2,len(defaults));self.assertNotIn('argumentShapes',defaults[0])
+        self.assertEqual(1,len(json.loads(defaults[1]['argumentShapes'])))
+        for definition in schema['enums']:
+            definition['module']='missing_python_enum_module'
+        self.assertIn('missing_python_enum_module',generator.generate(schema))
+        self.assertNotIn('missing_python_enum_module',sys.modules)
 
     def test_array_rank_is_explicit_and_bounded(self):
         for rank in (0,3,-1,True,2.0,"2",None):
@@ -92,7 +126,7 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
             with self.subTest(operation=operation),self.assertRaises(ValueError):generator.generate(schema)
 
     def test_invalid_names_and_injection_are_rejected(self):
-        for name in ("", "x; लिखो(1)", "मान", "सरणी", "बाइटबफ़र", "जेसन", "आंतरिकपाइ_लिख0", "e\u0301", "x\u200dy"):
+        for name in ("", "Reading", "_नाम", "x; लिखो(1)", "मान", "सरणी", "बाइटबफ़र", "जेसन", "आंतरिकपाइ_लिख0", "e\u0301", "x\u200dy"):
             with self.subTest(name=name):
                 schema = copy.deepcopy(self.schema)
                 schema["class"] = name

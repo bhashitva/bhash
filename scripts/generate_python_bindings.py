@@ -41,8 +41,7 @@ def identifier(value):
         raise ValueError(f"reserved wrapper identifier: {value}")
     for index, char in enumerate(value):
         point = ord(char)
-        ascii_name = char == "_" or "A" <= char <= "Z" or "a" <= char <= "z" or index > 0 and "0" <= char <= "9"
-        if not ascii_name and not any(lo <= point <= hi for lo, hi in PROFILE["start" if index == 0 else "continue"]):
+        if not any(lo <= point <= hi for lo, hi in PROFILE["start" if index == 0 else "continue"]):
             raise ValueError(f"unsupported wrapper identifier: {value!r}")
     return value
 
@@ -64,16 +63,25 @@ def value_type(value, depth=0, nested=False, records=None, trail=(), budget=None
         if nested and value in ("handle", "void"):
             raise ValueError("handles and void cannot be nested in JSON containers")
         return (value,)
+    if isinstance(value, dict) and set(value) == {"enum"}:
+        name = value["enum"]
+        definition = records.get(("enum", name)) if isinstance(name, str) and records is not None else None
+        if definition is None:
+            raise ValueError(f"unknown wrapper enum: {name!r}")
+        return ("enum", name, definition["module"], definition["class"],
+                tuple((m["name"], m["python"]) for m in definition["members"]))
     if isinstance(value, dict) and set(value) == {"record"}:
         name = value["record"]
         if not isinstance(name, str) or records is None or name not in records:
             raise ValueError(f"unknown wrapper record: {name!r}")
         if name in trail:
             raise ValueError("recursive wrapper records are not supported")
-        fields = tuple((field["name"], field["python"],
+        definition = records[name]
+        form = definition.get("kind", "record")
+        fields = tuple((field["name"], field.get("python", str(i)),
                         value_type(field["type"], depth + 1, True, records, trail + (name,), budget))
-                       for field in records[name])
-        return ("record", name, fields)
+                       for i, field in enumerate(definition["fields"]))
+        return (form, name, fields) + ((definition["module"], definition["class"]) if form == "namedtuple" else ())
     if isinstance(value, dict) and set(value) in ({"array"}, {"array", "rank"}):
         if nested or value["array"] not in ("integer", "number"):
             raise ValueError("arrays require a top-level integer or number element type")
@@ -91,7 +99,7 @@ def value_type(value, depth=0, nested=False, records=None, trail=(), budget=None
 
 
 def bhash_type(kind, json_type="सर्ववस्तु"):
-    if kind[0] == "record":
+    if kind[0] in ("record", "tuple", "namedtuple", "enum"):
         return kind[1]
     if kind[0] in ("array", "matrix"):
         return bhash_type(kind[1], json_type) + ("[][]" if kind[0] == "matrix" else "[]")
@@ -121,39 +129,93 @@ def record_definitions(schema):
     if not isinstance(definitions, list) or len(definitions) > 32:
         raise ValueError("expected at most 32 wrapper records")
     records = {}
-    for definition in definitions:
-        keys(definition, ("name", "fields"))
+    enums = schema.get("enums", [])
+    if not isinstance(enums, list) or len(enums) > 32:
+        raise ValueError("expected at most 32 wrapper enums")
+    type_names = {schema["class"]}
+    for definition in enums:
+        keys(definition, ("name", "module", "class", "members"))
         name = identifier(definition["name"])
-        if name == schema["class"] or name in records:
+        if name in type_names:
             raise ValueError(f"duplicate wrapper type: {name}")
+        type_names.add(name)
+        python_target(definition)
+        members = definition["members"]
+        if not isinstance(members, list) or not 1 <= len(members) <= 64:
+            raise ValueError("expected 1 to 64 enum members")
+        names, python_names = set(), set()
+        for member in members:
+            keys(member, ("name", "python"))
+            bname, pname = identifier(member["name"]), python_name(member["python"])
+            if bname in names or pname in python_names:
+                raise ValueError("duplicate enum member name")
+            names.add(bname); python_names.add(pname)
+        records[("enum", name)] = definition
+    for definition in definitions:
+        form = definition.get("kind", "record") if isinstance(definition, dict) else None
+        if form not in ("record", "tuple", "namedtuple"):
+            raise ValueError("record kind must be record, tuple or namedtuple")
+        keys(definition, ("name", "fields", "module", "class") if form == "namedtuple" else ("name", "fields"), ("kind",))
+        if form == "namedtuple":
+            python_target(definition)
+        name = identifier(definition["name"])
+        if name in type_names:
+            raise ValueError(f"duplicate wrapper type: {name}")
+        type_names.add(name)
         fields = definition["fields"]
         if not isinstance(fields, list) or not 1 <= len(fields) <= 32:
             raise ValueError("expected 1 to 32 record fields")
         names, python_names = set(), set()
         for field in fields:
-            keys(field, ("name", "python", "type"))
-            bname, pname = identifier(field["name"]), python_name(field["python"])
+            keys(field, ("name", "type") if form == "tuple" else ("name", "python", "type"))
+            bname = identifier(field["name"])
+            pname = bname if form == "tuple" else python_name(field["python"])
             if bname in names or pname in python_names:
                 raise ValueError("duplicate record field name")
             names.add(bname)
             python_names.add(pname)
-        records[name] = fields
+        records[name] = definition
     # Validate unused declarations too; forward references are allowed, cycles are not.
     for name in records:
-        value_type({"record": name}, records=records)
+        if isinstance(name, str):
+            value_type({"record": name}, records=records)
     return records
+
+
+def python_target(definition):
+    module = definition["module"]
+    if not isinstance(module, str):
+        raise ValueError("expected a Python module")
+    for part in module.split("."):
+        python_name(part)
+    python_name(definition["class"])
 
 
 def structured_shape(kind):
     if kind[0] == "record":
         return {"record": {python: structured_shape(child) for _, python, child in kind[2]}}
+    if kind[0] == "tuple":
+        return {"tuple": [structured_shape(child) for _, _, child in kind[2]]}
+    if kind[0] == "namedtuple":
+        return {"namedtuple": {"module": kind[3], "class": kind[4],
+                               "fields": {python: structured_shape(child) for _, python, child in kind[2]}}}
+    if kind[0] == "enum":
+        return {"enum": {"module": kind[2], "class": kind[3], "members": [python for _, python in kind[4]]}}
     if kind[0] in ("list", "map", "nullable"):
         return {kind[0]: structured_shape(kind[1])}
     return kind[0]
 
 
+def needs_input_shape(kind):
+    if kind[0] in ("tuple", "namedtuple", "enum"):
+        return True
+    if kind[0] == "record":
+        return any(needs_input_shape(child) for _, _, child in kind[2])
+    return kind[0] in ("list", "map", "nullable") and needs_input_shape(kind[1])
+
+
 def validate(schema):
-    keys(schema, ("schema", "class", "functions"), ("records",))
+    keys(schema, ("schema", "class", "functions"), ("records", "enums"))
     if type(schema["schema"]) is not int or schema["schema"] != 1:
         raise ValueError("expected wrapper schema 1")
     identifier(schema["class"])
@@ -235,7 +297,7 @@ def validate(schema):
         while leaf[0] in ("list", "map", "nullable"):
             containers.append(leaf[0])
             leaf = leaf[1]
-        if leaf[0] == "record":
+        if leaf[0] in ("record", "tuple", "namedtuple", "enum"):
             shape = structured_shape(result)
             # Bound expansion for shared subrecords as well as the source manifest.
             if len(literal(shape).encode("utf-8")) > 16_384:
@@ -247,8 +309,15 @@ def validate(schema):
             wire = wire_type(kind)
             binding["parameters"].append(wire if keyword is None else {"name": keyword, "type": wire})
         for count in range(required, len(parameters) + 1):
+            overload = {**binding, "parameters": binding["parameters"][:count]}
+            shapes = [structured_shape(kind) if needs_input_shape(kind) else None for _, kind, _ in parameters[:count]]
+            if any(shape is not None for shape in shapes):
+                text = literal(shapes)
+                if len(text.encode("utf-8")) > 16_384:
+                    raise ValueError("argument shapes exceed 16 KiB")
+                overload["argumentShapes"] = text
             functions.append((name, parameters[:count], result,
-                              {**binding, "parameters": binding["parameters"][:count]}))
+                              overload))
     return functions
 
 
@@ -260,7 +329,7 @@ def generate(schema):
     def register(kind):
         if kind[0] in ("array", "matrix"):
             return
-        if kind[0] == "record":
+        if kind[0] in ("record", "tuple", "namedtuple"):
             for _, _, child in kind[2]:
                 register(child)
         elif len(kind) == 2:
@@ -273,12 +342,12 @@ def generate(schema):
             register(kind)
         register(result)
     for name in records:
-        register(value_type({"record": name}, records=records))
+        register(value_type({"record": name} if isinstance(name, str) else {"enum": name[1]}, records=records))
 
     def helper(mode, kind):
         return f"{PREFIX}{mode}{kinds[kind]}"
 
-    strict_mode = any(kind[0] in ("nullable", "record") for kind in kinds) or any(
+    strict_mode = any(kind[0] in ("nullable", "record", "tuple", "namedtuple", "enum") for kind in kinds) or any(
         result[0] in ("array", "matrix") or any(t[0] in ("array", "matrix") for _, t, _ in parameters)
         for _, parameters, result, _ in functions)
     json_type = "सर्ववस्तु?" if strict_mode else "सर्ववस्तु"
@@ -295,9 +364,11 @@ def generate(schema):
         lines.insert(0, "// bhash:null-safety=strict")
     declarations = []
     for kind in kinds:
-        if kind[0] == "record":
+        if kind[0] in ("record", "tuple", "namedtuple"):
             fields = ", ".join(f"{n}: {typename(t)}" for n, _, t in kind[2])
             declarations.append(f"सार्वजनिक अभिलेख {kind[1]}({fields});")
+        elif kind[0] == "enum":
+            declarations.append(f"सार्वजनिक परिगणना {kind[1]} {{ " + ", ".join(n for n, _ in kind[4]) + " }")
     lines[-2:-2] = declarations + ([""] if declarations else [])
     for name, parameters, result, binding in functions:
         binary = result[0] in ("array", "matrix") or any(t[0] in ("array", "matrix") for _, t, _ in parameters)
@@ -352,7 +423,27 @@ def generate(schema):
                     lines.append(f"        यदि (प्रकारहै<पूर्णांक>({value})) {{ लौटाओ परिवर्तित<दशमलव>(परिवर्तित<पूर्णांक>({value})); }}")
                 lines += [f'        यदि (!प्रकारहै<{typ}>({value})) {{ फेंको नया अपवाद("Python wrapper expected {name}"); }}',
                           f"        लौटाओ परिवर्तित<{typ}>({value});"]
-            elif name == "record":
+            elif name == "enum":
+                for member, python in kind[4]:
+                    condition = f"{value} == {typ}.{member}" if encode else f"{value} == {literal(python)}"
+                    returned = literal(python) if encode else f"{typ}.{member}"
+                    lines.append(f"        यदि ({condition}) {{ लौटाओ {returned}; }}")
+                lines.append(f'        फेंको नया अपवाद("Python wrapper expected mapped enum {typ}");')
+            elif name == "tuple":
+                if encode:
+                    lines += [f'        यदि ({value} == रिक्त) {{ फेंको नया अपवाद("Python wrapper expected non-null tuple {typ}"); }}',
+                              f"        स्थिर {PREFIX}फल = नया सूची<{json_type}>();"]
+                    for field, _, child in kind[2]:
+                        lines.append(f"        {PREFIX}फल.जोड़ो({helper(mode, child)}({value}.{field}));")
+                    lines.append(f"        लौटाओ {PREFIX}फल;")
+                else:
+                    raw = "सूची<सर्ववस्तु>"
+                    lines += [f'        यदि (!प्रकारहै<{raw}>({value})) {{ फेंको नया अपवाद("Python wrapper expected tuple {typ}"); }}',
+                              f"        स्थिर {PREFIX}कच्चा = परिवर्तित<{raw}>({value});",
+                              f'        यदि ({PREFIX}कच्चा.आकार != {len(kind[2])}) {{ फेंको नया अपवाद("Python wrapper tuple arity mismatch"); }}']
+                    args = ", ".join(f"{helper(mode, child)}({PREFIX}कच्चा[{i}])" for i, (_, _, child) in enumerate(kind[2]))
+                    lines.append(f"        लौटाओ नया {typ}({args});")
+            elif name in ("record", "namedtuple"):
                 raw = "मानचित्र<पाठ,सर्ववस्तु>"
                 if encode:
                     lines += [f'        यदि ({value} == रिक्त) {{ फेंको नया अपवाद("Python wrapper expected non-null record {kind[1]}"); }}',

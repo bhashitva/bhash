@@ -26,7 +26,7 @@ internal static partial class BhashPython {
     };
     private sealed record Parameter(string Type, string Keyword);
     private sealed record Binding(string Module, string Function, string Operation, Parameter[] Parameters,
-                                  string Result, string Shape);
+                                  string Result, string Shape, JsonElement[] ArgumentShapes=null);
     private sealed class Handle {
         internal readonly Session Owner;
         internal readonly long Id;
@@ -115,7 +115,7 @@ internal static partial class BhashPython {
             throw new ArgumentException("Unknown Python binding operation");
         bool receiver=operation=="method"||operation=="getattr"||operation=="setattr";
         var keys=new HashSet<string>(data.Keys,StringComparer.Ordinal);
-        keys.Remove("operation");keys.Remove("resultShape");
+        keys.Remove("operation");keys.Remove("resultShape");keys.Remove("argumentShapes");
         if(!keys.SetEquals(receiver?new[]{"function","parameters","result"}:new[]{"module","function","parameters","result"}))
             throw new ArgumentException("Invalid fields for the Python binding operation");
         string module=receiver?"":text(data["module"]), function=text(data["function"]), result=text(data["result"]);
@@ -155,7 +155,23 @@ internal static partial class BhashPython {
                 foreach(string container in containers)if(container!="map"&&container!="list"&&container!="nullable")throw new ArgumentException("Result shape steps must be list, map or nullable");
             }
         }
-        return new Binding(module,function,operation,parameters.ToArray(),result,shape);
+        JsonElement[] argumentShapes=null;
+        if(data.TryGetValue("argumentShapes",out var argumentMetadata)) {
+            string value=text(argumentMetadata);
+            if(value.Length==0||UTF8.GetByteCount(value)>16_384)throw new ArgumentException("Invalid argument shapes");
+            using var argumentDocument=JsonDocument.Parse(value);
+            var array=argumentDocument.RootElement;
+            if(array.ValueKind!=JsonValueKind.Array||array.GetArrayLength()!=parameters.Count)throw new ArgumentException("Expected one shape per Python parameter");
+            argumentShapes=new JsonElement[parameters.Count];
+            for(int i=0;i<parameters.Count;i++) {
+                argumentShapes[i]=array[i].Clone();
+                if(array[i].ValueKind!=JsonValueKind.Null) {
+                    if(parameters[i].Type!="json")throw new ArgumentException("Shapes require JSON arguments");
+                    int budget=0;ValidateRecordShape(array[i],0,ref budget);
+                }
+            }
+        }
+        return new Binding(module,function,operation,parameters.ToArray(),result,shape,argumentShapes);
     }
     private static void ValidateRecordShape(JsonElement shape,int depth,ref int budget) {
         if(depth>6||++budget>512)throw new ArgumentException("Structured result shape exceeds limits");
@@ -168,14 +184,30 @@ internal static partial class BhashPython {
         if(!entries.MoveNext())throw new ArgumentException("Invalid structured result shape");
         var entry=entries.Current;
         if(entries.MoveNext())throw new ArgumentException("Invalid structured result shape");
-        if(entry.Name=="record") {
-            if(entry.Value.ValueKind!=JsonValueKind.Object)throw new ArgumentException("Invalid record fields");
+        var child=entry.Value;
+        if(entry.Name=="namedtuple"||entry.Name=="enum") {
+            var target=fields(child);string field=entry.Name=="namedtuple"?"fields":"members";
+            if(!new HashSet<string>(target.Keys).SetEquals(new[]{"module","class",field}))throw new ArgumentException("Invalid structured Python target fields");
+            foreach(string part in text(target["module"]).Split('.'))name(part);
+            name(text(target["class"]));child=target[field];
+            if(entry.Name=="enum") {
+                if(child.ValueKind!=JsonValueKind.Array||child.GetArrayLength()<1||child.GetArrayLength()>64)throw new ArgumentException("Invalid enum members");
+                var members=new HashSet<string>(StringComparer.Ordinal);
+                foreach(var item in child.EnumerateArray()) {string member=text(item);name(member);if(!members.Add(member))throw new ArgumentException("Invalid enum members");}
+                return;
+            }
+        }
+        if(entry.Name=="record"||entry.Name=="namedtuple") {
+            if(child.ValueKind!=JsonValueKind.Object)throw new ArgumentException("Invalid record fields");
             int count=0;var names=new HashSet<string>(StringComparer.Ordinal);
-            foreach(var field in entry.Value.EnumerateObject()) {
+            foreach(var field in child.EnumerateObject()) {
                 if(++count>32||!Identifier.IsMatch(field.Name)||!names.Add(field.Name))throw new ArgumentException("Invalid record fields");
                 ValidateRecordShape(field.Value,depth+1,ref budget);
             }
             if(count==0)throw new ArgumentException("Invalid record fields");
+        } else if(entry.Name=="tuple") {
+            if(child.ValueKind!=JsonValueKind.Array||child.GetArrayLength()<1||child.GetArrayLength()>32)throw new ArgumentException("Invalid tuple fields");
+            foreach(var field in child.EnumerateArray())ValidateRecordShape(field,depth+1,ref budget);
         } else if(entry.Name=="list"||entry.Name=="map"||entry.Name=="nullable") {
             ValidateRecordShape(entry.Value,depth+1,ref budget);
         } else throw new ArgumentException("Invalid structured result kind");
@@ -352,7 +384,7 @@ internal static partial class BhashPython {
                     ["args"]=positional,["kwargs"]=keywords,["result"]=binding.Result
                 };
                 for(int i=0;i<arguments.Length;i++) {
-                    var parameter=binding.Parameters[i];object item;
+                    var parameter=binding.Parameters[i];Dictionary<string,object> item;
                     if(isArray(parameter.Type)) {
                         int length=arrayLength(arguments[i],parameter.Type);
                         bool matrix=isMatrix(parameter.Type);int columns=0;
@@ -377,6 +409,7 @@ internal static partial class BhashPython {
                         if(arguments[i] is not JsonElement value)throw new ArgumentException("Expected a JSON value");
                         item=new Dictionary<string,object>{["value"]=value};
                     }
+                    if(binding.ArgumentShapes!=null&&binding.ArgumentShapes[i].ValueKind!=JsonValueKind.Null)item["shape"]=binding.ArgumentShapes[i];
                     if(i==0&&(binding.Operation=="method"||binding.Operation=="getattr"||binding.Operation=="setattr"))
                         request["receiver"]=((Handle)arguments[i]).Id;
                     else if(parameter.Keyword.Length==0)positional.Add(item);

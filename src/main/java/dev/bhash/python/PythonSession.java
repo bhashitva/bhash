@@ -46,7 +46,11 @@ public final class PythonSession implements AutoCloseable {
 
     /** Empty keyword names mark positional parameters; object operations take the receiver first. */
     public record Binding(String module, String function, List<Argument> parameters, Result result,
-                          Operation operation, List<String> keywordNames, String resultShape) {
+                          Operation operation, List<String> keywordNames, String resultShape, String argumentShapes) {
+        public Binding(String module, String function, List<Argument> parameters, Result result,
+                       Operation operation, List<String> keywordNames, String resultShape) {
+            this(module, function, parameters, result, operation, keywordNames, resultShape, "");
+        }
         public Binding(String module, String function, List<Argument> parameters, Result result,
                        Operation operation, List<String> keywordNames) {
             this(module, function, parameters, result, operation, keywordNames, "");
@@ -63,6 +67,21 @@ public final class PythonSession implements AutoCloseable {
             parameters = List.copyOf(parameters);
             Objects.requireNonNull(result);
             Objects.requireNonNull(operation);
+            Objects.requireNonNull(argumentShapes);
+            if (!argumentShapes.isEmpty()) {
+                if (argumentShapes.getBytes(StandardCharsets.UTF_8).length > 16_384)
+                    throw new IllegalArgumentException("Argument shapes exceed 16 KiB");
+                var shapes = JsonParser.parseString(argumentShapes);
+                if (!shapes.isJsonArray() || shapes.getAsJsonArray().size() != parameters.size())
+                    throw new IllegalArgumentException("Expected one shape per Python parameter");
+                for (int i = 0; i < parameters.size(); i++) {
+                    var shape = shapes.getAsJsonArray().get(i);
+                    if (!shape.isJsonNull()) {
+                        if (parameters.get(i) != Argument.JSON) throw new IllegalArgumentException("Shapes require JSON arguments");
+                        validateRecordShape(shape, 0, new int[]{0});
+                    }
+                }
+            }
             Objects.requireNonNull(resultShape);
             if (!resultShape.isEmpty()) {
                 if (resultShape.startsWith("{")) {
@@ -127,15 +146,46 @@ public final class PythonSession implements AutoCloseable {
         if (!shape.isJsonObject() || shape.getAsJsonObject().size() != 1)
             throw new IllegalArgumentException("Invalid structured result shape");
         var entry = shape.getAsJsonObject().entrySet().iterator().next();
-        if (entry.getKey().equals("record")) {
-            if (!entry.getValue().isJsonObject()) throw new IllegalArgumentException("Invalid record fields");
-            var fields = entry.getValue().getAsJsonObject();
+        String kind = entry.getKey();
+        JsonElement child = entry.getValue();
+        if (kind.equals("namedtuple") || kind.equals("enum")) {
+            if (!child.isJsonObject()) throw new IllegalArgumentException("Invalid structured Python type");
+            var target = child.getAsJsonObject();
+            String field = kind.equals("namedtuple") ? "fields" : "members";
+            if (!target.keySet().equals(java.util.Set.of("module", "class", field)))
+                throw new IllegalArgumentException("Invalid structured Python target fields");
+            for (String key : List.of("module", "class")) {
+                var name = target.get(key);
+                if (!name.isJsonPrimitive() || !name.getAsJsonPrimitive().isString())
+                    throw new IllegalArgumentException("Invalid structured Python target");
+                for (String part : (key.equals("module") ? name.getAsString().split("\\.", -1) : new String[]{name.getAsString()}))
+                    if (!IDENTIFIER.matcher(part).matches()) throw new IllegalArgumentException("Invalid structured Python target");
+            }
+            child = target.get(field);
+            if (kind.equals("enum")) {
+                if (!child.isJsonArray() || child.getAsJsonArray().size() < 1 || child.getAsJsonArray().size() > 64)
+                    throw new IllegalArgumentException("Invalid enum members");
+                var names = new HashSet<String>();
+                for (var name : child.getAsJsonArray())
+                    if (!name.isJsonPrimitive() || !name.getAsJsonPrimitive().isString()
+                            || !IDENTIFIER.matcher(name.getAsString()).matches() || !names.add(name.getAsString()))
+                        throw new IllegalArgumentException("Invalid enum members");
+                return;
+            }
+        }
+        if (kind.equals("record") || kind.equals("namedtuple")) {
+            if (!child.isJsonObject()) throw new IllegalArgumentException("Invalid record fields");
+            var fields = child.getAsJsonObject();
             if (fields.size() < 1 || fields.size() > 32) throw new IllegalArgumentException("Invalid record fields");
             for (var field : fields.entrySet()) {
                 if (!IDENTIFIER.matcher(field.getKey()).matches()) throw new IllegalArgumentException("Invalid record field name");
                 validateRecordShape(field.getValue(), depth + 1, budget);
             }
-        } else if (List.of("list", "map", "nullable").contains(entry.getKey())) {
+        } else if (kind.equals("tuple")) {
+            if (!child.isJsonArray() || child.getAsJsonArray().size() < 1 || child.getAsJsonArray().size() > 32)
+                throw new IllegalArgumentException("Invalid tuple fields");
+            for (var field : child.getAsJsonArray()) validateRecordShape(field, depth + 1, budget);
+        } else if (List.of("list", "map", "nullable").contains(kind)) {
             validateRecordShape(entry.getValue(), depth + 1, budget);
         } else throw new IllegalArgumentException("Invalid structured result kind");
     }
@@ -269,6 +319,7 @@ public final class PythonSession implements AutoCloseable {
         JsonObject receiver = null;
         boolean object = binding.operation() == Operation.METHOD || binding.operation() == Operation.GETATTR
             || binding.operation() == Operation.SETATTR;
+        var argumentShapes = binding.argumentShapes().isEmpty() ? null : JsonParser.parseString(binding.argumentShapes()).getAsJsonArray();
         for (int index = 0; index < arguments.length; index++) {
             var argument = arguments[index];
             var item = new JsonObject();
@@ -314,6 +365,7 @@ public final class PythonSession implements AutoCloseable {
                 throw new IllegalArgumentException("Expected a JSON value");
             }
             String name = binding.keywordNames().get(index);
+            if (argumentShapes != null && !argumentShapes.get(index).isJsonNull()) item.add("shape", argumentShapes.get(index));
             if (object && index == 0) receiver = item;
             else if (name.isEmpty()) encoded.add(item);
             else keywords.put(name, item);

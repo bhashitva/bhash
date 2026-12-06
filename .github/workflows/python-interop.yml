@@ -62,6 +62,8 @@ jobs:
         run: python -m unittest discover -s scripts -p test_python_environment.py
       - name: Validate structured record conversion and bounded worker errors
         run: python -m unittest discover -s scripts -p test_python_records.py
+      - name: Validate tuple and enum input/output conversion
+        run: python -m unittest discover -s scripts -p test_python_tuples_enums.py
       - shell: bash
         run: |
           python scripts/setup_python_interop.py target/python-ci --plot

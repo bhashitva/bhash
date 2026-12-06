@@ -81,6 +81,27 @@ class PythonTypedWrapperTest {
     }
 
     @Test
+    void tuplesNamedTuplesAndEnumsConvertNestedNullableValues(@TempDir Path temp) throws Exception {
+        requirePython();
+        assertEquals(expected("typed-wrappers-tuples-enums"),
+            execute(temp,ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-tuples-enums")).sources()));
+    }
+
+    @Test
+    void tupleAndEnumSignaturesRejectWrongRecordsNumbersAndNull() throws Exception {
+        var generated=ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-tuples-enums")).sources().stream()
+            .filter(s->s.name().endsWith("generated.bhash")).findFirst().orElseThrow();
+        for(String call:List.of("पाइप्रकार.अंक(२००);", "पाइप्रकार.अंक(रिक्त);",
+                "पाइप्रकार.पतापाठ(नया खंड(१.०,२));", "पाइप्रकार.पतापाठ(रिक्त);",
+                "स्थिर फल:पूर्णांक=पाइप्रकार.स्थिति(२००);")) {
+            var sources=List.of(generated,new SourceFile("main.bhash","फलन मुख्य()->शून्य {"+call+"}",true));
+            assertThrows(CompilationException.class,()->ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM),call);
+        }
+        assertTrue(ManagedEmitter.emitForBrowser(ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-tuples-enums")).sources())
+            .startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER));
+    }
+
+    @Test
     void namedRecordsRejectMapsWrongRecordsAndNullAtCompileTime() throws Exception {
         var generated=ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-records")).sources().stream()
             .filter(s->s.name().endsWith("generated.bhash")).findFirst().orElseThrow();
