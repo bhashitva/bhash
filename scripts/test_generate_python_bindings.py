@@ -76,6 +76,8 @@ class PythonWrapperGeneratorTest(unittest.TestCase):
         change(lambda s:s['enums'][0]['members'][1].update(python='OK'))
         change(lambda s:s['enums'][0]['members'][1].update(name='सफल'))
         change(lambda s:s['enums'][0]['members'][0].update(python='a.b'))
+        change(lambda s:s['enums'][0]['members'][0].update(name='नाम'))
+        change(lambda s:s['enums'][0]['members'][0].update(name='अंक'))
         change(lambda s:s['functions'][0].update(result={'enum':'Missing'}))
         change(lambda s:s['records'][0]['fields'][0].update(type={'record':'उत्तर'}))
         for schema in invalid:

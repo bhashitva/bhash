@@ -118,6 +118,14 @@ def record_shape(shape, depth=0, budget=None):
         raise ValueError("Invalid structured result kind")
 
 
+def structured_target(spec, path):
+    target = spec["module"] + "." + spec["class"]
+    try:
+        return getattr(importlib.import_module(spec["module"]), spec["class"])
+    except (ImportError, AttributeError) as error:
+        raise TypeError(f"{path}: cannot resolve {target}: {error}") from None
+
+
 def record_result(value, shape, path="result", input_value=False):
     def fail(expected):
         raise TypeError(f"{path}: expected {expected}")
@@ -142,7 +150,7 @@ def record_result(value, shape, path="result", input_value=False):
         return None if value is None else record_result(value, child, path, input_value)
     if kind == "enum":
         import enum
-        cls = getattr(importlib.import_module(child["module"]), child["class"])
+        cls = structured_target(child, path)
         if not isinstance(cls, type) or not issubclass(cls, enum.Enum):
             fail("Enum class")
         if any(n not in cls.__members__ or cls[n].name != n for n in child["members"]):
@@ -163,7 +171,7 @@ def record_result(value, shape, path="result", input_value=False):
         import dataclasses
         cls = None
         if kind == "namedtuple":
-            cls = getattr(importlib.import_module(child["module"]), child["class"])
+            cls = structured_target(child, path)
             child = child["fields"]
             names = getattr(cls, "_fields", None)
             if not isinstance(cls, type) or not issubclass(cls, tuple) or type(names) is not tuple or len(names) != len(child) or set(names) != set(child):

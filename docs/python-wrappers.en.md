@@ -542,9 +542,12 @@ class and the declared member set. This supports ordinary Enum, IntEnum, StrEnum
 unknown members and unnamed flag combinations are rejected. Python aliases must
 be mapped by their canonical `.name`; alias spellings are rejected in the mapping
 at runtime. The Bhash enum's `.अंक` is its own ordinal, not the Python backing
-value. Use an explicit wrapper such as `builtins.int` when that Python value is
-needed. Enum and named-tuple classes are looked up only during execution; missing
-modules, classes or declared members fail without installing packages.
+value. To obtain the backing value of an ordinary Enum, use a Python helper
+returning `member.value` with an appropriate typed result. For IntEnum, a wrapper
+for `builtins.int` also works. Bhash member names `नाम` and `अंक` are reserved enum
+properties and cannot be declared as mapped members. Enum and named-tuple classes are looked up only during execution; missing
+modules, classes or declared members fail without installing packages. Target
+lookup failures include the current result or argument value path.
 
 Nested inputs are reconstructed recursively before the target operation runs,
 including keyword, constructor, method and attribute-write arguments. Nullable

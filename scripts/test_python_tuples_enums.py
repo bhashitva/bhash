@@ -87,6 +87,23 @@ class PythonTupleEnumTest(unittest.TestCase):
         self.assertIn('error',self.call(lambda:Alias.A,shape=shape))
         shape={'enum':dict(module=module.__name__,**{'class':'Flags'},members=['A','B'])}
         self.assertIn('error',self.call(lambda:Flags.A|Flags.B,shape=shape))
+        shape={'enum':dict(module=module.__name__,**{'class':'Plain'},members=['A'])}
+        self.assertEqual(1,self.call(lambda x:x.value,[dict(value='A',shape=shape)])['value'])
+        self.assertIn('error',self.call(lambda x:int(x),[dict(value='A',shape=shape)]))
+
+    def test_missing_targets_keep_nested_value_paths_and_nullable_none(self):
+        for original,value,wire in ((self.enum,http.HTTPStatus.OK,'OK'),
+                                    (self.named,urllib.parse.urlparse('https://example.org'),urllib.parse.urlparse('https://example.org')._asdict())):
+            for key,replacement in (('class','MissingPythonType'),('module','_bhash_missing_python_package')):
+                shape=json.loads(json.dumps(original));next(iter(shape.values()))[key]=replacement
+                nested={'record':{'nested':shape}}
+                result=self.call(lambda:{'nested':value},shape=nested)
+                self.assertIn('result.nested: cannot resolve',result['message'])
+                called=[]
+                result=self.call(lambda x:called.append(x),[dict(value={'nested':wire},shape=nested)])
+                self.assertIn('argument[0].nested: cannot resolve',result['message']);self.assertFalse(called)
+                self.assertIsNone(self.call(lambda:None,shape={'nullable':shape})['value'])
+                self.assertEqual('OK',self.call(lambda:http.HTTPStatus.OK,shape=self.enum)['value'])
 
     def test_nested_nullable_values_and_keywords_round_trip(self):
         shape={'record':{'packet':{'tuple':[self.enum,{'nullable':self.named},{'list':{'nullable':{'tuple':['number','integer']}}}]},

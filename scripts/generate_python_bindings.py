@@ -147,6 +147,8 @@ def record_definitions(schema):
         for member in members:
             keys(member, ("name", "python"))
             bname, pname = identifier(member["name"]), python_name(member["python"])
+            if bname in ("नाम", "अंक"):
+                raise ValueError(f"reserved enum property: {bname}")
             if bname in names or pname in python_names:
                 raise ValueError("duplicate enum member name")
             names.add(bname); python_names.add(pname)
