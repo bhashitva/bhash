@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "class": "पाइअभिलेख",
+  "records": [
+    {
+      "name": "विश्लेषण",
+      "fields": [
+        {
+          "name": "नाम",
+          "python": "label",
+          "type": "text"
+        },
+        {
+          "name": "गणना",
+          "python": "count",
+          "type": "integer"
+        },
+        {
+          "name": "केंद्र",
+          "python": "center",
+          "type": {
+            "record": "बिंदु"
+          }
+        },
+        {
+          "name": "अंक",
+          "python": "values",
+          "type": {
+            "list": "integer"
+          }
+        },
+        {
+          "name": "टिप्पणी",
+          "python": "note",
+          "type": {
+            "nullable": "text"
+          }
+        }
+      ]
+    },
+    {
+      "name": "बिंदु",
+      "fields": [
+        {
+          "name": "अ",
+          "python": "x",
+          "type": "number"
+        },
+        {
+          "name": "ब",
+          "python": "y",
+          "type": "number"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "प्रतिलिपि",
+      "module": "builtins",
+      "function": "dict",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "record": "विश्लेषण"
+          }
+        }
+      ],
+      "result": {
+        "record": "विश्लेषण"
+      }
+    },
+    {
+      "name": "पढ़ो",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "व्यंजक",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "record": "विश्लेषण"
+      }
+    },
+    {
+      "name": "सूचीपढ़ो",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "व्यंजक",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "list": {
+          "record": "विश्लेषण"
+        }
+      }
+    },
+    {
+      "name": "मानचित्रपढ़ो",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "व्यंजक",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "map": {
+          "record": "विश्लेषण"
+        }
+      }
+    },
+    {
+      "name": "वैकल्पिकपढ़ो",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "व्यंजक",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "nullable": {
+          "record": "विश्लेषण"
+        }
+      }
+    },
+    {
+      "name": "सूचीप्रतिलिपि",
+      "module": "builtins",
+      "function": "list",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "list": {
+              "record": "विश्लेषण"
+            }
+          }
+        }
+      ],
+      "result": {
+        "list": {
+          "record": "विश्लेषण"
+        }
+      }
+    },
+    {
+      "name": "वैकल्पिकसत्य",
+      "module": "builtins",
+      "function": "bool",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "nullable": {
+              "record": "विश्लेषण"
+            }
+          },
+          "optional": true
+        }
+      ],
+      "result": "boolean"
+    }
+  ]
+}

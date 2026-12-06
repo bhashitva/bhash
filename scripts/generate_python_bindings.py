@@ -53,13 +53,27 @@ def python_name(value):
     return value
 
 
-def value_type(value, depth=0, nested=False):
+def value_type(value, depth=0, nested=False, records=None, trail=(), budget=None):
+    budget = [0] if budget is None else budget
+    budget[0] += 1
+    if budget[0] > 512:
+        raise ValueError("wrapper type expansion exceeds 512 nodes")
     if depth > 6:
         raise ValueError("wrapper type nesting exceeds 6")
     if isinstance(value, str) and value in TYPES:
         if nested and value in ("handle", "void"):
             raise ValueError("handles and void cannot be nested in JSON containers")
         return (value,)
+    if isinstance(value, dict) and set(value) == {"record"}:
+        name = value["record"]
+        if not isinstance(name, str) or records is None or name not in records:
+            raise ValueError(f"unknown wrapper record: {name!r}")
+        if name in trail:
+            raise ValueError("recursive wrapper records are not supported")
+        fields = tuple((field["name"], field["python"],
+                        value_type(field["type"], depth + 1, True, records, trail + (name,), budget))
+                       for field in records[name])
+        return ("record", name, fields)
     if isinstance(value, dict) and set(value) in ({"array"}, {"array", "rank"}):
         if nested or value["array"] not in ("integer", "number"):
             raise ValueError("arrays require a top-level integer or number element type")
@@ -69,7 +83,7 @@ def value_type(value, depth=0, nested=False):
         return ("matrix" if rank == 2 else "array", (value["array"],))
     if isinstance(value, dict) and len(value) == 1 and next(iter(value)) in ("list", "map", "nullable"):
         kind = next(iter(value))
-        child = value_type(value[kind], depth + 1, True)
+        child = value_type(value[kind], depth + 1, True, records, trail, budget)
         if kind == "nullable" and child[0] in ("nullable", "json"):
             raise ValueError("nullable requires a non-null JSON-valued type; json already permits null")
         return (kind, child)
@@ -77,6 +91,8 @@ def value_type(value, depth=0, nested=False):
 
 
 def bhash_type(kind, json_type="सर्ववस्तु"):
+    if kind[0] == "record":
+        return kind[1]
     if kind[0] in ("array", "matrix"):
         return bhash_type(kind[1], json_type) + ("[][]" if kind[0] == "matrix" else "[]")
     if kind[0] == "nullable":
@@ -100,11 +116,48 @@ def wire_type(kind):
     return "handle" if kind[0] == "handle" else "json"
 
 
+def record_definitions(schema):
+    definitions = schema.get("records", [])
+    if not isinstance(definitions, list) or len(definitions) > 32:
+        raise ValueError("expected at most 32 wrapper records")
+    records = {}
+    for definition in definitions:
+        keys(definition, ("name", "fields"))
+        name = identifier(definition["name"])
+        if name == schema["class"] or name in records:
+            raise ValueError(f"duplicate wrapper type: {name}")
+        fields = definition["fields"]
+        if not isinstance(fields, list) or not 1 <= len(fields) <= 32:
+            raise ValueError("expected 1 to 32 record fields")
+        names, python_names = set(), set()
+        for field in fields:
+            keys(field, ("name", "python", "type"))
+            bname, pname = identifier(field["name"]), python_name(field["python"])
+            if bname in names or pname in python_names:
+                raise ValueError("duplicate record field name")
+            names.add(bname)
+            python_names.add(pname)
+        records[name] = fields
+    # Validate unused declarations too; forward references are allowed, cycles are not.
+    for name in records:
+        value_type({"record": name}, records=records)
+    return records
+
+
+def structured_shape(kind):
+    if kind[0] == "record":
+        return {"record": {python: structured_shape(child) for _, python, child in kind[2]}}
+    if kind[0] in ("list", "map", "nullable"):
+        return {kind[0]: structured_shape(kind[1])}
+    return kind[0]
+
+
 def validate(schema):
-    keys(schema, ("schema", "class", "functions"))
+    keys(schema, ("schema", "class", "functions"), ("records",))
     if type(schema["schema"]) is not int or schema["schema"] != 1:
         raise ValueError("expected wrapper schema 1")
     identifier(schema["class"])
+    records = record_definitions(schema)
     if not isinstance(schema["functions"], list) or not 1 <= len(schema["functions"]) <= 64:
         raise ValueError("expected 1 to 64 wrapper functions")
     functions, names = [], set()
@@ -146,7 +199,7 @@ def validate(schema):
             if pname in parameter_names:
                 raise ValueError(f"duplicate wrapper parameter: {pname}")
             parameter_names.add(pname)
-            kind = value_type(parameter["type"])
+            kind = value_type(parameter["type"], records=records)
             if kind[0] == "void":
                 raise ValueError("void is only a result type")
             keyword = parameter.get("keyword")
@@ -159,7 +212,7 @@ def validate(schema):
             elif named:
                 raise ValueError("positional parameters must precede keywords")
             parameters.append((pname, kind, keyword))
-        result = value_type(item["result"])
+        result = value_type(item["result"], records=records)
         if operation in ("method", "getattr", "setattr"):
             if not parameters or parameters[0][1] != ("handle",) or parameters[0][2] is not None:
                 raise ValueError("object operations require a first positional handle")
@@ -182,7 +235,13 @@ def validate(schema):
         while leaf[0] in ("list", "map", "nullable"):
             containers.append(leaf[0])
             leaf = leaf[1]
-        if containers:
+        if leaf[0] == "record":
+            shape = structured_shape(result)
+            # Bound expansion for shared subrecords as well as the source manifest.
+            if len(literal(shape).encode("utf-8")) > 16_384:
+                raise ValueError("record result shape exceeds 16 KiB")
+            binding["resultShape"] = literal(shape)
+        elif containers:
             binding["resultShape"] = "/".join(containers)
         for _, kind, keyword in parameters:
             wire = wire_type(kind)
@@ -195,12 +254,16 @@ def validate(schema):
 
 def generate(schema):
     functions = validate(schema)
+    records = record_definitions(schema)
     kinds = {}
 
     def register(kind):
         if kind[0] in ("array", "matrix"):
             return
-        if len(kind) == 2:
+        if kind[0] == "record":
+            for _, _, child in kind[2]:
+                register(child)
+        elif len(kind) == 2:
             register(kind[1])
         if kind[0] not in ("handle", "void") and kind not in kinds:
             kinds[kind] = len(kinds)
@@ -209,11 +272,13 @@ def generate(schema):
         for _, kind, _ in parameters:
             register(kind)
         register(result)
+    for name in records:
+        register(value_type({"record": name}, records=records))
 
     def helper(mode, kind):
         return f"{PREFIX}{mode}{kinds[kind]}"
 
-    strict_mode = any(kind[0] == "nullable" for kind in kinds) or any(
+    strict_mode = any(kind[0] in ("nullable", "record") for kind in kinds) or any(
         result[0] in ("array", "matrix") or any(t[0] in ("array", "matrix") for _, t, _ in parameters)
         for _, parameters, result, _ in functions)
     json_type = "सर्ववस्तु?" if strict_mode else "सर्ववस्तु"
@@ -228,6 +293,12 @@ def generate(schema):
              f"सार्वजनिक वर्ग {schema['class']} {{", "    निजी निर्माता() {}"]
     if strict_mode:
         lines.insert(0, "// bhash:null-safety=strict")
+    declarations = []
+    for kind in kinds:
+        if kind[0] == "record":
+            fields = ", ".join(f"{n}: {typename(t)}" for n, _, t in kind[2])
+            declarations.append(f"सार्वजनिक अभिलेख {kind[1]}({fields});")
+    lines[-2:-2] = declarations + ([""] if declarations else [])
     for name, parameters, result, binding in functions:
         binary = result[0] in ("array", "matrix") or any(t[0] in ("array", "matrix") for _, t, _ in parameters)
         arguments = ", ".join(f"{n}: {typename(t)}" for n, t, _ in parameters)
@@ -281,6 +352,19 @@ def generate(schema):
                     lines.append(f"        यदि (प्रकारहै<पूर्णांक>({value})) {{ लौटाओ परिवर्तित<दशमलव>(परिवर्तित<पूर्णांक>({value})); }}")
                 lines += [f'        यदि (!प्रकारहै<{typ}>({value})) {{ फेंको नया अपवाद("Python wrapper expected {name}"); }}',
                           f"        लौटाओ परिवर्तित<{typ}>({value});"]
+            elif name == "record":
+                raw = "मानचित्र<पाठ,सर्ववस्तु>"
+                if encode:
+                    lines += [f'        यदि ({value} == रिक्त) {{ फेंको नया अपवाद("Python wrapper expected non-null record {kind[1]}"); }}',
+                              f"        स्थिर {PREFIX}फल = नया मानचित्र<पाठ,{json_type}>();"]
+                    for field, python, child in kind[2]:
+                        lines.append(f"        {PREFIX}फल.रखो({literal(python)}, {helper(mode, child)}({value}.{field}));")
+                    lines.append(f"        लौटाओ {PREFIX}फल;")
+                else:
+                    lines += [f'        यदि (!प्रकारहै<{raw}>({value})) {{ फेंको नया अपवाद("Python wrapper expected record {kind[1]}"); }}',
+                              f"        स्थिर {PREFIX}कच्चा = परिवर्तित<{raw}>({value});"]
+                    args = ", ".join(f"{helper(mode, child)}({PREFIX}कच्चा[{literal(python)}])" for _, python, child in kind[2])
+                    lines.append(f"        लौटाओ नया {kind[1]}({args});")
             else:
                 # The JSON codec tags decoded containers with its existing
                 # सर्ववस्तु element type, including when a value contains null.

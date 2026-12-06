@@ -79,6 +79,18 @@ elements. See [nullable wrappers and defaults](python-wrappers.en.md#nullable-va
 
 <a id="keywords-and-objects"></a>
 
+Development also permits a JSON-encoded structured shape string beginning with
+`{`, for example `{"record":{"count":"integer","label":"text"}}`. Leaves are
+`text`, `integer`, `number`, `boolean` or `json`; one-key `list`, `map` and
+`nullable` objects wrap another shape, and `record` maps Python field identifiers
+to shapes. These shapes check scalar values in the worker and convert nested
+dictionary/dataclass instances into dictionaries before serialization. Missing
+and extra record fields are errors. Limits are 16 KiB of UTF-8 metadata, six
+nesting levels, 512 expanded nodes and 1–32 fields per record. JVM, CLR and
+browser adapters validate the schema before sending it. Existing slash-separated
+shapes and declarations without metadata retain their behavior. See
+[named record wrappers](python-wrappers.en.md#named-records).
+
 ## Keyword arguments and object operations
 
 An optional `operation` selects the operation below. Its default is `call`.

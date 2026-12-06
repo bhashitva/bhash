@@ -145,11 +145,40 @@ internal static partial class BhashPython {
             ||operation=="setattr"&&result!="json"))throw new ArgumentException("Invalid Python attribute parameter or result contract");
         string shape=data.TryGetValue("resultShape",out var s)?text(s):"";
         if(data.ContainsKey("resultShape")) {
-            var containers=shape.Split('/');
-            if(result!="json"||shape.Length==0||containers.Length>6)throw new ArgumentException("Invalid Python result shape");
-            foreach(string container in containers)if(container!="map"&&container!="list"&&container!="nullable")throw new ArgumentException("Result shape steps must be list, map or nullable");
+            if(shape.StartsWith("{",StringComparison.Ordinal)) {
+                if(result!="json"||UTF8.GetByteCount(shape)>16_384)throw new ArgumentException("Invalid structured result shape");
+                using var shapeDocument=JsonDocument.Parse(shape);int budget=0;
+                ValidateRecordShape(shapeDocument.RootElement,0,ref budget);
+            } else {
+                var containers=shape.Split('/');
+                if(result!="json"||shape.Length==0||containers.Length>6)throw new ArgumentException("Invalid Python result shape");
+                foreach(string container in containers)if(container!="map"&&container!="list"&&container!="nullable")throw new ArgumentException("Result shape steps must be list, map or nullable");
+            }
         }
         return new Binding(module,function,operation,parameters.ToArray(),result,shape);
+    }
+    private static void ValidateRecordShape(JsonElement shape,int depth,ref int budget) {
+        if(depth>6||++budget>512)throw new ArgumentException("Structured result shape exceeds limits");
+        if(shape.ValueKind==JsonValueKind.String) {
+            string scalar=shape.GetString()!;
+            if(scalar=="text"||scalar=="integer"||scalar=="number"||scalar=="boolean"||scalar=="json")return;
+        }
+        if(shape.ValueKind!=JsonValueKind.Object)throw new ArgumentException("Invalid structured result shape");
+        var entries=shape.EnumerateObject();
+        if(!entries.MoveNext())throw new ArgumentException("Invalid structured result shape");
+        var entry=entries.Current;
+        if(entries.MoveNext())throw new ArgumentException("Invalid structured result shape");
+        if(entry.Name=="record") {
+            if(entry.Value.ValueKind!=JsonValueKind.Object)throw new ArgumentException("Invalid record fields");
+            int count=0;var names=new HashSet<string>(StringComparer.Ordinal);
+            foreach(var field in entry.Value.EnumerateObject()) {
+                if(++count>32||!Identifier.IsMatch(field.Name)||!names.Add(field.Name))throw new ArgumentException("Invalid record fields");
+                ValidateRecordShape(field.Value,depth+1,ref budget);
+            }
+            if(count==0)throw new ArgumentException("Invalid record fields");
+        } else if(entry.Name=="list"||entry.Name=="map"||entry.Name=="nullable") {
+            ValidateRecordShape(entry.Value,depth+1,ref budget);
+        } else throw new ArgumentException("Invalid structured result kind");
     }
     private static Session session() {
         lock(SessionGate) {
@@ -276,11 +305,15 @@ internal static partial class BhashPython {
             using var resource=typeof(BhashPython).Assembly.GetManifestResourceStream("BhashPython.worker");
             if(resource==null)throw new IOException("Missing embedded CPython worker");
             using var source=new MemoryStream();resource.CopyTo(source);
+            using var compressed=new MemoryStream();
+            using(var zipper=new System.IO.Compression.ZLibStream(compressed,System.IO.Compression.CompressionLevel.Optimal,true)) {
+                source.Position=0;source.CopyTo(zipper);
+            }
             // The PID handshake identifies the real interpreter behind a Windows
             // venv redirector, before any application request can spawn children.
             string bootstrap="import os;os.setsid() if os.name!='nt' and os.getpgrp()!=os.getpid() else None;"
                 +"print(__import__('json').dumps({'version':1,'value':os.getpid()}),flush=True);"
-                +"exec(__import__('base64').b64decode('"+Convert.ToBase64String(source.ToArray())+"'))";
+                +"exec(__import__('zlib').decompress(__import__('base64').b64decode('"+Convert.ToBase64String(compressed.ToArray())+"')))";
             var start=new ProcessStartInfo(executable) {
                 UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true
             };

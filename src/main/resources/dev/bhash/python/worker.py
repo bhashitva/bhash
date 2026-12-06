@@ -72,6 +72,71 @@ def validate_result_shape(value, containers):
         validate_result_shape(item, containers[1:])
 
 
+def record_shape(shape, depth=0, budget=None):
+    budget = [0] if budget is None else budget
+    budget[0] += 1
+    if depth > 6 or budget[0] > 512:
+        raise ValueError("Structured result shape exceeds limits")
+    if isinstance(shape, str) and shape in ("text", "integer", "number", "boolean", "json"):
+        return
+    if not isinstance(shape, dict) or len(shape) != 1:
+        raise ValueError("Invalid structured result shape")
+    kind, child = next(iter(shape.items()))
+    if kind == "record":
+        if not isinstance(child, dict) or not 1 <= len(child) <= 32 or any(not IDENTIFIER.fullmatch(k) for k in child):
+            raise ValueError("Invalid record fields")
+        for field in child.values():
+            record_shape(field, depth + 1, budget)
+    elif kind in ("list", "map", "nullable"):
+        record_shape(child, depth + 1, budget)
+    else:
+        raise ValueError("Invalid structured result kind")
+
+
+def record_result(value, shape, path="result"):
+    def fail(expected):
+        raise TypeError(f"{path}: expected {expected}")
+    if isinstance(shape, str):
+        if shape == "json":
+            return value
+        valid = {"text": lambda: isinstance(value, str), "boolean": lambda: type(value) is bool,
+                 "integer": lambda: type(value) is int and -(2**63) <= value < 2**63,
+                 "number": lambda: not isinstance(value, bool) and isinstance(value, numbers.Real)}
+        if not valid[shape]():
+            fail(shape)
+        if shape == "number":
+            try:
+                value = float(value)
+            except OverflowError:
+                fail("finite number")
+            if not math.isfinite(value):
+                fail("finite number")
+        return value
+    kind, child = next(iter(shape.items()))
+    if kind == "nullable":
+        return None if value is None else record_result(value, child, path)
+    if kind == "record":
+        import dataclasses
+        if dataclasses.is_dataclass(value) and not isinstance(value, type):
+            fields = {f.name for f in dataclasses.fields(value)}
+            read = lambda key: getattr(value, key)
+        elif isinstance(value, dict) and all(isinstance(k, str) for k in value):
+            fields, read = set(value), value.__getitem__
+        else:
+            fail("dictionary or dataclass instance")
+        missing, extra = set(child) - fields, fields - set(child)
+        if missing or extra:
+            raise TypeError(f"{path}: record fields missing={sorted(missing)} extra={sorted(extra)}")
+        return {k: record_result(read(k), s, f"{path}.{k}") for k, s in child.items()}
+    if kind == "list":
+        if not isinstance(value, (list, tuple)):
+            fail("list or tuple")
+        return [record_result(v, child, f"{path}[{i}]") for i, v in enumerate(value)]
+    if not isinstance(value, dict) or not all(isinstance(k, str) for k in value):
+        fail("dictionary with text keys")
+    return {k: record_result(v, child, f"{path}[{k!r}]") for k, v in value.items()}
+
+
 def dispatch_binary(frame, state, providers, binary=b""):
     handles = state["handles"]
     created = None
@@ -94,11 +159,18 @@ def dispatch_binary(frame, state, providers, binary=b""):
                 raise ValueError("Python object limit reached")
             value = invoke(request, handles, providers, binary)
             if "resultShape" in request:
-                containers = request["resultShape"].split("/")
-                if kind != "json" or not 1 <= len(containers) <= 6 or any(
-                        step not in ("list", "map", "nullable") for step in containers):
+                shape = request["resultShape"]
+                if kind != "json" or not isinstance(shape, str) or len(shape.encode("utf-8")) > 16_384:
                     raise ValueError("Invalid result shape")
-                validate_result_shape(value, containers)
+                if shape.startswith("{"):
+                    shape = json.loads(shape)
+                    record_shape(shape)
+                    value = record_result(value, shape)
+                else:
+                    containers = shape.split("/")
+                    if not 1 <= len(containers) <= 6 or any(s not in ("list", "map", "nullable") for s in containers):
+                        raise ValueError("Invalid result shape")
+                    validate_result_shape(value, containers)
             if kind in ARRAY_TYPES:
                 value, output = array_result(value, ARRAY_TYPES[kind], 2 if kind.endswith("_matrix") else 1)
             elif kind == "handle":

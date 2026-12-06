@@ -29,6 +29,19 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class PythonSessionTest {
     @Test
+    void structuredBindingShapesAreValidatedWithoutPython() {
+        var valid="{\"record\":{\"count\":\"integer\",\"name\":{\"nullable\":\"text\"}}}";
+        assertDoesNotThrow(()->new PythonSession.Binding("builtins","dict",List.of(),PythonSession.Result.JSON,
+            PythonSession.Operation.CALL,List.of(),valid));
+        for(String shape:List.of("{}","{\"record\":{}}","{\"record\":{\"x\":\"handle\"}}",
+                "{\"record\":{\"a.b\":\"text\"}}","{\"list\":{\"map\":{\"nullable\":{\"list\":{\"list\":{\"list\":{\"list\":\"text\"}}}}}}}")) {
+            assertThrows(RuntimeException.class,()->new PythonSession.Binding("builtins","dict",List.of(),PythonSession.Result.JSON,
+                PythonSession.Operation.CALL,List.of(),shape),shape);
+        }
+        assertThrows(IllegalArgumentException.class,()->new PythonSession.Binding("builtins","dict",List.of(),PythonSession.Result.HANDLE,
+            PythonSession.Operation.CALL,List.of(),valid));
+    }
+    @Test
     void matricesPreserveExactValuesShapeAndRecoverAfterInvalidInputs() throws Exception {
         assumeTrue("1".equals(System.getenv("BHASH_TEST_NUMPY")), "Set BHASH_TEST_NUMPY=1 to opt in");
         var integers=new PythonSession.Binding("numpy","copy",List.of(PythonSession.Argument.INT64_MATRIX),PythonSession.Result.INT64_MATRIX);

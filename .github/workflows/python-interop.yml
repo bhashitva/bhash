@@ -60,6 +60,8 @@ jobs:
         run: python -m unittest discover -s scripts -p test_generate_python_bindings.py
       - name: Validate Python environment inspection protocol
         run: python -m unittest discover -s scripts -p test_python_environment.py
+      - name: Validate structured record conversion and bounded worker errors
+        run: python -m unittest discover -s scripts -p test_python_records.py
       - shell: bash
         run: |
           python scripts/setup_python_interop.py target/python-ci --plot
