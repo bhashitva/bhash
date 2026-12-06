@@ -51,16 +51,16 @@
     },
     {
       "path": "DOWNLOADS-hi.md",
-      "sha256": "63851e2c1f7110217b585a9139e70ee2715a90cd2bef58fc4cfcfdb7953a7123",
-      "bytes": 31270,
+      "sha256": "c4dac4792dc42aca7c079e99c41445e252ef0c67e8be1c65c52c54a690ce7edd",
+      "bytes": 34512,
       "status": "paired",
       "language": "hi",
       "counterpart": "DOWNLOADS.md"
     },
     {
       "path": "DOWNLOADS.md",
-      "sha256": "e7b2033e764ee684d5b5ae6766037d9ab26f689b2549461ee7b812add5a9a54e",
-      "bytes": 28640,
+      "sha256": "55605b3b9ad7f7d00d4017bbc5ffc2cbb34e9df83f9f5569144858da455a7c70",
+      "bytes": 31504,
       "status": "paired",
       "language": "en",
       "counterpart": "DOWNLOADS-hi.md"
