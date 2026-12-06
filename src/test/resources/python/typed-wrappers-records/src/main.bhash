@@ -19,6 +19,7 @@
         "{}", "[]", "None", "{'label':'x','count':True,'center':{'x':1,'y':2},'values':[],'note':None}",
         "{'label':'x','count':9223372036854775808,'center':{'x':1,'y':2},'values':[],'note':None}",
         "{'label':'x','count':1,'center':{'x':1,'y':float('nan')},'values':[],'note':None}",
+        "{'label':'x','count':1,'center':{'x':10**1000,'y':2},'values':[],'note':None}",
         "{'label':'x','count':1,'center':{'x':'bad','y':2},'values':[],'note':None}",
         "{'label':'x','count':1,'center':{'x':1,'y':2},'values':[True],'note':None}",
         "{'label':'x','count':1,'center':{'x':1,'y':2},'values':[],'note':None,'extra':1}",

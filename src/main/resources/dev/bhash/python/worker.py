@@ -105,7 +105,10 @@ def record_result(value, shape, path="result"):
         if not valid[shape]():
             fail(shape)
         if shape == "number":
-            value = float(value)
+            try:
+                value = float(value)
+            except OverflowError:
+                fail("finite number")
             if not math.isfinite(value):
                 fail("finite number")
         return value

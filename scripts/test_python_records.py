@@ -51,6 +51,7 @@ class PythonRecordTest(unittest.TestCase):
                            ({**self.value(),'details':{'count':2**63}},'result.details.count'),
                            ({**self.value(),'values':[False]},'result.values[0]'),
                            ({**self.value(),'values':[float('inf')]},'result.values[0]'),
+                           ({**self.value(),'values':[10**1000]},'result.values[0]'),
                            ({**self.value(),'details':None},'result.details'),
                            ({1:0},'result'),(DetailsClass,'result'),(object(),'result')]:
             with self.subTest(value=value):
