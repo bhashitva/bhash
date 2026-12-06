@@ -56,6 +56,12 @@ Existing backend rules also protect unmanaged CLR/browser output folders.
 
 ## Packages and exported declarations
 
+Python-enabled projects can also declare `python.version`, exact
+`python.package.<distribution>` pins and `python.browser.package.<distribution>`
+overrides. See [project Python setup and doctor](python-interop.en.md#project-python-environments).
+These requirements are separate from Bhash source-package dependencies; they do
+not install anything during compilation.
+
 A file may begin with exactly one package declaration:
 
 ```text

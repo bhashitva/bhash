@@ -12,7 +12,8 @@ The generator requires Python, but does not import or inspect target packages.
 JVM and CLR compilation of the generated source works without Python installed.
 Desktop execution requires the trusted local
 CPython environment described in [setup](python-interop.en.md), selected through
-`BHASH_PYTHON`. These wrappers support local JVM and CLR programs, plus the JVM
+the [project environment](python-interop.en.md#project-python-environments) or
+an explicit `BHASH_PYTHON` override. These wrappers support local JVM and CLR programs, plus the JVM
 Jupyter kernel and browser/Pyodide execution. Native targets remain unsupported.
 In Jupyter, generated class declarations, scalar values and Python handles
 persist across cells. Lists and maps remain cell-local, as described in the

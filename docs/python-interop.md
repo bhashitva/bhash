@@ -8,18 +8,130 @@
 
 [एक्सेल पत्रक का सारांश](python-excel.md) · [Matplotlib आलेख](python-plot.md)
 
-JVM या CLR लक्ष्य चुनें और `BHASH_PYTHON` में विश्वसनीय CPython 3.10 या नए संस्करण
-की निष्पादन योग्य फ़ाइल का पूरा पथ दें। स्थानीय JVM/CLR में पहले पाइथन आह्वान पर भाष एक अलग
+JVM या CLR लक्ष्य के साथ [परियोजना परिवेश](#project-python-environments) चुनें,
+या `BHASH_PYTHON` में विश्वसनीय CPython 3.10 या नए संस्करण की निष्पादन योग्य
+फ़ाइल का पूरा पथ दें। स्थानीय JVM/CLR में पहले पाइथन आह्वान पर भाष एक अलग
 प्रक्रिया शुरू करता है। अगली कॉल उसी प्रक्रिया में जाती हैं।
 
 ब्राउज़र में पाइथन रनटाइम लोड होने के समय, भाष के कथन चलने से पहले तैयार होता है।
 पाइथन न उपयोग करने वाले क्रमानुदेशों को पाइथन की आवश्यकता नहीं है।
 
-परियोजना के लिए अलग वातावरण बनाने हेतु
+वर्तमान सहायक से अपने चुने अलग वातावरण के लिए
 `python scripts/setup_python_interop.py target/bhash-python` चलाएँ।
 NumPy के तय संस्करण के लिए `--numpy` जोड़ें। स्क्रिप्ट से मिले पूरे पथ
 को `BHASH_PYTHON` में रखें। उदाहरण को `bhash run उदाहरण.bhash --target jvm` या `--target clr` से चलाएँ।
 CLR संकलन के लिए [.NET 10 SDK](clr-target-hi.md) चाहिए।
+
+<a id="project-python-environments"></a>
+
+## परियोजना के पाइथन परिवेश और निर्भरताएँ
+
+0.31.0 के बाद के विकास स्रोत `bhash.project` में पाइथन आवश्यकताएँ लेते हैं।
+उसी संस्करण का संकलक लें; प्रकाशित 0.31.0 संकुलों में ये आदेश नहीं हैं।
+[आव्यूह उदाहरण](../examples/python-matrices/bhash.project) की घोषणा:
+
+```properties
+name=python-matrix-multiplication
+sources=src
+python.version=3.11
+python.package.numpy=2.2.6
+python.browser.package.numpy=2.2.5
+```
+
+`python.version` CPython का मुख्य/लघु संस्करण (3.10 या नया) तय करता है,
+patch संस्करण नहीं। `python.package.<distribution>` स्थापित वितरण का ठीक
+संस्करण तय करता है। नाम में बड़े/छोटे अक्षर और `.`, `_`, `-` की शृंखलाएँ समान
+हैं। दोहराए नाम, अज्ञात कुंजियाँ, URL, extras और संस्करण सीमाएँ अस्वीकृत हैं।
+हर लक्ष्य में अधिकतम 64 आवश्यकताएँ हैं। release, prerelease, post और development
+संस्करण स्वीकार हैं; local/epoch संस्करण नहीं। स्रोत पुस्तकालयों की आवश्यकताएँ
+मिलती हैं; व्याख्याकार या संकुल के विरोधी संस्करण पर त्रुटि आती है।
+समर्थित संस्करणों में अंक के शुरू के शून्य और suffix के बड़े/छोटे अक्षर
+सामान्य किए जाते हैं; `25`, `25.0` और `25.0.0` installer की तरह समान हैं।
+Prerelease, post और development संस्करण अंतिम release से अलग रहते हैं।
+परियोजना की भाष स्रोत-संकुल lock पहले से हो तो घोषणा बदलने पर वर्तमान स्पष्ट
+`deps lock` कार्यप्रवाह भी चलाएँ।
+
+पहले स्पष्ट रूप से setup, फिर doctor चलाएँ। व्याख्याकार के उदाहरण पथ को
+विश्वसनीय CPython के पूरे पथ से बदलें (Windows पर जैसे `C:\Python311\python.exe`)।
+`--python` न देने पर setup पहले `BHASH_PYTHON`, फिर Windows पर `python` या
+Unix पर `python3` लेता है। वह मूल व्याख्याकार में स्थापना नहीं करता; परियोजना
+के भीतर `.bhash/python` बनाता या पुनः उपयोग करता है।
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --python /absolute/path/to/python3.11
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target jvm --json
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target clr
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/python-matrices --target jvm
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/python-matrices --target clr
+```
+
+JVM और CLR यही परिवेश साझा करते हैं। Setup केवल **wheel** स्थापित करता है,
+निर्भरता के संस्करण नहीं खोजता: अन्य वितरण चाहिए तो पूरा तय निर्भरता समूह
+घोषित करें। `pip check` गायब या असंगत परोक्ष निर्भरताएँ पहचानता है। स्रोत build
+या घोषणा के lifecycle आदेश नहीं चलते। स्थापना केवल setup से होती है; संकलन
+और doctor संकुल स्थापित या डाउनलोड नहीं करते। Doctor व्याख्याकार/संस्करण,
+घोषित संकुल, setup की स्थिति और सभी स्थापित निर्भरताओं का स्वास्थ्य जाँचता है,
+भले कोई संकुल घोषित न हो। चुने डेस्कटॉप व्याख्याकार में doctor के लिए pip चाहिए।
+`--json` मशीन-पठनीय सफलता रिपोर्ट देता है; त्रुटि का निकास कोड 2 है।
+
+ऑफ़लाइन setup में हर घोषित वितरण के संगत wheel दें:
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --python /absolute/path/to/python3.11 --offline --wheelhouse /absolute/path/to/wheels
+```
+
+बार-बार setup भाष के अपने परिवेश में घोषित संस्करण लागू करता है। वह किसी
+अन्य के परिवेश में बदलाव से मना करता है। स्थापना विफल होने पर setup अधूरा
+चिह्नित होता है; घोषणा/wheel सुधारकर फिर चलाएँ। पुनः setup CPython के
+`ensurepip` से गायब pip सुधारता है। प्रचालन तंत्र में venv/ensurepip न हो तो
+वह घटक स्थापित करके फिर चलाएँ। व्याख्याकार की जाँच विफल होने पर भी मौजूदा
+प्रबंधित परिवेश अधूरा चिह्नित होता है। Python का लघु संस्करण बदलने
+के लिए पुराना `.bhash/python` दूसरी जगह रखकर नया परिवेश बनाएँ। अघोषित स्थापित
+संकुल हटाए नहीं जाते। Pins संस्करण तय करते हैं, हर प्रचालन तंत्र में समान
+wheel बाइट नहीं; यह सामान्य pip resolver या सभी मंचों की hash lock नहीं है।
+
+पाइथन उपयोग करने वाले JVM/CLR आउटपुट मिली आवश्यकताएँ रखते हैं, विकास मशीन के
+व्याख्याकार का पूरा पथ नहीं। पहले पाइथन आह्वान पर वे क्रमानुदेश की पाइथन
+संहिता से पहले CPython और संकुल विवरण जाँचते हैं। गैर-खाली `BHASH_PYTHON`
+परिवेश खोज पर प्राथमिकता रखता है, पर वही आवश्यकताएँ उस पर भी जाँची जाती हैं।
+अन्यथा आउटपुट अपने और ऊपर के फ़ोल्डर में `.bhash/python` खोजता है और निकटतम
+`bhash.project` पर रुकता है। भीतर की परियोजना ऊपर की परियोजना का परिवेश नहीं
+लेती। `bhash run` अस्थायी आउटपुट के लिए भी स्रोत परियोजना का परिवेश लेता है।
+खोज shell के वर्तमान फ़ोल्डर पर निर्भर नहीं है। परियोजना के बाहर परिनियोजन
+में `BHASH_PYTHON` दें; venv कॉपी करने के बजाय गंतव्य पर फिर बनाएँ।
+
+बिना इन कुंजियों वाली परियोजना और एकल फ़ाइल में पुराना `BHASH_PYTHON` व्यवहार
+रहता है। पाइथन न लेने वाले क्रमानुदेश को व्याख्याकार नहीं चाहिए। Jupyter
+कोष्ठ kernel में स्पष्ट चुना `BHASH_PYTHON` लेते हैं; परियोजना स्वयं नहीं चुनते।
+
+### ब्राउज़र/Pyodide संकुल
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --target wasm-browser --offline
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target wasm-browser --json
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
+```
+
+ब्राउज़र setup को स्थानीय Python या नेटवर्क नहीं चाहिए। वह संलग्न
+[Pyodide 0.29.3 सूची](../src/main/resources/dev/bhash/python/pyodide-packages.json)
+जाँचकर `.bhash/python-browser.json` लिखता है; doctor बिना लिखे उसे जाँचता है।
+ब्राउज़र संकलन setup की रसीद के बिना भी आवश्यकताएँ ऑफ़लाइन जाँचता है। स्पष्ट
+`python.browser.package.<name>` न हो तो डेस्कटॉप के संस्करण लिए जाते हैं। जैसे
+डेस्कटॉप NumPy 2.2.6 को रनटाइम के 2.2.5 से स्पष्ट बदला गया है। डेस्कटॉप Python
+का लघु संस्करण Pyodide के अलग तय CPython रनटाइम को सीमित नहीं करता।
+
+इस चरण में केवल उस सूची के संकुल, उन्हीं ठीक संस्करणों पर समर्थित हैं।
+डेस्कटॉप wheel, मनमाने PyPI डाउनलोड और अपने ब्राउज़र wheel URL अस्वीकृत हैं।
+Pyodide पहले Run पर अपना तय निर्भरता समूह लोड करता है और भाष का कोई कथन
+चलने से पहले वितरण संस्करण जाँचता है। सामान्य ब्राउज़र डाउनलोड को तय CDN
+तक पहुँच चाहिए; browser setup wheel पहले से कैश या ऑफ़लाइन ब्राउज़र रनटाइम
+नहीं बनाता। वर्तमान NumPy पूर्वलोड बना रहता है। यह standalone और prebuilt
+ब्राउज़र होस्ट से परियोजना संकलन पर लागू है। केवल संहिता लेने वाला hosted
+Playground अपना NumPy पूर्वनिर्धारण रखता है; वह `bhash.project` नहीं लेता।
+
+<a id="built-in-statistics"></a>
+
+## मानक सांख्यिकी
 
 | हिन्दी API | पाइथन फलन | अर्थ |
 | --- | --- | --- |

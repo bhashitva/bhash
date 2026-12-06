@@ -55,6 +55,7 @@ public final class Main {
                 try{return run(decoded,out,err);}finally{if(previous==null)launchDirectory.remove();else launchDirectory.set(previous);}
             }catch(java.nio.charset.CharacterCodingException | RuntimeException error){err.println("Invalid UTF-8 argument envelope: "+error.getMessage());return 2;}
         }
+        if (args.length > 0 && args[0].equals("python")) return PythonCommands.run(args,launchDirectory.get(),out,err);
         if (args.length > 0 && args[0].equals("test")) return TestCommands.run(args,out,err);
         if (args.length > 0 && args[0].equals("native")) return NativeCommands.run(args,out,err);
         if (args.length > 0 && args[0].equals("android")) return AndroidCommands.run(args, launchDirectory.get(), out, err);
@@ -131,6 +132,7 @@ public final class Main {
         err.println("       java -jar bhash-compiler.jar parse <file.bhash>");
         err.println("       java -jar bhash-compiler.jar compile <file.bhash|project-directory|bhash.project> [-o <output>] [--target jvm|clr|wasm-browser|native] [--debug]");
         err.println("       java -jar bhash-compiler.jar run <file.bhash|project-directory|bhash.project> [--target jvm|clr|native] [--debug] [-- <program arguments...>]");
+        err.println("       java -jar bhash-compiler.jar python setup|doctor <project> [--target jvm|clr|wasm-browser] [--python PATH] [--offline --wheelhouse PATH] [--json]");
         err.println("       java -jar bhash-compiler.jar deps lock|restore|verify <project> [--offline]");
         err.println("       java -jar bhash-compiler.jar package search|info|add|update|pack|publish ... (see docs/package-distribution.en.md)");
         err.println("       java -jar bhash-compiler.jar ffi prepare <manifest>|--builtin compression -o <new-directory>");
@@ -203,7 +205,7 @@ public final class Main {
         var project = ProjectLoader.load(options.source);
         if (project.library()) throw new IOException("[BH8001] Library packages are shared source, not executable programs. Build an application that depends on this library.");
         project.protectOutput(options.output,options.target == Target.CLR || options.target == Target.WASM);
-        var sources=options.strictNulls==null?project.sources():project.sources().stream().map(s->new dev.bhash.frontend.SourceFile(s.name(),s.text(),options.strictNulls)).toList();
+        var sources=options.strictNulls==null?project.sources():project.sources().stream().map(s->new dev.bhash.frontend.SourceFile(s.name(),s.text(),options.strictNulls,s.foreign(),s.python())).toList();
         if (options.target == Target.JVM) new JvmCompiler().compile(sources, options.output);
         else if (options.target == Target.WASM) new WasmCompiler().compile(sources, options.output);
         else if (options.target == Target.NATIVE) new NativeCompiler(false,options.debug,options.sourceRoot).compile(sources, options.output);
@@ -269,6 +271,13 @@ public final class Main {
             } else if (options.target == Target.NATIVE) builder = new ProcessBuilder(output.toAbsolutePath().toString());
             else builder = new ProcessBuilder(ClrCompiler.executable(), output.resolve("BhashProgram.dll").toString());
             builder.command().addAll(options.arguments);
+            var python=dev.bhash.python.PythonProjects.requirements(ProjectLoader.load(options.source).sources());
+            String pythonOverride=builder.environment().get("BHASH_PYTHON");
+            if(python!=null && (pythonOverride==null||pythonOverride.isBlank())) {
+                Path root=ProjectLoader.manifest(options.source).toAbsolutePath().normalize().getParent();
+                // Temporary run outputs cannot discover their project by walking artifact ancestors.
+                builder.environment().put("BHASH_PYTHON_PROJECT",root.toString());
+            }
             if(launchDirectory.get()!=null)builder.directory(launchDirectory.get().toFile());
             process = builder.inheritIO().start();
             return process.waitFor();

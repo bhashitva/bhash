@@ -2,16 +2,134 @@
 
 [हिन्दी](python-interop.md)
 
-Use the JVM or CLR target and set `BHASH_PYTHON` to the absolute path of a trusted
-CPython 3.10+ executable. For browser programs, use the
+Use the JVM or CLR target with a [project environment](#project-python-environments),
+or set `BHASH_PYTHON` to the absolute path of a trusted CPython 3.10+ executable.
+For browser programs, use the
 [Pyodide execution guide](python-wrappers.en.md#browser-execution) without local Python. On desktop JVM/CLR, Bhash starts one persistent worker on the first Python
 call. Browser Python initializes during runtime loading, before any Bhash statement
 executes. Other programs run without Python.
 
-To create a project-local environment, run
+To create a manually selected environment with the existing helper, run
 `python scripts/setup_python_interop.py target/bhash-python`. Add `--numpy`
 for a pinned NumPy wheel and set `BHASH_PYTHON` to the path printed by the
 script. CPython 3.11 is the CI interpreter for the pinned wheel.
+
+<a id="project-python-environments"></a>
+
+## Project environments and dependencies
+
+Development after 0.31.0 supports Python requirements in `bhash.project`.
+Use matching compiler sources; published 0.31.0 packages do not contain these
+commands. The [matrix example](../examples/python-matrices/bhash.project) declares:
+
+```properties
+name=python-matrix-multiplication
+sources=src
+python.version=3.11
+python.package.numpy=2.2.6
+python.browser.package.numpy=2.2.5
+```
+
+`python.version` pins a CPython major/minor (3.10 or newer), not its patch version.
+`python.package.<distribution>` pins an exact installed distribution version.
+Names are normalized without case and with runs of `.`, `_`, `-` treated alike;
+duplicates, unknown keys, URLs, extras and version ranges are rejected. Up to 64
+requirements per target are supported. Explicit release, prerelease, post and
+development versions are accepted; local/epoch versions are not. Source-library
+requirements are merged, and conflicting interpreter or package pins fail.
+Supported version spellings follow installer equivalence: numeric leading zeros
+and suffix case normalize, and `25`, `25.0` and `25.0.0` compare equally.
+Prerelease, post and development releases remain distinct from a final release.
+If the project already has a Bhash source-package lock, changing its manifest
+also requires the existing explicit `deps lock` workflow.
+
+Set up the project explicitly, then run doctor. Replace the interpreter placeholder
+with a trusted absolute CPython path (on Windows, for example,
+`C:\Python311\python.exe`). Without `--python`, setup uses `BHASH_PYTHON`, then
+`python` on Windows or `python3` on Unix. Setup never installs into that base
+interpreter; it creates or reuses `.bhash/python` inside the project.
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --python /absolute/path/to/python3.11
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target jvm --json
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target clr
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/python-matrices --target jvm
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/python-matrices --target clr
+```
+
+JVM and CLR share this environment. Setup installs **wheels only**, with no
+dependency resolution: declare the full pinned dependency closure when packages
+need other distributions. `pip check` detects missing/incompatible transitive
+dependencies. There are no source builds or manifest lifecycle commands. Setup
+is the only installation command; compilation and doctor do not install or
+download packages. Doctor checks interpreter/version, declared package versions,
+setup state and all installed dependency health, even with no declared packages.
+Doctor requires pip in the selected desktop interpreter. `--json` gives a machine-readable
+success report; errors return exit code 2 with a diagnostic.
+
+For offline setup, provide compatible wheels for every declared distribution:
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --python /absolute/path/to/python3.11 --offline --wheelhouse /absolute/path/to/wheels
+```
+
+Repeated setup reuses a Bhash-managed environment and applies the declared pins.
+It refuses directories it does not own. Failed installation leaves setup marked
+incomplete; correct the declaration/wheels and rerun setup. A retry repairs missing
+pip through CPython's `ensurepip`; if the OS lacks venv/ensurepip support, install
+that OS component and retry. A failed interpreter probe also invalidates readiness
+in an existing managed environment. Changing the required
+Python minor needs a fresh environment: move the old `.bhash/python` aside before
+setup. Existing undeclared packages are not pruned. Pins constrain versions,
+not identical wheel bytes across operating systems; this is not a general pip
+resolver or a cross-platform hash lock.
+
+Python-enabled JVM/CLR artifacts embed the merged requirements, without an
+absolute development interpreter path. At the first Python operation they check
+CPython and package metadata before invoking application Python code. A nonempty
+`BHASH_PYTHON` overrides environment discovery and is checked against the same
+requirements. Otherwise artifacts search their own directory and ancestors for
+`.bhash/python`, stopping at the nearest `bhash.project`. They do not borrow an
+environment above a nested project. `bhash run` selects the source project's
+environment even though its output is temporary. Discovery does not depend on
+the shell's working directory. After deployment outside the project, provide
+`BHASH_PYTHON`; recreate venvs on the destination rather than copying them.
+
+Projects without these properties and single-file programs retain their existing
+`BHASH_PYTHON` behavior. Programs that never use Python still need no interpreter.
+Jupyter cells continue using the kernel's explicitly configured `BHASH_PYTHON`;
+they do not select a project automatically.
+
+### Browser/Pyodide packages
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --target wasm-browser --offline
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target wasm-browser --json
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
+```
+
+Browser setup works without desktop Python or network access. It checks the
+bundled [Pyodide 0.29.3 inventory](../src/main/resources/dev/bhash/python/pyodide-packages.json)
+and writes `.bhash/python-browser.json`; doctor checks that receipt without
+writing. Browser compilation also validates requirements offline, even without
+a setup receipt. Direct desktop pins are used unless explicitly replaced by
+`python.browser.package.<name>`. For example, desktop NumPy 2.2.6 maps explicitly
+to the runtime's bundled 2.2.5. The desktop interpreter minor does not constrain
+Pyodide's separately pinned CPython runtime.
+
+Only packages in that catalog, at those exact versions, are supported in this
+milestone. Desktop wheels, arbitrary PyPI downloads and custom browser wheel
+URLs are rejected. Pyodide loads its bundled dependency graph on the first Run
+and checks installed distribution versions before any Bhash statement executes.
+Normal browser downloads still require access to the pinned CDN; browser setup
+does not pre-cache wheels or provide an offline browser runtime. Existing NumPy
+preloading remains. This applies to project compilation through standalone and
+prebuilt browser hosts. The code-only hosted Playground keeps its NumPy preset;
+it does not accept a `bhash.project` manifest.
+
+<a id="built-in-statistics"></a>
+
+## Built-in statistics
 
 | Hindi API | Python function | Meaning |
 |---|---|---|

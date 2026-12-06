@@ -10,7 +10,8 @@ import java.util.*;
 
 /** Declarative UTF-8 source-package metadata. No build scripts or lifecycle hooks. */
 public record ProjectManifest(Path input, String name, String version, boolean library,
-        List<String> roots, SortedMap<String,Dependency> dependencies, String digest,boolean strictNulls,String ffi) {
+        List<String> roots, SortedMap<String,Dependency> dependencies, String digest,boolean strictNulls,String ffi,
+        dev.bhash.python.PythonRequirements python) {
     public record Dependency(String alias, String version, String path, String git, String revision, String directory) {}
     private static final Set<String> BASE=Set.of("name","sources","version","kind","nullSafety","ffi");
     private static final Set<String> FIELDS=Set.of("path","git","rev","dir","version");
@@ -26,7 +27,7 @@ public record ProjectManifest(Path input, String name, String version, boolean l
         try{props.load(new StringReader(text));}catch(IllegalArgumentException invalid){throw failure(input,invalid.getMessage());}
         var groups=new TreeMap<String,Map<String,String>>();
         for(String key:props.stringPropertyNames()){
-            if(BASE.contains(key))continue;
+            if(BASE.contains(key)||dev.bhash.python.PythonRequirements.property(key))continue;
             String[] parts=key.split("\\.",-1);
             if(parts.length!=3||!parts[0].equals("dependency")||!parts[1].matches("[a-zA-Z][a-zA-Z0-9_-]{0,63}")||!FIELDS.contains(parts[2]))
                 throw failure(input,"Unknown project property: "+key);
@@ -72,8 +73,10 @@ public record ProjectManifest(Path input, String name, String version, boolean l
         var canonical=new TreeMap<String,String>();
         for(String key:props.stringPropertyNames())canonical.put(key,props.getProperty(key).strip());
         canonical.putIfAbsent("sources","src");canonical.putIfAbsent("kind","application");
+        dev.bhash.python.PythonRequirements python;
+        try{python=dev.bhash.python.PythonRequirements.properties(props);}catch(IllegalArgumentException invalid){throw failure(input,invalid.getMessage());}
         return new ProjectManifest(input,name,version,kind.equals("library"),List.copyOf(roots),Collections.unmodifiableSortedMap(deps),
-                SourcePackages.sha(new Gson().toJson(canonical)),nullSafety.equals("strict"),ffi);
+                SourcePackages.sha(new Gson().toJson(canonical)),nullSafety.equals("strict"),ffi,python);
     }
     public Path foreignPath() throws IOException {
         if(ffi.isEmpty())return null;

@@ -81,7 +81,9 @@ def dispatch_binary(frame, state, providers, binary=b""):
             raise ValueError("Unsupported protocol version")
         validate_binary_request(request, binary)
         output = b""
-        if request["op"] == "release":
+        if request["op"] == "environment":
+            value = environment_report(request["environment"])
+        elif request["op"] == "release":
             del handles[request["handle"]]
             value = None
         elif request["op"] in ("call", "construct", "method", "getattr", "setattr"):
