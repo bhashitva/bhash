@@ -442,9 +442,11 @@ types. Generation remains offline and does not import the target package.
 ```
 
 This generates a public `अभिलेख पठन(नाम: पाठ, गणना: पूर्णांक, टिप्पणी: पाठ?);`
-and enables strict null safety. Call it with a named record, not a map:
+and enables strict null safety. Set `nullSafety=strict` in `bhash.project`, or
+mark every caller strict as below. Call it with a named record, not a map:
 
 ```bhash
+// bhash:null-safety=strict
 फलन मुख्य() -> शून्य {
     स्थिर इनपुट = नया पठन("भारत😀", २, रिक्त);
     स्थिर परिणाम = पाइपठन.प्रतिलिपि(इनपुट);
@@ -509,6 +511,7 @@ and explicit Bhash/Python member names:
 ```
 
 ```bhash
+// bhash:null-safety=strict
 फलन मुख्य() -> शून्य {
     स्थिर ख = पाइप्रकार.विभाजित(८.०);
     लिखो(ख.अंश == ०.५, ख.घात);

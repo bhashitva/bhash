@@ -29,6 +29,17 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class PythonSessionTest {
     @Test
+    void argumentMetadataAcceptsTheExactByteLimitAndRejectsOverflow() {
+        String prefix="[{\"enum\":{\"module\":\"",suffix="\",\"class\":\"Status\",\"members\":[\"OK\"]}}]";
+        String atLimit=prefix+"a".repeat(16_384-prefix.length()-suffix.length())+suffix;
+        assertDoesNotThrow(()->new PythonSession.Binding("builtins","tuple",List.of(JSON),PythonSession.Result.JSON,
+            PythonSession.Operation.CALL,List.of(""),"",atLimit));
+        String overLimit=prefix+"a"+atLimit.substring(prefix.length());
+        var error=assertThrows(IllegalArgumentException.class,()->new PythonSession.Binding("builtins","tuple",List.of(JSON),PythonSession.Result.JSON,
+            PythonSession.Operation.CALL,List.of(""),"",overLimit));
+        assertTrue(error.getMessage().contains("16 KiB"));
+    }
+    @Test
     void tupleEnumAndArgumentSchemasAreValidatedWithoutPython() {
         String enumeration="{\"enum\":{\"module\":\"http\",\"class\":\"HTTPStatus\",\"members\":[\"OK\"]}}";
         String tuple="{\"tuple\":[\"text\",{\"nullable\":"+enumeration+"}]}";
