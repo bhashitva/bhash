@@ -137,5 +137,6 @@ exports.run=async()=>{
         console.log('PASS VS Code Native configured build: first-use GitHub SDK download, verified cache, and generated native execution.');
     }
     assert.equal(await fs.readFile(path.join(workspace,'src','main.bhash'),'utf8'),source);
+    await require('./ai-host.cjs')(extension,workspace);
     console.log('PASS VS Code extension host: activation, completion, cross-file definition, outline, unsaved diagnostics, and JVM build task.');
 };

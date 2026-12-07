@@ -9,9 +9,13 @@ module.exports=async function libraryHost(extension){
     const lookup=new LibraryLookup({extensionUri:extension.extensionUri});
     try {
         await lookup.open();await lookup.handleMessage({type:'insert',id:'type:समुच्चय',request:1});
+        await until(()=>document.getText(),value=>value==='मानक.समुच्चय<त>');
         assert.equal(document.getText(),'मानक.समुच्चय<त>');editor=vscode.window.activeTextEditor;
         assert.equal(document.getText(editor.selection),'त','VS Code selects the generic placeholder');
-        await vscode.commands.executeCommand('undo');assert.equal(document.getText(),'पुराना','insertion is one isolated Undo step');
+        await vscode.commands.executeCommand('workbench.action.focusActiveEditorGroup');
+        await vscode.commands.executeCommand('undo');
+        await until(()=>document.getText(),value=>value==='पुराना');
+        assert.equal(document.getText(),'पुराना','insertion is one isolated Undo step');
         editor.selection=new vscode.Selection(0,0,0,document.getText().length);await lookup.open();
         const text=catalog.types.find(t=>t.name==='पाठ्य');const id='member:पाठ्य:'+text.members.findIndex(m=>m.name==='बाँटो');
         await lookup.handleMessage({type:'insert',id,request:2});

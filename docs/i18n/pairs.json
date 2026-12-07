@@ -1272,6 +1272,10 @@
     {
       "en": "editors/vscode/CHANGELOG.md",
       "hi": "editors/vscode/CHANGELOG-hi.md"
+    },
+    {
+      "en": "docs/ai-vscode.en.md",
+      "hi": "docs/ai-vscode.md"
     }
   ],
   "shared": [

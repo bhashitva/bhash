@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 637,
+  "markdown_documents": 639,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0-hi.md",
@@ -374,6 +374,22 @@
       "status": "paired",
       "language": "en",
       "counterpart": "deploy/playground/README-hi.md"
+    },
+    {
+      "path": "docs/ai-vscode.en.md",
+      "sha256": "5225f7cb4702bc407771b93fcb5079df66b2eead43946fb3d919dacc4a250b2a",
+      "bytes": 7594,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/ai-vscode.md"
+    },
+    {
+      "path": "docs/ai-vscode.md",
+      "sha256": "41a97fa8e7db2c61bdfa3626f2c030ee79ae5b63088a04f942dbaad64182b26c",
+      "bytes": 15248,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/ai-vscode.en.md"
     },
     {
       "path": "docs/android-native-mobile-design-hi.md",
@@ -1785,16 +1801,16 @@
     },
     {
       "path": "editors/vscode/README-hi.md",
-      "sha256": "f90d137bc0fd7a0e48f7b25b31ebc4b502cef90b12c6348e03ff9adf7e984797",
-      "bytes": 64398,
+      "sha256": "8cb10196fad7c788da52e0a523d7d8c2d0c7102fa4bb769d3230a64b43b368d1",
+      "bytes": 65185,
       "status": "paired",
       "language": "hi",
       "counterpart": "editors/vscode/README.md"
     },
     {
       "path": "editors/vscode/README.md",
-      "sha256": "f1d30d05083c20a94eb6d011c8e23fdd5144c6f127996390d8031e4b725968a9",
-      "bytes": 37292,
+      "sha256": "2cf65973f2da72f4d16ae778ff6709edc49d7b5b259489128dcfcf2bb735b123",
+      "bytes": 37715,
       "status": "paired",
       "language": "en",
       "counterpart": "editors/vscode/README-hi.md"
@@ -5096,8 +5112,8 @@
       "counterpart": "tutorial/web-applications/README.en.md"
     }
   ],
-  "pairs": 318,
-  "paired_pages": 636,
+  "pairs": 319,
+  "paired_pages": 638,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],
