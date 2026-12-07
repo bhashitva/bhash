@@ -211,7 +211,8 @@ public final class BhashLanguageServer implements LanguageServer, LanguageClient
         return submit(()->{Path file=path(document.getUri());return file==null?null:input(file).toString();});
     }
     public record ProposedSource(String uri,String text) {}
-    public record ProposalValidation(boolean valid,Map<String,List<Diagnostic>> diagnostics) {}
+    public record ProposalContext(List<String> files,List<String> roots) {}
+    public record ProposalValidation(boolean valid,Map<String,List<Diagnostic>> diagnostics,ProposalContext context) {}
     /** Check a proposed buffer in the current project without changing files, buffers or published diagnostics. */
     @org.eclipse.lsp4j.jsonrpc.services.JsonRequest("bhash/validateProposal")
     public CompletableFuture<ProposalValidation> validateProposal(ProposedSource proposal) {
@@ -222,8 +223,12 @@ public final class BhashLanguageServer implements LanguageServer, LanguageClient
                 throw new IllegalArgumentException("A Bhash proposal must be a workspace .bhash file of at most 256 KiB.");
             var overlays=new HashMap<Path,String>();buffers.forEach((p,b)->overlays.put(p,b.text));overlays.put(file,proposal.text());
             Path owner=input(file);var diagnostics=new LinkedHashMap<String,List<Diagnostic>>();
+            var contextFiles=new LinkedHashSet<Path>();var contextRoots=new LinkedHashSet<Path>();
             try {
                 var project=ProjectLoader.load(owner,overlays);
+                contextFiles.addAll(project.sourcePaths());contextFiles.addAll(project.manifests());contextFiles.add(project.root().resolve(SourcePackages.LOCK));
+                contextRoots.addAll(project.sourceRoots());contextRoots.add(project.root());
+                for(var manifest:project.manifests())if(manifest.getFileName().toString().equals(ProjectLoader.MANIFEST))contextRoots.add(manifest.getParent());
                 if(project.sources().stream().noneMatch(s->Path.of(s.name()).equals(file)))throw new IllegalArgumentException("The proposed file is not part of its project.");
                 boolean syntaxValid=true;
                 for(var source:project.sources()) {
@@ -234,7 +239,8 @@ public final class BhashLanguageServer implements LanguageServer, LanguageClient
                 if(syntaxValid)try{ManagedEmitter.check(project.sources());}
                 catch(CompilationException invalid){semanticErrors(invalid.getMessage(),project.sources(),diagnostics,owner);}
             }catch(IOException | IllegalArgumentException invalid){diagnostics.computeIfAbsent(owner.toUri().toASCIIString(),k->new ArrayList<>()).add(error(new Range(new Position(0,0),new Position(0,0)),invalid.getMessage()));}
-            return new ProposalValidation(diagnostics.values().stream().allMatch(List::isEmpty),diagnostics);
+            return new ProposalValidation(diagnostics.values().stream().allMatch(List::isEmpty),diagnostics,
+                new ProposalContext(contextFiles.stream().map(Path::toString).toList(),contextRoots.stream().map(Path::toString).toList()));
         });
     }
     @Override public CompletableFuture<Either<List<CompletionItem>,CompletionList>> completion(CompletionParams params) {

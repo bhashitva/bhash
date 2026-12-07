@@ -4,7 +4,9 @@ import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import {AiAction,bounded,libraryContext,parseEdit,promptFor,proposalText,replyLimit,sourceLimit} from './ai-core';
 
-export interface Validation {valid:boolean;diagnostics:Record<string,{message:string;range?:{start:{line:number;character:number}}}[]>;}
+interface ProjectContext {files:string[];roots:string[];}
+interface Stamp {revision:number;buffers:Map<string,number>;context:ProjectContext;}
+export interface Validation {valid:boolean;diagnostics:Record<string,{message:string;range?:{start:{line:number;character:number}}}[]>;context:ProjectContext;}
 interface Services {validate(uri:string,text:string,token:vscode.CancellationToken):Promise<Validation>;selectModels?():Thenable<vscode.LanguageModelChat[]>;}
 interface Proposal {id:string;uri:vscode.Uri;version:number;before:string;after:string;explanation:string;}
 export function cancellable<T>(value:Thenable<T>,token:vscode.CancellationToken):Promise<T>{
@@ -21,36 +23,59 @@ export class AiAssistant implements vscode.Disposable {
     private readonly subscriptions:vscode.Disposable[]=[];
     private readonly previews=new Map<string,Proposal>();
     private readonly requests=new Set<vscode.CancellationTokenSource>();
-    private sequence=0;private disposed=false;private busy=false;
+    private sequence=0;private disposed=false;private busy=false;private fileRevision=0;
+    private readonly fileEvents:{revision:number;file:string}[]=[];
     constructor(private readonly context:vscode.ExtensionContext,private readonly services:Services,private readonly prefix='bhash.ai',private readonly scheme='bhash-ai'){
         const command=(name:string,action:(...args:any[])=>unknown)=>this.subscriptions.push(vscode.commands.registerCommand(`${prefix}.${name}`,async(...args:any[])=>{
             try{return await action(...args);}catch(error){if(!this.disposed&&(error as Error).name!=='Canceled')void vscode.window.showErrorMessage(`Bhash AI: ${(error as Error).message||String(error)}`);return undefined;}
         }));
-        for(const action of ['generate','edit','explain','fix'] as AiAction[])command(action,()=>this.run(action));
-        command('apply',()=>this.apply());command('discard',()=>this.discard());
+        for(const action of ['generate','edit','explain','fix'] as AiAction[])command(action,(resource?:unknown)=>this.run(action,undefined,this.resource(resource)));
+        command('apply',(resource?:unknown)=>this.apply(resource));command('discard',(resource?:unknown)=>this.discard(resource));
         this.subscriptions.push(vscode.workspace.registerTextDocumentContentProvider(scheme,{provideTextDocumentContent:uri=>{
             const proposal=this.previews.get(uri.authority);return proposal?(uri.path==='/before.bhash'?proposal.before:proposal.after):'';
         }}));
         this.subscriptions.push(vscode.workspace.onDidChangeWorkspaceFolders(()=>{
+            this.fileRevision++;
             for(const [id,p]of this.previews)if(!vscode.workspace.getWorkspaceFolder(p.uri))this.previews.delete(id);
             for(const request of this.requests)request.cancel();
         }));
+        const watcher=vscode.workspace.createFileSystemWatcher('**/*.{bhash,project,lock,json}'),changed=(uri:vscode.Uri)=>{
+            const revision=++this.fileRevision;
+            if(this.requests.size){this.fileEvents.push({revision,file:uri.fsPath});if(this.fileEvents.length>512)this.fileEvents.shift();}else this.fileEvents.length=0;
+        };
+        this.subscriptions.push(watcher,watcher.onDidChange(changed),watcher.onDidCreate(changed),watcher.onDidDelete(changed));
+    }
+    private resource(value:unknown):vscode.Uri|undefined{
+        if(value===undefined)return undefined;
+        if(!(value instanceof vscode.Uri))throw Error('The requested editor resource is invalid.');return value;
+    }
+    private bufferVersions(){return new Map(vscode.workspace.textDocuments.filter(doc=>doc.uri.scheme==='file').map(doc=>[doc.uri.fsPath,doc.version]));}
+    private changed(stamp:Stamp){
+        const relevant=(file:string)=>stamp.context.files.some(known=>path.relative(known,file)==='')||
+            (file.endsWith('.bhash')||path.basename(file)==='bhash.project'||path.basename(file)==='bhash.lock')&&stamp.context.roots.some(root=>{const relative=path.relative(root,file);return relative!=='..'&&!relative.startsWith('..'+path.sep)&&!path.isAbsolute(relative);});
+        const events=this.fileEvents.filter(event=>event.revision>stamp.revision);
+        if(events.length!==this.fileRevision-stamp.revision||events.some(event=>relevant(event.file)))return true;
+        const current=this.bufferVersions();return [...new Set([...stamp.buffers.keys(),...current.keys()])].some(file=>relevant(file)&&current.get(file)!==stamp.buffers.get(file));
     }
     private trusted(){if(this.disposed||!vscode.workspace.isTrusted)throw Error('Trust this workspace to use the Bhash AI Assistant.');}
     private unchanged(proposal:Proposal,document:vscode.TextDocument){
         this.trusted();if(document.isClosed||document.version!==proposal.version||document.getText()!==proposal.before||!vscode.workspace.getWorkspaceFolder(proposal.uri))throw Error('The source or workspace changed. Generate a fresh proposal.');
     }
     private async validate(proposal:Proposal,token:vscode.CancellationToken){
-        this.trusted();const result=await cancellable(this.services.validate(proposal.uri.toString(),proposal.after,token),token);
+        this.trusted();const before={revision:this.fileRevision,buffers:this.bufferVersions()},result=await cancellable(this.services.validate(proposal.uri.toString(),proposal.after,token),token);
         if(token.isCancellationRequested)throw new vscode.CancellationError();
         if(!result||result.valid!==true||!result.diagnostics||Object.values(result.diagnostics).some(items=>!Array.isArray(items)||items.length)){
             const messages=result?.diagnostics?Object.values(result.diagnostics).flat().slice(0,12).map(d=>d.message).join('\n'):'';
             throw Error(`Compiler validation failed. The source was not changed.\n${messages}`);
         }
+        if(!result.context||![result.context.files,result.context.roots].every(values=>Array.isArray(values)&&values.every(value=>typeof value==='string'&&path.isAbsolute(value)))||!result.context.files.some(file=>path.relative(file,proposal.uri.fsPath)===''))throw Error('The compiler returned an invalid project context. No edit was applied.');
+        const stamp={...before,context:result.context};
+        if(this.changed(stamp))throw Error('Project buffers or files changed during validation. Try again.');
+        return stamp;
     }
-    async run(action:AiAction,providedPrompt?:string){
+    async run(action:AiAction,providedPrompt?:string,resource?:vscode.Uri){
         this.trusted();if(this.busy)throw Error('A Bhash AI request is already running. Cancel it or wait for it to finish.');
-        const editor=vscode.window.activeTextEditor,document=editor?.document;
+        const editor=resource?vscode.window.visibleTextEditors.find(editor=>editor.document.uri.toString()===resource.toString()):vscode.window.activeTextEditor,document=editor?.document;
         if(!editor||!document||document.uri.scheme!=='file'||document.languageId!=='bhash'||!vscode.workspace.getWorkspaceFolder(document.uri))throw Error('Open a workspace .bhash file first.');
         const before=bounded(document.getText(),sourceLimit,'Active file');
         const snapshot:Proposal={id:String(++this.sequence),uri:document.uri,version:document.version,before,after:'',explanation:''};
@@ -58,7 +83,7 @@ export class AiAssistant implements vscode.Disposable {
         if(start===end&&action!=='generate'){start=0;end=before.length;}
         this.busy=true;const cancellation=new vscode.CancellationTokenSource();this.requests.add(cancellation);
         try{
-            const prompt=providedPrompt??await vscode.window.showInputBox({title:`Bhash AI: ${action}`,prompt:'Type or dictate a request. Sends this active file, its diagnostics and bundled reference to your selected model. Review the text, then press Enter.',placeHolder:'हिन्दी, English or Hinglish request',ignoreFocusOut:true,validateInput:value=>Buffer.byteLength(value,'utf8')>4000?'Use at most 4000 UTF-8 bytes.':undefined});
+            const prompt=providedPrompt??await vscode.window.showInputBox({title:`Bhash AI: ${action} (${path.basename(document.uri.fsPath)})`,prompt:'Type or dictate a request. Sends this file, its diagnostics and bundled reference to your selected model. Review the text, then press Enter.',placeHolder:'हिन्दी, English or Hinglish request',ignoreFocusOut:true,validateInput:value=>Buffer.byteLength(value,'utf8')>4000?'Use at most 4000 UTF-8 bytes.':undefined});
             if(prompt===undefined)return;
             const available=this.services.selectModels?await this.services.selectModels():await vscode.lm?.selectChatModels();
             if(!available?.length)throw Error('No language model is available. Configure a model in VS Code and allow this extension access. Normal Bhash features remain available.');
@@ -95,9 +120,9 @@ export class AiAssistant implements vscode.Disposable {
             });
         }finally{this.busy=false;this.requests.delete(cancellation);cancellation.cancel();cancellation.dispose();}
     }
-    async apply(){
+    async apply(resource?:unknown){
         this.trusted();const proposal=[...this.previews.values()][0];if(!proposal)throw Error('There is no pending AI proposal.');
-        const active=vscode.window.activeTextEditor?.document.uri;
+        const active=this.resource(resource)||vscode.window.activeTextEditor?.document.uri;
         if(active?.scheme===this.scheme&&active.authority!==proposal.id)throw Error('This preview has been superseded. Open the latest proposal before applying.');
         if(this.busy)throw Error('Wait for the active AI operation to finish.');this.busy=true;
         const cancellation=new vscode.CancellationTokenSource();this.requests.add(cancellation);
@@ -105,9 +130,10 @@ export class AiAssistant implements vscode.Disposable {
             const listener=token.onCancellationRequested(()=>cancellation.cancel()),timeout=setTimeout(()=>cancellation.cancel(),120000);
             try{
                 const document=await vscode.workspace.openTextDocument(proposal.uri);this.unchanged(proposal,document);
-                await this.validate(proposal,cancellation.token);this.unchanged(proposal,document);
+                const stamp=await this.validate(proposal,cancellation.token);this.unchanged(proposal,document);
                 const editor=await vscode.window.showTextDocument(document);this.unchanged(proposal,document);
                 if(cancellation.token.isCancellationRequested)throw new vscode.CancellationError();
+                if(this.changed(stamp))throw Error('Project buffers or files changed after validation. Try again.');
                 if(this.previews.get(proposal.id)!==proposal)throw Error('This proposal has been discarded. Generate a fresh proposal.');
                 if(!await editor.edit(edit=>edit.replace(new vscode.Range(document.positionAt(0),document.positionAt(document.getText().length)),proposal.after),{undoStopBefore:true,undoStopAfter:true}))throw Error('The edit could not be applied. Generate a fresh proposal.');
                 this.previews.delete(proposal.id);this.output.appendLine('Applied AI proposal. Use the editor Undo command to revert it.');return {status:'applied'};
@@ -115,7 +141,11 @@ export class AiAssistant implements vscode.Disposable {
         });
         }finally{this.busy=false;this.requests.delete(cancellation);cancellation.cancel();cancellation.dispose();}
     }
-    discard(){for(const request of this.requests)request.cancel();this.previews.clear();return {status:'discarded'};}
+    discard(resource?:unknown){
+        const active=this.resource(resource),proposal=[...this.previews.values()][0];
+        if(active?.scheme===this.scheme&&active.authority!==proposal?.id)throw Error('This preview has been superseded. Open the latest proposal before discarding.');
+        for(const request of this.requests)request.cancel();this.previews.clear();return {status:'discarded'};
+    }
     dispose(){this.disposed=true;for(const request of this.requests){request.cancel();request.dispose();}this.requests.clear();this.previews.clear();this.subscriptions.forEach(s=>s.dispose());this.output.dispose();}
 }
 export function registerAi(context:vscode.ExtensionContext,services:Services){context.subscriptions.push(new AiAssistant(context,services));}

@@ -17,7 +17,7 @@ class AiProposalTest {
     @AfterEach void close(){server.close();}
     @Test void validatesSyntaxAndTypesWithoutApplyingOrPublishing() throws Exception {
         Path source=root.resolve("main.bhash");String original="फलन मुख्य()->शून्य { लिखो(१); }";Files.writeString(source,original);
-        var valid=validate(source,"फलन मुख्य()->शून्य { लिखो(२); }");assertTrue(valid.valid());
+        var valid=validate(source,"फलन मुख्य()->शून्य { लिखो(२); }");assertTrue(valid.valid());assertTrue(valid.context().files().contains(source.toString()));
         var syntax=validate(source,"फलन मुख्य( {");assertFalse(syntax.valid());assertFalse(syntax.diagnostics().isEmpty());
         var types=validate(source,"फलन गलत()->पूर्णांक { लौटाओ सत्य; }");assertFalse(types.valid());
         assertEquals(original,Files.readString(source));

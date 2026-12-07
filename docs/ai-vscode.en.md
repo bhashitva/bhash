@@ -31,12 +31,16 @@ dictation availability and supported languages depend on your OS configuration.
 On WSL, SSH and other remote hosts, dictate into the local editor prompt; Bhash
 does not try to open the remote machine's microphone.
 
+Command Palette actions use the active editor. Title and context-menu actions
+use the clicked visible file, even if another editor group is active. The prompt
+title names that file; a missing requested editor never falls back to another file.
+
 | Command | Scope and result |
 | --- | --- |
 | Bhash AI: Generate Code | Insert at the cursor, or replace the selection. |
 | Bhash AI: Edit Code | Revise the selection; an empty selection means the whole file. |
 | Bhash AI: Explain Code | Explain the selection or whole file in Output; never edit source. |
-| Bhash AI: Fix Code | Propose a repair using the request and active-file diagnostics; an empty selection means the whole file. |
+| Bhash AI: Fix Code | Propose a repair using the request and diagnostics for the chosen file; an empty selection means the whole file. |
 | Bhash AI: Apply Proposal | Revalidate the latest proposal and apply one undoable edit. |
 | Bhash AI: Discard Proposal | Forget the pending proposal without changing source. |
 
@@ -54,8 +58,8 @@ test the behavior. The extension does not run model-generated commands or tools.
 
 ## Context, privacy and validation
 
-Submitting the prompt sends the **entire active file**, including unsaved text,
-the selected range, up to 20 active-file diagnostics, your request, the configured
+Submitting the prompt sends the **entire chosen file**, including unsaved text,
+the selected range, up to 20 diagnostics for the chosen file, your request, the configured
 `bhash.target`, and bundled syntax/library hints to the chosen VS Code model.
 Selecting a small range does not restrict the uploaded source to that range.
 Only submit files you are authorized to share with that provider. Bhash does not
@@ -85,8 +89,10 @@ other errors or missing context.
 The file must retain its original editor version and contents during generation
 and application. Edits, closing the source buffer, or removing its workspace can
 invalidate a proposal. Application checks the project again, so a sibling change
-cannot reuse an earlier successful validation. Only the newest preview is retained;
-an older preview cannot apply a newer proposal. Clear stale previews with Discard
+cannot reuse an earlier successful validation. Changes to relevant project buffers or
+files during validation or editor reveal also reject application; retry Apply after
+those changes settle. Only the newest preview is retained; an older preview cannot
+apply or discard a newer proposal. Clear stale previews with Discard
 and generate again. Closing a diff tab alone does not discard the pending proposal.
 
 ## Limits and troubleshooting
@@ -105,7 +111,7 @@ and generate again. Closing a diff tab alone does not discard the pending propos
   use the bundled compiler. No unchecked edit is applied as a fallback.
 - Context too large: choose a larger-context model or reduce the file size.
 - Bad generation: improve the request and provide relevant declarations in the
-  active file. Models may misunderstand Bhash or invent APIs despite the reference.
+  chosen file. Models may misunderstand Bhash or invent APIs despite the reference.
 
 Automated tests use deterministic model responses, without provider accounts or
 paid calls. They cover prompt/response bounds, failure and cancellation paths,

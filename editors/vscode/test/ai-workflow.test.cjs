@@ -7,14 +7,15 @@ class CancellationTokenSource {
 }
 class CancellationError extends Error {constructor(){super('Cancelled');this.name='Canceled';}}
 function harness(t){
-    const uri=(scheme,authority='',filePath='/project/main.bhash')=>({scheme,authority,path:filePath,fsPath:filePath,toString:()=>`${scheme}://${authority}${filePath}`});
+    class Uri {constructor(scheme,authority='',filePath='/project/main.bhash'){Object.assign(this,{scheme,authority,path:filePath,fsPath:filePath});}toString(){return `${this.scheme}://${this.authority}${this.path}`;}static from(parts){return new Uri(parts.scheme,parts.authority,parts.path);}}
+    const uri=(...args)=>new Uri(...args);
     const original='फलन मुख्य()->शून्य { लिखो(१); }\n',document={uri:uri('file'),languageId:'bhash',version:1,isClosed:false,text:original,getText(){return this.text;},offsetAt:p=>p.character,positionAt:n=>({line:0,character:n})};
     const editor={document,selection:{start:{character:0},end:{character:original.length}},edit:async callback=>{callback({replace:(_range,text)=>{document.text=text;document.version++;}});return true;}};
-    const state={models:[],messages:[],validation:[],diffs:[],output:[],commands:new Map(),trusted:true,member:true,progress:undefined,validationResult:{valid:true,diagnostics:{}},prompt:'request'};
+    const state={models:[],messages:[],validation:[],diffs:[],output:[],errors:[],commands:new Map(),trusted:true,member:true,progress:undefined,validationResult:{valid:true,diagnostics:{},context:{files:['/project/main.bhash'],roots:['/project']}},prompt:'request'};
     const disposable=()=>({dispose(){}});
-    const vscode={CancellationTokenSource,CancellationError,Uri:{from:parts=>uri(parts.scheme,parts.authority,parts.path)},Range:class{},LanguageModelChatMessage:{User:text=>({role:1,content:text})},ProgressLocation:{Notification:1},
-        workspace:{get isTrusted(){return state.trusted;},getWorkspaceFolder:()=>state.member?{}:undefined,getConfiguration:()=>({get:(_key,fallback)=>fallback}),registerTextDocumentContentProvider:(_scheme,provider)=>{state.provider=provider;return disposable();},onDidChangeWorkspaceFolders:callback=>{state.folders=callback;return disposable();},openTextDocument:async()=>document},
-        window:{activeTextEditor:editor,createOutputChannel:()=>({appendLine:text=>state.output.push(text),show(){},dispose(){}}),showErrorMessage(){},showInputBox:async options=>{state.inputOptions=options;return state.prompt;},showQuickPick:async choices=>choices[0],showTextDocument:async()=>{vscode.window.activeTextEditor=editor;return editor;},withProgress:async(_options,callback)=>{state.progress=new CancellationTokenSource();return callback({},state.progress.token);}},
+    const vscode={CancellationTokenSource,CancellationError,Uri,Range:class{},LanguageModelChatMessage:{User:text=>({role:1,content:text})},ProgressLocation:{Notification:1},
+        workspace:{textDocuments:[document],get isTrusted(){return state.trusted;},getWorkspaceFolder:()=>state.member?{}:undefined,getConfiguration:()=>({get:(_key,fallback)=>fallback}),registerTextDocumentContentProvider:(_scheme,provider)=>{state.provider=provider;return disposable();},onDidChangeWorkspaceFolders:callback=>{state.folders=callback;return disposable();},createFileSystemWatcher:()=>({dispose(){},onDidChange:callback=>{state.fileChanged=callback;return disposable();},onDidCreate:()=>disposable(),onDidDelete:()=>disposable()}),openTextDocument:async()=>document},
+        window:{activeTextEditor:editor,visibleTextEditors:[editor],createOutputChannel:()=>({appendLine:text=>state.output.push(text),show(){},dispose(){}}),showErrorMessage:message=>state.errors.push(message),showInputBox:async options=>{state.inputOptions=options;return state.prompt;},showQuickPick:async choices=>choices[0],showTextDocument:async()=>{vscode.window.activeTextEditor=editor;return editor;},withProgress:async(_options,callback)=>{state.progress=new CancellationTokenSource();return callback({},state.progress.token);}},
         languages:{getDiagnostics:()=>[]},commands:{registerCommand:(id,callback)=>{state.commands.set(id,callback);return disposable();},executeCommand:async(...args)=>{state.diffs.push(args);vscode.window.activeTextEditor={document:{uri:args[2]}};}}};
     const model={name:'Test model',id:'test',vendor:'test',maxInputTokens:100000,countTokens:async()=>100,sendRequest:async messages=>{
         state.messages.push(messages);return {text:(async function*(){yield JSON.stringify({code:'फलन मुख्य()->शून्य { लिखो(२); }\n',explanation:'changed'});})()};}};
@@ -40,8 +41,8 @@ test('invalid responses, unavailable models and token limits fail before any edi
     assert.equal(h.document.text,h.original);assert.equal(h.state.diffs.length,0);
 });
 test('compiler failures and malformed validation reports never offer an applicable edit',async t=>{
-    const h=harness(t);for(const report of [{valid:false,diagnostics:{file:[{message:'wrong return type'}]}},null,{valid:true,diagnostics:{file:[{message:'error'}]}}]){
-        h.state.validationResult=report;await assert.rejects(h.assistant.run('fix','repair'),/validation failed/);await assert.rejects(h.assistant.apply(),/no pending/);
+    const h=harness(t);for(const report of [{valid:false,diagnostics:{file:[{message:'wrong return type'}]}},null,{valid:true,diagnostics:{file:[{message:'error'}]}},{valid:true,diagnostics:{}}]){
+        h.state.validationResult=report;await assert.rejects(h.assistant.run('fix','repair'),/validation failed|invalid project context/);await assert.rejects(h.assistant.apply(),/no pending/);
     }assert.equal(h.document.text,h.original);
 });
 test('changed buffers invalidate an in-flight request and later application; apply checks latest project errors',async t=>{
@@ -70,4 +71,28 @@ test('superseded previews cannot apply a different proposal and discarded propos
 test('discard cancels validation already waiting to apply and prevents a late write',async t=>{
     const h=harness(t);await h.assistant.run('edit','request');const entered=deferred();h.state.validate=()=>{entered.resolve();return new Promise(()=>{});};
     const pending=h.assistant.apply();await entered.promise;h.assistant.discard();await assert.rejects(pending,/Cancelled/);assert.equal(h.document.text,h.original);
+});
+test('title commands use the clicked visible file and never fall back to another active document',async t=>{
+    const h=harness(t),other={...h.document,uri:new h.vscode.Uri('file','','/project/private.bhash'),text:'private unrelated source'};
+    h.vscode.window.activeTextEditor={document:other};h.vscode.window.visibleTextEditors.push(h.vscode.window.activeTextEditor);
+    await h.state.commands.get('bhash.ai.explain')(h.document.uri);assert.equal(h.state.messages.length,1);assert.match(h.state.messages[0][0].content,/लिखो/);assert.doesNotMatch(h.state.messages[0][0].content,/private unrelated source/);
+    await h.state.commands.get('bhash.ai.explain')(new h.vscode.Uri('file','','/project/closed.bhash'));assert.equal(h.state.messages.length,1);assert.match(h.state.errors.join(''),/workspace .bhash file/);
+});
+test('a title action on an older inactive preview cannot apply or discard the latest proposal',async t=>{
+    const h=harness(t);await h.assistant.run('edit','request');const old=h.vscode.window.activeTextEditor.document.uri;
+    h.vscode.window.activeTextEditor=h.editor;await h.assistant.run('edit','request');
+    await h.state.commands.get('bhash.ai.apply')(old);assert.equal(h.document.text,h.original);assert.match(h.state.errors.join(''),/superseded/);
+    await h.state.commands.get('bhash.ai.discard')(old);assert.equal((await h.assistant.apply()).status,'applied');
+});
+test('sibling edits and project file events during validation or editor reveal prevent a stale Apply',async t=>{
+    const h=harness(t),sibling={...h.document,uri:new h.vscode.Uri('file','','/project/helper.bhash')};h.vscode.workspace.textDocuments.push(sibling);
+    await h.assistant.run('edit','request');const reveal=h.vscode.window.showTextDocument;
+    h.vscode.window.showTextDocument=async()=>{sibling.version++;return reveal();};await assert.rejects(h.assistant.apply(),/changed after validation/);assert.equal(h.document.text,h.original);
+    h.vscode.window.showTextDocument=reveal;h.state.validate=async()=>{h.state.fileChanged(sibling.uri);return h.state.validationResult;};await assert.rejects(h.assistant.apply(),/changed during validation/);assert.equal(h.document.text,h.original);
+    h.state.validationResult.context.files.push('/project/bindings.json');h.state.validate=async()=>{h.state.fileChanged(new h.vscode.Uri('file','','/project/bindings.json'));return h.state.validationResult;};await assert.rejects(h.assistant.apply(),/changed during validation/);
+});
+test('unrelated editor metadata and other projects do not invalidate checked proposals',async t=>{
+    const h=harness(t);await h.assistant.run('edit','request');const reveal=h.vscode.window.showTextDocument;
+    h.vscode.window.showTextDocument=async()=>{h.state.fileChanged(new h.vscode.Uri('file','','/project/user-data/state.json'));h.vscode.workspace.textDocuments.push({uri:new h.vscode.Uri('file','','/other-project/main.bhash'),version:2});return reveal();};
+    assert.equal((await h.assistant.apply()).status,'applied');
 });

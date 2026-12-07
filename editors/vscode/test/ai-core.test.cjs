@@ -23,4 +23,5 @@ test('replacement preserves unselected text, CRLF, supplementary characters and 
 test('library hints retrieve bundled matching public APIs with bounded size',()=>{
     const catalog={types:[{name:'पाठ्य',english:'Text',internal:false,members:[{name:'लंबाई'},{name:'गुप्त',internal:true}],examples:['example']},{name:'अंदर',english:'Text',internal:true}]};
     const result=core.libraryContext(catalog,'text');assert.match(result,/पाठ्य/);assert.match(result,/लंबाई/);assert.doesNotMatch(result,/गुप्त|अंदर/);assert.equal(core.libraryContext(catalog,'unmatched'),'');
+    assert.match(core.libraryContext(catalog,'पाठ्य'),/लंबाई/);
 });

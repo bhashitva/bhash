@@ -23,7 +23,7 @@ export function proposalText(source:string,start:number,end:number,code:string):
     const text=source.slice(0,start)+code.replace(/\r\n|\r|\n/g,eol)+source.slice(end);return bounded(text,replyLimit,'Proposed file');
 }
 export function libraryContext(catalog:{types?:any[]},request:string):string{
-    const terms=request.toLocaleLowerCase().split(/[^\p{L}\p{N}_]+/u).filter(t=>t.length>2);
+    const terms=request.toLocaleLowerCase().split(/[^\p{L}\p{M}\p{N}_]+/u).filter(t=>t.length>2);
     const matches=(catalog.types||[]).filter(t=>!t.internal&&terms.some(term=>`${t.name} ${t.english} ${t.description}`.toLocaleLowerCase().includes(term))).slice(0,3);
     let result='';for(const type of matches){const item=JSON.stringify({name:type.name,browser:type.browser,notes:type.notes,members:type.members?.filter((m:any)=>!m.internal).slice(0,12),example:type.examples?.[0]});if(Buffer.byteLength(result+item,'utf8')<=16384)result+=item+'\n';}return result;
 }
