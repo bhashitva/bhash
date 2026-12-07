@@ -11,6 +11,12 @@ programs while you edit.
 
 ## Documentation
 
+Development after 0.31.0 also adds the [Bhash AI Assistant](../../docs/ai-vscode.en.md):
+Generate/Edit/Explain/Fix with typed or system-dictated text, VS Code model access,
+compiler validation, diff preview, explicit Apply/Discard and single-step Undo.
+Submitting a prompt sends the active file and diagnostics to the selected model;
+ordinary compiler analysis stays local. Dedicated microphone recording is not included.
+
 Development after 0.31.0 adds [Python project workflows](../../docs/python-vscode.en.md):
 setup/doctor for JVM, CLR and browser/Pyodide, a bundled wrapper generator,
 automatic saved-file diagnostics and mapping/generated-source navigation. Opening

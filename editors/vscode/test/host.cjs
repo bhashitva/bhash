@@ -6,6 +6,7 @@ exports.run=async()=>{
     const document=await vscode.workspace.openTextDocument(uri);uri=document.uri;await vscode.window.showTextDocument(document);
     assert.equal(document.languageId,'bhash');const extension=vscode.extensions.getExtension('bhashitva.bhash');assert.ok(extension);await extension.activate();
     await require('./python-host.cjs')(extension,workspace);await vscode.window.showTextDocument(document);
+    await require('./ai-host.cjs')(extension,workspace);await vscode.window.showTextDocument(document);
     await require('./library-host.cjs')(extension);await vscode.window.showTextDocument(document);
     // Resolve the shipped task type, then exercise VS Code's real CustomExecution
     // dispatch. A provider-less task fails here on Windows before open() runs.

@@ -225,6 +225,30 @@
       {
         "command": "bhash.python.openGenerated",
         "title": "Bhash: Open Generated Python Wrappers"
+      },
+      {
+        "command": "bhash.ai.generate",
+        "title": "Bhash AI: Generate Code"
+      },
+      {
+        "command": "bhash.ai.edit",
+        "title": "Bhash AI: Edit Code"
+      },
+      {
+        "command": "bhash.ai.explain",
+        "title": "Bhash AI: Explain Code"
+      },
+      {
+        "command": "bhash.ai.fix",
+        "title": "Bhash AI: Fix Code"
+      },
+      {
+        "command": "bhash.ai.apply",
+        "title": "Bhash AI: Apply Proposal"
+      },
+      {
+        "command": "bhash.ai.discard",
+        "title": "Bhash AI: Discard Proposal"
       }
     ],
     "configuration": {
@@ -577,6 +601,36 @@
           "command": "bhash.openStandardLibrary",
           "when": "editorLangId == bhash",
           "group": "navigation@20"
+        },
+        {
+          "command": "bhash.ai.generate",
+          "when": "editorLangId == bhash && resourceScheme == file && isWorkspaceTrusted",
+          "group": "bhash-ai"
+        },
+        {
+          "command": "bhash.ai.edit",
+          "when": "editorLangId == bhash && resourceScheme == file && isWorkspaceTrusted",
+          "group": "bhash-ai"
+        },
+        {
+          "command": "bhash.ai.explain",
+          "when": "editorLangId == bhash && resourceScheme == file && isWorkspaceTrusted",
+          "group": "bhash-ai"
+        },
+        {
+          "command": "bhash.ai.fix",
+          "when": "editorLangId == bhash && resourceScheme == file && isWorkspaceTrusted",
+          "group": "bhash-ai"
+        },
+        {
+          "command": "bhash.ai.apply",
+          "when": "resourceScheme == bhash-ai && isWorkspaceTrusted",
+          "group": "navigation@30"
+        },
+        {
+          "command": "bhash.ai.discard",
+          "when": "resourceScheme == bhash-ai && isWorkspaceTrusted",
+          "group": "navigation@30"
         }
       ],
       "editor/context": [
@@ -584,6 +638,26 @@
           "command": "bhash.openStandardLibrary",
           "when": "editorLangId == bhash",
           "group": "bhash@20"
+        },
+        {
+          "command": "bhash.ai.generate",
+          "when": "editorLangId == bhash && resourceScheme == file && isWorkspaceTrusted",
+          "group": "bhash-ai"
+        },
+        {
+          "command": "bhash.ai.edit",
+          "when": "editorLangId == bhash && resourceScheme == file && isWorkspaceTrusted",
+          "group": "bhash-ai"
+        },
+        {
+          "command": "bhash.ai.explain",
+          "when": "editorLangId == bhash && resourceScheme == file && isWorkspaceTrusted",
+          "group": "bhash-ai"
+        },
+        {
+          "command": "bhash.ai.fix",
+          "when": "editorLangId == bhash && resourceScheme == file && isWorkspaceTrusted",
+          "group": "bhash-ai"
         }
       ],
       "explorer/context": [

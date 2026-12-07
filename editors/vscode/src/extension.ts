@@ -8,6 +8,7 @@ import {registerAndroid} from './android';
 import {registerLibraryLookup} from './library';
 import {registerNativeDebug} from './debug-integration';
 import {registerPython} from './python';
+import {registerAi,Validation} from './ai';
 import {LanguageClient, LanguageClientOptions, ServerOptions} from 'vscode-languageclient/node';
 
 let client: LanguageClient | undefined;
@@ -173,6 +174,12 @@ export function activate(extensionContext: vscode.ExtensionContext) {
     registerLibraryLookup(context);
     registerAndroid(context, {trusted, tools, execution: consoleExecution});
     registerPython(context,{tools});
+    const validateProposal=async(uri:string,text:string,token:vscode.CancellationToken):Promise<Validation>=>{
+        if(!vscode.workspace.isTrusted)throw Error('Workspace trust is required to validate Bhash proposals.');
+        await startServer();if(!client)throw Error('Start the Bhash language server with Java 17+ before validating AI proposals.');
+        return client.sendRequest<Validation>('bhash/validateProposal',{uri,text},token);
+    };
+    registerAi(context,{validate:validateProposal});
     registerNativeDebug(context, {activeInput, save: saveInput, log: text => output.appendLine(text), tools: folder => {
         const config = vscode.workspace.getConfiguration('bhash', folder?.uri);
         return {...tools(), mode: config.get('native.toolchainMode', 'managed'), home: config.get('native.toolchainHome', '')};
@@ -220,5 +227,6 @@ export function activate(extensionContext: vscode.ExtensionContext) {
         if(['bhash','bhash-project'].includes(document.languageId))void startServer();
     }));
     if(vscode.workspace.textDocuments.some(document=>['bhash','bhash-project'].includes(document.languageId)))void startServer();
+    return Object.freeze({validateProposal});
 }
 export async function deactivate() {serverWatcher?.dispose();await client?.stop();client=undefined;}

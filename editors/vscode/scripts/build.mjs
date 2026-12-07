@@ -54,7 +54,7 @@ await writeFile('syntaxes/bhash.tmLanguage.json',JSON.stringify(syntax,null,2)+'
 const tsc=spawnSync(process.execPath,['node_modules/typescript/bin/tsc','--project','.'],{stdio:'inherit'});
 if(tsc.status!==0)process.exit(tsc.status || 1);
 await mkdir('dist',{recursive:true});await mkdir('server',{recursive:true});
-await build({entryPoints:['src/extension.ts','src/library.ts','src/native-task.ts','src/native.ts','src/task-console.ts','src/native-debug.ts','src/windows-debug-adapter.ts','src/python-project.ts','src/python.ts'],bundle:true,platform:'node',format:'cjs',target:'node20',external:['vscode'],outdir:'dist',legalComments:'eof'});
+await build({entryPoints:['src/extension.ts','src/library.ts','src/native-task.ts','src/native.ts','src/task-console.ts','src/native-debug.ts','src/windows-debug-adapter.ts','src/python-project.ts','src/python.ts','src/ai-core.ts','src/ai.ts'],bundle:true,platform:'node',format:'cjs',target:'node20',external:['vscode'],outdir:'dist',legalComments:'eof'});
 for(const file of ['scripts/generate_python_bindings.py','docs/identifier-profile.json','src/main/antlr4/Bhash.g4']){
     const destination=`server/python/${file}`;
     await mkdir(destination.slice(0,destination.lastIndexOf('/')),{recursive:true});await copyFile(new URL(file,root),destination);
