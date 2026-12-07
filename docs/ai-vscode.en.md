@@ -95,6 +95,12 @@ those changes settle. Only the newest preview is retained; an older preview cann
 apply or discard a newer proposal. Clear stale previews with Discard
 and generate again. Closing a diff tab alone does not discard the pending proposal.
 
+Disk-change monitoring covers workspace folders. Local dependencies outside those
+folders are rechecked on Apply, but a concurrent external disk change during or
+after that check might not be detected. Add external dependency folders to the
+workspace before generating proposals to include them in monitoring. Avoid changing
+dependencies during review, and run the appropriate build and tests after Apply.
+
 ## Limits and troubleshooting
 
 - One active request and one retained proposal per extension host; one file per edit.

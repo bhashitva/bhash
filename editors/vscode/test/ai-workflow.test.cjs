@@ -66,7 +66,7 @@ test('workspace trust, ownership and removal prevent model access and stale writ
 test('superseded previews cannot apply a different proposal and discarded proposals cannot be applied',async t=>{
     const h=harness(t);await h.assistant.run('edit','request');const old=h.vscode.window.activeTextEditor;
     h.vscode.window.activeTextEditor=h.editor;await h.assistant.run('edit','request');h.vscode.window.activeTextEditor=old;await assert.rejects(h.assistant.apply(),/superseded/);
-    h.assistant.discard();await assert.rejects(h.assistant.apply(),/no pending/);assert.equal(h.document.text,h.original);
+    h.vscode.window.activeTextEditor=h.editor;h.assistant.discard();await assert.rejects(h.assistant.apply(),/no pending/);assert.equal(h.document.text,h.original);
 });
 test('discard cancels validation already waiting to apply and prevents a late write',async t=>{
     const h=harness(t);await h.assistant.run('edit','request');const entered=deferred();h.state.validate=()=>{entered.resolve();return new Promise(()=>{});};
@@ -82,14 +82,17 @@ test('a title action on an older inactive preview cannot apply or discard the la
     const h=harness(t);await h.assistant.run('edit','request');const old=h.vscode.window.activeTextEditor.document.uri;
     h.vscode.window.activeTextEditor=h.editor;await h.assistant.run('edit','request');
     await h.state.commands.get('bhash.ai.apply')(old);assert.equal(h.document.text,h.original);assert.match(h.state.errors.join(''),/superseded/);
-    await h.state.commands.get('bhash.ai.discard')(old);assert.equal((await h.assistant.apply()).status,'applied');
+    await h.state.commands.get('bhash.ai.discard')(old);
+    const newest=h.vscode.window.activeTextEditor;h.vscode.window.activeTextEditor={document:{uri:old}};
+    await h.state.commands.get('bhash.ai.discard')();assert.match(h.state.errors.join(''),/superseded/);
+    h.vscode.window.activeTextEditor=newest;assert.equal((await h.assistant.apply()).status,'applied');
 });
 test('sibling edits and project file events during validation or editor reveal prevent a stale Apply',async t=>{
     const h=harness(t),sibling={...h.document,uri:new h.vscode.Uri('file','','/project/helper.bhash')};h.vscode.workspace.textDocuments.push(sibling);
     await h.assistant.run('edit','request');const reveal=h.vscode.window.showTextDocument;
     h.vscode.window.showTextDocument=async()=>{sibling.version++;return reveal();};await assert.rejects(h.assistant.apply(),/changed after validation/);assert.equal(h.document.text,h.original);
     h.vscode.window.showTextDocument=reveal;h.state.validate=async()=>{h.state.fileChanged(sibling.uri);return h.state.validationResult;};await assert.rejects(h.assistant.apply(),/changed during validation/);assert.equal(h.document.text,h.original);
-    h.state.validationResult.context.files.push('/project/bindings.json');h.state.validate=async()=>{h.state.fileChanged(new h.vscode.Uri('file','','/project/bindings.json'));return h.state.validationResult;};await assert.rejects(h.assistant.apply(),/changed during validation/);
+    h.state.validationResult.context.files.push('/project/bindings/contract.txt');h.state.validate=async()=>{h.state.fileChanged(new h.vscode.Uri('file','','/project/bindings/contract.txt'));return h.state.validationResult;};await assert.rejects(h.assistant.apply(),/changed during validation/);
 });
 test('unrelated editor metadata and other projects do not invalidate checked proposals',async t=>{
     const h=harness(t);await h.assistant.run('edit','request');const reveal=h.vscode.window.showTextDocument;

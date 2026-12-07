@@ -39,7 +39,7 @@ export class AiAssistant implements vscode.Disposable {
             for(const [id,p]of this.previews)if(!vscode.workspace.getWorkspaceFolder(p.uri))this.previews.delete(id);
             for(const request of this.requests)request.cancel();
         }));
-        const watcher=vscode.workspace.createFileSystemWatcher('**/*.{bhash,project,lock,json}'),changed=(uri:vscode.Uri)=>{
+        const watcher=vscode.workspace.createFileSystemWatcher('**/*'),changed=(uri:vscode.Uri)=>{
             const revision=++this.fileRevision;
             if(this.requests.size){this.fileEvents.push({revision,file:uri.fsPath});if(this.fileEvents.length>512)this.fileEvents.shift();}else this.fileEvents.length=0;
         };
@@ -142,7 +142,7 @@ export class AiAssistant implements vscode.Disposable {
         }finally{this.busy=false;this.requests.delete(cancellation);cancellation.cancel();cancellation.dispose();}
     }
     discard(resource?:unknown){
-        const active=this.resource(resource),proposal=[...this.previews.values()][0];
+        const active=this.resource(resource)||vscode.window.activeTextEditor?.document.uri,proposal=[...this.previews.values()][0];
         if(active?.scheme===this.scheme&&active.authority!==proposal?.id)throw Error('This preview has been superseded. Open the latest proposal before discarding.');
         for(const request of this.requests)request.cancel();this.previews.clear();return {status:'discarded'};
     }
