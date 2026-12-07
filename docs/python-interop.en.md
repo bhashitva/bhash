@@ -229,7 +229,9 @@ for typed scalars, recursive collections, keywords and object operations.
 CLR parity is implemented; the [CLR wrapper guide](python-wrappers.en.md#clr-execution)
 covers deployment, timeouts and tests. Browser/Pyodide support is implemented for the hosted Playground and static browser
 output; see [browser execution](python-wrappers.en.md#browser-execution). Remaining
-milestones include VS Code and Yantra workflows, richer wrapper types and arrays above rank two.
+milestones include Yantra workflows, richer wrapper types and arrays above rank two.
+Development includes [VS Code Python project workflows](python-vscode.en.md) for
+setup/doctor, bundled wrapper generation/checking, diagnostics and navigation.
 Development after 0.31.0 adds [nullable wrapper values and optional arguments
 using Python defaults](python-wrappers.en.md#nullable-values-and-python-defaults)
 on JVM, CLR and browser/Pyodide; these additions require matching source versions

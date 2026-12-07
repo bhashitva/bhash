@@ -503,14 +503,30 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--report", action="store_true", help="Machine-readable, read-only validation report (requires --check)")
     args = parser.parse_args()
+    if args.report and not args.check:
+        parser.error("--report requires --check")
+    def report(status, message="", line=1, column=1):
+        print(json.dumps(dict(schema=1,status=status,message=message,line=line,column=column),ensure_ascii=False))
     try:
         if args.manifest.resolve() == args.output.resolve():
             raise ValueError("manifest and output must be different files")
         source = generate(load(args.manifest))
         if args.check:
-            if not args.output.is_file() or args.output.read_text(encoding="utf-8") != source:
+            actual = None
+            if args.output.is_file():
+                with args.output.open("rb") as stream:
+                    data = stream.read(MAX_BYTES + 1)
+                if len(data) <= MAX_BYTES:
+                    try: actual = data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+                    except UnicodeDecodeError: pass
+            if actual != source:
+                if args.report:
+                    report("stale", "Generated Python wrappers are missing or stale; regenerate them.")
+                    parser.exit(1)
                 raise ValueError("generated Python wrappers differ; regenerate them")
+            if args.report: report("ok")
         else:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             temporary = None
@@ -523,6 +539,9 @@ def main():
                 if temporary is not None:
                     temporary.unlink(missing_ok=True)
     except (ValueError, TypeError, OSError, RecursionError) as error:
+        if args.report:
+            report("invalid", str(error)[:2048], getattr(error,"lineno",1), getattr(error,"colno",1))
+            parser.exit(1)
         parser.exit(1, f"Python wrapper manifest error: {error}\n")
 
 

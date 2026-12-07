@@ -7,6 +7,7 @@ import {ConsoleRequest, TaskConsole} from './task-console';
 import {registerAndroid} from './android';
 import {registerLibraryLookup} from './library';
 import {registerNativeDebug} from './debug-integration';
+import {registerPython} from './python';
 import {LanguageClient, LanguageClientOptions, ServerOptions} from 'vscode-languageclient/node';
 
 let client: LanguageClient | undefined;
@@ -171,6 +172,7 @@ export function activate(extensionContext: vscode.ExtensionContext) {
     output = vscode.window.createOutputChannel('Bhash');context.subscriptions.push(output);
     registerLibraryLookup(context);
     registerAndroid(context, {trusted, tools, execution: consoleExecution});
+    registerPython(context,{tools});
     registerNativeDebug(context, {activeInput, save: saveInput, log: text => output.appendLine(text), tools: folder => {
         const config = vscode.workspace.getConfiguration('bhash', folder?.uri);
         return {...tools(), mode: config.get('native.toolchainMode', 'managed'), home: config.get('native.toolchainHome', '')};

@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Bhash Python wrapper project",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "wrappers"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "wrappers": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "mapping",
+          "output"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$"
+          },
+          "mapping": {
+            "type": "string",
+            "description": "Project-relative JSON mapping path, using /."
+          },
+          "output": {
+            "type": "string",
+            "description": "Project-relative generated .bhash output path, using /."
+          }
+        }
+      }
+    }
+  }
+}

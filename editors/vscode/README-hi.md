@@ -12,6 +12,11 @@ Windows, macOS, Linux, WSL या दूरस्थ VS Code होस्ट प
 
 ## प्रलेखन
 
+0.31.0 के बाद के विकास स्रोत [पाइथन प्रकल्प कार्यप्रवाह](../../docs/python-vscode.md)
+देते हैं: JVM, CLR और browser/Pyodide setup/doctor, बंडल आवरण जनरेटर,
+सहेजी फ़ाइल के स्वतः निदान और मानचित्रण/बने स्रोत का नेविगेशन। प्रकल्प खोलने
+पर पैकेज स्थापित नहीं होते; setup और generation स्पष्ट आदेश हैं।
+
 - [सुरक्षित दैनिक प्रोग्रामिंग](https://github.com/bhashitva/bhash/blob/main/tutorial/safer-everyday/README.md): निर्माता-समनुदेशित अचल क्षेत्र, स्थानीय/आह्वान प्रकार अनुमान, प्राचलित विधियाँ/सीमाएँ, **F2** नामांतरण और **Shift+F12** संदर्भ। नाम बदलने से पहले संपादक पूर्वावलोकन देखें; नाम ढकने या निर्भरता संपादन पर बदलाव अस्वीकार हो सकता है।
 - [रिक्त-सुरक्षा](https://github.com/bhashitva/bhash/blob/main/tutorial/null-safety/README.md): `nullSafety=strict` चुनें; `T?`, `?.`, `??` और प्रवाह निदान सभी संकलक लक्ष्यों पर समान हैं।
 - [भाष में प्रोग्रामिंग](https://github.com/bhashitva/bhash/blob/main/book/README.md): निर्देशित अध्याय, डाउनलोड PDF और ऑफ़लाइन साथी ZIP।

@@ -11,6 +11,11 @@ programs while you edit.
 
 ## Documentation
 
+Development after 0.31.0 adds [Python project workflows](../../docs/python-vscode.en.md):
+setup/doctor for JVM, CLR and browser/Pyodide, a bundled wrapper generator,
+automatic saved-file diagnostics and mapping/generated-source navigation. Opening
+a project never installs Python packages; setup and generation are explicit commands.
+
 - [Safer everyday programming](https://github.com/bhashitva/bhash/blob/main/tutorial/safer-everyday/README.en.md): constructor-assigned immutable fields, local/call inference, generic methods/constraints, **F2** rename and **Shift+F12** references. Review the editor preview before renaming; shadowing or dependency edits can cause rejection.
 - [Null safety](https://github.com/bhashitva/bhash/blob/main/tutorial/null-safety/README.en.md): choose `nullSafety=strict`; `T?`, `?.`, `??` and flow diagnostics agree across compiler targets.
 - [Programming in Bhash](https://github.com/bhashitva/bhash/blob/main/book/README.en.md): guided chapters, downloadable PDF and offline companion ZIP.

@@ -40,7 +40,8 @@
     "onDebugResolve:bhash-native-windows",
     "onDebugResolve:bhash-native",
     "onTaskType:bhash-native-tools",
-    "onTaskType:bhash-android"
+    "onTaskType:bhash-android",
+    "workspaceContains:**/bhash.python.json"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -51,7 +52,10 @@
         "bhash.compilerPath",
         "bhash.native.toolchainMode",
         "bhash.native.toolchainHome",
-        "bhash.native.gdbPath"
+        "bhash.native.gdbPath",
+        "bhash.python.executable",
+        "bhash.python.interpreterPath",
+        "bhash.python.wheelhouse"
       ]
     },
     "virtualWorkspaces": {
@@ -189,6 +193,38 @@
         "command": "bhash.openStandardLibrary",
         "title": "Bhash: Standard Library Lookup",
         "icon": "$(book)"
+      },
+      {
+        "command": "bhash.python.setup",
+        "title": "Bhash: Set Up Python Environment"
+      },
+      {
+        "command": "bhash.python.doctor",
+        "title": "Bhash: Python Doctor"
+      },
+      {
+        "command": "bhash.python.generateWrappers",
+        "title": "Bhash: Generate Python Wrappers"
+      },
+      {
+        "command": "bhash.python.checkWrappers",
+        "title": "Bhash: Check Python Wrappers"
+      },
+      {
+        "command": "bhash.python.configureWrappers",
+        "title": "Bhash: Configure Python Wrappers"
+      },
+      {
+        "command": "bhash.python.openManifest",
+        "title": "Bhash: Open Python Project Manifest"
+      },
+      {
+        "command": "bhash.python.openMapping",
+        "title": "Bhash: Open Python Wrapper Mapping"
+      },
+      {
+        "command": "bhash.python.openGenerated",
+        "title": "Bhash: Open Generated Python Wrappers"
       }
     ],
     "configuration": {
@@ -256,6 +292,41 @@
           "maximum": 600,
           "scope": "machine",
           "description": "Maximum seconds to wait for GDB startup, including first-run antivirus review. Setup remains cancellable. Increase up to 600 if a security scan takes longer."
+        },
+        "bhash.python.executable": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Python executable for the bundled offline wrapper generator on this extension host. Empty uses python on Windows or python3 elsewhere. No target packages are imported or installed by generation."
+        },
+        "bhash.python.interpreterPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional absolute trusted desktop CPython override for Python setup/doctor. Empty uses the project environment or BHASH_PYTHON. Ignored for browser/Pyodide."
+        },
+        "bhash.python.wheelhouse": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional absolute wheel directory used by desktop Python setup when offline mode is enabled."
+        },
+        "bhash.python.offline": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Use only existing packages/offline wheels during explicit desktop Python setup."
+        },
+        "bhash.python.target": {
+          "type": "string",
+          "enum": [
+            "jvm",
+            "clr",
+            "wasm-browser"
+          ],
+          "default": "jvm",
+          "scope": "resource",
+          "description": "Preferred target offered by Python setup/doctor. Commands can select another target."
         }
       }
     },
@@ -514,8 +585,26 @@
           "when": "editorLangId == bhash",
           "group": "bhash@20"
         }
+      ],
+      "explorer/context": [
+        {
+          "command": "bhash.python.configureWrappers",
+          "when": "resourceFilename == bhash.project",
+          "group": "bhash-python"
+        },
+        {
+          "command": "bhash.python.checkWrappers",
+          "when": "resourceFilename == bhash.python.json",
+          "group": "bhash-python"
+        }
       ]
-    }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": "bhash.python.json",
+        "url": "./schemas/python-project.schema.json"
+      }
+    ]
   },
   "scripts": {
     "build": "node scripts/build.mjs",
