@@ -128,6 +128,7 @@ final class BhashPython {
             var keys = new java.util.HashSet<>(fields.keySet());
             keys.remove("operation");
             keys.remove("resultShape");
+            keys.remove("argumentShapes");
             if (!keys.equals(object ? Set.of("function", "parameters", "result")
                     : Set.of("module", "function", "parameters", "result"))
                     || !fields.get("parameters").isJsonArray())
@@ -171,7 +172,10 @@ final class BhashPython {
             String shape = fields.has("resultShape") ? declarationText(fields.get("resultShape")) : "";
             if (fields.has("resultShape") && shape.isEmpty())
                 throw new IllegalArgumentException("Expected a nonempty Python result shape");
-            return new PythonSession.Binding(module, function, parameters, result, operation, names, shape);
+            String arguments = fields.has("argumentShapes") ? declarationText(fields.get("argumentShapes")) : "";
+            if (fields.has("argumentShapes") && arguments.isEmpty())
+                throw new IllegalArgumentException("Expected nonempty Python argument shapes");
+            return new PythonSession.Binding(module, function, parameters, result, operation, names, shape, arguments);
         } catch (IOException | IllegalArgumentException | JsonParseException error) {
             throw new BhashRuntime.BException(error.getMessage());
         }

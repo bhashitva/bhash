@@ -166,7 +166,7 @@ timeout and interpreter reset.
 ## Mapping and types
 
 The required top-level fields are `schema` (integer `1`), `class` (Bhash class name)
-and `functions` (nonempty array); `records` is optional. Each function requires `name` (Bhash method),
+and `functions` (nonempty array); `records` and `enums` are optional. Each function requires `name` (Bhash method),
 `function` (Python member), `parameters` and `result`; `module` and `operation`
 depend on the operation. Each parameter requires `name` and `type`, with an
 optional `keyword` specifying the Python keyword name and boolean `optional`
@@ -180,7 +180,8 @@ optional `keyword` specifying the Python keyword name and boolean `optional`
 | `boolean` | `तार्किक` | Boolean only |
 | `{"list":T}` | `सूची<T>` | Non-null list; elements converted and checked recursively |
 | `{"map":T}` | `मानचित्र<पाठ,T>` | Non-null map with text keys; values converted and checked recursively |
-| `{"record":"Reading"}` | `Reading` | Named record declared in `records`; dictionary inputs, dictionary/dataclass outputs |
+| `{"record":"पठन"}` | `पठन` | Named record declared in `records`; dictionary inputs, dictionary/dataclass outputs |
+| `{"enum":"स्थिति"}` | `स्थिति` | Named enum declared in `enums`; explicit Python member-name mappings |
 | `json` | `सर्ववस्तु` (`सर्ववस्तु?` in strict generated files) | Dynamic JSON-compatible value, including null; no inferred shape |
 | `{"nullable":T}` | `T?` | Python `None` ↔ Bhash `रिक्त`; otherwise the usual checked conversion for `T` |
 | `{"array":"integer"}` | `पूर्णांक[]` | Non-null 1D NumPy `int64`, exact signed 64-bit elements; copying binary transfer |
@@ -433,21 +434,23 @@ metadata, overflow, signed zero and empty dimensions.
 
 Development after 0.31.0 supports named Bhash records on JVM, CLR and
 browser/Pyodide. Add optional top-level `records` definitions and reference them
-with `{"record":"Reading"}` in parameters, results or nested JSON-compatible
+with `{"record":"पठन"}` in parameters, results or nested JSON-compatible
 types. Generation remains offline and does not import the target package.
 
 ```json
-{"schema":1,"class":"Readings","records":[{"name":"Reading","fields":[{"name":"label","python":"label","type":"text"},{"name":"count","python":"count","type":"integer"},{"name":"note","python":"note","type":{"nullable":"text"}}]}],"functions":[{"name":"copy","module":"builtins","function":"dict","parameters":[{"name":"input","type":{"record":"Reading"}}],"result":{"record":"Reading"}}]}
+{"schema":1,"class":"पाइपठन","records":[{"name":"पठन","fields":[{"name":"नाम","python":"label","type":"text"},{"name":"गणना","python":"count","type":"integer"},{"name":"टिप्पणी","python":"note","type":{"nullable":"text"}}]}],"functions":[{"name":"प्रतिलिपि","module":"builtins","function":"dict","parameters":[{"name":"इनपुट","type":{"record":"पठन"}}],"result":{"record":"पठन"}}]}
 ```
 
-This generates a public `अभिलेख Reading(label: पाठ, count: पूर्णांक, note: पाठ?);`
-and enables strict null safety. Call it with a named record, not a map:
+This generates a public `अभिलेख पठन(नाम: पाठ, गणना: पूर्णांक, टिप्पणी: पाठ?);`
+and enables strict null safety. Set `nullSafety=strict` in `bhash.project`, or
+mark every caller strict as below. Call it with a named record, not a map:
 
 ```bhash
+// bhash:null-safety=strict
 फलन मुख्य() -> शून्य {
-    स्थिर input = नया Reading("भारत😀", २, रिक्त);
-    स्थिर output = Readings.copy(input);
-    लिखो(output.label, output.count, output.note == रिक्त);
+    स्थिर इनपुट = नया पठन("भारत😀", २, रिक्त);
+    स्थिर परिणाम = पाइपठन.प्रतिलिपि(इनपुट);
+    लिखो(परिणाम.नाम, परिणाम.गणना, परिणाम.टिप्पणी == रिक्त);
 }
 ```
 
@@ -463,7 +466,8 @@ or dataclass **instances**, including frozen/slotted dataclasses. The mapping is
 structural and does not require a particular Python class. Every declared field
 must be present, including nullable fields; extra fields are rejected. Dataclass
 fields follow `dataclasses.fields` (excluding `ClassVar` and `InitVar`). Arbitrary
-objects, named tuples and dataclass classes are not record results. Attribute
+objects and dataclass classes are not record results. Named tuples use the
+[explicit tuple mappings below](#typed-tuples-and-enums). Attribute
 access on a trusted dataclass can execute its Python code.
 
 The worker converts only declared fields, recursively, before JSON encoding;
@@ -487,6 +491,85 @@ dictionary input, nested dictionary/dataclass outputs, Unicode, exact integer
 bounds, collection copies, nullable fields, lists/maps of records, invalid-field
 recovery and expected output. CI runs the same project on JVM, CLR and both
 standalone and prebuilt browser paths; no third-party Python package is needed.
+
+<a id="typed-tuples-and-enums"></a>
+
+## Typed tuples, named tuples and enums
+
+Development after 0.31.0 adds these mappings to JVM, CLR and browser/Pyodide.
+They compose with records, lists, text-keyed maps and `nullable`. The generator
+does not import Python packages; use matching generator and compiler versions.
+
+For a fixed-length heterogeneous tuple, add `kind: "tuple"` to a `records`
+definition. Its fields require only Bhash `name` and `type`; field order is the
+Python tuple order. Reference it with the usual `{"record":"खंड"}` type.
+Enums have separate top-level `enums` definitions with a Python `module`, `class`
+and explicit Bhash/Python member names:
+
+```json
+{"schema":1,"class":"पाइप्रकार","records":[{"name":"खंड","kind":"tuple","fields":[{"name":"अंश","type":"number"},{"name":"घात","type":"integer"}]}],"enums":[{"name":"स्थिति","module":"http","class":"HTTPStatus","members":[{"name":"सफल","python":"OK"},{"name":"अनुपलब्ध","python":"NOT_FOUND"}]}],"functions":[{"name":"विभाजित","module":"math","function":"frexp","parameters":[{"name":"इनपुट","type":"number"}],"result":{"record":"खंड"}},{"name":"स्थिति","module":"http","function":"HTTPStatus","parameters":[{"name":"इनपुट","type":"integer"}],"result":{"enum":"स्थिति"}}]}
+```
+
+```bhash
+// bhash:null-safety=strict
+फलन मुख्य() -> शून्य {
+    स्थिर ख = पाइप्रकार.विभाजित(८.०);
+    लिखो(ख.अंश == ०.५, ख.घात);
+    लिखो(पाइप्रकार.स्थिति(२००) == स्थिति.सफल);
+}
+```
+
+Generated tuple types are named public Bhash records. Inputs become actual Python
+tuples; results must be plain Python tuples of exactly the declared length.
+Lists, named tuples, wrong lengths and incorrect element types are rejected.
+Elements are checked individually, including signed 64-bit bounds and finite
+numbers; errors identify paths such as `result[1]`.
+
+For a named tuple, use `kind: "namedtuple"` with `module`, `class` and fields
+containing `name`, `python` and `type`. The Python target must be a tuple subclass
+whose `_fields` tuple exactly matches the declared Python field names. Results
+must have that exact class. Inputs construct that class by keyword, so declaration
+order may differ from the Python constructor order. Ordinary tuples, dictionaries
+and another named-tuple class are rejected as named-tuple results. Defaults do not
+make individual fields optional; nullable fields must still be supplied.
+The [complete mapping](../src/test/resources/python/typed-wrappers-tuples-enums/bindings.json)
+uses `urllib.parse.ParseResult`, `urlparse` and `urlunparse` with Hindi field names.
+
+`{"enum":"स्थिति"}` generates a public Bhash enum. Input members become actual
+members of the declared Python Enum class; results must belong to that exact
+class and the declared member set. This supports ordinary Enum, IntEnum, StrEnum
+(when available), and explicitly named Flag/IntFlag members. Integers, strings,
+unknown members and unnamed flag combinations are rejected. Python aliases must
+be mapped by their canonical `.name`; alias spellings are rejected in the mapping
+at runtime. The Bhash enum's `.अंक` is its own ordinal, not the Python backing
+value. To obtain the backing value of an ordinary Enum, use a Python helper
+returning `member.value` with an appropriate typed result. For IntEnum, a wrapper
+for `builtins.int` also works. Bhash member names `नाम` and `अंक` are reserved enum
+properties and cannot be declared as mapped members. Enum and named-tuple classes are looked up only during execution; missing
+modules, classes or declared members fail without installing packages. Target
+lookup failures include the current result or argument value path.
+
+Nested inputs are reconstructed recursively before the target operation runs,
+including keyword, constructor, method and attribute-write arguments. Nullable
+types convert `रिक्त` and `None` without creating a Python instance; omitted
+optional arguments still use Python defaults. Returned collections are independent
+copies. Conversion errors preserve the session, though Python side effects already
+performed by a result-producing operation are not rolled back.
+
+The existing 1 MiB JSON frame, separate 8 MiB binary budgets, six type levels and
+512 expanded shape nodes remain. Tuples/named tuples allow 1–32 fields; there are
+at most 32 record definitions and 32 enum definitions with 1–64 members each.
+`argumentShapes` and `resultShape` metadata each have a 16 KiB UTF-8 limit.
+Handles and NumPy arrays remain top-level types. Existing manifests without these
+types retain their generated source. Bhash identifiers follow the pinned Devanagari
+profile; Python module, class, field and member names remain ASCII identifiers.
+
+The [runnable project](../src/test/resources/python/typed-wrappers-tuples-enums/bhash.project)
+and [caller](../src/test/resources/python/typed-wrappers-tuples-enums/src/main.bhash)
+cover `math.frexp`, URL parsing, HTTP statuses, nested nullable round trips,
+copying, malformed schemas and recovery. CI runs it on both desktop targets on
+Linux/Windows/macOS and through standalone/prebuilt browser publishing. It needs
+only Python's standard library.
 
 ## Ownership and limits
 

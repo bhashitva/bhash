@@ -91,6 +91,25 @@ browser adapters validate the schema before sending it. Existing slash-separated
 shapes and declarations without metadata retain their behavior. See
 [named record wrappers](python-wrappers.en.md#named-records).
 
+Structured shapes also accept `{"tuple":[T1,T2]}` for fixed-position tuples,
+`{"namedtuple":{"module":"urllib.parse","class":"ParseResult","fields":{...}}}`
+for a named-tuple class and `{"enum":{"module":"http","class":"HTTPStatus","members":["OK"]}}`
+for explicitly mapped canonical enum names. Tuple results become JSON arrays,
+named-tuple results become dictionaries, and enum results become member-name
+strings. Actual classes, arity, field names and members are checked in Python;
+the generated wrappers reconstruct the corresponding Bhash records/enums.
+
+Optional `argumentShapes` is a string containing a JSON array with one element
+per declared parameter, including the receiver and keyword parameters. A null
+element keeps the previous conversion; a non-null shape requires a `json`
+parameter. The metadata is limited to 16 KiB UTF-8. Each shape has the same
+depth/node/field limits as result shapes. The managed adapters attach shapes to
+individual positional/keyword JSON values, and the worker reconstructs tuples,
+named tuples and enums recursively before invoking the operation. Handles and
+binary arrays cannot have shapes. Generated optional overloads truncate both
+parameter and shape arrays. Existing bindings without this field are unchanged.
+See [typed tuples and enums](python-wrappers.en.md#typed-tuples-and-enums).
+
 ## Keyword arguments and object operations
 
 An optional `operation` selects the operation below. Its default is `call`.

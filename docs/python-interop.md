@@ -220,6 +220,9 @@ JSON की 1 MiB सीमा बनी रहती है। [प्रका
 विकास स्रोत [नामित अभिलेख आवरण](python-wrappers.md#named-records) भी देते हैं:
 भाष अभिलेख शब्दकोश इनपुट बनते हैं तथा शब्दकोश/dataclass परिणाम जाँचे हुए
 अभिलेख बनते हैं। JVM, CLR और browser/Pyodide पर समान व्यवहार है।
+[प्रकारयुक्त टपल, नामित टपल और परिगणना मानचित्रण](python-wrappers.md#typed-tuples-and-enums)
+भी इन लक्ष्यों पर भीतर के और रिक्त-योग्य मान देते हैं। टपल लंबाई/तत्व प्रकार,
+नामित टपल का वास्तविक वर्ग और स्पष्ट परिगणना सदस्य रनटाइम पर जाँचे जाते हैं।
 
 `BHASH_TEST_PYTHON` में व्याख्याकार का पथ देकर `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" test` चलाएँ। CLR परीक्षण के लिए .NET 10 SDK चाहिए; `BHASH_REQUIRE_CLR=true` देने पर SDK न होने से परीक्षण चुपचाप नहीं छूटते। NumPy परीक्षण के लिए `BHASH_TEST_NUMPY=1` और वैकल्पिक pandas वस्तु कार्यप्रवाह के लिए `BHASH_TEST_PANDAS=1` दें।
 

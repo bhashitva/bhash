@@ -244,6 +244,9 @@ and shared-memory arrays and finer host capability controls need separate implem
 Development also adds [named record wrappers](python-wrappers.en.md#named-records):
 Bhash records become dictionary inputs, and dictionary/dataclass outputs become
 checked records on JVM, CLR and browser/Pyodide.
+Typed [tuples, named tuples and enum mappings](python-wrappers.en.md#typed-tuples-and-enums)
+also support nested and nullable values on those targets. Tuple length and element
+types, named-tuple class identity and explicit enum members are checked at runtime.
 
 Run the optional integration tests with `BHASH_TEST_PYTHON` set to the
 interpreter path and `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest,PythonTypedWrapperTest,ClrPythonTypedWrapperTest,ClrPythonInteropTest" test`.

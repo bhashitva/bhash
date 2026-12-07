@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "class": "पाइप्रकार",
+  "enums": [
+    {
+      "name": "स्थिति",
+      "module": "http",
+      "class": "HTTPStatus",
+      "members": [
+        {
+          "name": "सफल",
+          "python": "OK"
+        },
+        {
+          "name": "अनुपलब्ध",
+          "python": "NOT_FOUND"
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "name": "खंड",
+      "kind": "tuple",
+      "fields": [
+        {
+          "name": "दश",
+          "type": "number"
+        },
+        {
+          "name": "घात",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "name": "पता",
+      "kind": "namedtuple",
+      "module": "urllib.parse",
+      "class": "ParseResult",
+      "fields": [
+        {
+          "name": "योजना",
+          "type": "text",
+          "python": "scheme"
+        },
+        {
+          "name": "होस्ट",
+          "type": "text",
+          "python": "netloc"
+        },
+        {
+          "name": "मार्ग",
+          "type": "text",
+          "python": "path"
+        },
+        {
+          "name": "मापदंड",
+          "type": "text",
+          "python": "params"
+        },
+        {
+          "name": "प्रश्न",
+          "type": "text",
+          "python": "query"
+        },
+        {
+          "name": "अंश",
+          "type": "text",
+          "python": "fragment"
+        }
+      ]
+    },
+    {
+      "name": "उत्तर",
+      "kind": "tuple",
+      "fields": [
+        {
+          "name": "स्थिति",
+          "type": {
+            "enum": "स्थिति"
+          }
+        },
+        {
+          "name": "पता",
+          "type": {
+            "nullable": {
+              "record": "पता"
+            }
+          }
+        },
+        {
+          "name": "खंड",
+          "type": {
+            "list": {
+              "nullable": {
+                "record": "खंड"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "लिफाफा",
+      "fields": [
+        {
+          "name": "उत्तर",
+          "type": {
+            "record": "उत्तर"
+          },
+          "python": "packet"
+        },
+        {
+          "name": "सेटिंग",
+          "type": {
+            "map": {
+              "nullable": {
+                "enum": "स्थिति"
+              }
+            }
+          },
+          "python": "options"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "name": "विभाजित",
+      "module": "math",
+      "function": "frexp",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "number"
+        }
+      ],
+      "result": {
+        "record": "खंड"
+      }
+    },
+    {
+      "name": "पता",
+      "module": "urllib.parse",
+      "function": "urlparse",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "record": "पता"
+      }
+    },
+    {
+      "name": "पतापाठ",
+      "module": "urllib.parse",
+      "function": "urlunparse",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "record": "पता"
+          }
+        }
+      ],
+      "result": "text"
+    },
+    {
+      "name": "स्थिति",
+      "module": "http",
+      "function": "HTTPStatus",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "integer"
+        }
+      ],
+      "result": {
+        "enum": "स्थिति"
+      }
+    },
+    {
+      "name": "अंक",
+      "module": "builtins",
+      "function": "int",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "enum": "स्थिति"
+          }
+        }
+      ],
+      "result": "integer"
+    },
+    {
+      "name": "सत्यहै",
+      "module": "builtins",
+      "function": "bool",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": {
+            "nullable": {
+              "enum": "स्थिति"
+            }
+          },
+          "optional": true
+        }
+      ],
+      "result": "boolean"
+    },
+    {
+      "name": "पढ़ो",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "record": "लिफाफा"
+      }
+    },
+    {
+      "name": "टपलपढ़ो",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "record": "खंड"
+      }
+    },
+    {
+      "name": "नामितपढ़ो",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "record": "पता"
+      }
+    },
+    {
+      "name": "रिक्तटपल",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "nullable": {
+          "record": "खंड"
+        }
+      }
+    },
+    {
+      "name": "रिक्तस्थिति",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "text"
+        }
+      ],
+      "result": {
+        "nullable": {
+          "enum": "स्थिति"
+        }
+      }
+    },
+    {
+      "name": "परीक्षक",
+      "module": "builtins",
+      "function": "eval",
+      "parameters": [
+        {
+          "name": "इनपुट",
+          "type": "text"
+        }
+      ],
+      "result": "handle"
+    },
+    {
+      "name": "आह्वान",
+      "operation": "method",
+      "function": "__call__",
+      "parameters": [
+        {
+          "name": "वस्तु",
+          "type": "handle"
+        },
+        {
+          "name": "इनपुट",
+          "type": {
+            "record": "लिफाफा"
+          },
+          "keyword": "value"
+        }
+      ],
+      "result": {
+        "record": "लिफाफा"
+      }
+    }
+  ]
+}

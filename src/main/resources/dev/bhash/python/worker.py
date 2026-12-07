@@ -17,7 +17,12 @@ IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
 
 def invoke(request, handles, providers, binary=b""):
     # Locals, especially bound methods and their receivers, must not outlive a request.
-    def argument(item):
+    def argument(item, path):
+        if "shape" in item:
+            if set(item) != {"value", "shape"}:
+                raise ValueError("Structured arguments require a JSON value")
+            record_shape(item["shape"])
+            return record_result(item["value"], item["shape"], path, True)
         if "array" in item:
             return array_argument(item["array"], binary)
         return handles[item["handle"]] if "handle" in item else item["value"]
@@ -26,8 +31,11 @@ def invoke(request, handles, providers, binary=b""):
     name = request["function"]
     if not isinstance(name, str) or not IDENTIFIER.fullmatch(name):
         raise ValueError("Expected a Python function or member identifier")
-    arguments = [argument(item) for item in request["args"]]
-    keywords = {key: argument(item) for key, item in request.get("kwargs", {}).items()}
+    shapes = [item["shape"] for item in [*request["args"], *request.get("kwargs", {}).values()] if "shape" in item]
+    if len(json.dumps(shapes, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > 16_384:
+        raise ValueError("Argument shapes exceed 16 KiB")
+    arguments = [argument(item, f"argument[{i}]") for i, item in enumerate(request["args"])]
+    keywords = {key: argument(item, f"argument.{key}") for key, item in request.get("kwargs", {}).items()}
     if not all(IDENTIFIER.fullmatch(key) for key in keywords):
         raise ValueError("Expected Python keyword identifiers")
     if operation in ("call", "construct"):
@@ -82,10 +90,27 @@ def record_shape(shape, depth=0, budget=None):
     if not isinstance(shape, dict) or len(shape) != 1:
         raise ValueError("Invalid structured result shape")
     kind, child = next(iter(shape.items()))
-    if kind == "record":
+    if kind in ("namedtuple", "enum"):
+        field = "fields" if kind == "namedtuple" else "members"
+        if not isinstance(child, dict) or set(child) != {"module", "class", field}:
+            raise ValueError("Invalid structured Python type")
+        if not isinstance(child["module"], str) or not all(IDENTIFIER.fullmatch(p) for p in child["module"].split(".")) or not isinstance(child["class"], str) or not IDENTIFIER.fullmatch(child["class"]):
+            raise ValueError("Invalid structured Python target")
+        if kind == "enum":
+            names = child[field]
+            if not isinstance(names, list) or not 1 <= len(names) <= 64 or any(not isinstance(n, str) or not IDENTIFIER.fullmatch(n) for n in names) or len(set(names)) != len(names):
+                raise ValueError("Invalid enum members")
+            return
+        child = child[field]
+    if kind in ("record", "namedtuple"):
         if not isinstance(child, dict) or not 1 <= len(child) <= 32 or any(not IDENTIFIER.fullmatch(k) for k in child):
             raise ValueError("Invalid record fields")
         for field in child.values():
+            record_shape(field, depth + 1, budget)
+    elif kind == "tuple":
+        if not isinstance(child, list) or not 1 <= len(child) <= 32:
+            raise ValueError("Invalid tuple fields")
+        for field in child:
             record_shape(field, depth + 1, budget)
     elif kind in ("list", "map", "nullable"):
         record_shape(child, depth + 1, budget)
@@ -93,7 +118,15 @@ def record_shape(shape, depth=0, budget=None):
         raise ValueError("Invalid structured result kind")
 
 
-def record_result(value, shape, path="result"):
+def structured_target(spec, path):
+    target = spec["module"] + "." + spec["class"]
+    try:
+        return getattr(importlib.import_module(spec["module"]), spec["class"])
+    except (ImportError, AttributeError) as error:
+        raise TypeError(f"{path}: cannot resolve {target}: {error}") from None
+
+
+def record_result(value, shape, path="result", input_value=False):
     def fail(expected):
         raise TypeError(f"{path}: expected {expected}")
     if isinstance(shape, str):
@@ -114,10 +147,40 @@ def record_result(value, shape, path="result"):
         return value
     kind, child = next(iter(shape.items()))
     if kind == "nullable":
-        return None if value is None else record_result(value, child, path)
-    if kind == "record":
+        return None if value is None else record_result(value, child, path, input_value)
+    if kind == "enum":
+        import enum
+        cls = structured_target(child, path)
+        if not isinstance(cls, type) or not issubclass(cls, enum.Enum):
+            fail("Enum class")
+        if any(n not in cls.__members__ or cls[n].name != n for n in child["members"]):
+            fail("existing canonical enum members")
+        if input_value:
+            if type(value) is not str or value not in child["members"]:
+                fail("mapped enum member name")
+            return cls[value]
+        if type(value) is not cls or value.name not in child["members"]:
+            fail("mapped enum member of " + child["module"] + "." + child["class"])
+        return value.name
+    if kind == "tuple":
+        if type(value) is not (list if input_value else tuple) or len(value) != len(child):
+            fail(f"tuple with {len(child)} elements")
+        items = [record_result(v, s, f"{path}[{i}]", input_value) for i, (v, s) in enumerate(zip(value, child))]
+        return tuple(items) if input_value else items
+    if kind in ("record", "namedtuple"):
         import dataclasses
-        if dataclasses.is_dataclass(value) and not isinstance(value, type):
+        cls = None
+        if kind == "namedtuple":
+            cls = structured_target(child, path)
+            child = child["fields"]
+            names = getattr(cls, "_fields", None)
+            if not isinstance(cls, type) or not issubclass(cls, tuple) or type(names) is not tuple or len(names) != len(child) or set(names) != set(child):
+                fail("named tuple class with declared fields")
+        if cls is not None and not input_value:
+            if type(value) is not cls:
+                fail("instance of declared named tuple class")
+            fields, read = set(cls._fields), lambda key: getattr(value, key)
+        elif not input_value and dataclasses.is_dataclass(value) and not isinstance(value, type):
             fields = {f.name for f in dataclasses.fields(value)}
             read = lambda key: getattr(value, key)
         elif isinstance(value, dict) and all(isinstance(k, str) for k in value):
@@ -127,14 +190,15 @@ def record_result(value, shape, path="result"):
         missing, extra = set(child) - fields, fields - set(child)
         if missing or extra:
             raise TypeError(f"{path}: record fields missing={sorted(missing)} extra={sorted(extra)}")
-        return {k: record_result(read(k), s, f"{path}.{k}") for k, s in child.items()}
+        converted = {k: record_result(read(k), s, f"{path}.{k}", input_value) for k, s in child.items()}
+        return cls(**converted) if cls is not None and input_value else converted
     if kind == "list":
         if not isinstance(value, (list, tuple)):
             fail("list or tuple")
-        return [record_result(v, child, f"{path}[{i}]") for i, v in enumerate(value)]
+        return [record_result(v, child, f"{path}[{i}]", input_value) for i, v in enumerate(value)]
     if not isinstance(value, dict) or not all(isinstance(k, str) for k in value):
         fail("dictionary with text keys")
-    return {k: record_result(v, child, f"{path}[{k!r}]") for k, v in value.items()}
+    return {k: record_result(v, child, f"{path}[{k!r}]", input_value) for k, v in value.items()}
 
 
 def dispatch_binary(frame, state, providers, binary=b""):
