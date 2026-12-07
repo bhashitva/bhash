@@ -48,6 +48,17 @@ test('project ownership chooses the nearest manifest and honors the workspace bo
     assert.deepEqual((await core.loadProject(path.join(root,'nested'))).wrappers,[]);
     assert.equal(await core.projectAt(path.join(root,'src/missing.bhash'),path.join(root,'src')),undefined);
     assert.equal(await core.projectAt(path.dirname(root),root),undefined);
+    await registry(root,[{name:'a',mapping:'nested/bindings.json',output:'src/a.bhash'}]);await assert.rejects(core.loadProject(root),/nested project/);
+    await registry(root,[{name:'a',mapping:'bindings.json',output:'nested/generated.bhash'}]);await assert.rejects(core.loadProject(root),/nested project/);
+    await fs.symlink(path.join(root,'nested'),path.join(root,'nested-alias'),process.platform==='win32'?'junction':'dir');
+    await registry(root,[{name:'a',mapping:'bindings.json',output:'nested-alias/generated.bhash'}]);await assert.rejects(core.loadProject(root),/nested project/);
+});
+
+test('registry rejects output aliases before either wrapper can replace the other',async t=>{
+    const root=await fixture(t);await fs.symlink(path.join(root,'src'),path.join(root,'alias'),process.platform==='win32'?'junction':'dir');
+    const wrappers=[{name:'a',mapping:'bindings.json',output:'src/generated.bhash'},{name:'b',mapping:'bindings.json',output:'alias/generated.bhash'}];
+    await registry(root,wrappers);await assert.rejects(core.loadProject(root),/unique/);
+    wrappers[1].output='alias/distinct.bhash';await registry(root,wrappers);assert.equal((await core.loadProject(root)).wrappers.length,2);
 });
 test('environment plans preserve targets/offline selection and ignore desktop settings for browser',()=>{
     const opts={...options,interpreter:path.resolve('Python With Spaces/python'),offline:true,wheelhouse:path.resolve('Wheel House')};

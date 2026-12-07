@@ -39,16 +39,20 @@ export async function projectAt(file: string, boundary: string): Promise<string 
         directory=path.dirname(directory);if(!inside(boundary,directory))return undefined;
     }
 }
+async function physicalPath(file: string): Promise<string> {
+    let existing=file;
+    for(;;){try{return path.join(await fs.realpath(existing),path.relative(existing,file));}
+        catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;const parent=path.dirname(existing);if(parent===existing)throw error;existing=parent;}}
+}
 async function localPath(root: string, relative: unknown): Promise<string> {
     if(typeof relative!=='string'||!relative||relative.includes('\\')||relative.includes('\0')||relative.startsWith('/')||/^[A-Za-z]:/.test(relative)
         ||relative.split('/').some(part=>part==='..'||part==='.'||!part))throw Error('Wrapper paths must be project-relative paths using /, without . or .. components.');
     const file=path.resolve(root,relative);if(!inside(root,file))throw Error('Wrapper path escapes the project.');
-    let existing=file;
-    for(;;){try {
-        const real=await fs.realpath(existing);
-        if(!inside(await fs.realpath(root),real))throw Error('Wrapper path follows a link outside the project.');
-        break;
-    }catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;const parent=path.dirname(existing);if(parent===existing)throw error;existing=parent;}}
+    const realRoot=await fs.realpath(root),real=await physicalPath(file);
+    if(!inside(realRoot,real))throw Error('Wrapper path follows a link outside the project.');
+    for(const [candidate,boundary]of [[file,root],[real,realRoot]]){
+        if(await projectAt(candidate,boundary)!==boundary)throw Error('Wrapper path belongs to a nested project or has no owning manifest.');
+    }
     return file;
 }
 export async function loadProject(root: string): Promise<PythonProject> {
@@ -66,7 +70,7 @@ export async function loadProject(root: string): Promise<PythonProject> {
         names.add(entry.name);
         const mapping=await localPath(root,entry.mapping),output=await localPath(root,entry.output);
         if(!mapping.endsWith('.json')||!output.endsWith('.bhash')||mapping===registry)throw Error('Mappings must be .json files and outputs must be .bhash files.');
-        const key=process.platform==='win32'?output.toLowerCase():output;
+        const physical=await physicalPath(output),key=process.platform==='win32'?physical.toLowerCase():physical;
         if(outputs.has(key))throw Error('Wrapper outputs must be unique.');outputs.add(key);
         wrappers.push({name:entry.name,mapping,output});
     }

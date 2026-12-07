@@ -16,6 +16,7 @@ export class PythonWorkflow implements vscode.Disposable {
     private readonly states=new Map<string,State>();
     private readonly subscriptions:vscode.Disposable[]=[];
     private disposed=false;
+    private configurationGeneration=0;
     constructor(private readonly context:vscode.ExtensionContext,private readonly services:Services){
         for(const operation of Object.keys(commands) as (keyof typeof commands)[]){
             this.subscriptions.push(vscode.commands.registerCommand(commands[operation],async(uri?:vscode.Uri,selection:Selection={})=>{
@@ -23,7 +24,7 @@ export class PythonWorkflow implements vscode.Disposable {
                     if(!vscode.workspace.isTrusted)throw Error('Trust this workspace to use Python project commands.');
                     const root=await this.project(uri);if(!root)return;
                     if(['manifest','mapping','generated','configure'].includes(operation))return this.open(root,operation,selection);
-                    await this.save(root);
+                    await this.save(root,operation==='setup'||operation==='doctor');
                     const state=this.state(root);
                     if(state.busy)throw Error('A Python operation is already running for this project.');
                     state.controller?.abort();clearTimeout(state.timer);state.busy=true;
@@ -34,20 +35,26 @@ export class PythonWorkflow implements vscode.Disposable {
                             if(operation==='setup'||operation==='doctor')return await this.environment(root,operation,selection,controller.signal);
                             return await this.validate(root,operation==='generate',selection.wrapper,controller.signal);
                         }finally{cancel.dispose();}
-                    });}finally{state.busy=false;if(state.controller===controller)state.controller=undefined;if(!controller.signal.aborted)void this.schedule(vscode.Uri.file(path.join(root,'bhash.project')));}
+                    });}finally{state.busy=false;if(state.controller===controller)state.controller=undefined;void this.schedule(vscode.Uri.file(path.join(root,'bhash.project')));}
                 }catch(error){if(!this.disposed&&!String(error).includes('cancelled')&&(error as Error).name!=='AbortError')void vscode.window.showErrorMessage(`Bhash Python: ${String(error)}`);return undefined;}
             }));
         }
         const changed=(uri:vscode.Uri)=>{void this.schedule(uri);};
         this.subscriptions.push(vscode.workspace.onDidOpenTextDocument(doc=>changed(doc.uri)),vscode.workspace.onDidSaveTextDocument(doc=>changed(doc.uri)),
             vscode.workspace.onDidChangeTextDocument(event=>changed(event.document.uri)),
-            vscode.workspace.onDidChangeConfiguration(event=>{if(event.affectsConfiguration('bhash.python')){for(const state of this.states.values())state.environment=undefined;this.publish();for(const doc of vscode.workspace.textDocuments)changed(doc.uri);}}),
+            vscode.workspace.onDidChangeConfiguration(event=>{if(event.affectsConfiguration('bhash.python')){this.configurationGeneration++;for(const state of this.states.values())state.environment=undefined;this.publish();for(const doc of vscode.workspace.textDocuments)changed(doc.uri);}}),
             vscode.workspace.onDidGrantWorkspaceTrust(()=>{for(const doc of vscode.workspace.textDocuments)changed(doc.uri);}));
         this.subscriptions.push(vscode.workspace.onDidChangeWorkspaceFolders(()=>{
             for(const [root,state]of this.states)if(!vscode.workspace.getWorkspaceFolder(vscode.Uri.file(root))){state.controller?.abort();clearTimeout(state.timer);this.states.delete(root);}this.publish();
         }));
         const watcher=vscode.workspace.createFileSystemWatcher('**/*.{json,bhash,project}');
-        this.subscriptions.push(watcher,watcher.onDidChange(changed),watcher.onDidCreate(changed),watcher.onDidDelete(changed));
+        this.subscriptions.push(watcher,watcher.onDidChange(changed),watcher.onDidCreate(changed),watcher.onDidDelete(uri=>{
+            if(path.basename(uri.fsPath)==='bhash.project'){
+                const root=[...this.states.keys()].find(root=>sameFile(root,path.dirname(uri.fsPath)));
+                if(root){const state=this.states.get(root)!;state.controller?.abort();clearTimeout(state.timer);this.states.delete(root);this.publish();}
+            }
+            changed(uri);
+        }));
         const selector=[{scheme:'file',language:'json'},{scheme:'file',language:'bhash'},{scheme:'file',language:'bhash-project'}];
         this.subscriptions.push(vscode.languages.registerCodeActionsProvider(selector,{provideCodeActions:(doc,_range,ctx)=>{
             return ctx.diagnostics.filter(d=>d.source==='Bhash Python').flatMap(d=>{
@@ -101,10 +108,16 @@ export class PythonWorkflow implements vscode.Disposable {
             generator:this.context.asAbsolutePath('server/python/scripts/generate_python_bindings.py'),
             interpreter:config.get<string>('python.interpreterPath',''),offline:config.get<boolean>('python.offline',false),wheelhouse:config.get<string>('python.wheelhouse','')};
     }
-    private async save(root:string){
+    private async save(root:string,environment=false){
+        const saveFiles=async(files:string[])=>{
+            for(const doc of vscode.workspace.textDocuments)if(doc.uri.scheme==='file'&&files.some(file=>sameFile(file,doc.uri.fsPath))&&doc.isDirty&&!await doc.save())throw Error('Save the selected Python project files before running this command.');
+        };
+        await saveFiles([path.join(root,'bhash.project')]);if(environment)return;
+        const registry=path.join(root,registryName);
+        try{if((await fs.lstat(registry)).isSymbolicLink())throw Error('Python wrapper registry must not be a symbolic link.');}catch(error){if((error as NodeJS.ErrnoException).code!=='ENOENT')throw error;}
+        await saveFiles([registry]);
         const project=await loadProject(root);
-        const files=new Set([path.join(root,'bhash.project'),project.registry,...project.wrappers.flatMap(w=>[w.mapping,w.output])]);
-        for(const doc of vscode.workspace.textDocuments)if(doc.uri.scheme==='file'&&[...files].some(file=>sameFile(file,doc.uri.fsPath))&&doc.isDirty&&!await doc.save())throw Error('Save the selected Python project files before running this command.');
+        await saveFiles(project.wrappers.flatMap(w=>[w.mapping,w.output]));
     }
     private async open(root:string,operation:string,selection:Selection){
         let file=path.join(root,'bhash.project');
@@ -122,14 +135,18 @@ export class PythonWorkflow implements vscode.Disposable {
     }
     private async schedule(uri:vscode.Uri){
         if(this.disposed||!vscode.workspace.isTrusted)return;
-        let root;try{root=await this.nearest(uri);}catch{return;}if(!root||this.disposed)return;
+        let root;try{root=await this.nearest(uri);}catch{return;}if(!root||this.disposed||!vscode.workspace.getWorkspaceFolder(vscode.Uri.file(root)))return;
         const state=this.state(root);if(state.busy)return;
+        const current=()=>!this.disposed&&vscode.workspace.isTrusted&&!state.busy&&this.states.get(root!)===state&&!!vscode.workspace.getWorkspaceFolder(vscode.Uri.file(root!));
         if(path.basename(uri.fsPath)==='bhash.project'&&state.environment){
-            try{if(vscode.workspace.textDocuments.some(d=>d.uri.toString()===uri.toString()&&d.isDirty)||await boundedText(uri.fsPath,65_536)!==state.fingerprint){state.environment=undefined;this.publish();}}catch{state.environment=undefined;this.publish();}
+            let stale=false;try{stale=vscode.workspace.textDocuments.some(d=>d.uri.toString()===uri.toString()&&d.isDirty)||await boundedText(uri.fsPath,65_536)!==state.fingerprint;}catch{stale=true;}
+            if(!current())return;
+            if(stale){state.environment=undefined;this.publish();}
         }
+        if(!current())return;
         state.controller?.abort();clearTimeout(state.timer);const epoch=++state.epoch;
         state.timer=setTimeout(()=>{
-            if(this.disposed||!vscode.workspace.isTrusted)return;
+            if(!current()||state.epoch!==epoch)return;
             const controller=new AbortController();state.controller=controller;
             void this.validate(root,false,undefined,controller.signal).catch(error=>{
                 if(!controller.signal.aborted&&state.epoch===epoch){state.issues=[{file:path.join(root,registryName),message:String(error),code:'BHPY101'}];this.publish();}
@@ -162,10 +179,13 @@ export class PythonWorkflow implements vscode.Disposable {
         const target=selection.target||await vscode.window.showQuickPick(choices,{title:`Python ${operation}: target`,placeHolder:'Select the target to check or set up'});
         if(!target)return;
         if(!vscode.workspace.isTrusted)throw Error('Workspace trust is required.');
+        const generation=this.configurationGeneration,state=this.state(root);
         const file=path.join(root,'bhash.project'),before=await boundedText(file,65_536);
         const result=await environmentOperation(operation,root,target as PythonTarget,this.options(root),signal);
-        const state=this.state(root);state.target=target as PythonTarget;
-        const text=await boundedText(file,65_536);state.fingerprint=text;
+        const text=await boundedText(file,65_536);
+        if(this.disposed||signal.aborted||this.states.get(root)!==state)return;
+        if(generation!==this.configurationGeneration)return {status:'stale',target};
+        state.target=target as PythonTarget;state.fingerprint=text;
         if(text!==before){state.environment={file,code:'BHPY8202',message:'Python requirements changed during this operation; run Python Doctor again.'};this.publish();return {status:'stale',target};}
         state.environment=result.code?{file,code:'BHPY8201',message:`Python ${operation} (${target}): ${(result.stderr||result.stdout).trim().slice(0,4096)}`,line:Math.max(1,text.split(/\r?\n/).findIndex(l=>/^python\./.test(l))+1)}:undefined;
         this.publish();this.output.appendLine(`Python ${operation} (${target}): ${root}\n${result.stdout}${result.stderr}`);this.output.show(true);

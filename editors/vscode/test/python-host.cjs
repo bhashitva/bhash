@@ -25,7 +25,10 @@ module.exports=async function(_extension,workspace){
     await until(()=>vscode.languages.getDiagnostics(mapUri),d=>d.some(x=>x.source==='Bhash Python'&&x.code==='BHPY201'&&x.range.start.line===1),'invalid mapping source diagnostic');
     const fixed=new vscode.WorkspaceEdit();fixed.replace(mapUri,new vscode.Range(doc.positionAt(0),doc.positionAt(doc.getText().length)),JSON.stringify(schema));await vscode.workspace.applyEdit(fixed);await doc.save();
     await until(()=>vscode.languages.getDiagnostics(mapUri),d=>!d.some(x=>x.source==='Bhash Python'),'saved mapping clears validation errors');
+    const registryFile=path.join(root,'bhash.python.json'),savedRegistry=await fs.readFile(registryFile,'utf8');
+    await fs.writeFile(registryFile,'invalid registry');
     const report=await vscode.commands.executeCommand('bhash.python.doctor',uri,{target:'wasm-browser'});assert.equal(report.status,'error');
+    await fs.writeFile(registryFile,savedRegistry);
     assert.ok(vscode.languages.getDiagnostics(uri).some(x=>x.code==='BHPY8201'));
     await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(uri));
     const fixes=await until(()=>vscode.commands.executeCommand('vscode.executeCodeActionProvider',uri,new vscode.Range(0,0,3,0)),
