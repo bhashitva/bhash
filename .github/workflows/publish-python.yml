@@ -1,5 +1,8 @@
 name: Publish verified Python release 0.32.0
 on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/publish-python.yml]
   workflow_dispatch:
     inputs:
       source_run:
@@ -27,7 +30,16 @@ jobs:
       - name: Verify successful release-build provenance
         id: source
         run: |
-          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]] || exit 1
+          if [[ -z "$SOURCE_RUN" ]]; then
+            source_sha=$(gh api "repos/$GH_REPO/commits/$GITHUB_SHA" --jq '.parents[1].sha')
+            [[ "$source_sha" =~ ^[a-f0-9]{40}$ ]]
+            SOURCE_RUN=$(gh api --method GET "repos/$GH_REPO/actions/workflows/release-python.yml/runs" \
+              -f branch=release/python-0.32.0 -f event=push -f status=success -f head_sha="$source_sha" \
+              --jq '.workflow_runs[0].id')
+          fi
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          echo "run=$SOURCE_RUN" >> "$GITHUB_OUTPUT"
+          export SOURCE_RUN
           gh api "repos/$GH_REPO/actions/runs/$SOURCE_RUN" > run.json
           python - <<'PY'
           import json,os,re
@@ -52,7 +64,9 @@ jobs:
           git fetch origin main
           git merge-base --is-ancestor "$SOURCE_SHA" origin/main
       - name: Download only the verified public payloads
-        run: gh run download "$SOURCE_RUN" --pattern 'python-release-*' --dir target/release-artifacts
+        env:
+          VERIFIED_RUN: ${{ steps.source.outputs.run }}
+        run: gh run download "$VERIFIED_RUN" --pattern 'python-release-*' --dir target/release-artifacts
       - name: Publish complete releases without replacing existing bytes
         env:
           SOURCE_SHA: ${{ steps.source.outputs.sha }}
