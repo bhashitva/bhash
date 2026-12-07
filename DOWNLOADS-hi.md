@@ -22,6 +22,7 @@
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.32.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0) | 2026-12-07 18:45 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-compiler-0.32.0.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-compiler-0.32.0.jar.sha256) · [पाइथन उदाहरण](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-python-examples-0.32.0.zip) |
 | [0.31.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.31.0) | 2026-12-06 02:00 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-compiler-0.31.0.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-compiler-0.31.0.jar.sha256) · [पाइथन उदाहरण](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-python-examples-0.31.0.zip) |
 | [0.30.1](https://github.com/bhashitva/bhash/releases/tag/bhash-0.30.1) | 2026-12-01 08:26 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.1/bhash-compiler-0.30.1.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.1/bhash-compiler-0.30.1.jar.sha256) |
 | [0.30.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.30.0) | 2026-11-24 02:29 | [JAR](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.0/bhash-compiler-0.30.0.jar) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.30.0/bhash-compiler-0.30.0.jar.sha256) |
@@ -50,6 +51,7 @@
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.32.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.32.0) | 2026-12-07 18:45 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.32.0/bhash-vscode-0.32.0.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.32.0/bhash-vscode-0.32.0.vsix.sha256) |
 | [0.31.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.31.0) | 2026-12-06 02:00 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.31.0/bhash-vscode-0.31.0.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.31.0/bhash-vscode-0.31.0.vsix.sha256) |
 | [0.30.2](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.2) | 2026-12-02 07:13 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.2/bhash-vscode-0.30.2.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.2/bhash-vscode-0.30.2.vsix.sha256) |
 | [0.30.1](https://github.com/bhashitva/bhash/releases/tag/vscode-0.30.1) | 2026-12-01 08:26 | [VSIX](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.1/bhash-vscode-0.30.1.vsix) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/vscode-0.30.1/bhash-vscode-0.30.1.vsix.sha256) |
@@ -90,6 +92,7 @@ Jupyter सर्वर चलाने वाले पाइथन परि�
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.1.20](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.20) | 2026-12-07 18:45 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.20/bhash_jupyter-0.1.20-py3-none-any.whl) · [हिन्दी नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.20/hindi-starter.ipynb) · [संपीड़न नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.20/compression.ipynb) · [पाइथन नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.20/python.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.20/SHA256SUMS) |
 | [0.1.19](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.19) | 2026-12-06 02:00 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/bhash_jupyter-0.1.19-py3-none-any.whl) · [हिन्दी नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/hindi-starter.ipynb) · [संपीड़न नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/compression.ipynb) · [पाइथन नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/python.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/SHA256SUMS) |
 | [0.1.18](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.18) | 2026-12-01 08:26 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/bhash_jupyter-0.1.18-py3-none-any.whl) · [हिन्दी नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/hindi-starter.ipynb) · [संपीड़न नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/compression.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.18/SHA256SUMS) |
 | [0.1.17](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.17) | 2026-11-24 02:29 | [Wheel](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/bhash_jupyter-0.1.17-py3-none-any.whl) · [हिन्दी नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/hindi-starter.ipynb) · [संपीड़न नोटबुक](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/compression.ipynb) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.17/SHA256SUMS) |
@@ -143,6 +146,7 @@ Jupyter सर्वर चलाने वाले पाइथन परि�
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.32.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.32.0) | 2026-12-07 18:45 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.32.0/bhash-playground-0.32.0-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.32.0/SHA256SUMS) |
 | [0.31.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.31.0) | 2026-12-06 02:00 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.31.0/bhash-playground-0.31.0-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.31.0/SHA256SUMS) |
 | [0.30.1](https://github.com/bhashitva/bhash/releases/tag/playground-0.30.1) | 2026-12-01 08:22 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.30.1/bhash-playground-0.30.1-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.30.1/SHA256SUMS) |
 
