@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Stage six verified release groups; publish without replacing tags or existing bytes."""
+"""Stage four verified release groups; publish without replacing tags or existing bytes."""
 import argparse
 import hashlib
 import json
@@ -10,9 +10,8 @@ import shutil
 import subprocess
 import tempfile
 
-COMPILER="0.31.0"
-KERNEL="0.1.19"
-BOOK="1.4.0"
+COMPILER="0.32.0"
+KERNEL="0.1.20"
 
 def run(*args,check=True):
     return subprocess.run(args,check=check,capture_output=True,text=True,encoding="utf-8")
@@ -54,17 +53,16 @@ def main():
     args=parser.parse_args()
     assert re.fullmatch(r"[a-f0-9]{40}",args.source_sha)
     root=args.directory;packages=root/"python-release-packages"
-    covered={root/name:verify(root/name) for name in ("python-release-packages","python-release-playground","python-release-book-hi","python-release-book-en")}
+    covered={root/name:verify(root/name) for name in ("python-release-packages","python-release-playground")}
     info=json.loads((packages/"release-info.json").read_text())
     assert info["source_revision"]==args.source_sha
     assert info["compiler_version"]==COMPILER and info["kernel_version"]==KERNEL
-    notes=f"Python interoperability release from `{args.source_sha}`. Generated typed wrappers support JVM, .NET and browser/Pyodide, including keywords, constructors, methods and attributes. NumPy/pandas, Excel and notebook charts are documented. Desktop CPython and packages remain external dependencies; browser Python downloads pinned Pyodide/NumPy. Native and Android Python interoperability are unsupported. See the [Python guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/python-interop.en.md)."
+    notes=f"Built from `{args.source_sha}`. This release adds managed Python project environments, nullable values and optional arguments, typed NumPy arrays and matrices, and mappings for records, tuples and enums across supported JVM, .NET and browser workflows. The VS Code extension adds Python project setup and wrapper generation, and an AI assistant with compiler-checked previews and Undo. See the [Python guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/python-interop.en.md) and [VS Code AI guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/ai-vscode.en.md)."
     groups=[
         (f"bhash-{COMPILER}",f"Bhash compiler {COMPILER}",packages,[f"bhash-compiler-{COMPILER}.jar",f"bhash-compiler-{COMPILER}.jar.sha256",f"bhash-python-examples-{COMPILER}.zip","release-info.json"]),
         (f"vscode-{COMPILER}",f"Bhash VS Code extension {COMPILER}",packages,[f"bhash-vscode-{COMPILER}.vsix",f"bhash-vscode-{COMPILER}.vsix.sha256"]),
         (f"jupyter-{KERNEL}",f"Bhash Jupyter kernel {KERNEL}",packages,[f"bhash_jupyter-{KERNEL}-py3-none-any.whl","hindi-starter.ipynb","compression.ipynb","python.ipynb","release-info.json"]),
         (f"playground-{COMPILER}",f"Bhash Playground {COMPILER}",root/"python-release-playground",[f"bhash-playground-{COMPILER}-linux-amd64.tar.gz"]),
-        *[(f"book-{lang}-{BOOK}",f"Programming with Bhash {BOOK} ({lang})",root/f"python-release-book-{lang}",[f"bhash-book-{BOOK}-{lang}.pdf",f"bhash-book-{BOOK}-{lang}-offline.zip"]) for lang in ("hi","en")]
     ]
     with tempfile.TemporaryDirectory(prefix="bhash-release-publication-") as temporary:
         work=Path(temporary);staged=[]

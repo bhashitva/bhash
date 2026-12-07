@@ -11,13 +11,13 @@ programs while you edit.
 
 ## Documentation
 
-Development after 0.31.0 also adds the [Bhash AI Assistant](../../docs/ai-vscode.en.md):
+Version 0.32.0 includes the [Bhash AI Assistant](../../docs/ai-vscode.en.md):
 Generate/Edit/Explain/Fix with typed or system-dictated text, VS Code model access,
 compiler validation, diff preview, explicit Apply/Discard and single-step Undo.
 Submitting a prompt sends the chosen file and diagnostics to the selected model;
 ordinary compiler analysis stays local. Dedicated microphone recording is not included.
 
-Development after 0.31.0 adds [Python project workflows](../../docs/python-vscode.en.md):
+Version 0.32.0 includes [Python project workflows](../../docs/python-vscode.en.md):
 setup/doctor for JVM, CLR and browser/Pyodide, a bundled wrapper generator,
 automatic saved-file diagnostics and mapping/generated-source navigation. Opening
 a project never installs Python packages; setup and generation are explicit commands.
@@ -30,6 +30,10 @@ a project never installs Python packages; setup and generation are explicit comm
 The Command Palette commands **Bhash: Open Hindi Book** and **Bhash: Open Hindi API Reference** open the Hindi resources indicated by their names. Use each document's language switch for the other edition.
 
 <a id="whats-new-in-0302--इस-रिलीज़-में"></a>
+
+## What's new in 0.32.0
+
+Bhash AI Assistant previews compiler-checked edits before you apply them and supports one-step Undo. Python project commands set up environments, generate wrappers, and surface mapping diagnostics. The bundled compiler adds typed NumPy arrays and matrices, records, tuples, enums, and optional arguments. See [the Python guide](https://github.com/bhashitva/bhash/blob/main/docs/python-interop.en.md).
 
 ## What's new in 0.31.0
 

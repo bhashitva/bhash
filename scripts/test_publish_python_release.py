@@ -20,7 +20,7 @@ class ReleasePublicationTest(unittest.TestCase):
         responses=[subprocess.CompletedProcess([],0,json.dumps({'apiUrl':url}),''),
                    subprocess.CompletedProcess([],0,json.dumps({'draft':True,'assets':[]}), '')]
         with patch.object(publisher,'run',side_effect=responses) as command:
-            self.assertEqual({'draft':True,'assets':[]},publisher.release_metadata('bhash-0.31.0'))
+            self.assertEqual({'draft':True,'assets':[]},publisher.release_metadata('bhash-0.32.0'))
             self.assertEqual(('gh','api',url),command.call_args.args)
 
     def test_only_empty_draft_starters_can_be_recovered(self):
@@ -63,14 +63,13 @@ class ReleasePublicationTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root=Path(temporary)
             groups={
-                'python-release-packages':['bhash-compiler-0.31.0.jar','bhash-compiler-0.31.0.jar.sha256','bhash-python-examples-0.31.0.zip','release-info.json','bhash-vscode-0.31.0.vsix','bhash-vscode-0.31.0.vsix.sha256','bhash_jupyter-0.1.19-py3-none-any.whl','hindi-starter.ipynb','compression.ipynb','python.ipynb'],
-                'python-release-playground':['bhash-playground-0.31.0-linux-amd64.tar.gz'],
-                **{f'python-release-book-{lang}':[f'bhash-book-1.4.0-{lang}.pdf',f'bhash-book-1.4.0-{lang}-offline.zip'] for lang in ('hi','en')}
+                'python-release-packages':['bhash-compiler-0.32.0.jar','bhash-compiler-0.32.0.jar.sha256','bhash-python-examples-0.32.0.zip','release-info.json','bhash-vscode-0.32.0.vsix','bhash-vscode-0.32.0.vsix.sha256','bhash_jupyter-0.1.20-py3-none-any.whl','hindi-starter.ipynb','compression.ipynb','python.ipynb'],
+                'python-release-playground':['bhash-playground-0.32.0-linux-amd64.tar.gz'],
             }
             for name,files in groups.items():
                 folder=root/name;folder.mkdir()
                 for file in files:(folder/file).write_bytes(b'payload')
-                if name=='python-release-packages':(folder/'release-info.json').write_text(json.dumps({'source_revision':'a'*40,'compiler_version':'0.31.0','kernel_version':'0.1.19'}))
+                if name=='python-release-packages':(folder/'release-info.json').write_text(json.dumps({'source_revision':'a'*40,'compiler_version':'0.32.0','kernel_version':'0.1.20'}))
                 (folder/'SHA256SUMS').write_text(''.join(hashlib.sha256((folder/f).read_bytes()).hexdigest()+'  '+f+'\n' for f in files))
             with patch.object(sys,'argv',[str(SCRIPT),str(root),'--source-sha','a'*40]),patch.object(publisher,'run',side_effect=AssertionError('Remote action during dry run')):publisher.main()
             with patch.object(sys,'argv',[str(SCRIPT),str(root),'--source-sha','b'*40]),patch.object(publisher,'run',side_effect=AssertionError('Remote action before source validation')):
