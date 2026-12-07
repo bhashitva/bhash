@@ -27,6 +27,7 @@ module.exports=async function(_extension,workspace){
     await until(()=>vscode.languages.getDiagnostics(mapUri),d=>!d.some(x=>x.source==='Bhash Python'),'saved mapping clears validation errors');
     const report=await vscode.commands.executeCommand('bhash.python.doctor',uri,{target:'wasm-browser'});assert.equal(report.status,'error');
     assert.ok(vscode.languages.getDiagnostics(uri).some(x=>x.code==='BHPY8201'));
+    await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(uri));
     const fixes=await until(()=>vscode.commands.executeCommand('vscode.executeCodeActionProvider',uri,new vscode.Range(0,0,3,0)),
         actions=>actions?.some(a=>a.command?.command==='bhash.python.setup'),'doctor setup Quick Fix');
     const setup=fixes.find(a=>a.command?.command==='bhash.python.setup').command;
