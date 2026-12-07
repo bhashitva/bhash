@@ -10,7 +10,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER, KERNEL = "0.31.0", "0.1.19"
+COMPILER, KERNEL = "0.32.0", "0.1.20"
 
 
 def python_examples(out):

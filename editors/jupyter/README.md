@@ -24,7 +24,7 @@ Install the published **0.1.17** wheel using [upgrade instructions](#install). N
 
 ## Standard-library lookup
 
-Package 0.1.19 includes a prebuilt browser extension for JupyterLab 4.2+ (4.x) and Notebook 7.2+ (7.x). In a Bhash notebook, click **📚 संहिता** or run **Bhash: Standard Library Lookup · मानक संहिता** from the Command Palette. Search Hindi/English names; inspect classes, constructors, methods, signatures, parameters, return types and examples; insert a call into the selected code cell or an example into a new cell. The first argument is selected for editing. Nothing runs automatically. Changed, closed and read-only cells are protected. Offline browsing, clipboard copy, theme colors and narrow panes are supported. Read the [complete tutorial](../../tutorial/jupyter-library-lookup/README.en.md).
+Package 0.1.20 includes a prebuilt browser extension for JupyterLab 4.2+ (4.x) and Notebook 7.2+ (7.x). In a Bhash notebook, click **📚 संहिता** or run **Bhash: Standard Library Lookup · मानक संहिता** from the Command Palette. Search Hindi/English names; inspect classes, constructors, methods, signatures, parameters, return types and examples; insert a call into the selected code cell or an example into a new cell. The first argument is selected for editing. Nothing runs automatically. Changed, closed and read-only cells are protected. Offline browsing, clipboard copy, theme colors and narrow panes are supported. Read the [complete tutorial](../../tutorial/jupyter-library-lookup/README.en.md).
 
 Install the wheel in the Python environment running the Jupyter **server**, then restart it and reload the browser. No Node.js/npm or JupyterLab rebuild is needed. Java is still required to execute Bhash cells. Classic Notebook 6/NbClassic and VS Code do not load JupyterLab extensions; use the Bhash VS Code extension's lookup in VS Code. Full documentation links require internet; the catalog and examples are bundled.
 
@@ -47,7 +47,7 @@ For the prebuilt compiler and notebook, follow the first release entry under [Ju
 Install in the Python environment running the Jupyter server, then restart it and reload the browser. **Record custom settings before registration.** Repeat previous `--compiler`, `--java`, `--mysql-driver` and `--sqlserver-driver` options in the registration command. Registration replaces the kernelspec. `--compiler` selects your own JAR instead of the bundled compiler; repeat it only if keeping that compiler.
 
 ```sh
-python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/bhash_jupyter-0.1.19-py3-none-any.whl"
+python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.20/bhash_jupyter-0.1.20-py3-none-any.whl"
 python -m bhash_jupyter.install
 python -m pip show bhash-jupyter
 ```
@@ -62,7 +62,7 @@ Build the compiler with full JDK 17+ and Maven. Building the browser extension f
 mvn package -DskipTests
 python -m pip install build "jupyterlab==4.6.6"
 python scripts/package_jupyter.py
-python -m pip install target/jupyter-dist/bhash_jupyter-0.1.19-py3-none-any.whl
+python -m pip install target/jupyter-dist/bhash_jupyter-0.1.20-py3-none-any.whl
 bhash-jupyter-install --compiler target/bhash-compiler-0.1.0-SNAPSHOT.jar
 jupyter kernelspec list
 ```

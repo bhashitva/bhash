@@ -32,7 +32,7 @@
 
 ## मानक संहिता खोज (Standard-library Lookup)
 
-0.1.19 पैकेज में JupyterLab 4.2+ (4.x) और Notebook 7.2+ (7.x) का पूर्वनिर्मित ब्राउज़र विस्तार है। भाष नोटबुक में **📚 संहिता** या Command Palette का **Bhash: Standard संहिता Lookup · मानक संहिता** खोलें। हिन्दी/अंग्रेज़ी नाम खोजें; वर्ग, निर्माता, फलन, हस्ताक्षर, प्राचल, परिणाम प्रकार और उदाहरण पढ़ें; चुने कोड कक्ष में आह्वान या नए कक्ष में उदाहरण डालें। पहला तर्क संपादन के लिए चुना जाता है। कुछ स्वतः नहीं चलता। बदले, बंद और केवल-पठनीय कक्ष सुरक्षित हैं। ऑफ़लाइन देखना, clipboard प्रतिलिपि, थीम रंग और संकरे पैनल समर्थित हैं। [पूरा अभ्यास](../../tutorial/jupyter-library-lookup/README.md) पढ़ें।
+0.1.20 पैकेज में JupyterLab 4.2+ (4.x) और Notebook 7.2+ (7.x) का पूर्वनिर्मित ब्राउज़र विस्तार है। भाष नोटबुक में **📚 संहिता** या Command Palette का **Bhash: Standard संहिता Lookup · मानक संहिता** खोलें। हिन्दी/अंग्रेज़ी नाम खोजें; वर्ग, निर्माता, फलन, हस्ताक्षर, प्राचल, परिणाम प्रकार और उदाहरण पढ़ें; चुने कोड कक्ष में आह्वान या नए कक्ष में उदाहरण डालें। पहला तर्क संपादन के लिए चुना जाता है। कुछ स्वतः नहीं चलता। बदले, बंद और केवल-पठनीय कक्ष सुरक्षित हैं। ऑफ़लाइन देखना, clipboard प्रतिलिपि, थीम रंग और संकरे पैनल समर्थित हैं। [पूरा अभ्यास](../../tutorial/jupyter-library-lookup/README.md) पढ़ें।
 
 wheel Jupyter **सर्वर** वाले Python परिवेश में लगाएँ, फिर सर्वर और पृष्ठ पुनः खोलें। Node.js/npm या JupyterLab पुनर्निर्माण नहीं चाहिए। भाष कक्ष चलाने में Java आवश्यक है। Classic Notebook 6/NbClassic और VS Code JupyterLab विस्तार नहीं लोड करते; VS Code में भाष एक्सटेंशन का lookup उपयोग करें। पूरे दस्तावेज़ लिंक को इंटरनेट चाहिए; सूची और उदाहरण बंडल हैं।
 
@@ -61,7 +61,7 @@ wheel Jupyter **सर्वर** वाले Python परिवेश मे�
 Jupyter सर्वर वाले Python परिवेश में स्थापित करके सर्वर और पृष्ठ पुनः खोलें। **पंजीकरण से पहले बचाने वाले अपने विन्यास दर्ज करें।** पिछले `--compiler`, `--java`, `--mysql-driver` और `--sqlserver-driver` विकल्प नीचे पंजीकरण में दोहराएँ। पंजीकरण kernelspec बदलता है। `--compiler` बंडल संकलक के बजाय अपना JAR चुनता है; वही संकलक रखना हो तभी दोहराएँ।
 
 ```sh
-python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.19/bhash_jupyter-0.1.19-py3-none-any.whl"
+python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.20/bhash_jupyter-0.1.20-py3-none-any.whl"
 python -m bhash_jupyter.install
 python -m pip show bhash-jupyter
 ```
@@ -78,7 +78,7 @@ Notebook 7 के लिए `[lab]` को `[notebook]` करें। ऊप�
 mvn package -DskipTests
 python -m pip install build "jupyterlab==4.6.6"
 python scripts/package_jupyter.py
-python -m pip install target/jupyter-dist/bhash_jupyter-0.1.19-py3-none-any.whl
+python -m pip install target/jupyter-dist/bhash_jupyter-0.1.20-py3-none-any.whl
 bhash-jupyter-install --compiler target/bhash-compiler-0.1.0-SNAPSHOT.jar
 jupyter kernelspec list
 ```
