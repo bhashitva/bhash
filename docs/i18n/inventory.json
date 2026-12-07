@@ -1,5 +1,5 @@
 {
-  "markdown_documents": 635,
+  "markdown_documents": 637,
   "inventory": [
     {
       "path": ".github/release-notes/vscode-0.29.0-hi.md",
@@ -1337,16 +1337,16 @@
     },
     {
       "path": "docs/python-interop.en.md",
-      "sha256": "84c0e153e82bac3634b808beab3b2d8768400b84398f499a606a40331e5e20fd",
-      "bytes": 15591,
+      "sha256": "8376ec8e0b851914c6c8e2bd296108fed5a6fcd28927ff57fd584da14342dbd4",
+      "bytes": 15739,
       "status": "paired",
       "language": "en",
       "counterpart": "docs/python-interop.md"
     },
     {
       "path": "docs/python-interop.md",
-      "sha256": "c551a1627ddbfe7c84f03487f2bb9c8833e7effb0bcde1a95301382999db9f0d",
-      "bytes": 27385,
+      "sha256": "01280725920c36c147d37f0fd45b6b2ff9abe144b6e27ad0417ec1b10f0884f9",
+      "bytes": 27659,
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-interop.en.md"
@@ -1366,6 +1366,22 @@
       "status": "paired",
       "language": "hi",
       "counterpart": "docs/python-plot.en.md"
+    },
+    {
+      "path": "docs/python-vscode.en.md",
+      "sha256": "19d11a9342e196cc7b522278f9943e406fa040bd9324f967764f6c5b59548194",
+      "bytes": 6878,
+      "status": "paired",
+      "language": "en",
+      "counterpart": "docs/python-vscode.md"
+    },
+    {
+      "path": "docs/python-vscode.md",
+      "sha256": "cc2851a8b2cd7aecf7beb6fc70da9d493d4689a9b3679dfdeedd80e39cfcac56",
+      "bytes": 12200,
+      "status": "paired",
+      "language": "hi",
+      "counterpart": "docs/python-vscode.en.md"
     },
     {
       "path": "docs/python-wrappers.en.md",
@@ -1769,16 +1785,16 @@
     },
     {
       "path": "editors/vscode/README-hi.md",
-      "sha256": "b343c0640bda34c3582fc902c2c34c0cd1a25129517cfbd91f701c2ac97a4a0e",
-      "bytes": 63769,
+      "sha256": "f90d137bc0fd7a0e48f7b25b31ebc4b502cef90b12c6348e03ff9adf7e984797",
+      "bytes": 64398,
       "status": "paired",
       "language": "hi",
       "counterpart": "editors/vscode/README.md"
     },
     {
       "path": "editors/vscode/README.md",
-      "sha256": "78edec84ad41fc69f40ee93a0c143a98fc5a98d6e2cf62b1a93d0ee37b1a2555",
-      "bytes": 36957,
+      "sha256": "f1d30d05083c20a94eb6d011c8e23fdd5144c6f127996390d8031e4b725968a9",
+      "bytes": 37292,
       "status": "paired",
       "language": "en",
       "counterpart": "editors/vscode/README-hi.md"
@@ -5080,8 +5096,8 @@
       "counterpart": "tutorial/web-applications/README.en.md"
     }
   ],
-  "pairs": 317,
-  "paired_pages": 634,
+  "pairs": 318,
+  "paired_pages": 636,
   "shared": [
     "THIRD_PARTY_NOTICES.md"
   ],

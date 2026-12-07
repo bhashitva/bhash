@@ -15,6 +15,18 @@ EXAMPLES = ROOT / "src/test/resources/python"
 
 
 class PythonWrapperGeneratorTest(unittest.TestCase):
+    def test_editor_report_is_read_only_and_distinguishes_invalid_and_stale_sources(self):
+        with TemporaryDirectory() as directory:
+            root=Path(directory);manifest=root/'bindings.json';output=root/'generated.bhash'
+            schema={"schema":1,"class":"पाइजाँच","functions":[dict(name="जाँच",module="math",function="sqrt",parameters=[dict(name="इनपुट",type="number")],result="number")]}
+            manifest.write_text(json.dumps(schema,ensure_ascii=False),encoding='utf-8')
+            cmd=[sys.executable,str(ROOT/'scripts/generate_python_bindings.py'),str(manifest),'--output',str(output),'--check','--report']
+            def run():
+                result=subprocess.run(cmd,capture_output=True,timeout=20);return result,json.loads(result.stdout)
+            result,report=run();self.assertEqual('stale',report['status']);self.assertEqual(1,result.returncode);self.assertFalse(output.exists())
+            output.write_text(generator.generate(schema),encoding='utf-8');result,report=run();self.assertEqual('ok',report['status']);self.assertEqual(0,result.returncode)
+            original=output.read_bytes();manifest.write_text('{\n"schema":}',encoding='utf-8');result,report=run();self.assertEqual('invalid',report['status']);self.assertEqual(2,report['line']);self.assertEqual(original,output.read_bytes())
+            bad=subprocess.run([arg for arg in cmd if arg!='--check'],capture_output=True,timeout=20);self.assertNotEqual(0,bad.returncode);self.assertEqual(original,output.read_bytes())
     def setUp(self):
         self.schema = {"schema": 1, "class": "पाइजाँच", "functions": [
             {"name": "वर्गमूल", "module": "math", "function": "sqrt",

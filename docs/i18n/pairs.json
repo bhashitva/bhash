@@ -2,6 +2,10 @@
   "version": 1,
   "pairs": [
     {
+      "en": "docs/python-vscode.en.md",
+      "hi": "docs/python-vscode.md"
+    },
+    {
       "en": "docs/python-wrappers.en.md",
       "hi": "docs/python-wrappers.md"
     },

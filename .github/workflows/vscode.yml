@@ -10,6 +10,8 @@ on:
       - 'NOTICE'
       - 'licenses/**'
       - 'editors/vscode/**'
+      - 'scripts/generate_python_bindings.py'
+      - 'scripts/test_generate_python_bindings.py'
       - 'playground/src/library*.mjs'
       - 'playground/src/identifier-profile.js'
       - 'playground/public/library.json'
@@ -44,6 +46,9 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: editors/vscode/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: mvn --batch-mode --no-transfer-progress package -DskipTests
       - run: npm ci --prefix editors/vscode --no-audit --no-fund
       - run: npm run build --prefix editors/vscode
