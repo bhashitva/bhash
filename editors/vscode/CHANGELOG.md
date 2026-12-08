@@ -2,6 +2,10 @@
 
 [हिन्दी संस्करण](CHANGELOG-hi.md)
 
+## 0.32.1
+
+- Open a project-folder picker when Python setup cannot discover a `bhash.project` in the workspace.
+
 ## 0.31.0
 
 - Bundle compiler 0.31.0 supporting typed Python wrappers on JVM, .NET and browser/Pyodide. The generator and example projects are a separate [Python examples ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-python-examples-0.31.0.zip).

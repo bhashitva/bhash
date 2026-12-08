@@ -4,6 +4,10 @@
 
 [English edition](CHANGELOG.md)
 
+## 0.32.1
+
+- कार्यस्थल में `bhash.project` न मिलने पर पाइथन परिवेश की स्थापना के लिए परियोजना फ़ोल्डर चुनने का विकल्प खोलें।
+
 ## 0.31.0
 
 - JVM, .NET और ब्राउज़र/Pyodide के प्रकारयुक्त पाइथन आवरण का समर्थन करने वाला संकलक 0.31.0 बंडल है। जनक और उदाहरण परियोजनाएँ अलग [पाइथन उदाहरण ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.31.0/bhash-python-examples-0.31.0.zip) में हैं।
