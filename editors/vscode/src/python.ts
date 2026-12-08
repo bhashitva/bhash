@@ -97,9 +97,38 @@ export class PythonWorkflow implements vscode.Disposable {
         const active=vscode.window.activeTextEditor?.document.uri;
         if(active){const root=await this.nearest(active);if(root)return root;}
         const found=await vscode.workspace.findFiles('**/bhash.project','**/{.bhash,node_modules,build,target}/**',64);
-        const choices=found.filter(u=>u.scheme==='file').map(u=>({label:vscode.workspace.asRelativePath(u),uri:u}));
-        const selected=choices.length===1?choices[0]:await vscode.window.showQuickPick(choices,{title:'Select a Bhash Python project'});
-        return selected?this.nearest(selected.uri):undefined;
+        const choices=found.filter(u=>u.scheme==='file').map(u=>({
+            label:path.basename(path.dirname(u.fsPath)),
+            description:vscode.workspace.asRelativePath(u,true),
+            uri:u
+        }));
+        if(choices.length===1)return this.nearest(choices[0].uri);
+        if(choices.length>1){
+            const browse={label:'Browse for Project Folder…',description:'',uri:undefined};
+            const selected=await vscode.window.showQuickPick([...choices,browse],{title:'Select a Bhash Python project'});
+            if(!selected)return undefined;
+            if(selected.uri)return this.nearest(selected.uri);
+        }
+        const folders=await vscode.window.showOpenDialog({
+            title:'Select the folder containing bhash.project',
+            openLabel:'Select Bhash Project',
+            canSelectFolders:true,
+            canSelectFiles:false,
+            canSelectMany:false
+        });
+        const folder=folders?.[0];
+        if(!folder)return undefined;
+        if(folder.scheme!=='file')throw Error('Select a Bhash project folder on disk.');
+        const manifest=vscode.Uri.joinPath(folder,'bhash.project');
+        if(!await projectAt(manifest.fsPath,folder.fsPath))throw Error('The selected folder must contain a bhash.project file.');
+        if(vscode.workspace.getWorkspaceFolder(manifest))return this.nearest(manifest);
+
+        const action='Open Project Folder';
+        const selected=await vscode.window.showInformationMessage(
+            'Open this Bhash project in a new VS Code window, then run the Python command again.',action
+        );
+        if(selected===action)await vscode.commands.executeCommand('vscode.openFolder',folder,{forceNewWindow:true});
+        return undefined;
     }
     private options(root:string):PythonOptions{
         const uri=vscode.Uri.file(path.join(root,'bhash.project')),config=vscode.workspace.getConfiguration('bhash',uri);
