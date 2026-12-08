@@ -186,10 +186,59 @@ $('share').addEventListener('click', async () => {
   catch { $('errors').textContent = `Copy this link:\n${url}`; }
 });
 let config, current = 0, abort, frame, timer, nonce, running = false, stoppingMessage;
-function finish(message) { abort?.abort(); abort = null; clearTimeout(timer); frame?.remove(); frame = null; nonce = null; running = false; stoppingMessage = undefined; $('run').disabled = !config || !navigator.onLine; $('stop').disabled = true; $('indicator').classList.remove('active'); $('status').textContent = message; }
+let interactiveRun, prefilledInput, remaining, started;
+const liveInput = $('live-input');
+const liveInputUnavailable = $('live-input-unavailable');
+const consoleForm = $('console-form');
+const consoleLine = $('console-line');
+const supportsLiveInput = self.crossOriginIsolated && typeof SharedArrayBuffer === 'function';
+if (!supportsLiveInput) {
+  liveInput.disabled = true;
+  liveInputUnavailable.hidden = false;
+}
+
+function resumeExecution() {
+  clearTimeout(timer);
+  started = performance.now();
+  $('status').textContent = 'Running · चल रहा है…';
+  timer = setTimeout(() =>
+    stop(`Execution stopped after ${config.executionSeconds} seconds of running time.`), remaining);
+}
+
+function sendInput(value) {
+  if (!frame || consoleForm.hidden || stoppingMessage) return;
+  consoleForm.hidden = true;
+  consoleLine.value = '';
+  frame.contentWindow.postMessage({type: 'console-input', value, nonce}, config.runOrigin);
+  resumeExecution();
+}
+
+consoleForm.addEventListener('submit', event => {
+  event.preventDefault();
+  sendInput(consoleLine.value);
+});
+$('console-eof').addEventListener('click', () => sendInput(null));
+function finish(message) {
+  consoleForm.hidden = true;
+  consoleLine.value = '';
+  liveInput.disabled = !supportsLiveInput;
+  abort?.abort();
+  abort = null;
+  clearTimeout(timer);
+  frame?.remove();
+  frame = null;
+  nonce = null;
+  running = false;
+  stoppingMessage = undefined;
+  $('run').disabled = !config || !navigator.onLine;
+  $('stop').disabled = true;
+  $('indicator').classList.remove('active');
+  $('status').textContent = message;
+}
 function stop(message = 'Stopped · रोक दिया गया') {
   if (stoppingMessage) return;
   current++;
+  consoleForm.hidden = true;
   if (frame && running) {
     abort?.abort(); abort = null; clearTimeout(timer); stoppingMessage = message;
     $('stop').disabled = true; $('status').textContent = 'Stopping · सफ़ाई की प्रतीक्षा…';
@@ -204,6 +253,10 @@ async function run() {
   track('playground_run', {mode: $('mode').value});
   clearCompilerErrors();
   const compiledSource = editor.state.doc.toString();
+  interactiveRun = liveInput.checked && supportsLiveInput;
+  prefilledInput = interactiveRun ? '' : $('stdin').value;
+  liveInput.disabled = true;
+  remaining = config.executionSeconds * 1000;
   save(); const id = ++current; $('output').textContent = ''; $('errors').textContent = ''; $('output-tab').click();
   $('run').disabled = true; $('stop').disabled = false; $('indicator').classList.add('active'); $('status').textContent = 'Compiling · तैयार किया जा रहा है…';
   abort = new AbortController(); timer = setTimeout(() => stop('Compilation timed out. Try again shortly.'), 240000);
@@ -222,6 +275,7 @@ async function run() {
     track('playground_compile_success');
     clearTimeout(timer); $('status').textContent = 'Loading runtime · रनटाइम लोड हो रहा है…';
     frame = document.createElement('iframe'); frame.title = 'Isolated Bhash execution'; frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+    frame.setAttribute('allow', 'cross-origin-isolated');
     nonce = crypto.randomUUID(); frame.src = url.href; $('runner-slot').append(frame);
     timer = setTimeout(() => stop('Runtime loading timed out. Check the connection and try again.'), 90000);
   } catch (error) { if (id !== current) return; track('playground_run_failed', {stage: 'compile'}); showCompilerErrors(error.message, compiledSource); finish('Could not run · क्रमानुदेश नहीं चला'); }
@@ -230,11 +284,39 @@ $('run').addEventListener('click', run);
 addEventListener('keydown', event => { if (!$('library-dialog').open && (event.ctrlKey || event.metaKey) && event.key === 'Enter') { event.preventDefault(); run(); } });
 addEventListener('message', event => {
   if (!frame || event.source !== frame.contentWindow || event.origin !== config.runOrigin || !event.data) return;
-  if (event.data.type === 'ready') { frame.contentWindow.postMessage({type: 'start', input: $('stdin').value, nonce}, config.runOrigin); return; }
+  if (event.data.type === 'ready') {
+    if (interactiveRun && !event.data.interactiveAvailable) {
+      $('errors').textContent = 'Live input is unavailable. Turn it off and use the Input tab to supply values.';
+      finish('Could not run · क्रमानुदेश नहीं चला');
+      return;
+    }
+    frame.contentWindow.postMessage({type: 'start', input: prefilledInput, interactive: interactiveRun, nonce}, config.runOrigin);
+    return;
+  }
   if (event.data.nonce !== nonce) return;
   if (event.data.type === 'loading') { if(!stoppingMessage)$('status').textContent=event.data.message; return; }
-  if (event.data.type === 'running') { if(stoppingMessage)return; running = true; clearTimeout(timer); $('status').textContent = 'Running · चल रहा है…'; timer = setTimeout(() => stop('Execution stopped after 15 seconds.'), config.executionSeconds * 1000); return; }
-  if (event.data.type === 'result') { track('playground_run_complete', {outcome: event.data.exitCode === 0 ? 'success' : 'error'}); $('output').textContent = event.data.output || ''; $('errors').textContent = event.data.errors || ''; finish(stoppingMessage || `Finished (exit ${event.data.exitCode}) · पूरा हुआ`); }
+  if (event.data.type === 'running') {
+    if (stoppingMessage) return;
+    running = true;
+    resumeExecution();
+  } else if (event.data.type === 'console-output') {
+    $('output').append(event.data.output);
+    $('errors').append(event.data.errors);
+  } else if (event.data.type === 'console-read') {
+    if (stoppingMessage) return;
+    clearTimeout(timer);
+    remaining = Math.max(0, remaining - (performance.now() - started));
+    if (!remaining) { stop('Execution time limit reached.'); return; }
+    $('output-tab').click();
+    $('status').textContent = 'Waiting for input · इनपुट की प्रतीक्षा…';
+    consoleForm.hidden = false;
+    consoleLine.focus();
+  } else if (event.data.type === 'result') {
+    track('playground_run_complete', {outcome: event.data.exitCode === 0 ? 'success' : 'error'});
+    if (typeof event.data.output === 'string') $('output').textContent = event.data.output;
+    if (typeof event.data.errors === 'string') $('errors').textContent = event.data.errors;
+    finish(stoppingMessage || `Finished (exit ${event.data.exitCode}) · पूरा हुआ`);
+  }
 });
 async function connect() {
   $('network').textContent = navigator.onLine ? 'Online compilation' : 'Offline · editing available';

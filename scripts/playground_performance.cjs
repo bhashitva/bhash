@@ -17,7 +17,7 @@ async function bounded(promise, milliseconds, label) {
   finally {clearTimeout(timer);}
 }
 async function measure(kind,browser) {
-  const env={...process.env,PORT:'0',BHASH_ORIGIN:'http://localhost:0',BHASH_RUN_ORIGIN:'http://127.0.0.1:0',BHASH_WASM_OFFLINE:'true',BHASH_DATA:path.resolve(`target/performance-${kind}-data`)};
+  const env={...process.env,PORT:'0',BHASH_ORIGIN:'http://localhost:0',BHASH_RUN_ORIGIN:'http://127.0.0.1:0',BHASH_WASM_OFFLINE:'true',BHASH_REQUESTS_PER_MINUTE:'30',BHASH_DATA:path.resolve(`target/performance-${kind}-data`)};
   delete env.BHASH_BROWSER_SHARED;delete env.BHASH_WASM_PROFILE;delete env.BHASH_BROWSER_HOST;
   if(kind==='prebuilt')env.BHASH_BROWSER_HOST=host;
   const server=spawn('java',['-cp','target/bhash-compiler-0.1.0-SNAPSHOT.jar','dev.bhash.playground.PlaygroundServer'],{env,stdio:['ignore','pipe','pipe']});
@@ -62,6 +62,39 @@ async function measure(kind,browser) {
       fs.writeFileSync(path.join(destination,'measurements.json'),JSON.stringify(results,null,2));
       console.log(`${kind} ${label}: ${((sample.output-sample.click)/1000).toFixed(3)}s`);
     }
+    const liveSource = 'लिखो("नाम?"); स्थिर नाम: पाठ = पाठपढ़ो(); लिखो(नाम); लिखो("संख्या?"); लिखो(पढ़ो());';
+    const nextLine = page.locator('#console-line');
+    const waitForPrompt = async text => {
+      await nextLine.waitFor({state:'visible',timeout:180000});
+      assert.ok((await page.locator('#output').textContent()).includes(text));
+    };
+    const finished = () => page.waitForFunction(() => !document.querySelector('#run').disabled, null, {timeout:180000});
+    await page.check('#live-input');
+    await page.locator('.cm-content').fill(liveSource);
+    await page.click('#run');
+    await waitForPrompt('नाम?');
+    await nextLine.fill('भाष 🐘');
+    await nextLine.press('Enter');
+    await waitForPrompt('संख्या?');
+    await nextLine.fill('४२');
+    await nextLine.press('Enter');
+    await finished();
+    assert.match(await page.locator('#status').textContent(), /Finished \(exit 0\)/);
+    assert.match(await page.locator('#output').textContent(), /भाष 🐘[\r\n]+संख्या\?[\r\n]+४२/);
+
+    await page.click('#run');
+    await waitForPrompt('नाम?');
+    await page.click('#stop');
+    await finished();
+    assert.match(await page.locator('#status').textContent(), /Stopped/);
+    assert.match(await page.locator('#output').textContent(), /नाम\?/);
+
+    await page.click('#run');
+    await waitForPrompt('नाम?');
+    await page.click('#console-eof');
+    await finished();
+    assert.match(await page.locator('#status').textContent(), /Finished \(exit [1-9]/);
+    assert.match(await page.locator('#errors').textContent(), /इनपुट समाप्त/);
   } finally {
     console.log(`${kind}: closing browser context`);
     try {

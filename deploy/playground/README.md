@@ -86,7 +86,7 @@ retains multi-file support.
 | Maximum bundle | 128 MiB; completed artifact cache is bounded to roughly 1 GiB |
 | SDK package cache | Persistent, warmed from the image on version changes |
 | Scratch filesystem | 2 GiB tmpfs; cleared on container recreation |
-| Browser execution | 15 seconds after runtime initialization; Stop is immediate |
+| Browser execution | 15 seconds of running time; live input pauses the timer; Stop ends the run |
 | Browser initialization | 90 seconds, allowing a slower first runtime download |
 | Browser output / errors | 65,536 / 8,192 UTF-16 code units |
 

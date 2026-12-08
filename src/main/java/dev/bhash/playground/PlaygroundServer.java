@@ -88,6 +88,7 @@ public final class PlaygroundServer implements AutoCloseable {
             String path=exchange.getRequestURI().getPath(),method=exchange.getRequestMethod();
             exchange.getResponseHeaders().set("X-Content-Type-Options","nosniff");
             exchange.getResponseHeaders().set("Cache-Control","no-store");
+            exchange.getResponseHeaders().set("Permissions-Policy","camera=(), microphone=(), geolocation=()");
             if (path.equals("/api/health") && method.equals("GET")) { json(exchange,200,"{\"status\":\"ok\"}"); return; }
             if (path.startsWith("/browser-host/")) {
                 String prefix=browserHost==null?"":"/browser-host/"+browserHost.id()+"/";
@@ -271,6 +272,17 @@ public final class PlaygroundServer implements AutoCloseable {
         if(!Files.isRegularFile(file) || !file.toRealPath().startsWith(base))throw new Rejected(404,"Not found");
         String name=file.getFileName().toString(),type=(name.endsWith(".js") || name.endsWith(".mjs"))?"text/javascript":name.endsWith(".wasm")?"application/wasm":name.endsWith(".webmanifest")?"application/manifest+json":name.endsWith(".json")?"application/json":name.endsWith(".css")?"text/css":name.endsWith(".html")?"text/html":name.endsWith(".svg")?"image/svg+xml":"application/octet-stream";
         exchange.getResponseHeaders().set("Content-Type",type+(type.startsWith("text/")?"; charset=utf-8":""));
+        if(type.equals("text/html") || artifact) {
+            exchange.getResponseHeaders().set("Cross-Origin-Embedder-Policy","require-corp");
+        }
+        if(type.equals("text/html")) {
+            if(artifact) {
+                exchange.getResponseHeaders().set("Cross-Origin-Resource-Policy","cross-origin");
+            } else {
+                exchange.getResponseHeaders().set("Cross-Origin-Opener-Policy","same-origin");
+                exchange.getResponseHeaders().set("Permissions-Policy","camera=(), microphone=(), geolocation=(), cross-origin-isolated=(self \"" + runOrigin + "\")");
+            }
+        }
         if(artifact) {
             exchange.getResponseHeaders().set("Cache-Control",browserHost!=null&&root.equals(browserHost.web())?"public, max-age=31536000, immutable":"public, max-age=300");
             exchange.getResponseHeaders().set("Content-Security-Policy","default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' "+dev.bhash.backend.wasm.WasmCompiler.PYODIDE_BASE+"; worker-src 'self'; connect-src 'self' "+dev.bhash.backend.wasm.WasmCompiler.PYODIDE_BASE+"; frame-ancestors "+origin+"; base-uri 'none'; object-src 'none'");
