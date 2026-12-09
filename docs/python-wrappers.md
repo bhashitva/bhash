@@ -26,7 +26,14 @@ Jupyter में बने वर्ग की घोषणा, अदिश �
 {"schema":1,"class":"पाइउदाहरण","functions":[{"name":"वर्गमूल","module":"math","function":"sqrt","parameters":[{"name":"इनपुट","type":"number"}],"result":"number"}]}
 ```
 
-भंडार के मूल से [जनक](../scripts/generate_python_bindings.py) चलाएँ:
+भाष 0.32.0 का जनक और संकलक साथ उपयोग करें।
+[पाइथन उदाहरण ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-python-examples-0.32.0.zip)
+में जनक, पहचानकर्ता प्रोफ़ाइल, व्याकरण और `examples/` में मानक संहिता तथा
+pandas के आवरण प्रकल्प हैं। यहाँ दिए सभी उदाहरणों के लिए 0.32.0 का भंडार
+checkout लें; ZIP में केवल वे दो प्रकल्प हैं। नीचे के आदेश भंडार के मूल में
+रखे प्रकाशित `bhash-compiler-0.32.0.jar` का उपयोग करते हैं;
+[सेटअप](python-interop.md#project-python-environments) देखें।
+उस मूल से [जनक](../scripts/generate_python_bindings.py) चलाएँ:
 
 ```sh
 python scripts/generate_python_bindings.py target/my-python-wrappers/bindings.json --output target/my-python-wrappers/src/generated.bhash
@@ -53,7 +60,7 @@ sources=src
 भंडार के मूल से वह परियोजना संकलित करें और चलाएँ:
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile target/my-python-wrappers --target jvm -o target/my-python-wrappers.jar
+java -jar bhash-compiler-0.32.0.jar compile target/my-python-wrappers --target jvm -o target/my-python-wrappers.jar
 java -jar target/my-python-wrappers.jar
 ```
 
@@ -65,7 +72,7 @@ java -jar target/my-python-wrappers.jar
 [अपेक्षित परिणाम](../src/test/resources/python/typed-wrappers/expected.txt) देखें।
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers --target jvm -o target/typed-wrappers.jar
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers --target jvm -o target/typed-wrappers.jar
 java -jar target/typed-wrappers.jar
 ```
 
@@ -84,9 +91,9 @@ UTF-8 सामग्री स्थिर रहती है। सत्य�
 CPython परिवेश चाहिए।
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers --target clr -o target/typed-wrappers-clr
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers --target clr -o target/typed-wrappers-clr
 dotnet target/typed-wrappers-clr/BhashProgram.dll
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-pandas --target clr -o target/typed-wrappers-pandas-clr
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-pandas --target clr -o target/typed-wrappers-pandas-clr
 dotnet target/typed-wrappers-pandas-clr/BhashProgram.dll
 ```
 
@@ -120,7 +127,7 @@ CI बिना स्रोत बदले मानक और pandas आव�
 मानक पुस्तकालय का आवरण उदाहरण संकलित करके परोसें:
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers --target wasm-browser -o target/typed-wrappers-web
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers --target wasm-browser -o target/typed-wrappers-web
 python -m http.server 8000 --directory target/typed-wrappers-web
 ```
 
@@ -228,8 +235,7 @@ Python त्रुटि से सुधार, छोड़े हैंड�
 
 ## रिक्त-योग्य मान और पाइथन के पूर्वनिर्धारित तर्क
 
-ये सुविधाएँ 0.31.0 के बाद के विकास स्रोत में उपलब्ध हैं; प्रकाशित 0.31.0
-जनक और संकलक इन्हें लागू नहीं करते। एक ही checkout का जनक और संकलक लें।
+ये सुविधाएँ भाष 0.32.0 में उपलब्ध हैं। 0.32.0 का जनक और संकलक साथ लें।
 JVM, डेस्कटॉप CLR और ब्राउज़र/Pyodide में वही मानचित्रण और बना स्रोत चलता है।
 
 `text`, `integer`, `number`, `boolean`, `list` या `map` को `{"nullable":T}`
@@ -284,11 +290,11 @@ JVM, डेस्कटॉप CLR और ब्राउज़र/Pyodide मे
 
 ```sh
 python scripts/generate_python_bindings.py src/test/resources/python/typed-wrappers-nullable/bindings.json --output src/test/resources/python/typed-wrappers-nullable/src/generated.bhash --check
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-nullable --target jvm -o target/python-nullable.jar
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-nullable --target jvm -o target/python-nullable.jar
 java -jar target/python-nullable.jar
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-nullable --target clr -o target/python-nullable-clr
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-nullable --target clr -o target/python-nullable-clr
 dotnet target/python-nullable-clr/BhashProgram.dll
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-nullable --target wasm-browser -o target/python-nullable-web
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-nullable --target wasm-browser -o target/python-nullable-web
 ```
 
 मानक उदाहरण नामित तर्क, निर्माता, विधि, गुण, मिश्रित हैंडल/JSON तर्क और
@@ -306,8 +312,8 @@ DataFrame बनाते हैं, `shape` पढ़ते हैं, स्�
 
 ## प्रकारयुक्त NumPy सरणियाँ और सीमित बाइनरी स्थानांतरण
 
-यह 0.31.0 के बाद का विकास समर्थन है। एक ही स्रोत संस्करण का जनक और संकलक
-लें; प्रकाशित 0.31.0 पैकेज इसे शामिल नहीं करते। सरणी आवरण JVM, डेस्कटॉप CLR
+यह समर्थन भाष 0.32.0 में उपलब्ध है। उसका मेल खाता जनक और संकलक
+लें। सरणी आवरण JVM, डेस्कटॉप CLR
 और ब्राउज़र/Pyodide में चलते हैं। संकलन और जनन NumPy आयात नहीं करते। डेस्कटॉप
 निष्पादन के लिए `scripts/setup_python_interop.py ... --numpy` से
 [वैकल्पिक NumPy परिवेश](python-interop.md) बनाएँ, फिर छपे पूरे व्याख्याकार पथ
@@ -369,11 +375,11 @@ MemoryViews से बाइट span Pyodide को देता है; को�
 
 ```sh
 python scripts/generate_python_bindings.py src/test/resources/python/typed-wrappers-arrays/bindings.json --output src/test/resources/python/typed-wrappers-arrays/src/generated.bhash --check
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-arrays --target jvm -o target/python-arrays.jar
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-arrays --target jvm -o target/python-arrays.jar
 java -jar target/python-arrays.jar
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-arrays --target clr -o target/python-arrays-clr
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-arrays --target clr -o target/python-arrays-clr
 dotnet target/python-arrays-clr/BhashProgram.dll
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-arrays --target wasm-browser -o target/python-arrays-web
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-arrays --target wasm-browser -o target/python-arrays-web
 ```
 
 CI परियोजना को Windows, Linux और macOS पर JVM/CLR में, तथा स्वतंत्र,
@@ -414,11 +420,11 @@ N > 0 वाले पाइथन `[0,N]` परिणाम अस्वीक
 
 ```sh
 python scripts/generate_python_bindings.py examples/python-matrices/bindings.json --output examples/python-matrices/src/generated.bhash --check
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target jvm -o target/python-matrices.jar
+java -jar bhash-compiler-0.32.0.jar compile examples/python-matrices --target jvm -o target/python-matrices.jar
 java -jar target/python-matrices.jar
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target clr -o target/python-matrices-clr
+java -jar bhash-compiler-0.32.0.jar compile examples/python-matrices --target clr -o target/python-matrices-clr
 dotnet target/python-matrices-clr/BhashProgram.dll
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
+java -jar bhash-compiler-0.32.0.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
 ```
 
 [आव्यूह जाँच परियोजना](../src/test/resources/python/typed-wrappers-matrices/bhash.project)
@@ -431,8 +437,8 @@ signed zero और खाली आयाम भी हैं।
 
 ## नामित अभिलेख और संरचित पाइथन मान
 
-0.31.0 के बाद के विकास स्रोत JVM, CLR और browser/Pyodide पर नामित भाष
-अभिलेख देते हैं। ऊपर वैकल्पिक `records` परिभाषाएँ जोड़ें और तर्क, परिणाम
+भाष 0.32.0 JVM, CLR और browser/Pyodide पर नामित भाष
+अभिलेख देता है। ऊपर वैकल्पिक `records` परिभाषाएँ जोड़ें और तर्क, परिणाम
 या JSON-संगत भीतर के प्रकार में `{"record":"पठन"}` से उनका उपयोग करें।
 स्रोत बनाते समय लक्ष्य पैकेज आयात नहीं होता और नेटवर्क नहीं चाहिए।
 
@@ -479,7 +485,7 @@ Named tuple के लिए [नीचे का स्पष्ट मान�
 बाइनरी बजट और हैंडल सीमाएँ बनी रहती हैं। मानचित्रण में अधिकतम 32 अभिलेख,
 हर अभिलेख में 1–32 फ़ील्ड, विस्तार में छह भीतर के स्तर और 512 नोड तथा
 संरचित परिणाम मेटाडेटा में 16 KiB की सीमा है। `records` के बिना पुराने
-मानचित्रण का बना स्रोत नहीं बदलता। इस सुविधा के लिए मेल खाते विकास
+मानचित्रण का बना स्रोत नहीं बदलता। इस सुविधा के लिए मेल खाते 0.32.0
 जनरेटर और कंपाइलर संस्करण उपयोग करें।
 
 [पूरा अभिलेख प्रकल्प](../src/test/resources/python/typed-wrappers-records/bhash.project)
@@ -493,8 +499,8 @@ Named tuple के लिए [नीचे का स्पष्ट मान�
 
 ## प्रकारयुक्त टपल, नामित टपल और परिगणना
 
-0.31.0 के बाद के विकास स्रोत JVM, CLR और browser/Pyodide पर ये मानचित्रण
-देते हैं। इन्हें अभिलेख, सूची, पाठ-कुंजी मानचित्र और `nullable` के भीतर रख
+भाष 0.32.0 में JVM, CLR और browser/Pyodide पर ये मानचित्रण
+उपलब्ध हैं। इन्हें अभिलेख, सूची, पाठ-कुंजी मानचित्र और `nullable` के भीतर रख
 सकते हैं। जनरेटर पाइथन पैकेज आयात नहीं करता; मेल खाते जनरेटर और कंपाइलर लें।
 
 निश्चित लंबाई और अलग-अलग तत्व प्रकार वाले टपल के लिए `records` परिभाषा में

@@ -18,9 +18,13 @@ script. CPython 3.11 is the CI interpreter for the pinned wheel.
 
 ## Project environments and dependencies
 
-Development after 0.31.0 supports Python requirements in `bhash.project`.
-Use matching compiler sources; published 0.31.0 packages do not contain these
-commands. The [matrix example](../examples/python-matrices/bhash.project) declares:
+Bhash 0.32.0 supports Python requirements in `bhash.project`, including the
+`python setup` and `python doctor` commands. Download the
+[released compiler JAR](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0)
+and use a full JDK 17+. The commands below run from a repository checkout with
+`bhash-compiler-0.32.0.jar` saved at its root; no compiler build is needed.
+For a source build, substitute `target/bhash-compiler-0.1.0-SNAPSHOT.jar`.
+The [matrix example](../examples/python-matrices/bhash.project) declares:
 
 ```properties
 name=python-matrix-multiplication
@@ -50,11 +54,11 @@ with a trusted absolute CPython path (on Windows, for example,
 interpreter; it creates or reuses `.bhash/python` inside the project.
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --python /absolute/path/to/python3.11
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target jvm --json
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target clr
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/python-matrices --target jvm
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/python-matrices --target clr
+java -jar bhash-compiler-0.32.0.jar python setup examples/python-matrices --python /absolute/path/to/python3.11
+java -jar bhash-compiler-0.32.0.jar python doctor examples/python-matrices --target jvm --json
+java -jar bhash-compiler-0.32.0.jar python doctor examples/python-matrices --target clr
+java -jar bhash-compiler-0.32.0.jar run examples/python-matrices --target jvm
+java -jar bhash-compiler-0.32.0.jar run examples/python-matrices --target clr
 ```
 
 JVM and CLR share this environment. Setup installs **wheels only**, with no
@@ -70,7 +74,7 @@ success report; errors return exit code 2 with a diagnostic.
 For offline setup, provide compatible wheels for every declared distribution:
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --python /absolute/path/to/python3.11 --offline --wheelhouse /absolute/path/to/wheels
+java -jar bhash-compiler-0.32.0.jar python setup examples/python-matrices --python /absolute/path/to/python3.11 --offline --wheelhouse /absolute/path/to/wheels
 ```
 
 Repeated setup reuses a Bhash-managed environment and applies the declared pins.
@@ -103,9 +107,9 @@ they do not select a project automatically.
 ### Browser/Pyodide packages
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --target wasm-browser --offline
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target wasm-browser --json
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
+java -jar bhash-compiler-0.32.0.jar python setup examples/python-matrices --target wasm-browser --offline
+java -jar bhash-compiler-0.32.0.jar python doctor examples/python-matrices --target wasm-browser --json
+java -jar bhash-compiler-0.32.0.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
 ```
 
 Browser setup works without desktop Python or network access. It checks the
@@ -230,20 +234,20 @@ CLR parity is implemented; the [CLR wrapper guide](python-wrappers.en.md#clr-exe
 covers deployment, timeouts and tests. Browser/Pyodide support is implemented for the hosted Playground and static browser
 output; see [browser execution](python-wrappers.en.md#browser-execution). Remaining
 milestones include Yantra workflows, richer wrapper types and arrays above rank two.
-Development includes [VS Code Python project workflows](python-vscode.en.md) for
+Bhash 0.32.0 includes [VS Code Python project workflows](python-vscode.en.md) for
 setup/doctor, bundled wrapper generation/checking, diagnostics and navigation.
-Development after 0.31.0 adds [nullable wrapper values and optional arguments
+Bhash 0.32.0 adds [nullable wrapper values and optional arguments
 using Python defaults](python-wrappers.en.md#nullable-values-and-python-defaults)
-on JVM, CLR and browser/Pyodide; these additions require matching source versions
+on JVM, CLR and browser/Pyodide; these additions require matching 0.32.0 versions
 of the generator and compiler.
 The worker currently exposes bounded
-JSON frames. Development also supports [typed 1D NumPy arrays](python-wrappers.en.md#typed-numpy-arrays)
+JSON frames. Bhash 0.32.0 also supports [typed 1D NumPy arrays](python-wrappers.en.md#typed-numpy-arrays)
 with a separate 8 MiB copying binary payload in each direction on JVM, CLR and
 browser/Pyodide. The JSON limit stays 1 MiB. [Typed 2D matrices](python-wrappers.en.md#typed-numpy-matrices) also support
 int64/float64 with the same shared 8 MiB input budget and independent output
 budget, explicit shape checks and a matrix multiplication example. Higher-rank
 and shared-memory arrays and finer host capability controls need separate implementations.
-Development also adds [named record wrappers](python-wrappers.en.md#named-records):
+Bhash 0.32.0 also adds [named record wrappers](python-wrappers.en.md#named-records):
 Bhash records become dictionary inputs, and dictionary/dataclass outputs become
 checked records on JVM, CLR and browser/Pyodide.
 Typed [tuples, named tuples and enum mappings](python-wrappers.en.md#typed-tuples-and-enums)

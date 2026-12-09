@@ -27,7 +27,14 @@ Create `target/my-python-wrappers` and save this mapping there as `bindings.json
 {"schema":1,"class":"पाइउदाहरण","functions":[{"name":"वर्गमूल","module":"math","function":"sqrt","parameters":[{"name":"इनपुट","type":"number"}],"result":"number"}]}
 ```
 
-Run the [generator](../scripts/generate_python_bindings.py) from the repository root:
+Use the generator and compiler from Bhash 0.32.0. The
+[Python examples ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-python-examples-0.32.0.zip)
+includes the generator and its identifier profile/grammar, plus the standard-library
+and pandas wrapper projects under `examples/`. For all examples linked here,
+use a 0.32.0 repository checkout; the ZIP contains only those two projects.
+The commands below use the released `bhash-compiler-0.32.0.jar` at the repository
+root, as described in [setup](python-interop.en.md#project-python-environments).
+Run the [generator](../scripts/generate_python_bindings.py) from that root:
 
 ```sh
 python scripts/generate_python_bindings.py target/my-python-wrappers/bindings.json --output target/my-python-wrappers/src/generated.bhash
@@ -54,7 +61,7 @@ sources=src
 Compile and run that project from the repository root:
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile target/my-python-wrappers --target jvm -o target/my-python-wrappers.jar
+java -jar bhash-compiler-0.32.0.jar compile target/my-python-wrappers --target jvm -o target/my-python-wrappers.jar
 java -jar target/my-python-wrappers.jar
 ```
 
@@ -66,7 +73,7 @@ its [mapping](../src/test/resources/python/typed-wrappers/bindings.json),
 [expected output](../src/test/resources/python/typed-wrappers/expected.txt).
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers --target jvm -o target/typed-wrappers.jar
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers --target jvm -o target/typed-wrappers.jar
 java -jar target/typed-wrappers.jar
 ```
 
@@ -85,9 +92,9 @@ Compilation requires the .NET 10 SDK; execution requires the .NET 10 runtime and
 the CPython environment selected by `BHASH_PYTHON`.
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers --target clr -o target/typed-wrappers-clr
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers --target clr -o target/typed-wrappers-clr
 dotnet target/typed-wrappers-clr/BhashProgram.dll
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-pandas --target clr -o target/typed-wrappers-pandas-clr
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-pandas --target clr -o target/typed-wrappers-pandas-clr
 dotnet target/typed-wrappers-pandas-clr/BhashProgram.dll
 ```
 
@@ -121,7 +128,7 @@ scalars, recursive lists/maps, keywords, constructors, methods and attributes.
 Compile and serve the standard-library wrapper example:
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers --target wasm-browser -o target/typed-wrappers-web
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers --target wasm-browser -o target/typed-wrappers-web
 python -m http.server 8000 --directory target/typed-wrappers-web
 ```
 
@@ -230,9 +237,8 @@ Python-class-specific handle types are not generated.
 
 ## Nullable values and Python defaults
 
-These additions are available in the development source after 0.31.0; the
-published 0.31.0 generator and compiler do not implement them. Use the generator
-and compiler from the same checkout. JVM, desktop CLR and browser/Pyodide use
+These additions are available in Bhash 0.32.0. Use the 0.32.0 generator
+and compiler together. JVM, desktop CLR and browser/Pyodide use
 the same mapping and generated source.
 
 Wrap `text`, `integer`, `number`, `boolean`, `list` or `map` with
@@ -288,11 +294,11 @@ output over HTTP as described under browser execution.
 
 ```sh
 python scripts/generate_python_bindings.py src/test/resources/python/typed-wrappers-nullable/bindings.json --output src/test/resources/python/typed-wrappers-nullable/src/generated.bhash --check
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-nullable --target jvm -o target/python-nullable.jar
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-nullable --target jvm -o target/python-nullable.jar
 java -jar target/python-nullable.jar
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-nullable --target clr -o target/python-nullable-clr
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-nullable --target clr -o target/python-nullable-clr
 dotnet target/python-nullable-clr/BhashProgram.dll
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-nullable --target wasm-browser -o target/python-nullable-web
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-nullable --target wasm-browser -o target/python-nullable-web
 ```
 
 The standard example exercises keywords, constructors, methods, attributes,
@@ -310,8 +316,8 @@ records the result.
 
 ## Typed NumPy arrays and bounded binary transfer
 
-This is development support after 0.31.0. Use matching generator/compiler source;
-the published 0.31.0 packages do not include it. Array wrappers work on JVM,
+Array wrappers are available in Bhash 0.32.0. Use its matching generator and
+compiler. Array wrappers work on JVM,
 desktop CLR and browser/Pyodide. Compilation and generation do not import NumPy.
 For desktop execution, prepare the [optional NumPy environment](python-interop.en.md)
 with `scripts/setup_python_interop.py ... --numpy`, then set `BHASH_PYTHON` to the
@@ -371,11 +377,11 @@ JSON frame limit without increasing that limit. Run it on all three targets:
 
 ```sh
 python scripts/generate_python_bindings.py src/test/resources/python/typed-wrappers-arrays/bindings.json --output src/test/resources/python/typed-wrappers-arrays/src/generated.bhash --check
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-arrays --target jvm -o target/python-arrays.jar
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-arrays --target jvm -o target/python-arrays.jar
 java -jar target/python-arrays.jar
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-arrays --target clr -o target/python-arrays-clr
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-arrays --target clr -o target/python-arrays-clr
 dotnet target/python-arrays-clr/BhashProgram.dll
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile src/test/resources/python/typed-wrappers-arrays --target wasm-browser -o target/python-arrays-web
+java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-arrays --target wasm-browser -o target/python-arrays-web
 ```
 
 CI runs the project on JVM and CLR on Windows, Linux and macOS, and in standalone,
@@ -415,11 +421,11 @@ NumPy environment above; browser/Pyodide loads NumPy automatically.
 
 ```sh
 python scripts/generate_python_bindings.py examples/python-matrices/bindings.json --output examples/python-matrices/src/generated.bhash --check
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target jvm -o target/python-matrices.jar
+java -jar bhash-compiler-0.32.0.jar compile examples/python-matrices --target jvm -o target/python-matrices.jar
 java -jar target/python-matrices.jar
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target clr -o target/python-matrices-clr
+java -jar bhash-compiler-0.32.0.jar compile examples/python-matrices --target clr -o target/python-matrices-clr
 dotnet target/python-matrices-clr/BhashProgram.dll
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
+java -jar bhash-compiler-0.32.0.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
 ```
 
 The [matrix test project](../src/test/resources/python/typed-wrappers-matrices/bhash.project)
@@ -432,7 +438,7 @@ metadata, overflow, signed zero and empty dimensions.
 
 ## Named records and structured Python values
 
-Development after 0.31.0 supports named Bhash records on JVM, CLR and
+Bhash 0.32.0 supports named Bhash records on JVM, CLR and
 browser/Pyodide. Add optional top-level `records` definitions and reference them
 with `{"record":"पठन"}` in parameters, results or nested JSON-compatible
 types. Generation remains offline and does not import the target package.
@@ -482,7 +488,7 @@ collections inside them retain their normal mutable behavior. The 1 MiB JSON fra
 8 MiB separate binary budget and handle limits are unchanged. A manifest permits
 32 records, each with 1–32 fields. Expanded types permit six nesting levels and
 512 nodes; structured result metadata is limited to 16 KiB. Existing mappings
-without `records` keep their generated output unchanged. Use matching development
+without `records` keep their generated output unchanged. Use matching 0.32.0
 generator/compiler versions for this feature.
 
 The [complete record project](../src/test/resources/python/typed-wrappers-records/bhash.project)
@@ -496,7 +502,7 @@ standalone and prebuilt browser paths; no third-party Python package is needed.
 
 ## Typed tuples, named tuples and enums
 
-Development after 0.31.0 adds these mappings to JVM, CLR and browser/Pyodide.
+Bhash 0.32.0 adds these mappings to JVM, CLR and browser/Pyodide.
 They compose with records, lists, text-keyed maps and `nullable`. The generator
 does not import Python packages; use matching generator and compiler versions.
 
