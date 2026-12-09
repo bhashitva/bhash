@@ -148,7 +148,7 @@ public final class PrebuiltBrowserHost {
             if(!shared)copyTree(web(),stage);
             Files.writeString(stage.resolve("browser-host-config.js"),"export const runtimeBase="
                     +(shared?"\"/browser-host/"+id+"/\"":"\"./\"")+";\nexport const reportRunning="+shared+";\n");
-            for(String asset:List.of("index.html","main.js"))WasmCompiler.resource("/dev/bhash/backend/wasm/"+asset,stage.resolve(asset));
+            for(String asset:List.of("index.html","main.js","browser-console.js"))WasmCompiler.resource("/dev/bhash/backend/wasm/"+asset,stage.resolve(asset));
             WasmCompiler.resource("/dev/bhash/backend/wasm/prebuilt-worker.js",stage.resolve("worker.js"));
             WasmCompiler.pythonAssets(code,stage,requirements);
             Licensing.copyTo(stage);

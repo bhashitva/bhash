@@ -5,8 +5,13 @@ using System.Runtime.Versioning;
 [SupportedOSPlatform("browser")]
 public static partial class BhashBrowser {
     [JSExport]
-    public static System.Threading.Tasks.Task<int> Run(string input) {
-        BhashRuntime.reset(input);
+    public static System.Threading.Tasks.Task<int> Run(string input) => RunProgram(input, false);
+
+    [JSExport]
+    public static System.Threading.Tasks.Task<int> RunInteractive() => RunProgram("", true);
+
+    private static System.Threading.Tasks.Task<int> RunProgram(string input, bool interactive) {
+        BhashRuntime.reset(input, interactive);
         return BhashProgram.MainAsync(System.Array.Empty<string>());
     }
     [JSExport]

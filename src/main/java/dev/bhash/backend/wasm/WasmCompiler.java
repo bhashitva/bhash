@@ -124,7 +124,7 @@ public final class WasmCompiler {
                     else Files.copy(path, target);
                 }
             }
-            for (String asset : List.of("index.html", "main.js", "worker.js"))
+            for (String asset : List.of("index.html", "main.js", "worker.js", "browser-console.js"))
                 resource("/dev/bhash/backend/wasm/" + asset, stage.resolve(asset));
             pythonAssets(code,stage,requirements);
             Licensing.copyTo(stage);

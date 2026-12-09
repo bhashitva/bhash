@@ -58,5 +58,6 @@
   });
   const script = document.createElement('script');
   script.async = true; script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  if (window.crossOriginIsolated) script.crossOrigin = 'anonymous';
   script.referrerPolicy = 'no-referrer'; document.head.append(script);
 })();

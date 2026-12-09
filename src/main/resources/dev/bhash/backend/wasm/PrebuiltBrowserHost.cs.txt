@@ -24,11 +24,16 @@ public static partial class BhashBrowser {
         cancel=(Action)type.GetMethod("CancelAsync",BindingFlags.Public|BindingFlags.Static).CreateDelegate(typeof(Action));
     }
     [JSExport]
-    public static System.Threading.Tasks.Task<int> Run(string input) {
+    public static System.Threading.Tasks.Task<int> Run(string input) => RunProgram(input, false);
+
+    [JSExport]
+    public static System.Threading.Tasks.Task<int> RunInteractive() => RunProgram("", true);
+
+    private static System.Threading.Tasks.Task<int> RunProgram(string input, bool interactive) {
         // A worker is single-use. Even an accidental second message cannot reuse static state.
         if (started || entryPoint == null) throw new InvalidOperationException("Start a fresh worker for each program.");
         started = true;
-        BhashRuntime.reset(input);
+        BhashRuntime.reset(input, interactive);
         return entryPoint(Array.Empty<string>());
     }
     [JSExport] public static string Output() => BhashRuntime.output();

@@ -77,3 +77,10 @@ body:has(#library-dialog[open]){overflow:hidden}
 
 /* Community links stay visible on narrow screens. */
 .community-note{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 24px}.community-note strong{color:var(--green)}.community-link{white-space:nowrap;text-underline-offset:4px}.masthead nav{flex-wrap:wrap;justify-content:flex-end}@media(max-width:760px){.masthead{height:auto;min-height:73px;gap:16px;padding-top:14px;padding-bottom:14px}.masthead nav{gap:10px 14px}.community-note{padding:0 3px}}
+
+.console-settings, #console-form { padding: 0 16px 12px; }
+.console-settings label, #console-form label { font-size: 13px; }
+.console-settings label { display: inline-flex; align-items: center; gap: 6px; }
+#live-input-unavailable { font-size: 12px; }
+.console-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+#console-line { flex: 1 1 10em; min-width: 0; padding: 6px; font: inherit; }
