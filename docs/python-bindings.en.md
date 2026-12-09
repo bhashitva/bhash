@@ -34,7 +34,7 @@ parameter. Choose the entry point that matches the declared result.
 | `पाइथनबंधन.पूर्णांकसरणीपाओ` | Copying 1D int64 `पूर्णांक[]` |
 | `पाइथनबंधन.दशमलवसरणीपाओ` | Copying 1D finite float64 `दशमलव[]` |
 
-Development after 0.31.0 adds `int64_array` and `float64_array` parameter/result
+Bhash 0.32.0 adds `int64_array` and `float64_array` parameter/result
 kinds. Bindings with array parameters use a fourth argument,
 `सूची<सर्ववस्तु>`, containing the typed Bhash arrays in declaration order.
 The JSON-value and handle lists remain separate. The three existing call methods
@@ -52,7 +52,7 @@ Zero-length arrays remain typed. Browser CLR/Pyodide uses synchronous byte-span
 MemoryViews for the equivalent bounded payload, not base64 or numeric JSON arrays.
 See [typed NumPy array setup, contracts and tests](python-wrappers.en.md#typed-numpy-arrays).
 
-Development also adds `int64_matrix` and `float64_matrix` parameter/result kinds.
+Bhash 0.32.0 also adds `int64_matrix` and `float64_matrix` parameter/result kinds.
 Use `पाइथनबंधन.पूर्णांकआव्यूहपाओ` / `पाइथनबंधन.दशमलवआव्यूहपाओ` to return
 `पूर्णांक[][]` / `दशमलव[][]`; both take the same four arguments. Matrices share
 the numeric-array input list and aggregate 8 MiB budget with 1D arrays. A matrix
@@ -71,7 +71,7 @@ are already text, preventing JSON's numeric-key coercion. Each level checks all
 items or dictionary values. Leaf scalar checks belong to the generated wrapper.
 Omitting this field preserves the existing JSON behavior.
 
-The development version after 0.31.0 adds `nullable`: `None` stops validation
+Bhash 0.32.0 adds `nullable`: `None` stops validation
 at that step, while a non-null value must satisfy the remaining steps.
 For example, `list/nullable/map` accepts null list elements and otherwise checks
 text-keyed dictionaries. A nullable outer container is different from nullable
@@ -79,7 +79,7 @@ elements. See [nullable wrappers and defaults](python-wrappers.en.md#nullable-va
 
 <a id="keywords-and-objects"></a>
 
-Development also permits a JSON-encoded structured shape string beginning with
+Bhash 0.32.0 also permits a JSON-encoded structured shape string beginning with
 `{`, for example `{"record":{"count":"integer","label":"text"}}`. Leaves are
 `text`, `integer`, `number`, `boolean` or `json`; one-key `list`, `map` and
 `nullable` objects wrap another shape, and `record` maps Python field identifiers

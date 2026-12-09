@@ -26,8 +26,12 @@ CLR संकलन के लिए [.NET 10 SDK](clr-target-hi.md) चाह�
 
 ## परियोजना के पाइथन परिवेश और निर्भरताएँ
 
-0.31.0 के बाद के विकास स्रोत `bhash.project` में पाइथन आवश्यकताएँ लेते हैं।
-उसी संस्करण का संकलक लें; प्रकाशित 0.31.0 संकुलों में ये आदेश नहीं हैं।
+भाष 0.32.0 में `bhash.project` की पाइथन आवश्यकताएँ और `python setup` तथा
+`python doctor` आदेश उपलब्ध हैं।
+[प्रकाशित संकलक JAR](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0)
+और पूरा JDK 17+ लें। नीचे के आदेश भंडार के checkout के मूल से चलते हैं;
+वहाँ `bhash-compiler-0.32.0.jar` रखें। संकलक बनाना आवश्यक नहीं है।
+स्रोत से बने संकलक के लिए उसकी जगह `target/bhash-compiler-0.1.0-SNAPSHOT.jar` दें।
 [आव्यूह उदाहरण](../examples/python-matrices/bhash.project) की घोषणा:
 
 ```properties
@@ -58,11 +62,11 @@ Unix पर `python3` लेता है। वह मूल व्याख्
 के भीतर `.bhash/python` बनाता या पुनः उपयोग करता है।
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --python /absolute/path/to/python3.11
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target jvm --json
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target clr
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/python-matrices --target jvm
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/python-matrices --target clr
+java -jar bhash-compiler-0.32.0.jar python setup examples/python-matrices --python /absolute/path/to/python3.11
+java -jar bhash-compiler-0.32.0.jar python doctor examples/python-matrices --target jvm --json
+java -jar bhash-compiler-0.32.0.jar python doctor examples/python-matrices --target clr
+java -jar bhash-compiler-0.32.0.jar run examples/python-matrices --target jvm
+java -jar bhash-compiler-0.32.0.jar run examples/python-matrices --target clr
 ```
 
 JVM और CLR यही परिवेश साझा करते हैं। Setup केवल **wheel** स्थापित करता है,
@@ -77,7 +81,7 @@ JVM और CLR यही परिवेश साझा करते हैं�
 ऑफ़लाइन setup में हर घोषित वितरण के संगत wheel दें:
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --python /absolute/path/to/python3.11 --offline --wheelhouse /absolute/path/to/wheels
+java -jar bhash-compiler-0.32.0.jar python setup examples/python-matrices --python /absolute/path/to/python3.11 --offline --wheelhouse /absolute/path/to/wheels
 ```
 
 बार-बार setup भाष के अपने परिवेश में घोषित संस्करण लागू करता है। वह किसी
@@ -107,9 +111,9 @@ wheel बाइट नहीं; यह सामान्य pip resolver य�
 ### ब्राउज़र/Pyodide संकुल
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --target wasm-browser --offline
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target wasm-browser --json
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
+java -jar bhash-compiler-0.32.0.jar python setup examples/python-matrices --target wasm-browser --offline
+java -jar bhash-compiler-0.32.0.jar python doctor examples/python-matrices --target wasm-browser --json
+java -jar bhash-compiler-0.32.0.jar compile examples/python-matrices --target wasm-browser -o target/python-matrices-web
 ```
 
 ब्राउज़र setup को स्थानीय Python या नेटवर्क नहीं चाहिए। वह संलग्न
@@ -208,19 +212,19 @@ CLR समानता लागू है; वितरण, समय-सीम
 उपलब्ध है; [ब्राउज़र निष्पादन](python-wrappers.md#browser-execution) देखें। शेष चरणों
 में Yantra कार्यप्रवाह, अधिक आवरण प्रकार और दो से अधिक आयाम की सरणियाँ
 हैं।
-विकास स्रोत [VS Code पाइथन प्रकल्प कार्यप्रवाह](python-vscode.md) में setup/doctor,
-बंडल आवरण जनरेशन/जाँच, निदान और नेविगेशन देते हैं।
-0.31.0 के बाद के विकास स्रोत में JVM, CLR और ब्राउज़र/Pyodide के लिए
+भाष 0.32.0 [VS Code पाइथन प्रकल्प कार्यप्रवाह](python-vscode.md) में setup/doctor,
+बंडल आवरण जनरेशन/जाँच, निदान और नेविगेशन देता है।
+भाष 0.32.0 में JVM, CLR और ब्राउज़र/Pyodide के लिए
 [रिक्त-योग्य आवरण मान और पाइथन के पूर्वनिर्धारित मान लेने वाले वैकल्पिक तर्क](python-wrappers.md#nullable-values-and-python-defaults)
-जुड़े हैं। इनके लिए एक ही स्रोत संस्करण का जनक और संकलक लें।
-वर्तमान worker सीमित JSON फ़्रेम उपयोग करता है। विकास स्रोत JVM, CLR और
+जुड़े हैं। इनके लिए 0.32.0 का जनक और संकलक लें।
+वर्तमान worker सीमित JSON फ़्रेम उपयोग करता है। भाष 0.32.0 JVM, CLR और
 ब्राउज़र/Pyodide में [प्रकारयुक्त एक-आयामी NumPy सरणियाँ](python-wrappers.md#typed-numpy-arrays)
 भी देता है, जिनके लिए हर दिशा में अलग 8 MiB प्रतिलिपि वाला बाइनरी स्थानांतरण है।
 JSON की 1 MiB सीमा बनी रहती है। [प्रकारयुक्त दो-आयामी आव्यूह](python-wrappers.md#typed-numpy-matrices)
 भी int64/float64, वही साझा 8 MiB इनपुट सीमा, अलग परिणाम सीमा, आकार जाँच और
 आव्यूह गुणन उदाहरण देते हैं। अधिक आयाम/साझा स्मृति सरणियाँ और होस्ट क्षमताओं
 के अधिक सूक्ष्म नियंत्रण अलग कार्यान्वयन चाहते हैं।
-विकास स्रोत [नामित अभिलेख आवरण](python-wrappers.md#named-records) भी देते हैं:
+भाष 0.32.0 [नामित अभिलेख आवरण](python-wrappers.md#named-records) भी देता है:
 भाष अभिलेख शब्दकोश इनपुट बनते हैं तथा शब्दकोश/dataclass परिणाम जाँचे हुए
 अभिलेख बनते हैं। JVM, CLR और browser/Pyodide पर समान व्यवहार है।
 [प्रकारयुक्त टपल, नामित टपल और परिगणना मानचित्रण](python-wrappers.md#typed-tuples-and-enums)

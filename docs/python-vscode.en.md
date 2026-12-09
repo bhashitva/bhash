@@ -2,9 +2,10 @@
 
 [हिन्दी](python-vscode.md) · [Python environments](python-interop.en.md) · [Typed wrappers](python-wrappers.en.md)
 
-Development after 0.31.0 adds editor commands, wrapper diagnostics and navigation.
-Build/install the extension from a matching checkout; these commands are not in
-the published 0.31.0 extension. The extension bundles its compiler, generator,
+Bhash VS Code 0.32.0 adds editor commands, wrapper diagnostics and navigation.
+Install the released extension from the [installation guide](../editors/vscode/README.md).
+Use 0.32.1 or newer for the project-folder picker fix when no `bhash.project`
+is discovered in the workspace. The extension bundles its compiler, generator,
 identifier profile and grammar. A separate repository checkout is not needed
 when using that VSIX.
 
