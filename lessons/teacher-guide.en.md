@@ -23,6 +23,16 @@ Use working example → small change → challenge → explanation in every less
 - Allow copy and paste at the start, then ask students to change a name or condition themselves.
 - Use words and error messages alongside colors; do not explain meaning through syntax coloring alone.
 
+## Classroom release baseline
+
+For the December 2026 course, use compiler **0.32.0**, VS Code extension **0.32.1** (includes the Python project-picker fix), and Jupyter kernel **0.1.20**. Download published packages and SHA-256 checksums from [Downloads](../DOWNLOADS.md). Local JVM lessons need a full JDK 17+; Maven is needed only when building from source. The introductory lessons need no Python installation.
+
+For notebooks, install the wheel in the Jupyter server's Python environment, register the kernel, restart the server, and select **Bhash (भाष)**. Follow the [Jupyter installation guide](../editors/jupyter/README.md#install); retain any custom compiler, Java, or database-driver registration options when upgrading.
+
+For optional Python activities, use the released [Python environment guide](../docs/python-interop.en.md#project-python-environments) and [VS Code guide](../docs/python-vscode.en.md). Desktop Python work needs CPython 3.10+ and the activity's packages; browser Python uses Pyodide and needs network access for initial downloads. pandas/Excel and Matplotlib activities run locally on JVM/CLR, not in the browser. Python interoperability is unavailable on native and Android targets. Programming books **1.4.0** remain useful for the introductory course; use the updated guides for 0.32.0 Python features.
+
+The [eight-program classroom ZIP](../classroom-downloads/Bhash_Classroom_Examples.zip) includes updated installation guidance and expected results. Before class, run each chosen example on the actual classroom machine. Keep the compiler, examples and expected results together so the session can run offline. In the browser, check the network and supply all input before execution.
+
 <a id="इनपुट-त्रुटि-और-परीक्षण"></a>
 
 ## Input, errors, and testing

@@ -18,7 +18,7 @@ Package **0.1.17** adds toolbar **⌨ शब्द/ढाँचे** and Command
 
 Insert a word or complete construct; the cell does not run automatically. Adjacent identifiers remain separate. Multiline templates retain current indentation and select the first placeholder. Fill in your values; Undo reverses the whole edit. Changed, closed, read-only and other-language-kernel cells are protected. These are starting templates: function/class members, async and resource constructs need appropriate enclosing scopes, declarations and imports.
 
-Install the published **0.1.17** wheel using [upgrade instructions](#install). No Node/npm is required; restart the Jupyter server and reload the browser after upgrading. See the [walkthrough](../../tutorial/jupyter-library-lookup/README.en.md#%E0%A4%B6%E0%A4%AC%E0%A5%8D%E0%A4%A6-%E0%A4%94%E0%A4%B0-%E0%A4%A2%E0%A4%BE%E0%A4%81%E0%A4%9A%E0%A5%87-keywords-and-constructs).
+Install the current published wheel using [upgrade instructions](#install). No Node/npm is required; restart the Jupyter server and reload the browser after upgrading. See the [walkthrough](../../tutorial/jupyter-library-lookup/README.en.md#%E0%A4%B6%E0%A4%AC%E0%A5%8D%E0%A4%A6-%E0%A4%94%E0%A4%B0-%E0%A4%A2%E0%A4%BE%E0%A4%81%E0%A4%9A%E0%A5%87-keywords-and-constructs).
 
 <a id="standard-library-lookup--मानक-संहिता-खोज"></a>
 
