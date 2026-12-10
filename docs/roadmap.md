@@ -108,8 +108,6 @@ Bounded Bhash Watch expressions are implemented in [native VS Code debugging](na
 
 - Additional target-framework and deployment options, including self-contained publishing.
 - Debug/source mapping and runtime Bhash stack traces.
-- Exact cross-target binary64 decimal rendering; current JVM and .NET runtimes can
-  choose different shortest last-digit spellings for some double values.
 
 ## Later language growth
 

@@ -325,13 +325,10 @@ field instead of an interactive terminal.
 `लिखो` accepts zero or more printable scalar arguments, prints them separated by a
 single space, then appends a newline and flushes stdout. `लिखो();` prints a blank
 line. Output is UTF-8. Integers use Devanagari digits; booleans use `सत्य` /
-`असत्य`. Reals use Java 17 `Double.toString` formatting with digits replaced by
-Devanagari digits; punctuation, exponent markers, `NaN` and `Infinity` are retained.
-Text is printed unchanged. CLR uses .NET invariant round-trip formatting with the
-same Devanagari digit, decimal-point and exponent presentation. Some binary64
-values have different shortest decimal spellings under .NET and Java 17 (for
-example values near 10^23); exact last-digit cross-target real display parity is
-not yet guaranteed. Integer, boolean and text display is portable across targets. 
+`असत्य`. JVM, CLR and native use the same [binary64 text rules](native-decimals.en.md#स्वरूपण-formatting).
+Console output uses Devanagari digits. Conversions to text and finite JSON numbers
+use ASCII digits. Punctuation, exponent markers, `NaN` and `Infinity` are retained
+in console and text conversion. Text arguments are printed unchanged.
 
 Integer arithmetic retains wrapping behavior; no arbitrary-precision integer type is defined.
 

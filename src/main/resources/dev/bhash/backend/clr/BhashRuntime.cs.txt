@@ -154,14 +154,18 @@ internal static partial class BhashRuntime {
         return result.ToString();
     }
 
-    // Normalize .NET round-trip formatting to Bhash's decimal/exponent presentation.
-    // Some shortest representations still differ from Java 17 in their last digits.
-    private static string realText(double number) {
+    internal static string realText(double number) {
         if (double.IsNaN(number)) return "NaN";
         if (double.IsPositiveInfinity(number)) return "Infinity";
         if (double.IsNegativeInfinity(number)) return "-Infinity";
         if (number == 0) return BitConverter.DoubleToInt64Bits(number) < 0 ? "-0.0" : "0.0";
-        string raw = Math.Abs(number).ToString("R", CultureInfo.InvariantCulture);
+        double magnitude = Math.Abs(number);
+        string raw = "";
+        int firstPrecision = magnitude < 0.001 || magnitude >= 10000000.0 ? 2 : 1;
+        for (int precision = firstPrecision; precision <= 17; precision++) {
+            raw = magnitude.ToString("G" + precision.ToString(CultureInfo.InvariantCulture), CultureInfo.InvariantCulture);
+            if (double.Parse(raw, CultureInfo.InvariantCulture) == magnitude) break;
+        }
         int exponent = 0, e = raw.IndexOf('E');
         if (e >= 0) { exponent = int.Parse(raw.Substring(e + 1), CultureInfo.InvariantCulture); raw = raw.Substring(0, e); }
         int dot = raw.IndexOf('.');

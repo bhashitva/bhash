@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import java.io.*;
+import java.math.BigDecimal;
+import java.math.MathContext;
+import java.math.RoundingMode;
 import java.nio.charset.StandardCharsets;
 
 /** Compiled into each generated program; no compiler or ANTLR dependency at runtime. */
@@ -81,12 +84,35 @@ final class BhashRuntime {
             if (value instanceof Long number) OUTPUT.print(devanagari(Long.toString(number)));
             else if (value instanceof Integer || value instanceof Short) OUTPUT.print(devanagari(value.toString()));
             else if (value instanceof Boolean flag) OUTPUT.print(flag ? "सत्य" : "असत्य");
-            else if (value instanceof Double number) OUTPUT.print(devanagari(Double.toString(number)));
+            else if (value instanceof Double number) OUTPUT.print(devanagari(realText(number)));
             else OUTPUT.print(value);
         }
         OUTPUT.println();
     }
 
+    static String realText(double value) {
+        if (!Double.isFinite(value) || value == 0.0) return Double.toString(value);
+        double magnitude = Math.abs(value);
+        // The double constructor preserves the exact binary64 value before rounding.
+        BigDecimal exact = new BigDecimal(magnitude);
+        BigDecimal candidate = exact;
+        int power = 0;
+        int firstPrecision = magnitude < 0.001 || magnitude >= 10000000.0 ? 2 : 1;
+        for (int precision = firstPrecision; precision <= 17; precision++) {
+            candidate = exact.round(new MathContext(precision, RoundingMode.HALF_EVEN)).stripTrailingZeros();
+            power = candidate.precision() - candidate.scale() - 1;
+            if (candidate.doubleValue() == magnitude) break;
+        }
+        String text;
+        if (power < -3 || power >= 7) {
+            String digits = candidate.unscaledValue().toString();
+            text = digits.charAt(0) + "." + (digits.length() == 1 ? "0" : digits.substring(1)) + "E" + power;
+        } else {
+            text = candidate.toPlainString();
+            if (candidate.scale() <= 0) text += ".0";
+        }
+        return value < 0 ? "-" + text : text;
+    }
     private static String devanagari(String ascii) {
         var result = new StringBuilder();
         for (char c : ascii.toCharArray()) result.append(c >= '0' && c <= '9' ? (char) ('०' + c - '0') : c);
@@ -276,7 +302,7 @@ final class BhashRuntime {
         if (!Double.isFinite(result)) throw new Failure("दशमलव परिवर्तन सीमा से बाहर है।");
         return result;
     }
-    static String scalarText(Object value) { return value instanceof Boolean b?(b?"सत्य":"असत्य"):String.valueOf(value); }
+    static String scalarText(Object value) { return value instanceof Boolean b?(b?"सत्य":"असत्य"):value instanceof Double real?realText(real):String.valueOf(value); }
     static class BTyped { private String typeTag; }
     static <T extends BTyped> T typed(T value,String tag) {
         if (value!=null) {
