@@ -101,6 +101,13 @@ public record PythonRequirements(String version, SortedMap<String,String> packag
         }
         throw new IOException("Python environment is missing. Run 'bhash python setup <project>', or set BHASH_PYTHON to an absolute CPython path.");
     }
+    public JsonObject marker(boolean ready){
+        var value=new JsonObject();
+        value.addProperty("managedBy","bhash-python");
+        value.addProperty("ready",ready);
+        value.add("requirements",desktop());
+        return value;
+    }
     public void ready(Path environment) throws IOException {
         Path marker=environment.resolve(MARKER);
         if(!Files.isRegularFile(marker,LinkOption.NOFOLLOW_LINKS)||Files.size(marker)>65536)throw new IOException("Python environment is not managed by Bhash; run python setup in the project.");

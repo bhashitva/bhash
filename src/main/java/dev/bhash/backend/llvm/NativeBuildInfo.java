@@ -46,6 +46,12 @@ public final class NativeBuildInfo {
         for(String part:List.of("/dev/bhash/backend/native/bhash_ffi.inc","/dev/bhash/ffi/bhffi.h","/dev/bhash/ffi/bhffi.c")){
             complete.write(part.getBytes(java.nio.charset.StandardCharsets.UTF_8));complete.write(0);complete.write(resource(part));
         }
+        var python=new ArrayList<>(dev.bhash.python.PythonSession.WORKER_RESOURCES);
+        python.add("native.py");
+        complete.write(resource("/dev/bhash/backend/native/bhash_python.inc"));
+        for(String name:python){
+            complete.write(0);complete.write(resource("/dev/bhash/python/"+name));
+        }
         info.put("runtime_sha256",hash(complete.toByteArray()));info.put("runtime_header_sha256",hash(header));
         String version="development",compiler="development";
         try(var in=NativeBuildInfo.class.getResourceAsStream("/META-INF/maven/dev.bhash/bhash-compiler/pom.properties")){if(in!=null){var p=new Properties();p.load(in);version=p.getProperty("version",version);}}

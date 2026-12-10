@@ -10,7 +10,8 @@ source and use the binding protocol described here.
 
 `पाइथनबंधन.घोषितकरो` reads a JSON declaration and returns a typed Bhash
 binding value. Keep the declaration in Bhash source or read it from a file.
-Declaring a binding checks its shape and does not start Python.
+Declaring a binding checks its shape. Native executables validate the declaration
+in their CPython worker. JVM and CLR validate it in the host runtime.
 Use declarations from trusted sources. The declaration selects which Python
 function runs with your account's permissions.
 
@@ -200,7 +201,7 @@ the pandas test; run `mvn "-Dtest=PythonSessionTest,PythonObjectInteropTest" tes
 The [standard-library example](../src/test/resources/python/bindings.bhash)
 creates a Python list, uses it in two calls, and releases it with
 `पाइथनवस्तु.बंदकरो`. Use `अंततः` when cleanup must happen on errors.
-Closing is idempotent and invalidates every alias of the handle. JVM and CLR
+Closing is idempotent and invalidates every alias of the handle. JVM, CLR and native
 application cleanup closes the worker and frees its remaining objects.
 Receivers and keyword handles must be live handles from the same session.
 `पाइथनवस्तु.बंदकरो` releases a bridge handle; it does not invoke the Python
@@ -223,8 +224,8 @@ timeout closes the worker and invalidates the session's handles. Bhash reports
 errors as exceptions. Restart the program to create a fresh session. The JVM
 system property `bhash.python.timeoutMillis` sets the positive per-call timeout
 in milliseconds and defaults to 30000.
-CLR uses `BHASH_PYTHON_TIMEOUT_MS` with the same default; see
+CLR and native use `BHASH_PYTHON_TIMEOUT_MS` with the same default. See
 [CLR deployment and lifecycle](python-wrappers.en.md#clr-execution).
 
-These bindings run on local JVM and CLR with an explicitly configured, trusted
+These bindings run on local JVM, CLR and native executables with an explicitly configured, trusted
 CPython interpreter. The worker has the local account's permissions.

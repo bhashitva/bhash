@@ -22,6 +22,12 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 class PythonTypedWrapperTest {
     boolean clr() { return false; }
+    boolean nativeTarget() { return false; }
+
+    private void check(List<SourceFile> sources) throws CompilationException {
+        if(nativeTarget())ManagedEmitter.core(sources);
+        else ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM);
+    }
     private static final Path EXAMPLES = Path.of("src/test/resources/python");
 
     private List<SourceFile> sources(String body) throws Exception {
@@ -41,14 +47,18 @@ class PythonTypedWrapperTest {
                 "पाइउदाहरण.प्रतिलिपि(नया मानचित्र<पाठ,सूची<पाठ>>());",
                 "पाइउदाहरण.आंतरिकपाइ_लिख0(९.०);")) {
             assertThrows(CompilationException.class,
-                () -> ManagedEmitter.emit(sources(call), clr()?Target.CLR:Target.JVM), call);
+                () -> check(sources(call)), call);
         }
     }
 
     @Test
-    void generatedProjectsCompileWithoutStartingPythonAndRejectUnsupportedTargets(@TempDir Path temp) throws Exception {
+    void generatedProjectsCompileWithoutStartingPython(@TempDir Path temp) throws Exception {
         var project = ProjectLoader.load(EXAMPLES.resolve("typed-wrappers"));
-        if(clr()) {
+        if(nativeTarget()) {
+            Path artifact=temp.resolve("typed-wrappers"+dev.bhash.backend.llvm.NativePlatform.executableSuffix());
+            new dev.bhash.backend.llvm.NativeCompiler().compile(project.sources(), artifact);
+            assertTrue(Files.isRegularFile(artifact));
+        }else if(clr()) {
             new ClrCompiler().compile(project.sources(),temp.resolve("clr"));
             assertTrue(Files.isRegularFile(temp.resolve("clr/BhashProgram.dll")));
         }else {
@@ -57,13 +67,39 @@ class PythonTypedWrapperTest {
         }
         assertTrue(ManagedEmitter.emit(project.sources(),Target.CLR).startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER));
         assertTrue(ManagedEmitter.emitForBrowser(project.sources()).startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.core(project.sources()));
+        assertTrue(ManagedEmitter.core(project.sources()).python());
     }
 
     @Test
     void typedStandardLibraryExampleExecutes(@TempDir Path temp) throws Exception {
         requirePython();
         assertEquals(expected("typed-wrappers"), execute(temp, ProjectLoader.load(EXAMPLES.resolve("typed-wrappers")).sources()));
+    }
+
+    @Test
+    void directPythonCallsAndStatisticsMatchDesktopContracts(@TempDir Path temp) throws Exception {
+        requirePython();
+        var source = new SourceFile("direct.bhash", """
+            आयात मानक.पाइथन;
+            आयात मानक.सांख्यिकी;
+            फलन मुख्य() -> शून्य {
+                लिखो(पाइथन.आह्वान("math", "sqrt", "[9]"));
+                लिखो(सांख्यिकी.माध्य(नया सूची<दशमलव>{१.०, २.०, ३.०}));
+                प्रयास { पाइथन.आह्वान("math", "sqrt", "[]"); }
+                पकड़ो (दोष: अपवाद) { लिखो("rejected"); }
+                लिखो(पाइथन.आह्वान("math", "sqrt", "[16]"));
+            }
+            """);
+        assertEquals("3.0\n२.०\nrejected\n4.0\n", execute(temp, List.of(source)));
+    }
+
+    @Test
+    void timedOutWorkerInvalidatesHandlesAndAllowsIdempotentRelease(@TempDir Path temp) throws Exception {
+        requirePython();
+        var fixture = EXAMPLES.resolve("timeout.bhash");
+        var source = new SourceFile(fixture.toString(), Files.readString(fixture));
+        assertEquals("Python request timed out\nPython session is closed\nclosed\n",
+            execute(temp, List.of(source), "3000"));
     }
 
     @Test
@@ -95,7 +131,7 @@ class PythonTypedWrapperTest {
                 "पाइप्रकार.पतापाठ(नया खंड(१.०,२));", "पाइप्रकार.पतापाठ(रिक्त);",
                 "स्थिर फल:पूर्णांक=पाइप्रकार.स्थिति(२००);")) {
             var sources=List.of(generated,new SourceFile("main.bhash","फलन मुख्य()->शून्य {"+call+"}",true));
-            assertThrows(CompilationException.class,()->ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM),call);
+            assertThrows(CompilationException.class,()->check(sources),call);
         }
         assertTrue(ManagedEmitter.emitForBrowser(ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-tuples-enums")).sources())
             .startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER));
@@ -109,7 +145,7 @@ class PythonTypedWrapperTest {
                 "पाइअभिलेख.प्रतिलिपि(नया बिंदु(१.०,२.०));", "पाइअभिलेख.प्रतिलिपि(रिक्त);",
                 "स्थिर फल:बिंदु=पाइअभिलेख.पढ़ो(\"{}\");")) {
             var sources=List.of(generated,new SourceFile("main.bhash","फलन मुख्य()->शून्य {"+call+"}",true));
-            assertThrows(CompilationException.class,()->ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM),call);
+            assertThrows(CompilationException.class,()->check(sources),call);
         }
         assertTrue(ManagedEmitter.emitForBrowser(ProjectLoader.load(EXAMPLES.resolve("typed-wrappers-records")).sources())
             .startsWith(ManagedEmitter.PYTHON_RUNTIME_HEADER));
@@ -133,7 +169,7 @@ class PythonTypedWrapperTest {
                 "पाइसरणी.पूर्णांकप्रतिलिपि(रिक्त);",
                 "पाइसरणी.दशमलवप्रतिलिपि(नया पूर्णांक[०]);")) {
             var sources=List.of(generated,new SourceFile("main.bhash","फलन मुख्य()->शून्य {"+call+"}",true));
-            assertThrows(CompilationException.class,()->ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM),call);
+            assertThrows(CompilationException.class,()->check(sources),call);
         }
     }
 
@@ -165,7 +201,7 @@ class PythonTypedWrapperTest {
                 "पाइआव्यूह.अंकप्रतिलिपि(रिक्त);",
                 "पाइआव्यूह.अंकप्रतिलिपि(नया पूर्णांक[][]{रिक्त});")) {
             var sources=List.of(generated,new SourceFile("main.bhash","फलन मुख्य()->शून्य {"+call+"}",true));
-            assertThrows(CompilationException.class,()->ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM),call);
+            assertThrows(CompilationException.class,()->check(sources),call);
         }
     }
 
@@ -179,7 +215,7 @@ class PythonTypedWrapperTest {
                 "पाइवैकल्पिक.निकालो();", "स्थिर अंक:पूर्णांक=पाइवैकल्पिक.अंक(\"null\");")) {
             var sources=List.of(generated,new SourceFile("main.bhash",
                 "फलन मुख्य()->शून्य {"+call+"}",true));
-            assertThrows(CompilationException.class,()->ManagedEmitter.emit(sources,clr()?Target.CLR:Target.JVM),call);
+            assertThrows(CompilationException.class,()->check(sources),call);
         }
     }
 
@@ -249,9 +285,18 @@ class PythonTypedWrapperTest {
     }
 
     private String execute(Path directory, List<SourceFile> sources) throws Exception {
+        return execute(directory,sources,null);
+    }
+
+    private String execute(Path directory, List<SourceFile> sources, String timeout) throws Exception {
         Path jar = directory.resolve("typed-wrappers.jar");
         ProcessBuilder builder;
-        if(clr()) {
+        if(nativeTarget()) {
+            Path artifact=directory.resolve("typed-wrappers"+dev.bhash.backend.llvm.NativePlatform.executableSuffix());
+            new dev.bhash.backend.llvm.NativeCompiler().compile(sources, artifact);
+            builder=new ProcessBuilder(artifact.toString());
+            builder.environment().put("BHASH_GC_STRESS","1");
+        }else if(clr()) {
             Path output=directory.resolve("clr");new ClrCompiler().compile(sources,output);
             builder=new ProcessBuilder(ClrCompiler.executable(),output.resolve("BhashProgram.dll").toString());
         }else {
@@ -261,6 +306,10 @@ class PythonTypedWrapperTest {
         }
         builder.redirectErrorStream(true);
         builder.environment().remove("BHASH_PYTHON_TIMEOUT_MS");
+        if(timeout!=null){
+            builder.environment().put("BHASH_PYTHON_TIMEOUT_MS",timeout);
+            if(!clr() && !nativeTarget())builder.command().add(1,"-Dbhash.python.timeoutMillis="+timeout);
+        }
         builder.environment().put("BHASH_PYTHON", System.getenv("BHASH_TEST_PYTHON"));
         var process = builder.start();
         try {

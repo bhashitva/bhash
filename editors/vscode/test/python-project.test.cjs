@@ -65,7 +65,7 @@ test('environment plans preserve targets/offline selection and ignore desktop se
     const args=core.environmentArguments('setup',path.resolve('Project भारत'),'clr',opts);assert.ok(args.includes('--offline'));assert.ok(args.includes(opts.interpreter));assert.ok(args.includes(opts.wheelhouse));
     assert.ok(!core.environmentArguments('doctor','project','jvm',opts).includes('--offline'));
     assert.deepEqual(core.environmentArguments('setup','project','wasm-browser',opts),['python','setup','project','--target','wasm-browser','--json']);
-    assert.throws(()=>core.environmentArguments('doctor','project','native',opts),/target/);
+    assert.deepEqual(core.environmentArguments('doctor','project','native',opts),['python','doctor','project','--target','native','--json','--python',opts.interpreter]);
     assert.throws(()=>core.environmentArguments('doctor','project','jvm',{...opts,interpreter:'relative'}),/absolute/);
 });
 test('actual setup/doctor commands cover managed desktop environments and browser receipts without installs on check', {timeout:120000},async t=>{
@@ -77,7 +77,7 @@ test('actual setup/doctor commands cover managed desktop environments and browse
     const receipt=path.join(root,'.bhash/python-browser.json'),before=await fs.readFile(receipt,'utf8');
     assert.equal((await core.environmentOperation('doctor',root,'wasm-browser',options)).code,0);assert.equal(await fs.readFile(receipt,'utf8'),before);
     const desktopSetup=await core.environmentOperation('setup',root,'jvm',opts);assert.equal(desktopSetup.code,0,desktopSetup.stderr);
-    for(const target of ['jvm','clr']){const report=await core.environmentOperation('doctor',root,target,options);assert.equal(report.code,0,report.stderr);assert.ok(JSON.parse(report.stdout).interpreter.includes(path.join('.bhash','python')));}
+    for(const target of ['jvm','clr','native']){const report=await core.environmentOperation('doctor',root,target,options);assert.equal(report.code,0,report.stderr);assert.ok(JSON.parse(report.stdout).interpreter.includes(path.join('.bhash','python')));}
     await fs.appendFile(path.join(root,'bhash.project'),'python.version=3.99\n');assert.notEqual((await core.environmentOperation('doctor',root,'clr',options)).code,0);
 });
 test('process runner keeps arguments literal and bounds output, timeout and cancellation', {timeout:30000},async t=>{

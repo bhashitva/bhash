@@ -9,12 +9,13 @@ its normal resolver. Python results are checked at runtime, including nested
 collection elements.
 
 The generator requires Python, but does not import or inspect target packages.
-JVM and CLR compilation of the generated source works without Python installed.
+Generated source compiles to JVM, CLR and native without an installed Python interpreter.
 Desktop execution requires the trusted local
 CPython environment described in [setup](python-interop.en.md), selected through
 the [project environment](python-interop.en.md#project-python-environments) or
-an explicit `BHASH_PYTHON` override. These wrappers support local JVM and CLR programs, plus the JVM
-Jupyter kernel and browser/Pyodide execution. Native targets remain unsupported.
+an explicit `BHASH_PYTHON` override. Wrappers work on desktop JVM, CLR and
+[native executables](python-interop.en.md#native-execution), as well as JVM Jupyter
+and browser/Pyodide.
 In Jupyter, generated class declarations, scalar values and Python handles
 persist across cells. Lists and maps remain cell-local, as described in the
 [kernel's state model](../editors/jupyter/README.md).

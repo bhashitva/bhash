@@ -1,12 +1,11 @@
-# Python interoperability on JVM, CLR and browsers
+# Python interoperability on JVM, CLR, native and browsers
 
 [हिन्दी](python-interop.md)
 
-Use the JVM or CLR target with a [project environment](#project-python-environments),
+Use JVM, CLR or native with a [project environment](#project-python-environments),
 or set `BHASH_PYTHON` to the absolute path of a trusted CPython 3.10+ executable.
 For browser programs, use the
-[Pyodide execution guide](python-wrappers.en.md#browser-execution) without local Python. On desktop JVM/CLR, Bhash starts one persistent worker on the first Python
-call. Browser Python initializes during runtime loading, before any Bhash statement
+[Pyodide execution guide](python-wrappers.en.md#browser-execution) without local Python. On desktop, Bhash starts one persistent CPython worker on the first operation that uses it. Browser Python initializes during runtime loading, before any Bhash statement
 executes. Other programs run without Python.
 
 To create a manually selected environment with the existing helper, run
@@ -61,7 +60,7 @@ java -jar bhash-compiler-0.32.0.jar run examples/python-matrices --target jvm
 java -jar bhash-compiler-0.32.0.jar run examples/python-matrices --target clr
 ```
 
-JVM and CLR share this environment. Setup installs **wheels only**, with no
+JVM, CLR and native share this environment. Setup installs **wheels only**, with no
 dependency resolution: declare the full pinned dependency closure when packages
 need other distributions. `pip check` detects missing/incompatible transitive
 dependencies. There are no source builds or manifest lifecycle commands. Setup
@@ -203,15 +202,39 @@ requests. The bridge's Java binding API supports finite numeric lists, JSON
 values, and worker-owned object handles. Handles stay within a session and can
 be closed explicitly. The Bhash JSON call exposes values representable in JSON.
 
+<a id="native-execution"></a>
+
+## Native executables
+
+Build the compiler from this checkout to use Python with `--target native` on
+Linux x64, Windows x64 or macOS Apple Silicon. For a project with pinned wheels,
+its setup and doctor commands select the same environment as JVM and CLR.
+Supply the actual absolute CPython path for your operating system.
+
+```sh
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python setup examples/python-matrices --target native --python /absolute/path/to/python3.11
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar python doctor examples/python-matrices --target native
+java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/python-matrices --target native
+```
+
+Native compilation embeds the CPython worker in the executable. At runtime it
+uses the absolute `BHASH_PYTHON` override or discovers the prepared project
+environment. Set `BHASH_PYTHON_PROJECT` to the absolute project directory when
+running an executable outside the project tree. Bhash CLI `run` supplies it
+automatically for temporary outputs. The standalone executable needs CPython
+and the declared Python packages for Python calls. Its worker starts on the
+first Python operation, including a declarative binding. The default request
+timeout is 30 seconds and `BHASH_PYTHON_TIMEOUT_MS` overrides it. A timeout
+closes the session and invalidates its handles.
+
 ## Source integration
 
 The [data science terminology](#data-science-terminology)
 records the names for future statistics and machine learning bindings.
 
 The standard-library catalog supplies signatures and types through the existing
-resolver and type checker. The managed emitters bind calls to target-specific
-adapters. The JVM and CLR compilers package the adapter and worker only when a program
-uses them. The existing typed C interop pipeline has separate manifests and
+resolver and type checker. JVM, CLR and native package their respective adapters and
+the shared worker when a program uses Python. The existing typed C interop pipeline has separate manifests and
 target-specific native adapters.
 
 See [declarative bindings and object handles](python-bindings.en.md) for

@@ -5,7 +5,6 @@ import com.google.gson.Gson;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
-import dev.bhash.backend.CompilationException;
 import dev.bhash.backend.ManagedEmitter;
 import dev.bhash.backend.Target;
 import dev.bhash.backend.jvm.JvmCompiler;
@@ -241,12 +240,12 @@ class PythonObjectInteropTest {
     }
 
     @Test
-    void sourceBindingsExecuteAndKeepLocalTargetRestrictions(@TempDir Path temp) throws Exception {
+    void sourceBindingsCompileAcrossTargetsAndExecuteOnJvm(@TempDir Path temp) throws Exception {
         String fixture = Files.readString(Path.of("src/test/resources/python/objects.bhash"));
         var sources = List.of(new SourceFile("objects.bhash", fixture));
         assertDoesNotThrow(() -> ManagedEmitter.emit(sources, Target.CLR));
         assertDoesNotThrow(() -> ManagedEmitter.emitForBrowser(sources));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.core(sources));
+        assertDoesNotThrow(() -> ManagedEmitter.core(sources));
         String interpreter = System.getenv("BHASH_TEST_PYTHON");
         assumeTrue(interpreter != null && !interpreter.isBlank(), "Set BHASH_TEST_PYTHON to opt in");
         assertEquals("\"नमस्ते\"\n[1,2,3]\n७.०\nnull\n३.०\nmissing\nreleased\n", execute(temp, fixture, interpreter));

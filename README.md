@@ -11,8 +11,10 @@ exact versions, checked lockfiles, and reproducible source releases.
 For precise language rules, read the [language specification](docs/language-spec.md).
 
 A Devanagari-first programming language with a compiler written in Java.
-Bhash source (`.bhash`) compiles to a **JVM executable JAR**, a **.NET CLR managed assembly**, or a **browser WebAssembly application**.
-All three targets support the same factorial source.
+Bhash source (`.bhash`) compiles to a **JVM executable JAR**, a **.NET CLR managed assembly**, a **native executable**, or a **browser WebAssembly application**.
+All four targets accept the same factorial source.
+
+Desktop native executables can use [typed Python bindings](docs/python-interop.en.md#native-execution) with a local CPython interpreter.
 
 ## Download and run Bhash
 

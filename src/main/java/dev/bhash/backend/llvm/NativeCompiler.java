@@ -20,7 +20,7 @@ public final class NativeCompiler {
     public NativeCompiler(boolean sanitize,boolean debug,Path sourceRoot){this.sanitize=sanitize;this.debug=debug;this.sourceRoot=sourceRoot;}
     public static List<SourceFile> normalizeSources(List<SourceFile> sources,Path root)throws IOException{
         Path base=root.toRealPath();var mapped=new ArrayList<SourceFile>();
-        for(var source:sources){Path file=Path.of(source.name()).toRealPath();if(!file.startsWith(base))throw new IOException("Native source is outside --source-root: "+source.name());mapped.add(new SourceFile("/bhash/source/"+base.relativize(file).toString().replace('\\','/'),source.text(),source.strictNulls(),source.foreign()));}
+        for(var source:sources){Path file=Path.of(source.name()).toRealPath();if(!file.startsWith(base))throw new IOException("Native source is outside --source-root: "+source.name());mapped.add(new SourceFile("/bhash/source/"+base.relativize(file).toString().replace('\\','/'),source.text(),source.strictNulls(),source.foreign(),source.python()));}
         return List.copyOf(mapped);
     }
     private static List<String> mapped(Path work,Path sdk,List<String> command){
@@ -104,6 +104,21 @@ public final class NativeCompiler {
                 if(in==null)throw new IOException("Missing native runtime: "+name);
                 Files.copy(in,work.resolve(name));
             }
+            if(core.python()){
+                var requirements=dev.bhash.python.PythonProjects.requirements(sources);
+                String bootstrap=dev.bhash.python.PythonSession.nativeBootstrap(requirements);
+                if(bootstrap.length()>30000)throw new CompilationException("Embedded Python bootstrap is too large.");
+                var header=new StringBuilder("static const char python_bootstrap[] =\n");
+                for(int offset=0;offset<bootstrap.length();offset+=100)
+                    header.append('"').append(bootstrap,offset,Math.min(offset+100,bootstrap.length())).append("\"\n");
+                header.append(";\nstatic const int python_has_project = ").append(requirements==null?0:1).append(";\n");
+                byte[] receipt=requirements==null?new byte[0]:(requirements.marker(true)+"\n").getBytes(StandardCharsets.UTF_8);
+                header.append("static const unsigned char python_receipt[] = {");
+                for(byte value:receipt)header.append(Byte.toUnsignedInt(value)).append(',');
+                header.append("0};\n");
+                Files.writeString(work.resolve("bhash_python_bootstrap.h"),header,StandardCharsets.US_ASCII);
+                Files.write(work.resolve("bhash_python.inc"),NativeBuildInfo.resource("/dev/bhash/backend/native/bhash_python.inc"));
+            }
             if(core.foreignRuntime()) {
                 for(String name:List.of("bhffi.h","bhffi.c"))try(var input=NativeCompiler.class.getResourceAsStream("/dev/bhash/ffi/"+name)){
                     if(input==null)throw new IOException("Missing FFI runtime: "+name);Files.copy(input,work.resolve(name));
@@ -125,6 +140,7 @@ public final class NativeCompiler {
             if(core.foreignRuntime())runtimeCommand.add("-DBHASH_FFI=1");
             if(core.database())runtimeCommand.add("-DBHASH_SQLITE=1");
             if(core.networking())runtimeCommand.add("-DBHASH_NETWORKING=1");
+            if(core.python())runtimeCommand.add("-DBHASH_PYTHON=1");
             if(core.server())runtimeCommand.add("-DBHASH_SERVER=1");
             if(core.authentication())runtimeCommand.add("-DBHASH_AUTHENTICATION=1");
             NativeToolchain.run(work,mapped(work,sdk,clangCommand(runtimeCommand)));
@@ -144,7 +160,7 @@ public final class NativeCompiler {
                 if(!NativePlatform.windows())link.add("-pthread");
             }
             if(core.database()){link.add("sqlite3.o");if(!NativePlatform.windows())link.add("-pthread");}
-            if(NativePlatform.windows()){link.add("-lshell32");if(core.networking())link.add("-lwinhttp");if(core.server()||core.database())link.add("-lws2_32");if(core.authentication())link.add("-lbcrypt");}
+            if(NativePlatform.windows()){link.add("-lshell32");if(core.networking())link.add("-lwinhttp");if(core.server()||core.database())link.add("-lws2_32");if(core.authentication()||core.python())link.add("-lbcrypt");}
             else if(!NativePlatform.macos()&&(core.networking()||core.authentication()||core.database()))link.add("-ldl");
             // Darwin's content-derived UUID is required by current dyld, including release builds.
             if(NativePlatform.macos()){

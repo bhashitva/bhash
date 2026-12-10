@@ -94,7 +94,7 @@ class PythonProjectEnvironmentTest {
         Files.writeString(root.resolve("bhash.project"),"name=browser\nsources=src\npython.package.packaging=24.2\n");
         assertEquals(2,cli("python","doctor",root.toString(),"--target","wasm-browser").status);
     }
-    @Test void desktopSetupIsOfflineReusableAndRunsBothManagedTargets(@TempDir Path temp) throws Exception {
+    @Test void desktopSetupIsOfflineReusableAndRunsSelectedTargets(@TempDir Path temp) throws Exception {
         String base=System.getenv("BHASH_TEST_PYTHON");assumeTrue(base!=null&&!base.isBlank(),"Set BHASH_TEST_PYTHON to opt in");
         var root=project(temp.resolve("project"),"python.version=3.11\npython.package.bhash-env-fixture=01.00.000\n");
         Path wheels=Files.createDirectories(temp.resolve("wheels"));wheel(wheels,"1.0.0",false);
@@ -114,6 +114,18 @@ class PythonProjectEnvironmentTest {
             var clr=run(outside,null,ClrCompiler.executable(),output.resolve("BhashProgram.dll").toString());assertEquals(0,clr.status,clr.output);assertEquals("सत्य\n",clr.output);
             var cliClr=run(outside,null,java(),"-Dfile.encoding=UTF-8","-cp",System.getProperty("java.class.path"),"dev.bhash.cli.Main","run",root.toString(),"--target","clr");
             assertEquals(0,cliClr.status,cliClr.output);assertEquals("सत्य\n",cliClr.output);
+        }
+        if(Boolean.parseBoolean(System.getenv("BHASH_REQUIRE_NATIVE"))){
+            var nativeOutput=root.resolve("build/app"+dev.bhash.backend.llvm.NativePlatform.executableSuffix());
+            assertEquals(0,cli("python","doctor",root.toString(),"--target","native").status);
+            new dev.bhash.backend.llvm.NativeCompiler().compile(ProjectLoader.load(root).sources(),nativeOutput);
+            var nativeResult=run(outside,null,nativeOutput.toString());
+            assertEquals(0,nativeResult.status,nativeResult.output);
+            assertEquals("सत्य\n",nativeResult.output);
+            var cliNative=run(outside,null,java(),"-Dfile.encoding=UTF-8","-cp",System.getProperty("java.class.path"),
+                "dev.bhash.cli.Main","run",root.toString(),"--target","native");
+            assertEquals(0,cliNative.status,cliNative.output);
+            assertEquals("सत्य\n",cliNative.output);
         }
         Files.writeString(root.resolve("bhash.project"),"name=changed\nsources=src\npython.version=3.11\npython.package.bhash-env-fixture=1.0.1\n");
         assertThrows(IOException.class,()->PythonProjects.requirements(root).interpreter(root,null));
