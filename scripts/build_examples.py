@@ -77,11 +77,6 @@ def native_unavailable():
     return None
 
 
-def unsupported_native(returncode, diagnostics):
-    codes = re.findall(r"\[(BH\d{4})\]", diagnostics)
-    return returncode == 1 and bool(codes) and set(codes) == {"BH9001"}
-
-
 def relative(path, base):
     try:
         return path.relative_to(base).as_posix()
@@ -185,8 +180,6 @@ def main(argv=None):
                             entry.update(status="failed", reason="compiler reported success without the expected artifact")
                         else:
                             entry.update(status="built", artifact=relative(destination, output))
-                    elif target == "native" and not unit.name.startswith("native/") and unsupported_native(result.returncode, diagnostics):
-                        entry.update(status="unsupported", reason="outside the native language profile (BH9001)")
                     else:
                         entry.update(status="failed", reason=f"compiler exited with status {result.returncode}")
                 except (OSError, ValueError, KeyError, subprocess.TimeoutExpired) as error:

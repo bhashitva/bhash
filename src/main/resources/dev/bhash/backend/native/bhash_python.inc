@@ -390,6 +390,106 @@ static unsigned char *py_exchange(void *request,void *binary,uint32_t *length,co
     runtime_error(location,py_now()>=deadline?"Python request timed out":"CPython worker returned no valid response");
 }
 
+static bh_collection *py_collection(void *,uint64_t,const void *);
+static int py_text_is(const void *value,const char *text) {
+    return value&&boxed_kind((void *)value)==BH_TEXT&&text_length(bits_pointer(box_payload((void *)value)))==strlen(text)&&
+        !memcmp(text_data(bits_pointer(box_payload((void *)value))),text,strlen(text));
+}
+static void *py_get(void *map,const char *key,const void *location) {
+    bh_collection *object=py_collection(map,BH_MAP,location);size_t n=strlen(key);
+    for(uint64_t i=0;i<object->size;++i){void *name=bits_pointer(object->data[i*4]);
+        if(text_length(name)==n&&!memcmp(text_data(name),key,n))return bits_pointer(object->data[i*4+1]);}
+    return NULL;
+}
+static void *py_text(void *value,const void *location) {
+    if(!value||boxed_kind(value)!=BH_TEXT)runtime_error(location,"Expected Python protocol text");
+    return bits_pointer(box_payload(value));
+}
+static int py_has(void *map,const char *key,const void *location) {
+    bh_collection *object=py_collection(map,BH_MAP,location);size_t n=strlen(key);
+    for(uint64_t i=0;i<object->size;++i){void *name=bits_pointer(object->data[i*4]);if(text_length(name)==n&&!memcmp(text_data(name),key,n))return 1;}return 0;
+}
+static int py_name_text(void *name,int module) {
+    if(!name||!text_length(name))return 0;int first=1;
+    for(uint64_t i=0;i<text_length(name);++i){unsigned c=text_data(name)[i];
+        if(c=='.'&&module&&!first){first=1;continue;}
+        if(!(c=='_'||(c>='A'&&c<='Z')||(c>='a'&&c<='z')||(!first&&c>='0'&&c<='9')))return 0;first=0;}
+    return !first;
+}
+static int py_is(void *value,const char *text){return value&&text_length(value)==strlen(text)&&!memcmp(text_data(value),text,strlen(text));}
+static int py_kind(void *value,const void *location) {
+    void *name=py_text(value,location);const char *kinds[]={"json","handle","int64_array","float64_array","int64_matrix","float64_matrix","number"};
+    for(int i=0;i<7;++i)if(py_is(name,kinds[i]))return i;runtime_error(location,"Invalid Python parameter or result type");
+}
+static void py_shape(void *shape,unsigned depth,unsigned *budget,const void *location) {
+    if(depth>6||++*budget>512)runtime_error(location,"Structured result shape exceeds limits");
+    if(py_text_is(shape,"text")||py_text_is(shape,"integer")||py_text_is(shape,"number")||py_text_is(shape,"boolean")||py_text_is(shape,"json"))return;
+    bh_collection *map=py_collection(shape,BH_MAP,location);if(map->size!=1)runtime_error(location,"Invalid structured result shape");
+    void *key=bits_pointer(map->data[0]),*child=bits_pointer(map->data[1]);
+    if(py_is(key,"nullable")||py_is(key,"list")||py_is(key,"map")){py_shape(child,depth+1,budget,location);return;}
+    if(py_is(key,"enum")||py_is(key,"namedtuple")){
+        bh_collection *target=py_collection(child,BH_MAP,location);
+        if(target->size!=3||!py_name_text(py_text(py_get(child,"module",location),location),1)||!py_name_text(py_text(py_get(child,"class",location),location),0))runtime_error(location,"Invalid structured Python target");
+        child=py_get(child,py_is(key,"enum")?"members":"fields",location);
+        if(py_is(key,"enum")){
+            bh_collection *members=py_collection(child,BH_LIST,location);if(!members->size||members->size>64)runtime_error(location,"Invalid enum members");
+            for(uint64_t i=0;i<members->size;++i){void *name=py_text(bits_pointer(members->data[i]),location);if(!py_name_text(name,0))runtime_error(location,"Invalid enum member");
+                for(uint64_t j=0;j<i;++j)if(bh_text_equal(name,py_text(bits_pointer(members->data[j]),location)))runtime_error(location,"Duplicate enum member");}return;
+        }
+    }else if(!py_is(key,"record")&&!py_is(key,"tuple"))runtime_error(location,"Invalid structured result shape");
+    if(py_is(key,"tuple")){
+        bh_collection *fields=py_collection(child,BH_LIST,location);if(!fields->size||fields->size>32)runtime_error(location,"Invalid tuple fields");
+        for(uint64_t i=0;i<fields->size;++i)py_shape(bits_pointer(fields->data[i]),depth+1,budget,location);
+    }else{
+        bh_collection *fields=py_collection(child,BH_MAP,location);if(!fields->size||fields->size>32)runtime_error(location,"Invalid record fields");
+        for(uint64_t i=0;i<fields->size;++i){if(!py_name_text(bits_pointer(fields->data[i*4]),0))runtime_error(location,"Invalid record field name");py_shape(bits_pointer(fields->data[i*4+1]),depth+1,budget,location);}
+    }
+}
+static void py_declaration(void *text,const void *location) {
+    void *slots[5]={text,NULL,NULL,NULL,NULL};bh_root_frame frame;bh_roots_push(&frame,slots,5);
+    slots[1]=bh_data_json_read(slots[0],location);bh_collection *map=py_collection(slots[1],BH_MAP,location);
+    const char *allowed[]={"operation","module","function","parameters","result","resultShape","argumentShapes"};
+    for(uint64_t i=0;i<map->size;++i){void *key=bits_pointer(map->data[i*4]);int known=0;for(unsigned j=0;j<7;++j)known|=py_is(key,allowed[j]);if(!known)runtime_error(location,"Invalid fields for the Python binding operation");}
+    void *op=py_has(slots[1],"operation",location)?py_text(py_get(slots[1],"operation",location),location):NULL;
+    int object=op&&(py_is(op,"method")||py_is(op,"getattr")||py_is(op,"setattr"));
+    if(op&&!py_is(op,"call")&&!py_is(op,"construct")&&!object)runtime_error(location,"Unknown Python binding operation");
+    if(!py_name_text(py_text(py_get(slots[1],"function",location),location),0)||
+       (object?py_has(slots[1],"module",location):!py_name_text(py_text(py_get(slots[1],"module",location),location),1)))runtime_error(location,"Invalid Python module or function name");
+    bh_collection *parameters=py_collection(py_get(slots[1],"parameters",location),BH_LIST,location);
+    int result=py_kind(py_get(slots[1],"result",location),location),first_kind=-1,first_named=0,named=0;
+    slots[4]=bh_collection_new(data_info->object,0,location);
+    for(uint64_t i=0;i<parameters->size;++i){void *parameter=bits_pointer(parameters->data[i]);
+        if(parameter&&boxed_kind(parameter)==BH_REFERENCE){bh_collection *value=py_collection(parameter,BH_MAP,location);
+            if(value->size!=2)runtime_error(location,"Python keyword parameters require name and type");
+            void *name=py_text(py_get(parameter,"name",location),location);parameter=py_get(parameter,"type",location);
+            if(!py_name_text(name,0))runtime_error(location,"Invalid Python keyword name");
+            if(bh_collection_call(slots[4],BH_CONTAINS,pointer_bits(name),0,NULL,location))runtime_error(location,"Duplicate Python keyword name");
+            bh_collection_call(slots[4],BH_SET,pointer_bits(name),0,NULL,location);named=1;
+        }else if(named)runtime_error(location,"Positional Python parameters must precede keywords");
+        int kind=py_kind(parameter,location);if(i==0){first_kind=kind;first_named=named;}if(kind==6)runtime_error(location,"Invalid Python parameter type");
+    }
+    if(object&&(!parameters->size||first_kind!=1||first_named))runtime_error(location,"Python object operations require a first positional handle and no module");
+    if(op&&py_is(op,"construct")&&result!=1)runtime_error(location,"Python constructors must return a handle");
+    if(op&&(py_is(op,"getattr")||py_is(op,"setattr"))&&(parameters->size!=(py_is(op,"getattr")?1:2)||named||(py_is(op,"setattr")&&result!=0)))runtime_error(location,"Invalid Python attribute parameter or result contract");
+    if(py_has(slots[1],"resultShape",location)){
+        slots[2]=py_text(py_get(slots[1],"resultShape",location),location);uint64_t n=text_length(slots[2]);
+        if(result||!n||n>16384)runtime_error(location,"Invalid Python result shape");
+        if(text_data(slots[2])[0]=='{'){slots[3]=bh_data_json_read(slots[2],location);unsigned count=0;py_shape(slots[3],0,&count,location);}
+        else{uint64_t at=0;unsigned depth=0;while(at<n){uint64_t end=at;while(end<n&&text_data(slots[2])[end]!='/')++end;
+            uint64_t width=end-at;const unsigned char *part=text_data(slots[2])+at;
+            if(++depth>6||!((width==4&&!memcmp(part,"list",4))||(width==3&&!memcmp(part,"map",3))||(width==8&&!memcmp(part,"nullable",8))))runtime_error(location,"Invalid Python result shape");
+            at=end+1;if(end==n-1)runtime_error(location,"Invalid Python result shape");}
+        }
+    }
+    if(py_has(slots[1],"argumentShapes",location)){
+        slots[2]=py_text(py_get(slots[1],"argumentShapes",location),location);if(!text_length(slots[2])||text_length(slots[2])>16384)runtime_error(location,"Argument shapes exceed 16 KiB");
+        slots[3]=bh_data_json_read(slots[2],location);bh_collection *shapes=py_collection(slots[3],BH_LIST,location);
+        if(shapes->size!=parameters->size)runtime_error(location,"Expected one shape per Python parameter");
+        for(uint64_t i=0;i<shapes->size;++i)if(shapes->data[i]){void *parameter=bits_pointer(parameters->data[i]);if(boxed_kind(parameter)==BH_REFERENCE)parameter=py_get(parameter,"type",location);if(py_kind(parameter,location))runtime_error(location,"Shapes require JSON arguments");unsigned count=0;py_shape(bits_pointer(shapes->data[i]),0,&count,location);}
+    }
+    bh_roots_pop(&frame);
+}
+
 static void *py_payload(void *wrapper,const void *location) {
     bh_instance(wrapper,location);
     void *payload=bits_pointer(box_payload(wrapper));
@@ -508,6 +608,14 @@ static void *py_array_result(const bh_collection_info *info,const unsigned char 
 uint64_t bh_python_call(void *op,uint64_t a,uint64_t b,uint64_t c,uint64_t d,uint32_t count,uint32_t kinds,
                          const bh_type *wrapper,const bh_class_info *wrapper_info,
                          const bh_collection_info *collection,const void *location) {
+    static const char declare[]="pythonDeclare";
+    if(text_length(op)==sizeof declare-1 && !memcmp(text_data(op),declare,sizeof declare-1)){
+        void *slots[2]={bits_pointer(a),NULL};bh_root_frame frame;bh_roots_push(&frame,slots,2);
+        py_declaration(slots[0],location);
+        slots[1]=bh_alloc(wrapper,wrapper->minimum_size);
+        memcpy(slots[1],&wrapper_info,8);bh_reference_store(slots[1],8,slots[0]);
+        uint64_t result=pointer_bits(slots[1]);bh_roots_pop(&frame);return result;
+    }
     const uint64_t arguments[]={a,b,c,d};
     static const char release[]="pythonRelease";
     int releasing=text_length(op)==sizeof release-1 && !memcmp(text_data(op),release,sizeof release-1);

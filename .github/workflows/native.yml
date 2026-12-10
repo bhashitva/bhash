@@ -1,4 +1,4 @@
-name: Bhash experimental native LLVM checks
+name: Bhash native LLVM checks
 on:
   pull_request:
     paths: &ci-paths

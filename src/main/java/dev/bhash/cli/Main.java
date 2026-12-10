@@ -64,7 +64,7 @@ public final class Main {
         if (args.length == 1 && args[0].equals("targets")) {
             for (var target : Target.values()) {
                 out.println(target.name().toLowerCase(java.util.Locale.ROOT) + ": "
-                        + target.description() + (target == Target.NATIVE ? " [experimental]" : (target == Target.JVM || target == Target.CLR || target == Target.WASM) ? " [implemented]" : " [planned]"));
+                        + target.description() + (target == Target.NATIVE || target == Target.JVM || target == Target.CLR || target == Target.WASM ? " [implemented]" : " [planned]"));
             }
             return 0;
         }
@@ -153,7 +153,7 @@ public final class Main {
         err.println("       java -jar bhash-compiler.jar test <file.bhash|directory> [--target jvm|clr|native] [--timeout SECONDS]");
         err.println("       java -jar bhash-compiler.jar language-server  (LSP over stdio)");
         err.println("JVM output is a JAR; CLR output is a directory containing BhashProgram.dll and runtime metadata.");
-        err.println("Native output is an experimental Linux/Windows x86-64 or macOS 14+ ARM64 executable; LLVM 18 is required for builds.");
+        err.println("Native output supports Linux/Windows x86-64 and macOS 14+ ARM64 executables; LLVM 18 is required for builds.");
         err.println("check validates syntax only; compile/run also validate names, types and control flow.");
         return 2;
     }
@@ -181,7 +181,7 @@ public final class Main {
                     case "clr" -> Target.CLR;
                     case "native" -> Target.NATIVE;
                     case "wasm-browser", "wasm" -> Target.WASM;
-                    default -> throw new IllegalArgumentException("Implemented targets: jvm, clr, wasm-browser (alias wasm), native (experimental Linux/Windows x86-64 or macOS 14+ ARM64).");
+                    default -> throw new IllegalArgumentException("Implemented targets: jvm, clr, wasm-browser (alias wasm), native (Linux/Windows x86-64 or macOS 14+ ARM64).");
                 };
             } else if(args[i].equals("--source-root") && sourceRoot==null && i+1<args.length){sourceRoot=Path.of(args[++i]);
             } else if(args[i].equals("--null-safety")&&strictNulls==null&&i+1<args.length){
@@ -230,7 +230,7 @@ public final class Main {
                 out.println("Compiled browser WebAssembly program: " + options.output);
                 out.println("Serve this directory over HTTP, then open index.html (see docs/wasm-browser.md).");
             } else if (options.target == Target.NATIVE) {
-                out.println("Compiled experimental native program: " + options.output);
+                out.println("Compiled native program: " + options.output);
                 out.println("Run: \"" + options.output + "\"");
             } else {
                 Path assembly = options.output.resolve("BhashProgram.dll");
