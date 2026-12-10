@@ -385,7 +385,7 @@ dotnet target/python-arrays-clr/BhashProgram.dll
 java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-arrays --target wasm-browser -o target/python-arrays-web
 ```
 
-CI runs the project on JVM and CLR on Windows, Linux and macOS, and in standalone,
+CI runs the project on JVM, CLR and native on Windows, Linux and macOS, and in standalone,
 prebuilt-host and hosted Playground browser flows. `scripts/test_python_arrays.py`
 additionally checks malformed descriptors, overlapping/gapped payloads, truncated
 frames, byte bounds, exact values and owned copies with the NumPy interpreter.
@@ -430,7 +430,7 @@ java -jar bhash-compiler-0.32.0.jar compile examples/python-matrices --target wa
 ```
 
 The [matrix test project](../src/test/resources/python/typed-wrappers-matrices/bhash.project)
-runs on JVM/CLR and standalone, prebuilt and hosted browser paths. It covers
+runs on JVM/CLR/native and standalone, prebuilt and hosted browser paths. It covers
 multiplication, mixed 1D/2D inputs, exact bounds, shape rejection, independent
 copies, strided/endian results and recovery. Protocol tests also validate shape
 metadata, overflow, signed zero and empty dimensions.

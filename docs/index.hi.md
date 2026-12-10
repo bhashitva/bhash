@@ -54,6 +54,7 @@
 
 - [VS Code स्थापना, परियोजना और दोषमार्जन](../editors/vscode/README-hi.md)
 - [Jupyter स्थापना और नोटबुक](../editors/jupyter/README-hi.md)
+- [नेटिव डेस्कटॉप समता और प्रकाशन जाँच](native-parity.md)
 - [Native संकलक स्थापत्य](native-compilation-design-hi.md)
 - [प्रबंधित native उपकरण-शृंखला](managed-native-toolchain.md)
 - [Windows native व्यवस्था](native-windows.md)

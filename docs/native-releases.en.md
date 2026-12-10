@@ -4,6 +4,12 @@
 
 [हिन्दी संस्करण](native-releases.md)
 
+Python-enabled applications (compiler 0.33.0+) additionally need a trusted CPython
+interpreter and their declared Python packages. A native archive embeds the worker,
+not CPython or a virtual environment. Configure the destination environment as
+described in [native Python deployment](python-interop.en.md#native-execution).
+`check-host.sh` checks the OS/ABI prerequisites; it does not install or validate Python wheels.
+
 Bhash native targets are Linux x86-64 + glibc, [Windows x64 + UCRT](native-windows.en.md), and [macOS 14+ Apple Silicon ARM64](native-macos.en.md). This page explains the Linux release workflow. The compiler needs Java 17+ and matching LLVM 18 tools; generated applications need neither Java, .NET nor LLVM. macOS builds require local Apple Command Line Tools.
 
 <a id="स्थापना-की-जाँच-toolchain-doctor"></a>

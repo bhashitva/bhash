@@ -382,7 +382,7 @@ dotnet target/python-arrays-clr/BhashProgram.dll
 java -jar bhash-compiler-0.32.0.jar compile src/test/resources/python/typed-wrappers-arrays --target wasm-browser -o target/python-arrays-web
 ```
 
-CI परियोजना को Windows, Linux और macOS पर JVM/CLR में, तथा स्वतंत्र,
+CI परियोजना को Windows, Linux और macOS पर JVM/CLR/नेटिव में, तथा स्वतंत्र,
 पूर्वनिर्मित और होस्ट किए Playground ब्राउज़र प्रवाह में चलाता है। NumPy
 व्याख्याकार के साथ `scripts/test_python_arrays.py` गलत विवरण, आपस में चढ़ी या
 खाली जगह छोड़ती सामग्री, कटे फ़्रेम, बाइट सीमा, ठीक मान और अपनी प्रतिलिपियाँ
@@ -428,7 +428,7 @@ java -jar bhash-compiler-0.32.0.jar compile examples/python-matrices --target wa
 ```
 
 [आव्यूह जाँच परियोजना](../src/test/resources/python/typed-wrappers-matrices/bhash.project)
-JVM/CLR तथा standalone, prebuilt और hosted ब्राउज़र पथों पर चलती है। वह गुणन,
+JVM/CLR/नेटिव तथा standalone, prebuilt और hosted ब्राउज़र पथों पर चलती है। वह गुणन,
 मिश्रित एक/दो आयाम, ठीक सीमा, गलत आकार, स्वतंत्र प्रतिलिपि, strided/endian
 परिणाम और पुनः उपयोग जाँचती है। प्रोटोकॉल जाँच में आकार विवरण, overflow,
 signed zero और खाली आयाम भी हैं।

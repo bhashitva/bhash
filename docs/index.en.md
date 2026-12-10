@@ -54,6 +54,7 @@ The native target is supported on Linux x86-64 (glibc), Windows x64 (UCRT), and 
 
 - [VS Code installation, projects and debugging](../editors/vscode/README.md)
 - [Jupyter installation and notebooks](../editors/jupyter/README.md)
+- [Native desktop parity and release gates](native-parity.en.md)
 - [Native compiler architecture](native-compilation-design.md)
 - [Managed native toolchain](managed-native-toolchain.en.md)
 - [Windows native setup](native-windows.en.md)

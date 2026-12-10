@@ -2,6 +2,8 @@
 
 [हिन्दी संस्करण](native-text-hi.md)
 
+This page records the initial Linux text milestone. For current Linux, Windows and macOS support, see [desktop parity](native-parity.en.md).
+
 The native Linux x86-64 target supports immutable, garbage-collected text values.
 Programmers use ordinary Bhash text expressions and standard-library functions;
 there is no manual allocation, release, ownership annotation or GC API in Bhash.
@@ -125,8 +127,8 @@ tools and with container networking disabled.
 
 Local Windows development can additionally compile generated LLVM IR with the
 installed host Clang and run this ABI-compatible subset as a test probe. That is
-not supported Windows CLI output: the public native target remains Linux x86-64
-with LLVM 18, and Linux CI remains the platform acceptance check.
+a historical development probe: that milestone accepted Linux x86-64
+with LLVM 18. Current Windows and macOS support has separate validation gates.
 
 ## Recorded milestone validation
 

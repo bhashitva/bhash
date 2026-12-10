@@ -218,7 +218,7 @@ jobs:
           '
       - uses: actions/upload-artifact@v4
         with:
-          name: bhash-experimental-native-linux-x86_64
+          name: bhash-native-linux-x86_64
           path: |
             target/examples/
             target/native-debugger/

@@ -2,6 +2,12 @@
 
 [English edition](native-releases.en.md)
 
+पाइथन उपयोग करने वाले अनुप्रयोग (संकलक 0.33.0+) के लिए विश्वसनीय CPython
+व्याख्याकार और घोषित पाइथन पैकेज भी चाहिए। नेटिव संग्रह में worker होता है,
+CPython या virtual environment नहीं। [नेटिव पाइथन वितरण](python-interop.md#native-execution)
+के अनुसार गंतव्य परिवेश तैयार करें। `check-host.sh` OS/ABI पूर्वापेक्षाएँ जाँचता
+है; वह पाइथन wheel स्थापित या सत्यापित नहीं करता।
+
 Bhash के native targets Linux x86-64 + glibc, [Windows x64 + UCRT](native-windows.md), और [macOS 14+ Apple Silicon ARM64](native-macos.md) हैं। यह पृष्ठ Linux release workflow समझाता है। Compiler को Java 17+ और matching LLVM 18 tools चाहिए; generated application को Java, .NET या LLVM नहीं चाहिए। macOS builds के लिए स्थानीय Apple Command Line Tools आवश्यक हैं।
 
 ## स्थापना की जाँच (Toolchain doctor)

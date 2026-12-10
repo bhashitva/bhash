@@ -40,7 +40,7 @@ When storing or sending byte data, read the [compression tutorial](../tutorial/c
 For local Python data analysis, follow the [typed pandas workflow](../docs/python-excel.en.md#filter-group-and-plot)
 and run its [complete source](../src/test/resources/python/pandas-workflow.bhash).
 It reads an Excel sheet, filters numeric rows, groups totals and plots a chart.
-This requires a local JVM or CLR target and the optional CPython `--plot` environment.
+This requires a local desktop JVM, CLR or native target and the optional CPython `--plot` environment.
 Tables use `पाइथनवस्तु` handles; nested `अंततः` blocks release them on success and failure.
 Try changing the minimum from `७.०` to `१०.०` and compare the regional totals.
 
@@ -50,7 +50,7 @@ To call a Python library's own constructors, methods and attributes, read
 Declarations specify positional and keyword arguments while the existing entry
 points return JSON, finite numbers or handles. Try changing the `reverse`
 argument in the sorting call and compare the result. These operations require
-local JVM or CLR; release every returned handle in `अंततः`.
+local desktop JVM, CLR or native; release every returned handle in `अंततः`.
 
 Next, follow [generated typed wrappers](../docs/python-wrappers.en.md) and run
 the [typed project](../src/test/resources/python/typed-wrappers/bhash.project).
@@ -66,10 +66,10 @@ Generated wrappers also run [in browser/Pyodide programs](../docs/python-wrapper
 
 ## Python projects and typed data
 
-Bhash 0.32.0 adds managed project environments. Declare exact Python package versions in `bhash.project`, run `python setup` explicitly, then `python doctor` before running the project. Compilation and doctor do not install packages. JVM and CLR discover the project's `.bhash/python`; a nonempty `BHASH_PYTHON` overrides that discovery. Jupyter and single-file programs still need the explicitly selected interpreter. Follow [project setup and offline wheels](../docs/python-interop.en.md#project-python-environments).
+Bhash 0.32.0 adds managed project environments. Declare exact Python package versions in `bhash.project`, run `python setup` explicitly, then `python doctor` before running the project. Compilation and doctor do not install packages. JVM, CLR and native discover the project's `.bhash/python`; a nonempty `BHASH_PYTHON` overrides that discovery. Jupyter and single-file programs still need the explicitly selected interpreter. Follow [project setup and offline wheels](../docs/python-interop.en.md#project-python-environments).
 
 Generated wrappers now accept nullable values and trailing optional arguments, copied NumPy arrays and rectangular matrices, named records, tuples, named tuples and enums. A nullable value passes `रिक्त` as Python `None`; omitting an optional argument uses Python's default. Arrays and matrices use bounded binary copying, not shared NumPy storage. Records and tuples carry values; handles still require cleanup. Read the exact bounds and mappings in the [wrapper guide](../docs/python-wrappers.en.md).
 
-Run the [matrix project](../examples/python-matrices/bhash.project) on JVM and CLR, then follow its [browser instructions](../docs/python-interop.en.md#project-python-environments). Browser requirements use the pinned Pyodide catalog; desktop wheels cannot be installed there. The hosted Playground accepts code rather than a project manifest. Bhash 0.33.0 adds the same desktop Python operations on native executables; use `--target native` and the [native environment instructions](../docs/python-interop.en.md#native-execution). Android and embedded native libraries have a separate capability profile. For [records](../src/test/resources/python/typed-wrappers-records/bhash.project) and [tuples/enums](../src/test/resources/python/typed-wrappers-tuples-enums/bhash.project), use a matching repository checkout: the 0.33.0 Python examples ZIP also includes the nullable, array, matrix, record and tuple/enum projects, with deterministic generator checks and expected output.
+Run the [matrix project](../examples/python-matrices/bhash.project) on JVM, CLR and native, then follow its [browser instructions](../docs/python-interop.en.md#project-python-environments). Browser requirements use the pinned Pyodide catalog; desktop wheels cannot be installed there. The hosted Playground accepts code rather than a project manifest. Bhash 0.33.0 adds the same desktop Python operations on native executables; use `--target native` and the [native environment instructions](../docs/python-interop.en.md#native-execution). Android and embedded native libraries have a separate capability profile. For [records](../src/test/resources/python/typed-wrappers-records/bhash.project) and [tuples/enums](../src/test/resources/python/typed-wrappers-tuples-enums/bhash.project), use a matching repository checkout: the 0.33.0 Python examples ZIP also includes the nullable, array, matrix, record and tuple/enum projects, with deterministic generator checks and expected output.
 
 **Try it yourself.** Change one matrix element and predict the product. Then make the rows unequal and inspect the diagnostic. In a nullable wrapper, compare an omitted optional argument with an explicit `रिक्त` argument.

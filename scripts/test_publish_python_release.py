@@ -15,6 +15,27 @@ spec=importlib.util.spec_from_file_location('publisher',SCRIPT)
 publisher=importlib.util.module_from_spec(spec);spec.loader.exec_module(publisher)
 
 class ReleasePublicationTest(unittest.TestCase):
+    def test_container_uses_the_provenance_version_and_exact_compiler_bytes(self):
+        stage_spec=importlib.util.spec_from_file_location('container_stage',SCRIPT.with_name('stage_platform_release.py'))
+        stage=importlib.util.module_from_spec(stage_spec);stage_spec.loader.exec_module(stage)
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary);payload=b'verified compiler'
+            for version in ('0.33.0','0.40.0'):
+                (root/f'bhash-compiler-{version}.jar').write_bytes(payload)
+                metadata={'compiler_version':version,'compiler_sha256':hashlib.sha256(payload).hexdigest()}
+                (root/'release-info.json').write_text(json.dumps(metadata))
+                actual=stage.stage_container_compiler(root,root/'context')
+                self.assertEqual('bhash-compiler.jar',actual.name)
+                self.assertEqual(payload,actual.read_bytes())
+            metadata['compiler_sha256']='0'*64
+            (root/'release-info.json').write_text(json.dumps(metadata))
+            with self.assertRaisesRegex(ValueError,'provenance'):
+                stage.stage_container_compiler(root,root/'context')
+            metadata['compiler_version']='../invalid'
+            (root/'release-info.json').write_text(json.dumps(metadata))
+            with self.assertRaisesRegex(ValueError,'version'):
+                stage.stage_container_compiler(root,root/'context')
+
     def test_documentation_assets_do_not_break_compiler_publication_retries(self):
         version = publisher.COMPILER
         expected = {f'bhash-compiler-{version}.jar', 'SHA256SUMS'}
