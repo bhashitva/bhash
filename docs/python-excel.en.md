@@ -1,4 +1,4 @@
-# Summarize an Excel worksheet on local JVM or CLR
+# Summarize an Excel worksheet on JVM, CLR or native
 
 [हिन्दी](python-excel.md) · [CPython and handles](python-bindings.en.md)
 
@@ -12,6 +12,7 @@ The same calls run on desktop CLR with the .NET 10 SDK/runtime. Compile with
 `--target clr -o target/excel-summary-clr` and run
 `dotnet target/excel-summary-clr/BhashProgram.dll` with the same application
 arguments. See [CLR setup and deployment](python-wrappers.en.md#clr-execution).
+For a [native executable](python-interop.en.md#native-execution), use `--target native`.
 
 | Bhash API | Python equivalent |
 | --- | --- |

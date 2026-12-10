@@ -78,7 +78,7 @@ or `nullSafety=strict` in the project, as documented in the wrapper guide.
 ## Set up and diagnose environments
 
 Run **Bhash: Set Up Python Environment** or **Bhash: Python Doctor**, then select
-`jvm`, `clr` or `wasm-browser`. The configured preferred target is offered first.
+`jvm`, `clr`, `native` or `wasm-browser`. The configured preferred target is offered first.
 Setup runs the existing compiler setup command; it is the only editor command
 that installs pinned desktop wheels. Doctor is read-only. Desktop setup owns
 `.bhash/python`; browser setup writes `.bhash/python-browser.json` and validates
@@ -95,7 +95,7 @@ declare `python.version` or exact Python package requirements.
 | --- | --- |
 | `bhash.python.executable` | Generator Python executable on the extension host; empty uses `python` on Windows or `python3` elsewhere |
 | `bhash.python.interpreterPath` | Optional absolute desktop interpreter override for setup/doctor; empty uses project selection / `BHASH_PYTHON` / the CLI's base selection |
-| `bhash.python.target` | Preferred `jvm`, `clr` or `wasm-browser` target |
+| `bhash.python.target` | Preferred `jvm`, `clr`, `native` or `wasm-browser` target |
 | `bhash.python.offline` | Explicit desktop setup uses offline package installation |
 | `bhash.python.wheelhouse` | Optional absolute wheel directory for offline desktop setup |
 

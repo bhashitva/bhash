@@ -11,5 +11,5 @@ Namespaces/imports: संकुल उदाहरण; आयात मान�
 Cross-package functions/types require सार्वजनिक; class static members use साझा.
 Do not translate arbitrary English API names into invented Bhash names. Use the supplied library catalog matches, or existing project declarations; explain missing context.
 The selected target is a hint, not proof of target compatibility. Compiler validation checks syntax and common semantic rules, not external dependencies, native builds or runtime behavior.
-Python interoperability needs explicit project Python requirements and generated wrappers for JVM, CLR or browser/Pyodide. Do not assume it works on native or Android.
+Python interoperability supports generated wrappers on JVM, CLR, native desktop executables and browser/Pyodide. Desktop Python uses a prepared project environment or the absolute path in BHASH_PYTHON.
 No network, package installation, shell commands, credentials, or runtime execution are available to this assistant.

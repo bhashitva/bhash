@@ -1,4 +1,4 @@
-# Export a Matplotlib bar chart on local JVM or CLR
+# Export a Matplotlib bar chart on JVM, CLR or native
 
 [हिन्दी](python-plot.md) · [Excel worksheet summary](python-excel.en.md)
 
@@ -8,7 +8,8 @@ With CPython 3.11 or newer, run
 environment includes the Excel workflow and Matplotlib 3.11.2.
 
 PNG export also runs on desktop CLR. Compile with `--target clr` and execute the
-published `BhashProgram.dll` with `dotnet`; see [CLR deployment](python-wrappers.en.md#clr-execution).
+published `BhashProgram.dll` with `dotnet`. See [CLR deployment](python-wrappers.en.md#clr-execution).
+For a [native executable](python-interop.en.md#native-execution), use `--target native`.
 Inline notebook display remains a feature of the JVM Jupyter kernel.
 
 `चित्रण.स्तंभपीएनजी(summary, path, title, fontPath)` takes the handle of a

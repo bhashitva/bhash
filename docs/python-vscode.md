@@ -74,7 +74,7 @@ registry और पंजीकृत मानचित्रण/आउटप�
 ## परिवेश सेटअप और निदान
 
 **Bhash: Set Up Python Environment** या **Bhash: Python Doctor** चलाकर `jvm`,
-`clr` या `wasm-browser` चुनें। पसंदीदा लक्ष्य सूची में पहले आता है। Setup
+`clr`, `native` या `wasm-browser` चुनें। पसंदीदा लक्ष्य सूची में पहले आता है। Setup
 वर्तमान संकलक setup आदेश चलाता है; केवल यही संपादक आदेश पिन किए डेस्कटॉप
 wheel स्थापित करता है। Doctor केवल पढ़ता है। डेस्कटॉप setup `.bhash/python`
 और ब्राउज़र setup `.bhash/python-browser.json` रखता है। ब्राउज़र setup बिना
@@ -90,7 +90,7 @@ Doctor चलाने पर जाँची जाती है। Manifest �
 | --- | --- |
 | `bhash.python.executable` | विस्तार होस्ट पर जनरेटर का पाइथन; खाली होने पर Windows में `python`, अन्य होस्ट में `python3` |
 | `bhash.python.interpreterPath` | setup/doctor का वैकल्पिक निरपेक्ष डेस्कटॉप व्याख्याकार; खाली होने पर प्रकल्प / `BHASH_PYTHON` / CLI मूल चयन |
-| `bhash.python.target` | पसंदीदा `jvm`, `clr` या `wasm-browser` लक्ष्य |
+| `bhash.python.target` | पसंदीदा `jvm`, `clr`, `native` या `wasm-browser` लक्ष्य |
 | `bhash.python.offline` | स्पष्ट डेस्कटॉप setup में ऑफ़लाइन पैकेज स्थापना |
 | `bhash.python.wheelhouse` | ऑफ़लाइन डेस्कटॉप setup के लिए वैकल्पिक निरपेक्ष wheel निर्देशिका |
 

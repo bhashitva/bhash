@@ -12,6 +12,8 @@ subset first, and automatic memory management designed up front. The approved fi
 collector is **precise, stop-the-world, nonmoving mark-and-sweep**, with compiler/runtime
 contracts that permit future generations and relocation.
 
+Standalone executables also support [typed Python bindings](python-interop.en.md#native-execution) through CPython.
+
 Application programmers do not allocate/free storage manually or annotate ownership.
 Allocation is automatic when language operations need storage. Reachable objects
 remain valid; unreachable graphs, including cycles, can be reclaimed. Collection
@@ -99,9 +101,8 @@ Native immutable records and structural equality/hash contracts are described in
 User-defined generics use shared concrete specialization before native profile validation;
 see [native generics](native-generics.en.md) for layouts, static roots and limits.
 
-Unsupported conversions and standard-library calls,
-interop and concurrency are not yet available. The decimal-area calculation is supported;
-math and seeded random library calls are supported. Other unsupported library calls receive diagnostics. Defaults and behavior of managed targets are unchanged.
+The list above records earlier native work. Current standalone builds can use
+[Python bindings and generated wrappers](python-interop.en.md#native-execution) through CPython.
 
 ## Runtime semantics
 

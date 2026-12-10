@@ -1,4 +1,4 @@
-# स्थानीय JVM या CLR पर एक्सेल पत्रक का सारांश
+# JVM, CLR या नेटिव पर एक्सेल पत्रक का सारांश
 
 [English](python-excel.en.md) · [CPython और हैंडल](python-bindings.md)
 
@@ -6,6 +6,7 @@
 `--target clr -o target/excel-summary-clr` से संकलित करें और उन्हीं अनुप्रयोग
 तर्कों के साथ `dotnet target/excel-summary-clr/BhashProgram.dll` चलाएँ।
 [CLR सेटअप और वितरण](python-wrappers.md#clr-execution) देखें।
+[नेटिव निष्पादनयोग्य फ़ाइल](python-interop.md#native-execution) के लिए `--target native` दें।
 
 `python scripts/setup_python_interop.py target/bhash-excel --excel` से
 pandas और openpyxl के तय संस्करण अलग वातावरण में स्थापित करें। स्क्रिप्ट
