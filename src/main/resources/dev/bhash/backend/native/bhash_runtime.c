@@ -11,6 +11,9 @@
 static void bh_ffi_gc_drain(void);
 static void bh_ffi_shutdown(void);
 #endif
+#ifdef BHASH_PYTHON
+static void py_shutdown(void);
+#endif
 #include <limits.h>
 #include <float.h>
 #include <math.h>
@@ -265,6 +268,9 @@ void bh_runtime_init(void) {
     report_stats = environment_flag("BHASH_GC_STATS");
 }
 void bh_shutdown(void) {
+#ifdef BHASH_PYTHON
+    py_shutdown();
+#endif
     if (roots || handlers || cleanups || pending_exception || trace_frames) fatal("आंतरिक मूल-संदर्भ शेष है।");
     for(uint64_t i=0;i<static_root_count;++i)*static_roots[i]=NULL;
     static_roots=NULL;static_root_count=0;
@@ -2000,4 +2006,8 @@ uint64_t bh_foundation_call(uint32_t op,uint64_t a,uint64_t b,const bh_collectio
 
 #ifdef BHASH_EMBEDDED
 #include "bhash_embed.inc"
+#endif
+
+#ifdef BHASH_PYTHON
+#include "bhash_python.inc"
 #endif

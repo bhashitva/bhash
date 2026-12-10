@@ -153,6 +153,7 @@ public final class LlvmEmitter {
         return "; Bhash native: direct LLVM IR, internal ABI v18\n"+
             "target triple = \""+target+"\"\n%TraceFrame = type { ptr, ptr, ptr }\n%RootFrame = type { ptr, ptr, i64 }\n%ClassInfo = type { ptr, ptr, i64, ptr }\n%RecordInfo = type { %ClassInfo, i64, ptr }\n%CollectionInfo = type { %ClassInfo, i64, i64, i64, ptr, ptr, ptr }\n%DataInfo = type { ptr, ptr, ptr, [4 x ptr], [4 x ptr] }\n"+
             globals+"\ndeclare void @"+NativeBuildInfo.GUARD+"()\ndeclare i32 @bh_print_build_info_if_requested(i32, ptr, ptr)\ndeclare void @bh_trace_enter(ptr, ptr, ptr)\ndeclare void @bh_trace_at(ptr)\ndeclare void @bh_trace_leave()\ndeclare void @bh_static_roots_configure(ptr, i64)\ndeclare void @bh_static_reference_store(ptr, ptr)\ndeclare void @bh_class_initialize(ptr, ptr, ptr)\ndeclare void @bh_roots_push(ptr, ptr, i64)\ndeclare void @bh_roots_pop(ptr)\n"+
+            (program.python()?"declare i64 @bh_python_call(ptr, i64, i64, i64, i64, i32, i32, ptr, ptr, ptr, ptr)\n":"")+
             "declare ptr @bh_alloc(ptr, i64)\ndeclare ptr @bh_instance(ptr, ptr)\ndeclare void @bh_reference_store(ptr, i64, ptr)\n"+
             "declare i32 @bh_print_licenses_if_requested(i32, ptr, ptr)\ndeclare void @bh_runtime_init()\ndeclare void @bh_shutdown()\ndeclare void @bh_print_text(ptr)\ndeclare void @bh_print_int(i64)\n"+
             "declare void @bh_print_bool(i32)\ndeclare void @bh_print_space()\ndeclare void @bh_print_end()\n"+
@@ -474,6 +475,7 @@ public final class LlvmEmitter {
         else if(e instanceof ForeignClose c)scan(c.receiver());
         else if(e instanceof ForeignCall c){foreignBuffers.putIfAbsent(c,foreignBuffers.size());if(c.result().success()>=0 && !foreignRoots.containsKey(c))foreignRoots.put(c,rootCount++);c.arguments().forEach(this::scan);}
         else if(e instanceof Call c)c.arguments().forEach(this::scan);
+        else if(e instanceof PythonCall c)c.arguments().forEach(this::scan);
         else if(e instanceof TextCall c)c.arguments().forEach(this::scan);
         else if(e instanceof NumericCall c)c.arguments().forEach(this::scan);
         else if(e instanceof StructuredCall c)c.arguments().forEach(this::scan);
@@ -551,6 +553,7 @@ public final class LlvmEmitter {
         else if(e instanceof ForeignClose c)expressionRoots(c.receiver(),slots);
         else if(e instanceof ForeignCall c){if(foreignRoots.containsKey(c))slots.add(foreignRoots.get(c));c.arguments().forEach(a->expressionRoots(a,slots));}
         else if(e instanceof Call c)c.arguments().forEach(a->expressionRoots(a,slots));
+        else if(e instanceof PythonCall c)c.arguments().forEach(a->expressionRoots(a,slots));
         else if(e instanceof TextCall c)c.arguments().forEach(a->expressionRoots(a,slots));
         else if(e instanceof NumericCall c)c.arguments().forEach(a->expressionRoots(a,slots));
         else if(e instanceof StructuredCall c)c.arguments().forEach(a->expressionRoots(a,slots));
@@ -838,6 +841,24 @@ public final class LlvmEmitter {
             traceAt(c.source());
             String call="call "+llvm(c.type())+" @bh_numeric_"+c.operation().name().toLowerCase(Locale.ROOT)+"("+String.join(", ",args)+")";
             if(c.type()==Type.VOID){line(call);result=new Value(Type.VOID,"");}else result=instruction(c.type(),call);
+        } else if(e instanceof PythonCall c) {
+            for(var argument:c.arguments())expression(argument);
+            var args=new ArrayList<String>();
+            int kinds=c.type()==Type.VOID?0:valueKind(c.type())<<16;
+            for(int i=0;i<c.arguments().size();i++){
+                Value value=reload(c.arguments().get(i));
+                args.add("i64 "+bits(value).ir());
+                int special=c.specialKinds().get(i);
+                kinds|=(special==0?valueKind(value.type()):special)<<(i*4);
+            }
+            while(args.size()<4)args.add("i64 0");
+            String wrapper=c.wrapper()<0?"null":"@class"+c.wrapper();
+            String info=c.wrapper()<0?"null":"@typeinfo"+c.wrapper();
+            traceAt(c.source());
+            Value raw=instruction(Type.INT,"call i64 @bh_python_call(ptr "+text(c.operation())+", "+String.join(", ",args)
+                +", i32 "+c.arguments().size()+", i32 "+kinds+", ptr "+wrapper+", ptr "+info
+                +", ptr "+collectionInfo(c.collection())+", ptr "+text(c.source().toString())+")");
+            result=c.type()==Type.VOID?new Value(Type.VOID,""):collectionResult(c.type(),raw);
         } else if(e instanceof TextCall c) {
             for(var a:c.arguments())expression(a);
             var args=new ArrayList<String>();
@@ -857,6 +878,7 @@ public final class LlvmEmitter {
         if(e instanceof ForeignClose c)release(c.receiver());
         else if(e instanceof ForeignCall c)c.arguments().forEach(this::release);
         else if(e instanceof Call c)c.arguments().forEach(this::release);
+        else if(e instanceof PythonCall c)c.arguments().forEach(this::release);
         else if(e instanceof TextCall c)c.arguments().forEach(this::release);
         else if(e instanceof NumericCall c)c.arguments().forEach(this::release);
         else if(e instanceof StructuredCall c)c.arguments().forEach(this::release);

@@ -254,21 +254,7 @@ public final class PythonSession implements AutoCloseable {
         if (!executable.isAbsolute() || !Files.isRegularFile(executable)) {
             throw new IllegalArgumentException("Expected an absolute path to CPython");
         }
-        var source = new ByteArrayOutputStream();
-        for (String name : WORKER_RESOURCES) {
-            try (var resource = PythonSession.class.getResourceAsStream(name)) {
-                if (resource == null) throw new IOException("Missing CPython resource: " + name);
-                resource.transferTo(source);
-                source.write('\n');
-            }
-        }
-        // Compression keeps the ASCII bootstrap below Windows' command-line limit.
-        var compressed = new ByteArrayOutputStream();
-        try (var deflater = new java.util.zip.DeflaterOutputStream(compressed)) {
-            source.writeTo(deflater);
-        }
-        var worker = Base64.getEncoder().encodeToString(compressed.toByteArray());
-        String bootstrap = "exec(__import__('zlib').decompress(__import__('base64').b64decode('" + worker + "')))";
+        String bootstrap = workerBootstrap(WORKER_RESOURCES, "");
         var launcher = new ProcessBuilder(executable.toString(), "-I", "-X", "utf8", "-c", bootstrap)
             .redirectError(ProcessBuilder.Redirect.DISCARD);
         process = launcher.start();
@@ -278,6 +264,34 @@ public final class PythonSession implements AutoCloseable {
             thread.setDaemon(true);
             return thread;
         });
+    }
+
+    public static String nativeBootstrap(PythonRequirements requirements) throws IOException {
+        var resources = new ArrayList<>(WORKER_RESOURCES);
+        resources.add("native.py");
+        var identity = requirements == null ? "None" : "__import__('json').loads(__import__('base64').b64decode('"
+            + Base64.getEncoder().encodeToString(requirements.desktop().toString().getBytes(StandardCharsets.UTF_8)) + "'))";
+        return workerBootstrap(resources, "\nserve_native(" + identity + ")\n");
+    }
+
+    private static String workerBootstrap(List<String> resources, String tail) throws IOException {
+        var source = new ByteArrayOutputStream();
+        for (String name : resources) {
+            try (var resource = PythonSession.class.getResourceAsStream(name)) {
+                if (resource == null) throw new IOException("Missing CPython resource: " + name);
+                resource.transferTo(source);
+                source.write('\n');
+            }
+        }
+        source.write(tail.getBytes(StandardCharsets.UTF_8));
+        // Compression keeps the ASCII bootstrap below Windows' command-line limit.
+        var compressed = new ByteArrayOutputStream();
+        try (var deflater = new java.util.zip.DeflaterOutputStream(compressed)) {
+            source.writeTo(deflater);
+        }
+        var worker = Base64.getEncoder().encodeToString(compressed.toByteArray());
+        return "exec(__import__('zlib').decompress(__import__('base64').b64decode('" + worker
+            + (tail.isEmpty() ? "')))" : "')),{'__name__':'bhash_native'})");
     }
 
     private static boolean arrayKind(Enum<?> kind) { return kind.name().endsWith("_ARRAY") || kind.name().endsWith("_MATRIX"); }

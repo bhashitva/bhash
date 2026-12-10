@@ -248,13 +248,11 @@ class PythonSessionTest {
     }
 
     @Test
-    void managedTargetsAcceptPythonAndUnsupportedTargetsRejectIt() {
+    void allDesktopTargetsLowerPythonBindings() {
         var source = List.of(new SourceFile("statistics.bhash", PROGRAM));
-        String message = "Python bindings require a local JVM or CLR target";
         assertDoesNotThrow(() -> ManagedEmitter.emit(source, Target.CLR));
         assertDoesNotThrow(() -> ManagedEmitter.emitForBrowser(source));
-        assertTrue(assertThrows(CompilationException.class,
-            () -> ManagedEmitter.core(source)).getMessage().contains(message));
+        assertTrue(assertDoesNotThrow(() -> ManagedEmitter.core(source)).python());
     }
 
     @Test
@@ -281,7 +279,7 @@ class PythonSessionTest {
         var source = List.of(new SourceFile("excel-summary.bhash", fixture));
         assertDoesNotThrow(() -> ManagedEmitter.emit(source, Target.CLR));
         assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(source));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.core(source));
+        assertTrue(ManagedEmitter.core(source).python());
     }
 
     @Test
@@ -303,7 +301,7 @@ class PythonSessionTest {
         var source = List.of(new SourceFile("filter.bhash", filter));
         assertDoesNotThrow(() -> ManagedEmitter.emit(source, Target.CLR));
         assertThrows(CompilationException.class, () -> ManagedEmitter.emitForBrowser(source));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.core(source));
+        assertTrue(ManagedEmitter.core(source).python());
     }
 
     @Test
@@ -349,7 +347,7 @@ class PythonSessionTest {
         var source = List.of(new SourceFile("bindings.bhash", fixture));
         assertDoesNotThrow(() -> ManagedEmitter.emit(source, Target.CLR));
         assertDoesNotThrow(() -> ManagedEmitter.emitForBrowser(source));
-        assertThrows(CompilationException.class, () -> ManagedEmitter.core(source));
+        assertTrue(ManagedEmitter.core(source).python());
         assertThrows(CompilationException.class, () -> new JvmCompiler().compile("construct.bhash", """
             आयात मानक.पाइथनवस्तु;
             फलन मुख्य() -> शून्य {

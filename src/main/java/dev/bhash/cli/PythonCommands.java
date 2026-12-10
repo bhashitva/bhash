@@ -16,7 +16,7 @@ public final class PythonCommands {
     private PythonCommands(){}
     public static int run(String[] args,Path launchDirectory,PrintStream out,PrintStream err) {
         try {
-            if(args.length<3||!Set.of("setup","doctor").contains(args[1]))throw new IOException("Usage: bhash python setup|doctor <project> [--target jvm|clr|wasm-browser] [--python PATH] [--offline --wheelhouse PATH] [--json]");
+            if(args.length<3||!Set.of("setup","doctor").contains(args[1]))throw new IOException("Usage: bhash python setup|doctor <project> [--target jvm|clr|native|wasm-browser] [--python PATH] [--offline --wheelhouse PATH] [--json]");
             String executable=null,target="jvm";boolean offline=false,json=false;Path wheels=null;
             var seen=new HashSet<String>();
             for(int i=3;i<args.length;i++) {
@@ -29,7 +29,7 @@ public final class PythonCommands {
                     else wheels=resolve(launchDirectory,value);
                 }else throw new IOException("Unknown or incomplete Python option: "+option);
             }
-            if(!Set.of("jvm","clr","wasm-browser").contains(target))throw new IOException("Python target must be jvm, clr or wasm-browser");
+            if(!Set.of("jvm","clr","native","wasm-browser").contains(target))throw new IOException("Python target must be jvm, clr, native or wasm-browser");
             boolean setup=args[1].equals("setup"),browser=target.equals("wasm-browser");
             if((offline||wheels!=null)&&!setup)throw new IOException("--offline and --wheelhouse are setup options");
             if(wheels!=null&&(!offline||!Files.isDirectory(wheels)))throw new IOException("--wheelhouse requires --offline and an existing wheel directory");
@@ -112,7 +112,7 @@ public final class PythonCommands {
         }
     }
     private static void stamp(Path environment,PythonRequirements requirements,boolean ready) throws IOException {
-        var value=new JsonObject();value.addProperty("managedBy","bhash-python");value.addProperty("ready",ready);value.add("requirements",requirements.desktop());write(environment.resolve(PythonRequirements.MARKER),value);
+        write(environment.resolve(PythonRequirements.MARKER),requirements.marker(ready));
     }
     private static void write(Path path,JsonObject value) throws IOException {
         if(Files.isSymbolicLink(path))throw new IOException("Python setup files must not be symbolic links");

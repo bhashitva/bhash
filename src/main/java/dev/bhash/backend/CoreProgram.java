@@ -10,7 +10,7 @@ import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTree;
 
 /** Target-independent checked core. No host-language expressions or identifiers. */
-public record CoreProgram(List<Function> functions, int entry, int entryArguments, List<ObjectType> classes, List<RuntimeType> runtimeTypes, List<CollectionType> collections, ObjectType exceptionType, StructuredTypes structuredTypes, List<StaticField> staticFields, List<ClassInitialization> initializations, boolean networking, boolean database, boolean postgresql, boolean server, boolean authentication) {
+public record CoreProgram(List<Function> functions, int entry, int entryArguments, List<ObjectType> classes, List<RuntimeType> runtimeTypes, List<CollectionType> collections, ObjectType exceptionType, StructuredTypes structuredTypes, List<StaticField> staticFields, List<ClassInitialization> initializations, boolean networking, boolean database, boolean postgresql, boolean server, boolean authentication, boolean python) {
     public List<ForeignCall> foreignCalls() {
         var calls=new ArrayList<ForeignCall>();
         for(var function:functions)foreignOperations(function.body(),value->{if(value instanceof ForeignCall call)calls.add(call);});
@@ -84,6 +84,8 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
     public record ForeignResult(Type payload,int descriptor,int success,int failure,int errorConstructor,int errorEnumLookup,int payloadEnumLookup,int unitConstructor,List<ForeignError> errors) {}
     public record ForeignCall(Type type,dev.bhash.ffi.ForeignDeclaration declaration,List<Expression> arguments,ForeignResult result,Source source) implements Expression {}
     public record ServerCall(Type type,int operation,List<Expression> arguments,int descriptor,Source source) implements Expression {}
+    public record PythonCall(Type type, String operation, List<Expression> arguments, List<Integer> specialKinds,
+                             int wrapper, int collection, Source source) implements Expression {}
     public record NetworkCall(Type type,int operation,List<Expression> arguments,int descriptor,Source source) implements Expression {}
     public record FoundationCall(Type type,int operation,List<Expression> arguments,int descriptor,Source source) implements Expression {}
     public enum FileOperation { SUPPORTED, EXISTS, READ_TEXT, WRITE_TEXT }
@@ -127,7 +129,7 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
         public Function(int id, Type result, List<Binding> parameters, Block body, Source source, int initialization){this(id,result,parameters,body,source,initialization,"");}
         public Function(int id, Type result, List<Binding> parameters, Block body, Source source){this(id,result,parameters,body,source,-1);}
     }
-    public sealed interface Expression permits ForeignClose, ForeignCall, DatabaseCall, ServerCall, NetworkCall, FoundationCall, StaticRead, Constant, Read, Unary, Binary, Call, TextCall, NumericCall, StructuredCall, FileCall, BufferCall, TimeCall, InputCall, Allocate, FieldRead, TypeOperation, Box, CollectionCall, NewCollection, IndexRead {
+    public sealed interface Expression permits PythonCall, ForeignClose, ForeignCall, DatabaseCall, ServerCall, NetworkCall, FoundationCall, StaticRead, Constant, Read, Unary, Binary, Call, TextCall, NumericCall, StructuredCall, FileCall, BufferCall, TimeCall, InputCall, Allocate, FieldRead, TypeOperation, Box, CollectionCall, NewCollection, IndexRead {
         Type type(); Source source();
     }
     public record Box(Expression value, Source source) implements Expression { public Type type(){return Type.ANY;} }
@@ -227,7 +229,7 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
         final Map<ManagedEmitter.Type,Integer> collectionIds=new IdentityHashMap<>();
         final List<CollectionType> collections=new ArrayList<>();
         StructuredTypes structuredTypes;
-        boolean networking, database, postgresql, server, authentication;
+        boolean networking, database, postgresql, server, authentication, python;
         boolean embedded;
         void ensureStructuredTypes(ParserRuleContext at)throws CompilationException{
             if(structuredTypes!=null)return;
@@ -270,8 +272,8 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
         int nextBinding;
         Builder(ManagedEmitter.Analysis analysis,List<ManagedEmitter.Function> checked,List<ManagedEmitter.ClassInfo> allClasses) throws CompilationException {
             a=analysis;exceptionClass=a.exceptionClass;
-            classes=allClasses.stream().filter(c->(c.declaration!=null || c.enumeration!=null) && !library(c.at())).toList();
-            types=allClasses.stream().filter(c->c.at()!=null && !library(c.at()) && (c.declaration!=null || c.contract!=null || c.enumeration!=null)).toList();
+            classes=allClasses.stream().filter(c->(c.declaration!=null || c.enumeration!=null) && (!library(c.at()) || c.opaquePython())).toList();
+            types=allClasses.stream().filter(c->c.at()!=null && (!library(c.at()) || c.opaquePython()) && (c.declaration!=null || c.contract!=null || c.enumeration!=null)).toList();
             for(var c:types)classIds.put(c,classIds.size());
             classIds.put(exceptionClass,-5);
             fields.put(exceptionClass.fields.values().iterator().next(),messageField);
@@ -291,6 +293,7 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
                     var field=new ObjectField(classIds.get(c),8+layout.size()*8,type(f.type(),f.declaration()),fieldEntry.getKey());
                     fields.put(f,field);layout.add(field);
                 }
+                if(c.opaquePython())layout.add(new ObjectField(classIds.get(c),8,Type.TEXT,"pythonValue"));
                 layouts.put(c,List.copyOf(layout));
                 for(var methods:c.methods.values())for(var f:methods){
                     if(f.foreign!=null && !f.foreign.close())continue;
@@ -363,6 +366,7 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
                 if(c.unionCase())displayName=originalName(c.parent.declaration.IDENTIFIER().getSymbol())+"."+((dev.bhash.frontend.LocatedToken)c.declaration.start).unionCaseName();
                 objectTypes.add(new ObjectType(classIds.get(c),displayName,this.layouts.get(c),tables.get(c).stream().map(ids::get).toList(),List.copyOf(itable),java.util.stream.Stream.concat(membership.stream().map(classIds::get),c.record()?java.util.stream.Stream.of(-4,-9):c.unionCase()?java.util.stream.Stream.of(-4,-10):java.util.stream.Stream.of(-4)).toList()));
                 for(var methods:c.methods.values())for(var f:methods){
+                    if (f.intrinsic != null) continue;
                     self=f.shared?null:new Binding(nextBinding++,Type.OBJECT);
                     if(f.foreign!=null){
                         if(f.foreign.close())result.add(new Function(ids.get(f),Type.VOID,List.of(self),new Block(List.of(new Evaluate(new ForeignClose(new Read(self,source(f.declaration)),source(f.declaration)))),List.of()),source(f.declaration)));
@@ -462,7 +466,7 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
             result.replaceAll(f->new Function(f.id(),f.result(),f.parameters(),f.body(),f.source(),f.initialization(),functionNames.getOrDefault(f.id(),"")));
             return new CoreProgram(List.copyOf(result),entry,entryArguments,List.copyOf(objectTypes),types.stream()
                 .map(c->new RuntimeType(classIds.get(c),c.spelling,c.isInterface())).toList(),List.copyOf(collections),new ObjectType(-5,"अपवाद",List.of(messageField,locationField),List.of(),
-                    Collections.nCopies(interfaceMethods.size(),-1),List.of(-5,-4)),structuredTypes,List.copyOf(statics.values()),classes.stream().filter(c->!c.record()).map(c->new ClassInitialization(classIds.get(c),classInitializers.get(c))).toList(),networking,database,postgresql,server,authentication);
+                    Collections.nCopies(interfaceMethods.size(),-1),List.of(-5,-4)),structuredTypes,List.copyOf(statics.values()),classes.stream().filter(c->!c.record()).map(c->new ClassInitialization(classIds.get(c),classInitializers.get(c))).toList(),networking,database,postgresql,server,authentication,python);
         }
         List<Export> exports(CoreProgram program, Map<String,String> names, List<NativeExports.Request> requests)
                 throws CompilationException {
@@ -700,8 +704,22 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
                 return new FoundationCall(type(f.result,at),op,arguments(args),f.result.collection!=null?collectionId(f.result,at):-1,source(at));
             }
             if(f.intrinsic!=null) {
-                if(f.intrinsic.startsWith("python"))
-                    throw new CompilationException(source(at)+": पाइथन बंधन स्थानीय JVM/CLR लक्ष्यों पर उपलब्ध हैं। — Python bindings require a local JVM or CLR target.");
+                if(f.intrinsic.startsWith("python")){
+                    if(embedded)throw new CompilationException(source(at)+": [BH9001] Python bindings require a native executable.");
+                    python=true;
+                    ensureStructuredTypes(at);
+                    var kinds=new ArrayList<Integer>();
+                    for(int i=0;i<f.parameters.size();i++){
+                        var parameter=f.parameters.get(i);
+                        int kind=parameter.object!=null && parameter.object.opaquePython()?9:0;
+                        if(f.intrinsic.startsWith("pythonBound") && i>=2)kind=i==2?10:11;
+                        kinds.add(kind);
+                    }
+                    int wrapper=f.result.object!=null && f.result.object.opaquePython()?classIds.get(f.result.object):-1;
+                    int collection=f.result.collection==null?-1:collectionId(f.result,at);
+                    return new PythonCall(type(f.result,at),f.intrinsic,checkedArguments(args,f.parameters),
+                        List.copyOf(kinds),wrapper,collection,source(at));
+                }
                 TimeOperation time=switch(f.intrinsic){case "stdNow"->TimeOperation.NOW;case "stdTimeRead"->TimeOperation.READ;
                     case "stdTimeWrite"->TimeOperation.WRITE;case "stdYear"->TimeOperation.YEAR;case "stdMonth"->TimeOperation.MONTH;case "stdDay"->TimeOperation.DAY;default->null;};
                 if(time!=null)return new TimeCall(type(f.result,at),time,arguments(args),source(at));

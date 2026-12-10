@@ -132,7 +132,7 @@ public final class Main {
         err.println("       java -jar bhash-compiler.jar parse <file.bhash>");
         err.println("       java -jar bhash-compiler.jar compile <file.bhash|project-directory|bhash.project> [-o <output>] [--target jvm|clr|wasm-browser|native] [--debug]");
         err.println("       java -jar bhash-compiler.jar run <file.bhash|project-directory|bhash.project> [--target jvm|clr|native] [--debug] [-- <program arguments...>]");
-        err.println("       java -jar bhash-compiler.jar python setup|doctor <project> [--target jvm|clr|wasm-browser] [--python PATH] [--offline --wheelhouse PATH] [--json]");
+        err.println("       java -jar bhash-compiler.jar python setup|doctor <project> [--target jvm|clr|native|wasm-browser] [--python PATH] [--offline --wheelhouse PATH] [--json]");
         err.println("       java -jar bhash-compiler.jar deps lock|restore|verify <project> [--offline]");
         err.println("       java -jar bhash-compiler.jar package search|info|add|update|pack|publish ... (see docs/package-distribution.en.md)");
         err.println("       java -jar bhash-compiler.jar ffi prepare <manifest>|--builtin compression -o <new-directory>");

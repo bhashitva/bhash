@@ -22,15 +22,19 @@ def run(*command, env=None):
 
 def compile_program(args, source, output):
     destination = output.with_suffix(".jar") if args.target == "jvm" else output
+    if args.target == "native" and os.name == "nt":
+        destination = output.with_suffix(".exe")
     environment = {**os.environ, "BHASH_DOTNET": args.dotnet} if args.target == "clr" else None
     run(args.java, "-Dfile.encoding=UTF-8", "-jar", str(args.jar), "compile",
         str(source), "--target", args.target, "-o", str(destination), env=environment)
+    if args.target == "native":
+        return [str(destination)]
     return ([args.java, "-Dfile.encoding=UTF-8", "-jar", str(destination)] if args.target == "jvm"
             else [args.dotnet, str(destination / "BhashProgram.dll")])
 
 
 def target_arguments(parser):
-    parser.add_argument("--target", choices=("jvm", "clr"), default="jvm")
+    parser.add_argument("--target", choices=("jvm", "clr", "native"), default="jvm")
     parser.add_argument("--dotnet", default=os.environ.get("BHASH_DOTNET", "dotnet"))
 
 
