@@ -155,6 +155,7 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
 
     static final class Analysis {
         ClassInfo exceptionClass;
+        final Set<ClassInfo> sourceTypes = Collections.newSetFromMap(new IdentityHashMap<>());
         final Map<org.antlr.v4.runtime.tree.ParseTree, Expr> expressions = new IdentityHashMap<>();
         final Map<ParserRuleContext, Binding> bindings = new IdentityHashMap<>();
         final Map<PrimaryContext, Binding> reads = new IdentityHashMap<>();
@@ -339,6 +340,8 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
                 var found=classes.get(name);
                 if (found==null) throw error(at,"Unknown type: "+value.getText());
                 if (value.typeArguments()!=null) throw error(at,"Type does not accept type arguments: "+value.getText());
+                if (analysis != null && !StandardLibrary.SOURCE_NAME.equals(LocatedToken.source(at.getStart(), "")))
+                    analysis.sourceTypes.add(found);
                 result=found.type;
             }
         }

@@ -272,8 +272,12 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
         int nextBinding;
         Builder(ManagedEmitter.Analysis analysis,List<ManagedEmitter.Function> checked,List<ManagedEmitter.ClassInfo> allClasses) throws CompilationException {
             a=analysis;exceptionClass=a.exceptionClass;
-            classes=allClasses.stream().filter(c->(c.declaration!=null || c.enumeration!=null) && (!library(c.at()) || c.opaquePython())).toList();
-            types=allClasses.stream().filter(c->c.at()!=null && (!library(c.at()) || c.opaquePython()) && (c.declaration!=null || c.contract!=null || c.enumeration!=null)).toList();
+            boolean usesPython = a.sourceTypes.stream().anyMatch(ManagedEmitter.ClassInfo::opaquePython)
+                || a.calls.entrySet().stream().anyMatch(call -> !library(call.getKey())
+                    && call.getValue().intrinsic != null && call.getValue().intrinsic.startsWith("python"));
+            types = allClasses.stream().filter(c -> c.at() != null
+                && (!library(c.at()) || (usesPython && c.opaquePython()))).toList();
+            classes = types.stream().filter(c -> !c.isInterface()).toList();
             for(var c:types)classIds.put(c,classIds.size());
             classIds.put(exceptionClass,-5);
             fields.put(exceptionClass.fields.values().iterator().next(),messageField);
