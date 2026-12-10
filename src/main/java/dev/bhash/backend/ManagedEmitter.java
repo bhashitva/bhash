@@ -6,6 +6,7 @@ import dev.bhash.frontend.SourceFile;
 import dev.bhash.frontend.LocatedToken;
 import dev.bhash.parser.BhashBaseVisitor;
 import dev.bhash.parser.BhashParser.*;
+import dev.bhash.stdlib.StandardLibrary;
 import java.math.BigInteger;
 import java.util.*;
 import org.antlr.v4.runtime.ParserRuleContext;
