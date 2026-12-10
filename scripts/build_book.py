@@ -220,13 +220,22 @@ class Book:
         if media_type in {"image/png", "image/jpeg", "image/gif", "image/webp"}:
             data = base64.b64encode(self.files[source]).decode("ascii")
             return f'<img src="data:{media_type};base64,{data}" alt="{escape(source)}">'
-        if source.endswith(".jar") and source in self.companion_paths:
+        def binary_reference():
+            if source not in self.companion_paths:
+                raise ValueError(f"Binary reference is missing from the companion: {source}")
             digest = hashlib.sha256(self.files[source]).hexdigest()
-            return ("<p>यह JAR फ़ाइल ऑफ़लाइन ZIP में मूल रूप में है।</p>"
+            label = ("यह बाइनरी फ़ाइल ऑफ़लाइन ZIP में मूल रूप में है।" if self.language == "hi" else
+                     "This binary file is included unchanged in the offline ZIP.")
+            return (f"<p>{label}</p>"
                     f"<p>SHA-256 <code>{digest}</code></p>")
-        text = self.files[source].decode("utf-8-sig")
+        if source.endswith(".jar"):
+            return binary_reference()
+        try:
+            text = self.files[source].decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return binary_reference()
         if "\0" in text:
-            raise ValueError(f"Cannot print binary reference {source}")
+            return binary_reference()
         return f'<pre class="source-listing"><code>{escape(text)}</code></pre>'
 
     def document(self, body, output, title):
