@@ -24,7 +24,7 @@ import mistune
 ROOT = Path(__file__).resolve().parents[1]
 GITHUB = "https://github.com/bhashitva/bhash"
 CONTENTS = "book/README.md"
-TREES = ("book", "docs", "examples", "lessons", "tutorial", "deploy", "packages", "editors/jupyter",
+TREES = ("book", "docs", "examples", "lessons", "tutorial", "deploy", "packages", "classroom-downloads", "editors/jupyter",
          "editors/vscode", "licenses", "src/main/resources/dev/bhash/stdlib",
          "src/test/resources/sqlserver", "src/test/resources/python")
 FILES = ("README.md", "SUPPORT.md", "LICENSING.md", "LICENSE", "NOTICE",
