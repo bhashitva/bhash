@@ -2,7 +2,7 @@
 
 [हिन्दी संस्करण](native-collections-hi.md)
 
-The experimental Linux x86-64 / LLVM 18 target now supports Bhash arrays, growable
+The LLVM 18 native target supports Bhash arrays, growable
 lists, insertion-ordered hash maps, and `प्रत्येक` iteration. Applications run
 without JVM or .NET. Java and LLVM remain build-time requirements.
 

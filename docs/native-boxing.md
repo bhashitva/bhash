@@ -4,7 +4,7 @@
 
 # Native universal-value boxing and unboxing
 
-The experimental Linux x86-64 / LLVM 18 backend supports `सर्ववस्तु` containing
+The LLVM 18 native backend supports `सर्ववस्तु` containing
 `पूर्णांक` (signed 64-bit integer), `तार्किक` (boolean), `पाठ` (text), ordinary
 class/interface references, and `रिक्त`. Compiled applications require neither
 JVM nor .NET. The compiler still requires Java and LLVM.

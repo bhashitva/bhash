@@ -3,7 +3,7 @@
 [हिन्दी संस्करण](collections-hi.md)
 
 These features share one type checker and the same behavior on JVM, .NET CLR and
-browser .NET WebAssembly. The experimental Linux native target also supports
+browser .NET WebAssembly. The desktop native target also supports
 the [integer, boolean, text and reference subset](native-collections.md). `प्रत्येक` and `में` are new reserved keywords.
 `सरणी`, `सूची` and `मानचित्र` are predeclared generic type names; user types and
 import aliases cannot replace them. Generic type parameters can shadow type names.

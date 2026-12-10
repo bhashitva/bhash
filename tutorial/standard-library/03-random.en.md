@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](03-random.md)
 
-This entire module is also available on the experimental native Linux x86-64 target. See [native behavior, errors and cross-target validation](../../docs/native-math-random.en.md).
+This entire module is also available on the supported desktop native target. See [native behavior, errors and cross-target validation](../../docs/native-math-random.en.md).
 
 These functions use the SplitMix64 pseudorandom sequence. They are useful for games and simulations, not passwords, security tokens or cryptography. Seeding changes the library state of the entire running program. The same seed and sequence of calls produce the same sequence on JVM, CLR and the browser.
 

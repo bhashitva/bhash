@@ -2,7 +2,7 @@
 
 [हिन्दी संस्करण](native-exceptions-hi.md)
 
-The experimental Linux x86-64 / LLVM 18 target supports `प्रयास` (try), ordered
+The LLVM 18 native target supports `प्रयास` (try), ordered
 `पकड़ो` (catch) handlers, `अंततः` (finally), `फेंको` (throw/rethrow), the built-in
 `अपवाद`, and custom exception subclasses. Applications still require neither JVM
 nor .NET. Java and LLVM are compiler/build dependencies only.

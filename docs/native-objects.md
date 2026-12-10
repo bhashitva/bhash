@@ -2,7 +2,7 @@
 
 [हिन्दी संस्करण](native-objects-hi.md)
 
-The experimental Linux x86-64 / LLVM 18 backend now supports ordinary Bhash class
+The LLVM 18 native backend supports ordinary Bhash class
 instances on the automatically collected heap. This extends [native text](native-text.md)
 and preserves the [approved collector design](native-compilation-design.md).
 Applications require neither JVM nor .NET; the compiler still uses Java and LLVM.

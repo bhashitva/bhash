@@ -2,7 +2,7 @@
 
 [English edition](native-json-text.en.md)
 
-प्रायोगिक Linux x86-64 / LLVM 18 target पर `पाठ्य.बाँटो`, `पाठ्य.जोड़ो`,
+LLVM 18 मूल-मशीन target पर `पाठ्य.बाँटो`, `पाठ्य.जोड़ो`,
 `जेसन.पढ़ो` और `जेसन.पाठबनाओ` उपलब्ध हैं। Applications को JVM या .NET की
 आवश्यकता नहीं है। मौजूदा [मानक संहिता contracts](standard-library-hi.md#json-data-model)
 और [native profile](native-compilation-design-hi.md) लागू हैं।
