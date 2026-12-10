@@ -444,13 +444,14 @@ def main():
     parser.add_argument("--output", default=ROOT / "target/book", type=Path)
     parser.add_argument("--browser-channel", help="Use an installed Chromium channel, e.g. msedge")
     args = parser.parse_args()
+    revision = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
+    files = snapshot(revision)
     if args.version is None:
-        from sync_release_docs import compiler_version
-        args.version = compiler_version()
+        from sync_release_docs import release_versions
+        args.version = release_versions(files["DOWNLOADS.md"].decode("utf-8-sig"))["compiler"]["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", args.version):
         parser.error("--version must use MAJOR.MINOR.PATCH")
-    revision = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
-    book = Book(snapshot(revision), revision, args.version, args.language)
+    book = Book(files, revision, args.version, args.language)
     font_files = assets(args.font_package, book.files["book/print.css"])
     companion = book.companion() | font_files
     pages = ["index.html", *(name[:-3] + ".html" for name in book.companion_paths if name.endswith(".md"))]
