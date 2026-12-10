@@ -23,7 +23,7 @@ typedef char py_char;
 #define py_env(x) getenv(x)
 #endif
 #define PY_PATH 32768
-#define PY_LIMIT (32u * 1024u * 1024u)
+#define PY_JSON_LIMIT (4u * 1024u * 1024u)
 #define PY_BINARY_LIMIT (8u * 1024u * 1024u)
 
 static int py_separator(py_char c) {
@@ -253,6 +253,7 @@ static int py_transfer(unsigned char *buffer,size_t length,int writing,uint64_t 
     if(!event)return 0;
     int ok=1;
     while(length){
+        if(py_now()>=deadline){ok=0;break;}
         OVERLAPPED request={0};request.hEvent=event;
         ResetEvent(event);
         DWORD count=0,chunk=(DWORD)(length>65536?65536:length);
@@ -351,7 +352,7 @@ static int py_transfer(unsigned char *buffer,size_t length,int writing,uint64_t 
 #endif
 
 static int py_failed;
-static unsigned char *py_exchange(void *request,uint32_t *length,const void *location) {
+static unsigned char *py_exchange(void *request,void *binary,uint32_t *length,const void *location) {
     if(py_failed)runtime_error(location,"Python session is closed");
     uint64_t timeout=30000;
     const char *setting=getenv("BHASH_PYTHON_TIMEOUT_MS");
@@ -371,13 +372,15 @@ static unsigned char *py_exchange(void *request,uint32_t *length,const void *loc
         if(!py_start(path,managed))runtime_error(location,"Cannot start the CPython worker.");
     }
     uint64_t deadline=py_now()+timeout;
-    uint32_t size=(uint32_t)text_length(request);
-    unsigned char header[]={(unsigned char)size,(unsigned char)(size>>8),(unsigned char)(size>>16),(unsigned char)(size>>24)};
+    uint32_t size=(uint32_t)text_length(request),binary_size=(uint32_t)text_length(binary);
+    unsigned char header[]={(unsigned char)size,(unsigned char)(size>>8),(unsigned char)(size>>16),(unsigned char)(size>>24),
+        (unsigned char)binary_size,(unsigned char)(binary_size>>8),(unsigned char)(binary_size>>16),(unsigned char)(binary_size>>24)};
     if(py_transfer(header,sizeof header,1,deadline)
             && py_transfer(text_data(request),size,1,deadline)
-            && py_transfer(header,sizeof header,0,deadline)){
+            && py_transfer(text_data(binary),binary_size,1,deadline)
+            && py_transfer(header,4,0,deadline)){
         *length=py_u32(header);
-        if(*length && *length<=PY_LIMIT){
+        if(*length && *length<=PY_BINARY_LIMIT+17u){
             unsigned char *body=malloc(*length);
             if(body && py_transfer(body,*length,0,deadline))return body;
             free(body);
@@ -403,49 +406,70 @@ static bh_collection *py_collection(void *pointer,uint64_t kind,const void *loca
     return collection;
 }
 
-static void py_numeric_array(json_writer *writer,void *value,uint64_t *budget) {
+/* The supported native targets store int64 and binary64 little-endian. Copy
+   from a rooted array after reserving capacity so its storage is never borrowed
+   across a collection. */
+static void py_array_bytes(data_buffer *binary,void **array) {
+    uint64_t length=((bh_collection *)*array)->size*8;
+    buffer_reserve(binary,length,length);
+    if(length)memcpy(text_data(binary->slots[0])+binary->size,((bh_collection *)*array)->data,(size_t)length);
+    binary->size+=length;
+    binary->units+=length;
+}
+
+static void py_numeric_array(json_writer *writer,data_buffer *binary,void *value) {
     const void *location=writer->location;
-    bh_collection *outer=py_collection(value,BH_ARRAY,location);
+    void *slots[2]={value,NULL};bh_root_frame roots_frame;bh_roots_push(&roots_frame,slots,2);
+    bh_collection *outer=py_collection(slots[0],BH_ARRAY,location);
     const bh_collection_info *info=outer->info;
     int matrix=info->element!=NULL;
     uint64_t kind=matrix?info->element->value_kind:info->value_kind;
     if((kind!=BH_INT && kind!=BH_REAL) || (matrix && info->element->element))
         runtime_error(location,"Expected the declared numeric array type");
-    uint64_t elements=outer->size;
+    uint64_t rows=outer->size,columns=0,elements=rows;
     if(matrix){
-        if(outer->size>PY_BINARY_LIMIT/8)runtime_error(location,"Python matrix dimension limit exceeded");
-        uint64_t columns=0;
-        for(uint64_t row=0;row<outer->size;++row){
+        if(rows>PY_BINARY_LIMIT/8)runtime_error(location,"Python matrix dimension limit exceeded");
+        for(uint64_t row=0;row<rows;++row){
             bh_collection *child=py_collection(bits_pointer(outer->data[row]),BH_ARRAY,location);
             if(child->info!=info->element || (row>0 && columns!=child->size))
                 runtime_error(location,"Expected a rectangular Python matrix");
             columns=child->size;
         }
-        if(columns && outer->size>(PY_BINARY_LIMIT/8)/columns)
+        if(columns && rows>(PY_BINARY_LIMIT/8)/columns)
             runtime_error(location,"Python matrix exceeds the binary limit");
-        elements=outer->size*columns;
+        elements=rows*columns;
     }
-    if(elements>*budget)runtime_error(location,"Python binary arguments exceed the limit");
-    *budget-=elements;
-    const char *tag=matrix?(kind==BH_INT?"[\"int64_matrix\",":"[\"float64_matrix\",")
-                          :(kind==BH_INT?"[\"int64_array\",":"[\"float64_array\",");
-    buffer_bytes(&writer->buffer,tag,strlen(tag),strlen(tag));
-    json_write_value(writer,BH_REFERENCE,pointer_bits(value),0);
-    buffer_bytes(&writer->buffer,"]",1,1);
+    if(elements>(PY_BINARY_LIMIT-binary->size)/8)
+        runtime_error(location,"Python binary arguments exceed the limit");
+    const char *tag=matrix?(kind==BH_INT?"int64_matrix":"float64_matrix")
+                          :(kind==BH_INT?"int64_array":"float64_array");
+    char description[128];
+    int count=matrix?snprintf(description,sizeof description,"[\"%s\",[%llu,%llu],%llu]",tag,
+                    (unsigned long long)rows,(unsigned long long)columns,(unsigned long long)binary->size)
+                    :snprintf(description,sizeof description,"[\"%s\",%llu,%llu]",tag,
+                    (unsigned long long)rows,(unsigned long long)binary->size);
+    if(count<0 || (size_t)count>=sizeof description)runtime_error(location,"Invalid Python array descriptor");
+    buffer_bytes(&writer->buffer,description,(size_t)count,(size_t)count);
+    if(matrix){
+        for(uint64_t row=0;row<rows;++row){
+            slots[1]=bits_pointer(((bh_collection *)slots[0])->data[row]);
+            py_array_bytes(binary,&slots[1]);
+        }
+    }else py_array_bytes(binary,&slots[0]);
+    bh_roots_pop(&roots_frame);
 }
 
-static void py_argument(json_writer *writer,unsigned kind,uint64_t value) {
+static void py_argument(json_writer *writer,data_buffer *binary,unsigned kind,uint64_t value) {
     const void *location=writer->location;
     if(kind==9){
         json_write_string(writer,py_payload(bits_pointer(value),location));
     }else if(kind==10 || kind==11){
         bh_collection *list=py_collection(bits_pointer(value),BH_LIST,location);
-        uint64_t budget=PY_BINARY_LIMIT/8;
         buffer_bytes(&writer->buffer,"[",1,1);
         for(uint64_t i=0;i<list->size;++i){
             if(i)buffer_bytes(&writer->buffer,",",1,1);
             if(kind==10)json_write_string(writer,py_payload(bits_pointer(list->data[i]),location));
-            else py_numeric_array(writer,bits_pointer(list->data[i]),&budget);
+            else py_numeric_array(writer,binary,bits_pointer(list->data[i]));
         }
         buffer_bytes(&writer->buffer,"]",1,1);
     }else{
@@ -491,24 +515,27 @@ uint64_t bh_python_call(void *op,uint64_t a,uint64_t b,uint64_t c,uint64_t d,uin
         if(!box_payload(bits_pointer(a)))return 0;
         if(py_failed){bh_reference_store(bits_pointer(a),8,NULL);return 0;}
     }
-    void *slots[3]={NULL,NULL,NULL};
-    bh_root_frame frame;bh_roots_push(&frame,slots,3);
+    void *slots[4]={NULL,NULL,NULL,NULL};
+    bh_root_frame frame;bh_roots_push(&frame,slots,4);
+    data_buffer binary;
+    buffer_init(&binary,PY_BINARY_LIMIT,"Python binary arguments exceed the limit",location);
     json_writer writer={0};writer.location=location;
-    buffer_init(&writer.buffer,PY_LIMIT,"Python request exceeds the frame limit",location);
+    buffer_init(&writer.buffer,PY_JSON_LIMIT,"Python request exceeds the frame limit",location);
     bh_roots_push(&writer.frame,writer.active,65);
     buffer_bytes(&writer.buffer,"[",1,1);
     json_write_string(&writer,op);
     buffer_bytes(&writer.buffer,",[",2,2);
     for(uint32_t i=0;i<count;++i){
         if(i)buffer_bytes(&writer.buffer,",",1,1);
-        py_argument(&writer,(kinds>>(4*i))&15,arguments[i]);
+        py_argument(&writer,&binary,(kinds>>(4*i))&15,arguments[i]);
     }
     buffer_bytes(&writer.buffer,"]]",2,2);
     bh_roots_pop(&writer.frame);
     slots[0]=buffer_finish(&writer.buffer);
-    if(text_length(slots[0])>PY_LIMIT)runtime_error(location,"Python request exceeds the frame limit");
+    if(text_length(slots[0])>PY_JSON_LIMIT)runtime_error(location,"Python request exceeds the frame limit");
+    slots[3]=buffer_finish(&binary);
     uint32_t length=0;
-    unsigned char *response=py_exchange(slots[0],&length,location);
+    unsigned char *response=py_exchange(slots[0],slots[3],&length,location);
     bh_cleanup cleanup={cleanups,response,free};cleanups=&cleanup;
     unsigned status=response[0];
     unsigned char *body=response+1;--length;

@@ -7,7 +7,7 @@ Only the adapter and the executable see host-side binding and handle wrappers.
 import secrets
 import struct
 
-NATIVE_LIMIT = 32 * 1024 * 1024
+NATIVE_LIMIT = 4 * MAX_FRAME
 
 _NATIVE_BOUND_RESULTS = {
     "Handle": "handle", "Json": "json", "Number": "number",
@@ -131,8 +131,7 @@ class NativePython:
             raise ValueError("Python object has been released")
         return handle
 
-    def dispatch(self, op, args):
-        binary = bytearray()
+    def dispatch(self, op, args, binary):
         if op == "pythonDeclare":
             native_declaration(args[0])
             return args[0].encode("utf-8")
@@ -169,30 +168,11 @@ class NativePython:
                 elif kind == "json":
                     item = {"value": item, **({"shape": shape} if shape is not None else {})}
                 else:
-                    actual, data = item
+                    actual, dimensions, offset = item
                     if actual != kind:
                         raise ValueError("Expected the declared numeric array type")
-                    matrix = kind.endswith("_matrix")
-                    if matrix:
-                        columns = len(data[0]) if data else 0
-                        if any(type(row) is not list or len(row) != columns for row in data):
-                            raise ValueError("Expected a rectangular Python matrix")
-                        length = matrix_shape([len(data), columns])
-                        if len(binary) + length * 8 > MAX_BINARY:
-                            raise ValueError("Python binary arguments exceed the limit")
-                        elements = (element for row in data for element in row)
-                        dimensions = {"shape": [len(data), columns]}
-                    else:
-                        length = len(data)
-                        if len(binary) + length * 8 > MAX_BINARY:
-                            raise ValueError("Python binary arguments exceed the limit")
-                        elements, dimensions = iter(data), {"length": length}
-                    dtype = ARRAY_TYPES[kind]
-                    offset = len(binary)
-                    formatter = struct.Struct("<q" if dtype == "int64" else "<d")
-                    for element in elements:
-                        binary.extend(formatter.pack(element))
-                    item = {"array": {"dtype": dtype, "offset": offset, **dimensions}}
+                    shape = {"shape": dimensions} if kind.endswith("_matrix") else {"length": dimensions}
+                    item = {"array": {"dtype": ARRAY_TYPES[kind], "offset": offset, **shape}}
                 if name:
                     request["kwargs"][name] = item
                 else:
@@ -248,17 +228,21 @@ def serve_native(requirements):
                 environment_report(requirements)
             except Exception as error:
                 startup_error = str(error)
-        while size := requests.read(4):
-            if len(size) != 4 or (length := int.from_bytes(size, "little")) > NATIVE_LIMIT:
+        while sizes := requests.read(8):
+            if len(sizes) != 8:
+                return
+            length, binary_length = struct.unpack("<II", sizes)
+            if length > NATIVE_LIMIT or binary_length > MAX_BINARY:
                 return
             payload = requests.read(length)
-            if len(payload) != length:
+            binary = requests.read(binary_length)
+            if len(payload) != length or len(binary) != binary_length:
                 return
             try:
                 if startup_error is not None:
                     raise ValueError(startup_error)
                 op, args = native_json(payload)
-                body = b"\0" + worker.dispatch(op, args)
+                body = b"\0" + worker.dispatch(op, args, binary)
             except Exception as error:
                 body = b"\1" + str(error)[:2048].encode("utf-8", "replace")
             responses.write(struct.pack("<I", len(body)))
