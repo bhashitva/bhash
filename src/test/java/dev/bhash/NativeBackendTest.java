@@ -420,6 +420,43 @@ class NativeBackendTest {
         var result=numericExact(source.toString());assertEquals(0,result.exit());
         assertFalse(result.out().contains("अपवाद गायब"));
     }
+    @Test void decimalTextUsesTheSameRenderingOnAllDesktopTargets() throws Exception {
+        requireNumericTargets();
+        var result=numericExact("""
+            फलन दिखाओ(संख्या: दशमलव) -> शून्य {
+                लिखो(संख्या, परिवर्तित<पाठ>(संख्या), मानक.जेसन.पाठबनाओ(संख्या));
+            }
+            फलन मुख्य() -> शून्य {
+                दिखाओ(100000000000000000000000.0);
+                दिखाओ(-0.0);
+                दिखाओ(0.001);
+                दिखाओ(0.0001);
+                दिखाओ(9999999.0);
+                दिखाओ(10000000.0);
+                स्थिर ब: बाइटबफ़र = नया बाइटबफ़र(8);
+                ब.पूर्णांकलिखो(0, 1, सत्य);
+                दिखाओ(ब.दशमलवपढ़ो(0, सत्य));
+                ब.पूर्णांकलिखो(0, 9218868437227405311, सत्य);
+                दिखाओ(ब.दशमलवपढ़ो(0, सत्य));
+                लिखो(0.0 / 0.0, 1.0 / 0.0, -1.0 / 0.0);
+                मान अंक: पूर्णांक = 12345;
+                मान क्रम: पूर्णांक = 0;
+                जबतक (क्रम < 1024) {
+                    अंक = अंक * 6364136223846793005 + 1442695040888963407;
+                    यदि ((अंक & 9218868437227405312) != 9218868437227405312) {
+                        ब.पूर्णांकलिखो(0, अंक, सत्य);
+                        दिखाओ(ब.दशमलवपढ़ो(0, सत्य));
+                    }
+                    क्रम = क्रम + 1;
+                }
+            }
+            """);
+        assertEquals(0,result.exit(),result.err());
+        assertTrue(result.out().startsWith("१.०E२३ 1.0E23 1.0E23\n-०.० -0.0 -0.0\n"),result.out());
+        assertTrue(result.out().contains("४.९E-३२४ 4.9E-324 4.9E-324\n"),result.out());
+        assertEquals(0L,stats(result).get("live"));
+    }
+
     @Test void nativeTranscendentalsMatchManagedTargetsWithinFourUlps()throws Exception{
         requireNumericTargets();
         var source="""

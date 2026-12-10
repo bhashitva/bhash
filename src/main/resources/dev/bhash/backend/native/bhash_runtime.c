@@ -645,13 +645,11 @@ void *bh_text_real(double value, const void *location) {
     /* Find the shortest correctly rounded significant-digit representation that
        parses to the original bits. Two significant digits in exponent notation
        retain the Bhash/Java presentation of very small values. */
-    for (int digits = 1; digits <= 17; ++digits) {
+    int first_precision = magnitude < 0.001 || magnitude >= 10000000.0 ? 2 : 1;
+    for (int digits = first_precision; digits <= 17; ++digits) {
         int n = snprintf(raw, sizeof raw, "%.*g", digits, magnitude);
         if (n < 0 || (size_t)n >= sizeof raw) fatal("आंतरिक दशमलव प्रारूप सीमा।");
-        if (strtod(raw, NULL) == magnitude) {
-            if (digits == 1 && strchr(raw, 'e')) continue;
-            break;
-        }
+        if (strtod(raw, NULL) == magnitude) break;
     }
     char *exponent_at = strchr(raw, 'e'); int exponent = exponent_at ? atoi(exponent_at + 1) : 0;
     if (exponent_at) *exponent_at = 0;

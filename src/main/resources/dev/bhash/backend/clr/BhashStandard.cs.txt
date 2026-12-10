@@ -192,7 +192,7 @@ internal static class BhashStandard {
             if(depth>64)throw failure("जेसन की गहराई सीमा पार हो गई।");
             if(x==null){add("null");return;}if(x is string s){text(s);return;}if(x is bool b){add(b?"true":"false");return;}
             if(x is long||x is int||x is byte){add(Convert.ToString(x,CultureInfo.InvariantCulture));return;}
-            if(x is double d){finite(d);string number=d.ToString("R",CultureInfo.InvariantCulture);if(!number.Contains('.')&&!number.Contains('E')&&!number.Contains('e'))number+=".0";add(number);return;}
+            if(x is double d){finite(d);add(BhashRuntime.realText(d));return;}
             if(!active.Add(x))throw failure("चक्रीय संग्रह को जेसन में नहीं लिख सकते।");
             try {
                 if(x is JsonSequence sequence){add("[");bool first=true;foreach(object item in sequence.jsonValues()){if(!first)add(",");first=false;value(item,depth+1);}add("]");return;}

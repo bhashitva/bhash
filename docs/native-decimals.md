@@ -2,7 +2,7 @@
 
 [English edition](native-decimals.en.md)
 
-प्रायोगिक Linux x86-64 / LLVM 18 लक्ष्य अब `दशमलव` को सीधे मशीन के IEEE 754
+नेटिव LLVM लक्ष्य अब `दशमलव` को सीधे मशीन के IEEE 754
 binary64 मान के रूप में संकलित करता है। अनुप्रयोग को JVM या .NET की आवश्यकता नहीं
 है। Java और LLVM केवल compiler/build के लिए आवश्यक हैं।
 
@@ -60,6 +60,8 @@ inheritance, virtual/interface calls और `अंततः` से होक�
 - `दशमलव → पाठ`: ASCII digits के साथ round-trip presentation। `लिखो` संख्याओं
   को देवनागरी digits में प्रस्तुत करता है; पाठ को वैसा ही लिखता है।
 
+<a id="स्वरूपण-formatting"></a>
+
 ## स्वरूपण (Formatting)
 
 ```bhash
@@ -78,17 +80,14 @@ inheritance, virtual/interface calls और `अंततः` से होक�
 से round किया जाता है; infinity, NaN और invalid places पर catchable अपवाद है।
 ऋणात्मक शून्य का sign बचता है। अधिकतम finite binary64 भी स्वरूपित हो सकता है।
 
-सामान्य `लिखो` और `परिवर्तित<पाठ>` fractional `.0` बचाते हैं और decimal exponent
--3 से 6 के बाहर `E` notation देते हैं, जैसे `1.0E7`। NaN और infinities की spelling
-`NaN`, `Infinity`, `-Infinity` है। Native runtime significant-digit candidates को
-C `snprintf` और `strtod` से round-trip जाँचकर चुनता है; फिर Bhash presentation
-लगाता है। यह कोई `%.6f` truncation नहीं है। पुराने Java formatter या CLR formatter
-के साथ कुछ दुर्लभ अंतिम digits अलग हो सकते हैं, जबकि वही binary64 वापस मिलता है।
-इस presentation को exact cross-target serialization format न मानें। Fixed formatting
-के नियम और उसके finite-value परिणाम target-independent हैं। Runtime process का
-प्रारंभिक C locale और rounding mode रखता है; supported native Bhash profile इन्हें
-बदलने का कोई API नहीं देता। भविष्य की foreign interoperability को इन contracts का
-ध्यान रखना होगा।
+JVM, CLR और नेटिव `लिखो`, `परिवर्तित<पाठ>` और सीमित JSON संख्याओं के लिए
+समान दशमलव प्रारूप उपयोग करते हैं। सटीक binary64 मान से शुरू करके हर सार्थक अंक
+सीमा पर निकटतम दशमलव चुनें। बराबरी पर सम अंक चुनें। पुनर्पाठ में वही binary64
+देने वाला पहला मान उपयोग करें। निश्चित प्रारूप में एक और वैज्ञानिक प्रारूप में दो
+सार्थक अंकों से आरंभ करें। दशमलव घात −3 से 6 तक निश्चित प्रारूप और बाकी घातों
+के लिए `E` उपयोग करें। दोनों में दशमलव बिंदु के बाद कम से कम एक अंक रखें।
+उदाहरण `1.0E23`, `4.9E-324` और `-0.0` हैं। कंसोल और पाठ रूपांतरण में
+`NaN`, `Infinity` और `-Infinity` भी उपलब्ध हैं।
 
 ## सर्ववस्तु और संग्रह (Boxing and collections)
 
