@@ -113,7 +113,7 @@ Read the [current online edition](book/README.en.md). Current PDF/ZIP exports fo
 
 ## Hindi programming book
 
-Read the [current online Hindi edition](https://bhashitva.github.io/bhash/book/README.html). Current PDF/ZIP exports follow the compiler version and are attached to its release with a shared documentation checksum manifest; earlier independently numbered editions remain below.
+Read the [book guide](book/README.en.md) for links to both language editions. Current PDF/ZIP exports follow the compiler version and are attached to its release with a shared documentation checksum manifest; earlier independently numbered editions remain below.
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |

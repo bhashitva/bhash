@@ -22,7 +22,7 @@
       "en": "English programming book",
       "anchor": "english-programming-book",
       "hi": "अंग्रेज़ी प्रोग्रामिंग पुस्तक",
-      "description": "[वर्तमान अंग्रेज़ी संस्करण](https://bhashitva.github.io/bhash/book/README.en.html) पढ़ें। वर्तमान PDF/ZIP संकलक का संस्करण लेते हैं और साझा दस्तावेज़ checksum manifest के साथ उसी रिलीज़ में हैं; पुराने स्वतंत्र क्रमांक वाले संस्करण नीचे सुरक्षित हैं।"
+      "description": "दोनों भाषा संस्करणों के लिंक के लिए [पुस्तक की मार्गदर्शिका](book/README.md) पढ़ें। वर्तमान PDF/ZIP संकलक का संस्करण लेते हैं और साझा दस्तावेज़ checksum manifest के साथ उसी रिलीज़ में हैं; पुराने स्वतंत्र क्रमांक वाले संस्करण नीचे सुरक्षित हैं।"
     },
     {
       "en": "Hindi programming book",
