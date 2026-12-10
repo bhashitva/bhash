@@ -201,7 +201,7 @@ final class BhashStandard {
             if(x instanceof String s){string(s);return;}
             if(x instanceof Boolean b){add(b?"true":"false");return;}
             if(x instanceof Long||x instanceof Integer||x instanceof Short){add(x.toString());return;}
-            if(x instanceof Double d){finite(d);String s=Double.toString(d);if(!s.contains(".")&&!s.contains("E")&&!s.contains("e"))s+=".0";add(s);return;}
+            if(x instanceof Double d){finite(d);add(BhashRuntime.realText(d));return;}
             if(!active.add(x))throw failure("चक्रीय संग्रह को जेसन में नहीं लिख सकते।");
             try {
                 if(x instanceof BhashRuntime.BSeq<?> sequence) {

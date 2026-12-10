@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](native-decimals.md)
 
-The experimental Linux x86-64 / LLVM 18 target compiles `दशमलव` directly as a machine IEEE 754 binary64 value. Applications need neither JVM nor .NET. Java and LLVM are needed only for the compiler/build.
+The native LLVM target compiles `दशमलव` directly as a machine IEEE 754 binary64 value. Applications need neither JVM nor .NET. Java and LLVM are needed only for the compiler/build.
 
 <a id="संख्या-और-गणना-numbers-and-arithmetic"></a>
 
@@ -63,7 +63,15 @@ Decimal locals, parameters, return values, mutable/immutable fields, constructor
 
 `पाठ्य.संख्यापाठ(मानक: दशमलव, स्थान: पूर्णांक) -> पाठ` returns ASCII fixed-point text. Places range from ० to १५. The exact binary64 value is rounded to nearest, ties-to-even; infinity, NaN and invalid places produce catchable exceptions. The sign of negative zero is preserved. Even the maximum finite binary64 can be formatted.
 
-Ordinary `लिखो` and `परिवर्तित<पाठ>` preserve fractional `.0` and use `E` notation outside decimal exponents -3 through 6, such as `1.0E7`. NaN and infinities are spelled `NaN`, `Infinity`, `-Infinity`. The native runtime selects significant-digit candidates by round-trip checks with C `snprintf` and `strtod`, then applies Bhash presentation. This is not `%.6f` truncation. Some rare final digits may differ from older Java or CLR formatters while recovering the same binary64. Do not treat this presentation as an exact cross-target serialization format. Fixed-formatting rules and finite-value results are target-independent. The runtime retains the process's initial C locale and rounding mode; the supported native Bhash profile exposes no API to change them. Future foreign interoperability must respect these contracts.
+JVM, CLR and native use the same decimal presentation for `लिखो`,
+`परिवर्तित<पाठ>` and finite JSON numbers. Starting from the exact binary64
+value, round to the nearest decimal candidate at each significant-digit
+precision, with ties to even. Use the first candidate that reads back as the
+same binary64. Start at one significant digit for fixed notation and two for
+scientific notation. Use fixed notation for decimal exponents from −3 to 6,
+and `E` notation elsewhere. Keep at least one fractional digit in both forms.
+Examples include `1.0E23`, `4.9E-324` and `-0.0`. Console and text conversion
+also render `NaN`, `Infinity` and `-Infinity`.
 
 <a id="सर्ववस्तु-और-संग्रह-boxing-and-collections"></a>
 

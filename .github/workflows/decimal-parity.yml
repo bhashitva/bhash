@@ -1,0 +1,58 @@
+name: Desktop decimal text parity
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/decimal-parity.yml'
+      - 'pom.xml'
+      - 'src/main/**'
+      - 'src/test/**/NativeBackendTest.java'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  decimal-text:
+    name: Decimal text / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            sdk: native-sdk-1.1.0/bhash-linux-x86_64-llvm18-v1-jammy.zip
+            hash: 52e8a1c7bd1b71082c0c9d7364776a53f5d7a3b8b87d6501f1cf0894ed09e844
+          - os: windows-2022
+            sdk: native-sdk-windows-1.0.0/bhash-windows-x86_64-llvm18-v1.zip
+            hash: b0d5934ea134e500ff598f737c40b3076400e85e5760a22bfcc28f7aaf321f3f
+          - os: macos-15
+            sdk: native-sdk-macos-1.0.0/bhash-macos-arm64-llvm18-v1.zip
+            hash: c92917d04e8514ed497173326fafa138ba1b9767ac17a0f88b568d6b6ee3e22d
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      BHASH_REQUIRE_NATIVE: 'true'
+      BHASH_REQUIRE_CLR: 'true'
+      BHASH_NATIVE_TOOLCHAIN: managed
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build compiler
+        run: mvn --batch-mode --no-transfer-progress -DskipTests package
+      - name: Install verified LLVM SDK
+        shell: bash
+        env:
+          SDK_ASSET: ${{ matrix.sdk }}
+          SDK_SHA256: ${{ matrix.hash }}
+        run: |
+          curl --fail --location --retry 3             "https://github.com/bhashitva/bhash/releases/download/$SDK_ASSET"             --output target/decimal-sdk.zip
+          java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar native toolchain install             --archive target/decimal-sdk.zip --sha256 "$SDK_SHA256"
+      - name: Compare native, JVM, and CLR decimal text
+        env:
+          ASAN_OPTIONS: ${{ runner.os == 'macOS' && 'detect_leaks=0' || '' }}
+        run: mvn --batch-mode --no-transfer-progress "-Dtest=NativeBackendTest#decimalTextUsesTheSameRenderingOnAllDesktopTargets" test
