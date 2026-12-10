@@ -50,6 +50,8 @@ Explore the English edition by topic. Every listed document has a complete Hindi
 
 ## Editors and native applications
 
+The native target is supported on Linux x86-64 (glibc), Windows x64 (UCRT), and macOS 14+ on Apple Silicon (ARM64).
+
 - [VS Code installation, projects and debugging](../editors/vscode/README.md)
 - [Jupyter installation and notebooks](../editors/jupyter/README.md)
 - [Native compiler architecture](native-compilation-design.md)

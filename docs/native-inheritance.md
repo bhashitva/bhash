@@ -2,7 +2,7 @@
 
 [हिन्दी संस्करण](native-inheritance-hi.md)
 
-The experimental Linux x86-64 / LLVM 18 backend supports Bhash's existing single
+The LLVM 18 native backend supports Bhash's existing single
 class inheritance model. This extends [native objects](native-objects.md) without
 requiring a JVM or .NET runtime in the compiled application. The compiler still
 uses Java and LLVM. No new syntax or managed-target behavior is introduced.

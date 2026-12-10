@@ -4,7 +4,7 @@
 
 [English edition](exceptions.md)
 
-`प्रयास` = try, `पकड़ो` = catch, `अंततः` = finally, `फेंको` = throw। एक ही स्रोत JVM, .NET CLR और ब्राउज़र .NET WebAssembly पर चलता है। प्रायोगिक Linux मूल-मशीन लक्ष्य [मूल-मशीन अपवाद उपसमुच्चय](native-exceptions-hi.md) समर्थित करता है।
+`प्रयास` = try, `पकड़ो` = catch, `अंततः` = finally, `फेंको` = throw। एक ही स्रोत JVM, .NET CLR और ब्राउज़र .NET WebAssembly पर चलता है। नेटिव डेस्कटॉप लक्ष्य [मूल-मशीन अपवाद उपसमुच्चय](native-exceptions-hi.md) समर्थित करता है।
 
 ```text
 वर्ग अमान्यअंक विस्तार अपवाद {

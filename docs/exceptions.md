@@ -4,7 +4,7 @@
 
 `प्रयास` = try, `पकड़ो` = catch, `अंततः` = finally, `फेंको` = throw.
 The same source runs on JVM, .NET CLR and browser .NET WebAssembly. The
-experimental Linux native target supports the [native exception subset](native-exceptions.md).
+desktop native target supports the [native exception subset](native-exceptions.md).
 
 
 

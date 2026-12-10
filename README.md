@@ -115,7 +115,7 @@ The generated JAR requires **Java 17+ only**. It includes its small console runt
 and does not need Maven, the Bhash compiler or ANTLR to run. Building Bhash programs
 requires a full JDK because this backend lowers checked Bhash to Java source and
 uses the JDK compiler to produce JVM bytecode. It is a compiler, not a parse-tree
-interpreter. CLR and browser WebAssembly output are also implemented (see below); the experimental native target supports Linux/Windows x86-64 and macOS 14+ Apple Silicon ARM64.
+interpreter. CLR and browser WebAssembly output are also supported. The native target is supported on Linux x86-64 (glibc), Windows x64 (UCRT), and macOS 14+ on Apple Silicon (ARM64).
 See the [native design](docs/native-compilation-design.md), [Windows setup](docs/native-windows.en.md), and [macOS setup](docs/native-macos.en.md).
 
 To create, build and run a standalone Android app with the compiler JAR, follow the [Hindi Android starter tutorial](tutorial/android/README.en.md).
@@ -237,7 +237,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/collections 
 
 See [collection syntax, APIs and mutation rules](docs/collections.md).
 
-The experimental Linux x86-64 native target now supports arrays, lists, maps and
+The desktop native target supports arrays, lists, maps and
 iteration for integers, booleans, text, object/interface references and `सर्ववस्तु`.
 See [native collections and collector rules](docs/native-collections.md).
 
@@ -265,7 +265,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/exceptions.b
 
 See [exception rules and cleanup behavior](docs/exceptions.md).
 
-The experimental Linux native target also supports try/catch/finally, throw/rethrow,
+The desktop native target also supports try/catch/finally, throw/rethrow,
 custom exceptions and safe GC-root unwinding. See [native exceptions](docs/native-exceptions.md).
 
 Native LLVM now supports `दशमलव` arithmetic, comparisons, checked conversions, formatting, and boxing/unboxing; see the [native decimal guide](docs/native-decimals.en.md) and [runnable example](examples/native/decimals.bhash).

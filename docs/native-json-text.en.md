@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](native-json-text.md)
 
-The experimental Linux x86-64 / LLVM 18 target supports `पाठ्य.बाँटो`, `पाठ्य.जोड़ो`, `जेसन.पढ़ो` and `जेसन.पाठबनाओ`. Applications need neither JVM nor .NET. Existing [standard-library contracts](standard-library.md#json-data-model) and the [native profile](native-compilation-design.md) apply.
+The LLVM 18 native target supports `पाठ्य.बाँटो`, `पाठ्य.जोड़ो`, `जेसन.पढ़ो` and `जेसन.पाठबनाओ`. Applications need neither JVM nor .NET. Existing [standard-library contracts](standard-library.md#json-data-model) and the [native profile](native-compilation-design.md) apply.
 
 <a id="बाँटना-split-और-जोड़ना-join"></a>
 

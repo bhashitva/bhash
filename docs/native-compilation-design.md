@@ -2,8 +2,8 @@
 
 [हिन्दी संस्करण](native-compilation-design-hi.md)
 
-Status: **Approved architecture; experimental implementation with initial Linux/LLVM validation.**
-Date: 2026-10-27.
+Status: **Supported desktop target on Linux x86-64 (glibc), Windows x64 (UCRT), and macOS 14+ on Apple Silicon (ARM64).**
+Architecture decision: 2026-10-27.
 
 ## Decisions and implications
 
@@ -20,7 +20,7 @@ remain valid; unreachable graphs, including cycles, can be reclaimed. Collection
 is nondeterministic. This is the automatic-memory-management contract associated
 with Java/.NET, implemented by Bhash's own runtime rather than either managed VM.
 
-This first stage makes applications independent of JVM/.NET. The compiler itself
+Native executables run independently of the JVM and .NET. The compiler itself
 remains Java-based; making it independently installable is separate work. Native
 executables still depend on their documented OS libraries and loader. The initial
 Linux x86-64 baseline is Ubuntu 24.04, not every Linux distribution or architecture.
@@ -51,7 +51,7 @@ programs are not translated to C. LLVM provides code generation and GC integrati
 mechanisms, not a ready-made collector. See [LLVM GC integration](https://llvm.org/docs/GarbageCollection.html)
 and [object generation](https://llvm.org/docs/tutorial/MyFirstLanguageFrontend/LangImpl08.html).
 
-The experimental backend requires LLVM 18 (`clang-18`, `opt-18`). Explicit executable
+The native backend requires LLVM 18 (`clang-18`, `opt-18`). Explicit executable
 paths can be supplied using `BHASH_CLANG` and `BHASH_LLVM_OPT`; these are paths, not
 shell commands or lists of flags. Tool versions are checked. This initial system-toolchain workflow does not download tools automatically; subsequent [managed toolchains](managed-native-toolchain.en.md) provide verified installation. Build-time JDK/LLVM requirements do not carry over to the executable.
 
@@ -180,7 +180,7 @@ memory reclamation. Out-of-memory failure is initially fatal, not catchable.
 
 ## Commands and distribution
 
-Experimental usage on the supported Linux host:
+Build and run a native executable on Linux:
 
 ```console
 java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/native/hello.bhash --target native -o build/hello
@@ -199,12 +199,10 @@ connected to the public playground. This initial milestone included no extension
 
 ## Validation and completion gate
 
-Local checks can test typed-core extraction and compile the C runtime on Windows as
-an implementation aid. That does not establish a supported Windows native backend.
 Bhash text and object programs exercise allocation, rooted references, shared graphs
 and cycles under forced collection; internal C tests also validate the collector independently.
 
-The milestone is complete only after:
+The initial Linux milestone used these validation gates:
 
 1. LLVM verifies generated modules and Linux executables pass the supported corpus.
 2. Native output/error/exit behavior matches managed semantics for supported cases.
@@ -233,11 +231,9 @@ collector checks with address/undefined-behavior sanitizers, built the factorial
 executable and ran it in a clean Ubuntu container without Java/.NET/development tools.
 The artifact includes the executable, dependency inspection and test reports.
 
-Runtime-only Windows checks also passed in debug and optimized MSVC builds. This is
-not supported Windows Bhash output. The local development environment lacks Linux
-execution/LLVM, so native execution evidence comes from CI. Existing managed/backend
-regression checks and the expanded cross-backend corpus must also pass on the final
-PR revision before this experimental milestone is considered ready to merge.
+Desktop CI now checks native, JVM and CLR behavior on Linux, Windows and macOS for
+[decimal text](https://github.com/bhashitva/bhash/actions/runs/48536623617) and
+[typed Python interoperability](https://github.com/bhashitva/bhash/actions/runs/48536623583).
 
 Native runtime stack traces and optional DWARF/source debugging are described in
 [native diagnostics](native-diagnostics.en.md). Internal ABI v14 adds precise exception-header

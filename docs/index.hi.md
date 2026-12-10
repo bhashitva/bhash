@@ -48,7 +48,9 @@
 - [एक्सेल पत्रक](python-excel.md)
 - [Matplotlib आलेख](python-plot.md)
 
-## संपादक और native अनुप्रयोग
+## संपादक और नेटिव अनुप्रयोग
+
+नेटिव लक्ष्य Linux x86-64 (glibc), Windows x64 (UCRT) और Apple Silicon (ARM64) पर macOS 14+ में समर्थित है।
 
 - [VS Code स्थापना, परियोजना और दोषमार्जन](../editors/vscode/README-hi.md)
 - [Jupyter स्थापना और नोटबुक](../editors/jupyter/README-hi.md)

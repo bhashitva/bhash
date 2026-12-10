@@ -43,7 +43,7 @@ The catalog reserves the six listed fully qualified class names, not all ordinar
 Devanagari names. Existing globals such as `लंबाई`, `अंश`, `पाठपढ़ो` and conversions
 retain their existing behavior.
 
-The experimental native Linux target supports a [scalar text subset](native-text.md),
+The desktop native target supports a [scalar text subset](native-text.md),
 including concatenation and garbage-collected text results, [decimal formatting](native-decimals.en.md),
 all [math/random functions](native-math-random.en.md), and [split/join plus JSON](native-json-text.en.md).
 Native also supports [UTC time](native-time.en.md), [text files](native-files.en.md),

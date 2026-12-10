@@ -90,19 +90,18 @@ HTTP/database transports are documented as a separate subsequent milestone in [a
 
 ## Native and standalone WASI
 
-An experimental direct-LLVM implementation and approved automatic-memory-management
-design are under development. See [native compilation](native-compilation-design.md)
-for the Linux x86-64 scope and required validation gates. Native now supports the current
+The LLVM native target is supported on Linux x86-64 (glibc), Windows x64 (UCRT),
+and macOS 14+ on Apple Silicon (ARM64). See [native compilation](native-compilation-design.md)
+for toolchains and validation. Native supports the current
 scalar, text, object, collection, exception, standard-library, enum and record milestones,
 including [user-defined generics](native-generics.en.md). Native exception traces and initial [DWARF/source debugging](native-diagnostics.en.md) are
 implemented. Windows x64 and Linux/WSL [VS Code native debugging](native-vscode-debug.en.md) adds GDB
 breakpoints, stepping, Hindi stacks and read-only scalar/text/object/collection inspection.
 Bounded Bhash Watch expressions are implemented in [native VS Code debugging](native-vscode-debug.en.md). macOS editor debugging, additional platforms and further deployment/toolchain improvements remain follow-ups.
 
-- Prototype LLVM IR emission from Java and pin an external LLVM toolchain.
-- x86-64 Linux assembly/object/executable pipeline, then AArch64 cross-build.
+- Extend native builds to more OS and architecture combinations.
 - WASM/WASI runtime, memory and I/O support; execute using a chosen WASI engine.
-- Match JVM behavior on overflow, division, Unicode, errors and evaluation order.
+- Expand cross-target conformance coverage as language features grow.
 
 ## CLR follow-ups
 

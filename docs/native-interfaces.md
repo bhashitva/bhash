@@ -2,7 +2,7 @@
 
 [हिन्दी संस्करण](native-interfaces-hi.md)
 
-The experimental Linux x86-64 / LLVM 18 target supports Bhash interface contracts,
+The LLVM 18 native target supports Bhash interface contracts,
 interface inheritance, interface calls, and runtime tests/casts for native types.
 This extends [native inheritance](native-inheritance.md). Compiled applications
 continue to require neither JVM nor .NET; the compiler still uses Java and LLVM.

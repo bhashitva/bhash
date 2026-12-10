@@ -2,7 +2,7 @@
 
 [English edition](native-math-random.en.md)
 
-प्रायोगिक Linux x86-64 / LLVM 18 लक्ष्य पर `मानक.गणित` और `मानक.यादृच्छिक`
+LLVM 18 मूल-मशीन लक्ष्य पर `मानक.गणित` और `मानक.यादृच्छिक`
 के सभी मौजूदा functions उपलब्ध हैं: गणित के १३ नाम/१६ signatures और random के
 ३ signatures। नए भाषा keywords या API नाम नहीं जुड़ते। अनुप्रयोग native executable
 है; JVM या .NET की आवश्यकता नहीं है। Linux C संहिता और `libm` runtime dependencies

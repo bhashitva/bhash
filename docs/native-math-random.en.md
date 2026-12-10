@@ -4,7 +4,7 @@
 
 [हिन्दी संस्करण](native-math-random.md)
 
-The experimental Linux x86-64 / LLVM 18 target supports all existing functions in `मानक.गणित` and `मानक.यादृच्छिक`: १३ math names/१६ signatures and ३ random signatures. No language keywords or API names are added. Applications are native executables and need neither JVM nor .NET. The Linux C library and `libm` are runtime dependencies; Java, LLVM and the .NET SDK used by cross-target tests are build/test dependencies only.
+The LLVM 18 native target supports all existing functions in `मानक.गणित` and `मानक.यादृच्छिक`: १३ math names/१६ signatures and ३ random signatures. No language keywords or API names are added. Applications are native executables and need neither JVM nor .NET. On Linux, the C library and `libm` are runtime dependencies; Java, LLVM and the .NET SDK used by cross-target tests are build/test dependencies only.
 
 <a id="गणितीय-फलन-math-functions"></a>
 
