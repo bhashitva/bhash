@@ -11,7 +11,7 @@ COPY LICENSE NOTICE LICENSING.md THIRD_PARTY_NOTICES.md /src/
 RUN npm run build
 
 FROM scratch AS compiler
-COPY --from=release-compiler /bhash-compiler-0.32.0.jar /src/target/bhash-compiler-0.1.0-SNAPSHOT.jar
+COPY --from=release-compiler /bhash-compiler.jar /src/target/bhash-compiler-0.1.0-SNAPSHOT.jar
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0-noble
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 \

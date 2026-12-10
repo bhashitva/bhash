@@ -192,12 +192,19 @@ jobs:
         with:
           name: python-release-packages
           path: target/platform-release
+      - name: Stage the compiler from verified release metadata
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from scripts.stage_platform_release import stage_container_compiler
+          stage_container_compiler(Path('target/platform-release'),Path('target/container-compiler'))
+          PY
       - uses: docker/setup-buildx-action@v3
       - uses: docker/build-push-action@v6
         with:
           context: .
           file: deploy/playground/Dockerfile.release
-          build-contexts: release-compiler=./target/platform-release
+          build-contexts: release-compiler=./target/container-compiler
           load: true
           tags: bhash-playground:0.33.0
           labels: org.opencontainers.image.revision=${{ env.RELEASE_SHA }}

@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import json
+import re
 import subprocess
 from pathlib import Path
 import shutil
@@ -11,6 +12,21 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPILER, KERNEL = "0.33.0", "0.1.21"
+
+
+def stage_container_compiler(directory, destination):
+    """Give Docker the exact verified compiler without a version-pinned COPY."""
+    metadata=json.loads((directory/"release-info.json").read_text(encoding="utf-8"))
+    version=metadata["compiler_version"]
+    if not isinstance(version,str) or not re.fullmatch(r"\d+\.\d+\.\d+",version):
+        raise ValueError("Invalid container compiler version")
+    payload=(directory/f"bhash-compiler-{version}.jar").read_bytes()
+    if hashlib.sha256(payload).hexdigest()!=metadata["compiler_sha256"]:
+        raise ValueError("Container compiler does not match release provenance")
+    destination.mkdir(parents=True,exist_ok=True)
+    target=destination/"bhash-compiler.jar"
+    target.write_bytes(payload)
+    return target
 
 
 def python_examples(out):
