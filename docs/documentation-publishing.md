@@ -25,6 +25,8 @@ events generated using the built-in `GITHUB_TOKEN`. A release workflow using
 that token can explicitly run **Documentation on GitHub Pages** on `main` if
 another deployment is needed after publishing. [GitHub workflow trigger rules](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
 
+Compiler releases also run **Release documentation**, which verifies the shipped compiler API, tests examples and attaches both book editions and the offline API reference to the compiler release. Book versions and package tables come from the download catalog. The always-running release consistency check requires an updated feature review for each compiler version. See the [book maintenance procedure](../book/MAINTAINING.en.md) for generation, publication and recovery.
+
 To preview a committed revision from a local checkout:
 
 ```sh

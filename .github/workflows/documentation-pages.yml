@@ -72,6 +72,7 @@ jobs:
         run: |
           python -m unittest discover -s scripts -p "test_*languages.py"
           python scripts/sync_downloads_hi.py --check
+          python scripts/sync_release_docs.py
           python scripts/check_doc_languages.py --require-complete --report target/documentation-language-report.json
       - name: Build and check documentation
         run: python scripts/build_docs_site.py

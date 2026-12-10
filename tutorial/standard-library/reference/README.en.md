@@ -6,6 +6,8 @@
 
 [हिन्दी संस्करण](README.md)
 
+This reference is generated from the public API of **Bhash compiler 0.32.0**.
+
 The Bhash compiler's `मानक` package exports 135 public types. Open each type for its constructors, methods, parameters, results, fields and code examples.
 
 Normally import names with `आयात मानक.प्रकार;`. Use the type name for static methods and an object name for instance methods.

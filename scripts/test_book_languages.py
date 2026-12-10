@@ -10,6 +10,15 @@ from build_book import Book, check_links
 
 
 class BookLanguagesTest(unittest.TestCase):
+    def test_binary_release_files_remain_downloadable_with_a_printed_checksum(self):
+        import hashlib
+        payload = b'\x00\x89\xffbinary-package'
+        path = 'docs/provider.zip'
+        for language in ('hi', 'en'):
+            book = Book(self.files() | {path: payload}, 'abc123', '0.32.0', language)
+            self.assertIn(hashlib.sha256(payload).hexdigest(), book.reference_body(path))
+            self.assertEqual(book.companion()[path], payload)
+
     def files(self):
         texts = {
             'book/README.md': '# हिन्दी पुस्तक\n\n[English](README.en.md)\n\n| [१](01-start.md) | आरंभ |\n',

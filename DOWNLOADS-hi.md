@@ -118,20 +118,22 @@ Jupyter सर्वर चलाने वाले पाइथन परि�
 
 ## अंग्रेज़ी प्रोग्रामिंग पुस्तक
 
-[ऑनलाइन अंग्रेज़ी संस्करण](https://github.com/bhashitva/bhash/blob/book-en-1.4.0/book/README.en.md) पढ़ें, PDF लें या ऑफ़लाइन उपयोग के लिए साथी ZIP लें।
+दोनों भाषा संस्करणों के लिंक के लिए [पुस्तक की मार्गदर्शिका](book/README.md) पढ़ें। वर्तमान PDF/ZIP संकलक का संस्करण लेते हैं और साझा दस्तावेज़ checksum manifest के साथ उसी रिलीज़ में हैं; पुराने स्वतंत्र क्रमांक वाले संस्करण नीचे सुरक्षित हैं।
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.32.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0) | 2026-12-07 18:45 | [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-en.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-en-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-documentation-0.32.0-SHA256SUMS) |
 | [1.4.0](https://github.com/bhashitva/bhash/releases/tag/book-en-1.4.0) | 2026-12-06 02:00 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/SHA256SUMS) |
 
 <a id="hindi-programming-book"></a>
 
 ## हिन्दी प्रोग्रामिंग पुस्तक
 
-[ऑनलाइन संस्करण](book/README.md) पढ़ें, PDF लें या ऑफ़लाइन उपयोग के लिए साथी ZIP लें।
+[वर्तमान हिन्दी संस्करण](book/README.md) पढ़ें। वर्तमान PDF/ZIP संकलक का संस्करण लेते हैं और साझा दस्तावेज़ checksum manifest के साथ उसी रिलीज़ में हैं; पुराने स्वतंत्र क्रमांक वाले संस्करण नीचे सुरक्षित हैं।
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.32.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0) | 2026-12-07 18:45 | [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-hi.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-documentation-0.32.0-SHA256SUMS) |
 | [1.4.0](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.4.0) | 2026-12-06 02:00 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/SHA256SUMS) |
 | [1.3.2](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.3.2) | 2026-12-01 08:20 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/SHA256SUMS) |
 | [1.3.1](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.3.1) | 2026-11-15 15:10 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/bhash-book-1.3.1-hi.pdf) · [ऑफ़लाइन ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/bhash-book-1.3.1-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/SHA256SUMS) |

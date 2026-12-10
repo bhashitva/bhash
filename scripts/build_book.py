@@ -24,12 +24,13 @@ import mistune
 ROOT = Path(__file__).resolve().parents[1]
 GITHUB = "https://github.com/bhashitva/bhash"
 CONTENTS = "book/README.md"
-TREES = ("book", "docs", "examples", "lessons", "tutorial", "editors/jupyter",
+TREES = ("book", "docs", "examples", "lessons", "tutorial", "deploy", "packages", "classroom-downloads", "editors/jupyter",
          "editors/vscode", "licenses", "src/main/resources/dev/bhash/stdlib",
          "src/test/resources/sqlserver", "src/test/resources/python")
 FILES = ("README.md", "SUPPORT.md", "LICENSING.md", "LICENSE", "NOTICE",
          "THIRD_PARTY_NOTICES.md", "scripts/generate_orm.py",
          "scripts/test_generate_orm.py", "scripts/generate_python_bindings.py",
+         "scripts/setup_python_interop.py", "DOWNLOADS.md", "DOWNLOADS-hi.md",
          "src/main/antlr4/Bhash.g4")
 EXAMPLE_TREES = ("book/examples/", "examples/", "lessons/", "tutorial/")
 EXAMPLE_METADATA = ("coverage.json", "expected-keywords.txt")
@@ -219,13 +220,22 @@ class Book:
         if media_type in {"image/png", "image/jpeg", "image/gif", "image/webp"}:
             data = base64.b64encode(self.files[source]).decode("ascii")
             return f'<img src="data:{media_type};base64,{data}" alt="{escape(source)}">'
-        if source.endswith(".jar") and source in self.companion_paths:
+        def binary_reference():
+            if source not in self.companion_paths:
+                raise ValueError(f"Binary reference is missing from the companion: {source}")
             digest = hashlib.sha256(self.files[source]).hexdigest()
-            return ("<p>यह JAR फ़ाइल ऑफ़लाइन ZIP में मूल रूप में है।</p>"
+            label = ("यह बाइनरी फ़ाइल ऑफ़लाइन ZIP में मूल रूप में है।" if self.language == "hi" else
+                     "This binary file is included unchanged in the offline ZIP.")
+            return (f"<p>{label}</p>"
                     f"<p>SHA-256 <code>{digest}</code></p>")
-        text = self.files[source].decode("utf-8-sig")
+        if source.endswith(".jar"):
+            return binary_reference()
+        try:
+            text = self.files[source].decode("utf-8-sig")
+        except UnicodeDecodeError:
+            return binary_reference()
         if "\0" in text:
-            raise ValueError(f"Cannot print binary reference {source}")
+            return binary_reference()
         return f'<pre class="source-listing"><code>{escape(text)}</code></pre>'
 
     def document(self, body, output, title):
@@ -360,7 +370,7 @@ def assets(font_package, css):
     return files
 
 
-def print_pdf(files, path, edition_links=()):
+def print_pdf(files, path, edition_links=(), browser_channel=None):
     from playwright.sync_api import sync_playwright
     from pypdf import PdfReader
 
@@ -371,7 +381,7 @@ def print_pdf(files, path, edition_links=()):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            browser = playwright.chromium.launch(channel=browser_channel)
             page = browser.new_page(offline=True)
             page.goto((root / "print.html").as_uri())
             loaded = page.evaluate("""async () => {
@@ -427,16 +437,21 @@ def print_pdf(files, path, edition_links=()):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--version", required=True, help="Book edition, e.g. 1.0.0")
+    parser.add_argument("--version", help="Export version; defaults to the documented compiler version")
     parser.add_argument("--language", choices=("hi", "en"), default="hi")
     parser.add_argument("--revision", default="HEAD")
     parser.add_argument("--font-package", required=True, type=Path)
     parser.add_argument("--output", default=ROOT / "target/book", type=Path)
+    parser.add_argument("--browser-channel", help="Use an installed Chromium channel, e.g. msedge")
     args = parser.parse_args()
+    revision = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
+    files = snapshot(revision)
+    if args.version is None:
+        from sync_release_docs import release_versions
+        args.version = release_versions(files["DOWNLOADS.md"].decode("utf-8-sig"))["compiler"]["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", args.version):
         parser.error("--version must use MAJOR.MINOR.PATCH")
-    revision = git("rev-parse", "--verify", "--end-of-options", args.revision + "^{commit}").decode().strip()
-    book = Book(snapshot(revision), revision, args.version, args.language)
+    book = Book(files, revision, args.version, args.language)
     font_files = assets(args.font_package, book.files["book/print.css"])
     companion = book.companion() | font_files
     pages = ["index.html", *(name[:-3] + ".html" for name in book.companion_paths if name.endswith(".md"))]
@@ -449,7 +464,7 @@ def main():
     offline = args.output / f"{stem}-offline.zip"
     edition_links = {book.repository_url(path) for path, (language, _) in book.language_pairs.items()
                      if language != book.language}
-    print_pdf(print_files, pdf, edition_links)
+    print_pdf(print_files, pdf, edition_links, args.browser_channel)
     with ZipFile(offline, "w") as archive:
         for name, data in sorted(companion.items()):
             info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))

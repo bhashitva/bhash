@@ -50,7 +50,9 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
       - name: Verify publication tooling
-        run: python -m unittest discover -s scripts -p test_publish_python_release.py
+        run: |
+          python scripts/sync_release_docs.py
+          python -m unittest discover -s scripts -p test_publish_python_release.py
       - name: Require the tested release source to be merged
         env:
           SOURCE_SHA: ${{ steps.source.outputs.sha }}

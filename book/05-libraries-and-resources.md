@@ -82,3 +82,13 @@ desktop JVM, CLR या native पर करें।
 से चलाएँ और उसके परिणाम की JVM उदाहरण से तुलना करें।
 
 बने हुए आवरण [ब्राउज़र/Pyodide प्रोग्राम](../docs/python-wrappers.md#browser-execution) और होस्ट किए गए Playground में भी चलते हैं। स्थानीय Python स्थापना के बिना उसका Python / NumPy उदाहरण आज़माएँ।
+
+## पाइथन प्रकल्प और प्रकारयुक्त डेटा
+
+भाष 0.32.0 में प्रबंधित प्रकल्प परिवेश हैं। `bhash.project` में पाइथन पैकेज के निश्चित संस्करण घोषित करें, स्पष्ट रूप से `python setup` चलाएँ और प्रकल्प चलाने से पहले `python doctor` जाँचें। संकलन और doctor पैकेज स्थापित नहीं करते। JVM और CLR प्रकल्प का `.bhash/python` खोजते हैं; भरा हुआ `BHASH_PYTHON` उस खोज की जगह लेता है। Jupyter और एकल फ़ाइल क्रमानुदेशों में अब भी स्पष्ट व्याख्याकार चुनना होता है। [प्रकल्प तैयारी और ऑफ़लाइन wheel](../docs/python-interop.md#project-python-environments) पढ़ें।
+
+बने आवरण अब रिक्तयोग्य मान (nullable values), अंतिम वैकल्पिक तर्क (optional arguments), प्रति बनाई हुई NumPy सरणी और आयताकार आव्यूह (matrices), नामित अभिलेख, tuple, named tuple और enum लेते हैं। रिक्तयोग्य मान का `रिक्त` पाइथन `None` बनता है; वैकल्पिक तर्क छोड़ने पर पाइथन का पूर्वनिर्धारित मान लगता है। सरणी और आव्यूह सीमित बाइनरी प्रति से जाते हैं; NumPy भंडारण साझा नहीं होता। अभिलेख और tuple मान ले जाते हैं; हैंडल अब भी बंद करने होते हैं। सही सीमाएँ और मानचित्रण [आवरण मार्गदर्शिका](../docs/python-wrappers.md) में पढ़ें।
+
+[आव्यूह प्रकल्प](../examples/python-matrices/bhash.project) JVM और CLR पर चलाएँ, फिर उसके [ब्राउज़र निर्देश](../docs/python-interop.md#project-python-environments) अपनाएँ। ब्राउज़र आवश्यकताएँ निश्चित Pyodide सूची से आती हैं; वहाँ desktop wheel स्थापित नहीं होते। hosted Playground प्रकल्प manifest के बजाय कोड लेता है और native/Android लक्ष्य पाइथन कॉल नहीं देते। [अभिलेख](../src/test/resources/python/typed-wrappers-records/bhash.project) और [tuple/enum](../src/test/resources/python/typed-wrappers-tuples-enums/bhash.project) के लिए मेल खाती भंडार प्रति लें: अलग पाइथन उदाहरण ZIP में केवल मूल standard और pandas आवरण प्रकल्प हैं।
+
+**खुद आज़माएँ।** एक आव्यूह तत्व बदलकर गुणनफल का अनुमान लगाएँ। फिर पंक्तियों की लंबाई अलग करके निदान पढ़ें। रिक्तयोग्य आवरण में वैकल्पिक तर्क छोड़ने और स्पष्ट `रिक्त` देने के परिणाम मिलाएँ।

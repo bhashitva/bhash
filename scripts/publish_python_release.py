@@ -45,6 +45,20 @@ def release_metadata(tag):
     view=json.loads(run("gh","release","view",tag,"--json","apiUrl").stdout)
     return json.loads(run("gh","api",view["apiUrl"]).stdout)
 
+
+def compiler_payload_asset(tag, name, expected):
+    """Leave independently verified documentation assets to their own workflow."""
+    if name in expected:
+        return True
+    documentation = {f"bhash-book-{COMPILER}-{language}{ending}"
+                     for language in ("hi", "en") for ending in (".pdf", "-offline.zip")}
+    documentation |= {f"bhash-api-reference-{COMPILER}.zip",
+                      f"bhash-documentation-{COMPILER}.json",
+                      f"bhash-documentation-{COMPILER}-SHA256SUMS"}
+    if tag == f"bhash-{COMPILER}" and name in documentation:
+        return False
+    raise AssertionError(f"Unexpected asset {tag}/{name}")
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory",type=Path)
@@ -95,7 +109,9 @@ def main():
             expected={p.name for p in directory.iterdir()}
             saved=work/(tag+"-remote");saved.mkdir()
             for asset in assets:
-                name=asset["name"];assert name in expected,f"Unexpected asset {tag}/{name}"
+                name=asset["name"]
+                if not compiler_payload_asset(tag,name,expected):
+                    continue
                 if recoverable_starter(release,asset):
                     starters.append((tag,asset["id"],name,directory,saved));continue
                 run("gh","release","download",tag,"--pattern",name,"--dir",str(saved))

@@ -35,23 +35,39 @@ python scripts/check_book.py --target clr --target native
 
 The first command checks local links and the expected-output fixture for each small example. The others run samples on the chosen target and compare UTF-8 output. They require a built compiler JAR and the corresponding target tools. The repository's managed CI checks links and JVM/CLR samples. Also review topic tutorials' own tests and external links.
 
-<a id="ऑफ़लाइन-संस्करण-बनाना"></a>
+## Release checks and automatic publication
+
+Every compiler release must update the book, API reference and packaging guidance in the same change. `DOWNLOADS.md` is the package-version source; Jupyter, provider archives and native SDKs keep their independent versions. Update both editions of changed concepts, then refresh `docs/release-review.json` with the compiler version, reading paths and source/example evidence. This review covers all eight chapters; do not advance its version without reviewing feature and target changes.
+
+```sh
+python scripts/sync_release_docs.py --write
+python scripts/sync_downloads_hi.py
+python scripts/build_library_reference.py
+python scripts/build_playground_library.py
+python scripts/sync_release_docs.py
+python scripts/build_library_reference.py --check --test-examples jvm --test-examples clr
+python scripts/check_book.py --target jvm --target clr
+```
+
+Build the compiler first for API inspection. Both generated API editions must match its public declarations, descriptions and runnable examples. Never hand-edit generated reference pages. The always-running **Release documentation consistency** check rejects stale package instructions or a review left at the previous compiler version. The API workflow rejects missing public types, members, translations and example coverage. CI checks language parity and local links as well.
+
+**Release documentation** runs on `main` updates, published release events, successful `Publish*` workflows and manual dispatch. A daily retry covers missed events, including releases made using `GITHUB_TOKEN`. Keep publisher workflow names beginning with `Publish`, or explicitly dispatch `release-documentation.yml` on `main` after publication. It waits until the catalog's compiler is the latest published compiler and its tag is merged into `main`. It downloads the released JAR, verifies SHA-256, checks the reference against that exact binary, runs book/reference/tutorial examples on JVM and CLR, builds both PDF/ZIP editions, and attaches them plus an offline API ZIP, provenance JSON and a dedicated checksum manifest to the compiler release. Exports use the compiler version; historical `book-hi-*` and `book-en-*` releases remain unchanged. Native and Android runtime tests remain in their platform workflows.
+
+The workflow builds with read-only credentials; a separate job receives permission to upload only after checks pass. Completed bundles are downloaded and checksum-verified on retries. It never replaces existing release assets or compiler tags. For an interrupted partial upload, recover the exact files from the saved `release-documentation-<version>` Actions artifact, verify its checksum manifest, and upload only the missing files. Review PDF layout when changing print styles, fonts or long tables.
 
 ## Build the offline edition
 
-Use Git, Python 3.12, and Node.js to build a PDF and offline ZIP from a committed Git revision. This example uses version `1.1.0`. The default export language is Hindi; `--language en` selects English. Use separate output directories when building both editions so each retains its own `SHA256SUMS`.
+Use Git, Python 3.12 and Node.js with a committed revision. The export version defaults to the documented compiler version. Hindi is the default language; select English explicitly. Keep separate output directories for each edition's checksums.
 
 ```sh
 python -m pip install -r book/requirements.txt
 python -m playwright install chromium
 npm pack @fontsource/noto-sans-devanagari@5.3.0
 python scripts/check_book.py
-python scripts/build_book.py --version 1.1.0 --font-package fontsource-noto-sans-devanagari-5.3.0.tgz
-python scripts/build_book.py --language en --version 1.1.0 --font-package fontsource-noto-sans-devanagari-5.3.0.tgz --output target/book-en
+python scripts/build_book.py --font-package fontsource-noto-sans-devanagari-5.3.0.tgz --output target/book-hi
+python scripts/build_book.py --language en --font-package fontsource-noto-sans-devanagari-5.3.0.tgz --output target/book-en
 ```
 
-On Linux, use `python -m playwright install --with-deps chromium` for Chromium's system dependencies. Pass `--revision` to read another committed revision. Results appear in `target/book/`. The PDF and ZIP identify their source revision. PDF build-time metadata can vary.
+On Linux, install Chromium system dependencies with `python -m playwright install --with-deps chromium`. An installed browser can be selected with `--browser-channel msedge`. Use `--revision` for a different committed source and `--version` for an explicitly numbered historical export. The PDF and ZIP record their documentation revision; release provenance also records the compiler revision and SHA-256. PDF build-time metadata can vary.
 
-In GitHub Actions, run **Book exports** to obtain files for the same revision and version. Before publishing, inspect vowel marks, conjuncts, code, and page numbers in the PDF. Follow a contents link to a chapter, then a reference section, then a complete source example. The build checks every local PDF destination. External website links are marked as online.
-
-Extract the ZIP and open tutorials and examples from `index.html` with the internet disconnected. Check each page's language and reciprocal edition link. In a PDF, a switch to another edition opens that edition's online source instead of appending its text in the other language. English files use `bhash-book-<version>-en`; Hindi filenames retain `bhash-book-<version>-hi`. Create a GitHub release at the same revision using `book-hi-<version>` and attach the PDF, ZIP, and `SHA256SUMS`. Leave the option to mark it as the latest compiler release unselected. When a new book is published, update both download links in the contents.
+Before publishing a print-layout change, inspect vowel marks, conjuncts, code, tables and page numbers. Follow contents → chapter → reference → source links. The builder checks embedded fonts, bookmarks and every internal PDF destination. Extract the ZIP and open `index.html` with networking disabled; check both language editions and original runnable files. Documentation ZIPs contain source and guides, not runtime installations. Browser/Pyodide exercises may still require CDN downloads, and service exercises need their services. The standalone API ZIP includes the linked guides and source files so reference navigation works offline.

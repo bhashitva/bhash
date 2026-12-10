@@ -15,6 +15,23 @@ spec=importlib.util.spec_from_file_location('publisher',SCRIPT)
 publisher=importlib.util.module_from_spec(spec);spec.loader.exec_module(publisher)
 
 class ReleasePublicationTest(unittest.TestCase):
+    def test_documentation_assets_do_not_break_compiler_publication_retries(self):
+        version = publisher.COMPILER
+        expected = {f'bhash-compiler-{version}.jar', 'SHA256SUMS'}
+        self.assertTrue(publisher.compiler_payload_asset(f'bhash-{version}', 'SHA256SUMS', expected))
+        names = {f'bhash-book-{version}-{language}{ending}' for language in ('hi', 'en')
+                 for ending in ('.pdf', '-offline.zip')}
+        names |= {f'bhash-api-reference-{version}.zip', f'bhash-documentation-{version}.json',
+                  f'bhash-documentation-{version}-SHA256SUMS'}
+        self.assertEqual(len(names), 7)
+        for name in names:
+            self.assertFalse(publisher.compiler_payload_asset(f'bhash-{version}', name, expected))
+            with self.assertRaisesRegex(AssertionError, 'Unexpected asset'):
+                publisher.compiler_payload_asset(f'vscode-{version}', name, expected)
+        for name in ('unexpected.zip', 'bhash-book-999.0.0-hi.pdf', '../bhash-documentation.json'):
+            with self.assertRaisesRegex(AssertionError, 'Unexpected asset'):
+                publisher.compiler_payload_asset(f'bhash-{version}', name, expected)
+
     def test_draft_metadata_uses_the_numeric_release_url(self):
         url='https://api.github.com/repos/bhashitva/bhash/releases/123'
         responses=[subprocess.CompletedProcess([],0,json.dumps({'apiUrl':url}),''),

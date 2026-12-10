@@ -25,13 +25,15 @@
 - [VS Code](../editors/vscode/README-hi.md) में Bhash एक्सटेंशन और पूरा JDK 17+ स्थापित करें। फ़ाइल UTF-8 में `.bhash` विस्तार से सहेजें। **Bhash: Run Project or File** से पहले JVM चुनें।
 - [Jupyter](../editors/jupyter/README-hi.md) में भाष कर्नेल स्थापित करें और **Bhash (भाष)** चुनें। ऊपर का पूरा क्रमानुदेश एक कक्ष में चलाएँ। फिर अलग नोटबुक में [हिन्दी आरंभिक नोटबुक](../editors/jupyter/पहली-नोटबुक.ipynb) के कक्ष क्रम से चलाकर देखें कि घोषणाएँ उसी कर्नेल सत्र में कैसे बनी रहती हैं।
 
-स्थानीय कमांड लाइन के लिए पूरा JDK 17+ और [पहले से बना भाष संकलक](https://github.com/bhashitva/bhash/releases/tag/bhash-0.22.0)
+स्थानीय कमांड लाइन के लिए पूरा JDK 17+ और [पहले से बना भाष संकलक](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0)
 डाउनलोड करें। ऊपर का उदाहरण `hello.bhash` नाम से UTF-8 में सहेजें और उसी
 फ़ोल्डर में निम्न आदेश चलाएँ। Maven केवल स्रोत से संकलक बनाने के लिए चाहिए।
 
 ```sh
-java -jar bhash-compiler-0.22.0.jar run hello.bhash --target jvm
+java -jar bhash-compiler-0.32.0.jar run hello.bhash --target jvm
 ```
+
+अगले अध्यायों के लिए भंडार की प्रति लें और प्रकाशित JAR उसके मूल फ़ोल्डर में रखें; `examples/` जैसे पथ उसी प्रति के हैं। स्रोत से बनाने पर उसकी जगह `target/bhash-compiler-0.1.0-SNAPSHOT.jar` उपयोग करें। संकलक, VSIX, wheel और कंटेनर अलग डाउनलोड हैं; एक स्थापित करने से दूसरे स्थापित नहीं होते। प्रकाशित SHA-256 से डाउनलोड जाँचें। [वर्तमान पैकेज संस्करण](README.md) और [डाउनलोड सूची](../DOWNLOADS-hi.md) हर पैकेज बताते हैं। ऑफ़लाइन पुस्तक ZIP में स्रोत और दस्तावेज़ हैं; Java, Python, .NET, native SDK या ब्राउज़र रनटाइम का कैश नहीं है।
 
 जब क्रमानुदेश को चलाते समय फ़ाइल का नाम या दूसरा तर्क देना हो, तो
 `फलन मुख्य(तर्क: पाठ[]) -> शून्य` लिखें। तर्क सरणी में उसी क्रम से मिलते हैं
@@ -45,6 +47,7 @@ java -jar bhash-compiler-0.22.0.jar run hello.bhash --target jvm
 | JVM | शुरू करने और कंसोल क्रमानुदेश चलाने के लिए। निर्माण हेतु पूरा JDK और बने JAR के लिए Java चाहिए। |
 | .NET CLR | .NET वातावरण में चलाने के लिए। [स्थापना और लक्ष्य](../docs/clr-target-hi.md) देखें। |
 | Native | Linux x64, Windows x64 या Apple Silicon macOS के लिए मशीन कोड बनाने हेतु। [SDK निर्देश](../docs/managed-native-toolchain.md) देखें। |
+| Android | [स्वतंत्र स्टार्टर](../tutorial/android/README.md) से Android ऐप में native संहिता बनाएँ। Android SDK/NDK और Gradle अलग औज़ार हैं; desktop Python और C प्रदाता उपलब्ध नहीं हैं। |
 | Browser WebAssembly | ब्राउज़र में चलने वाले उदाहरणों के लिए। [ब्राउज़र निर्माण](../docs/wasm-browser-hi.md) देखें। स्थानीय फ़ाइल और डेटाबेस वाले उदाहरणों के लिए desktop लक्ष्य चुनें। |
 
 ## पहली त्रुटि पढ़ें (Diagnostics)

@@ -5,6 +5,8 @@ on:
     paths: &workflow-paths
       - '.github/workflows/**'
       - '.github/actions/**'
+      - 'scripts/publish_python_release.py'
+      - 'scripts/test_publish_python_release.py'
   push:
     branches: [main]
     paths: *workflow-paths

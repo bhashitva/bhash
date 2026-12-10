@@ -20,6 +20,10 @@ When adding a priority column to a table, existing tasks must survive. Number mi
 
 SQL Server on JVM needs Microsoft's JDBC driver and a connection string. The [SQL Server exercise](../tutorial/database-providers/sqlserver.en.md) shows parameterized queries, transactions, and reading a student's grade level through the ORM.
 
+MySQL also uses the [shared provider contract](../tutorial/database-providers/mysql.en.md). Driver/runtime requirements differ by target; a compiler JAR alone does not supply every database service or client runtime.
+
+For streaming servers and bidirectional messages, continue with [async HTTP](../docs/async-http-server.en.md), [WebSocket](../docs/websocket.en.md) and [HTTP/2](../deploy/http2-websocket/README.en.md). These server examples need a desktop target; browser code acts as a client. Check target and protocol limitations before choosing a deployment.
+
 <a id="प्रतीक्षा-के-दौरान-दूसरे-काम-tasks-and-cancellation"></a>
 
 ## Other work while waiting

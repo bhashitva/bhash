@@ -2,9 +2,7 @@
 
 [हिन्दी संस्करण](ai-vscode.md)
 
-This milestone is in development sources after extension 0.31.0. Updating the
-repository does not publish a new Marketplace release. Install an extension built
-from these sources or its CI VSIX artifact.
+The assistant is included in the [published VS Code 0.32.0 VSIX](https://github.com/bhashitva/bhash/releases/tag/vscode-0.32.0). Install that VSIX or a newer published package. Repository changes and GitHub VSIX releases do not by themselves publish a Marketplace update.
 
 The assistant uses language models available to the VS Code Language Model API.
 It does not require a separate Bhash API key or contact an AI provider directly.

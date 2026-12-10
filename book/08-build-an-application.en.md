@@ -20,7 +20,7 @@ The [typed task API](../examples/typed-api/README.en.md) is divided into five sm
 4. Run the same tests on JVM, CLR, and native wherever the tools are available. Router tests execute real SQL and JSON. HTTP tests also send actual loopback requests.
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar test examples/typed-api --target jvm
+java -jar bhash-compiler-0.32.0.jar test examples/typed-api --target jvm
 ```
 
 The [small record-based version](../tutorial/typed-api/models.bhash) runs in the browser and Jupyter. The full project with its HTTP server and database requires a desktop target.
@@ -55,7 +55,7 @@ The first query, Find by key, looks up student १०१. The second query, Rela
 Run from the repository root with a built compiler JAR. The example's [generated repositories](../examples/orm/models/src/generated.bhash) and lockfile are already prepared.
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/orm/app --target jvm -o target/school.jar
+java -jar bhash-compiler-0.32.0.jar compile examples/orm/app --target jvm -o target/school.jar
 java -jar target/school.jar --init=true --db=school.db
 ```
 
@@ -89,5 +89,7 @@ The task API is a local learning example. When adding users, identity (who someo
 Once you have chosen a target, use `compile` to create the output. JAR files require Java, CLR output requires an appropriate .NET runtime, and native output requires the appropriate operating system and architecture. Test on a separate machine. The [distribution guide](../docs/native-releases.en.md) covers `native package`, manifests, and host checks for native distribution. Read the separate [Windows](../docs/native-windows.en.md) and [Apple Silicon](../docs/native-macos.en.md) requirements.
 
 Configure database paths, credentials, and TLS certificates in the deployment environment. For a public HTTP service, check the reverse proxy, HTTPS, access control, and limits against the [server contract](../docs/web-applications.md) and [sample deployment](../examples/web-tasks/README.md). Back up existing tables, then run migrations on a test copy first.
+
+For a phone app, follow the [Android starter and device workflow](../tutorial/android/README.en.md) and [signed APK/AAB release guide](../tutorial/android/release.en.md). The starter copies and checksums its compiler; upgrading a desktop extension does not update that embedded compiler. Desktop native SDKs are host-specific downloads, while Android builds use the Android NDK. Keep the compiler, runtime/provider payloads and required notices together when redistributing.
 
 **Final exercise.** Add a task field, migrate old data, add tests for two invalid requests, and run the service from its package in a clean environment. Give a colleague only your README and OpenAPI document. If they can construct a valid API request, your documentation has passed a test too.
