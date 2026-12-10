@@ -10,8 +10,8 @@ source and use the binding protocol described here.
 
 `पाइथनबंधन.घोषितकरो` reads a JSON declaration and returns a typed Bhash
 binding value. Keep the declaration in Bhash source or read it from a file.
-Declaring a binding checks its shape. Native executables validate the declaration
-in their CPython worker. JVM and CLR validate it in the host runtime.
+Declaring a binding checks its shape. JVM, CLR and native executables validate the declaration
+in the Bhash runtime without starting CPython. A worker starts on the first invocation.
 Use declarations from trusted sources. The declaration selects which Python
 function runs with your account's permissions.
 

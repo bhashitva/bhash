@@ -116,7 +116,7 @@ and does not need Maven, the Bhash compiler or ANTLR to run. Building Bhash prog
 requires a full JDK because this backend lowers checked Bhash to Java source and
 uses the JDK compiler to produce JVM bytecode. It is a compiler, not a parse-tree
 interpreter. CLR and browser WebAssembly output are also supported. The native target is supported on Linux x86-64 (glibc), Windows x64 (UCRT), and macOS 14+ on Apple Silicon (ARM64).
-See the [native design](docs/native-compilation-design.md), [Windows setup](docs/native-windows.en.md), and [macOS setup](docs/native-macos.en.md).
+See [native desktop parity](docs/native-parity.en.md), the [native design](docs/native-compilation-design.md), [Windows setup](docs/native-windows.en.md), and [macOS setup](docs/native-macos.en.md).
 
 To create, build and run a standalone Android app with the compiler JAR, follow the [Hindi Android starter tutorial](tutorial/android/README.en.md).
 

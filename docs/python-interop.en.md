@@ -87,7 +87,7 @@ setup. Existing undeclared packages are not pruned. Pins constrain versions,
 not identical wheel bytes across operating systems; this is not a general pip
 resolver or a cross-platform hash lock.
 
-Python-enabled JVM/CLR artifacts embed the merged requirements, without an
+Python-enabled JVM/CLR/native artifacts embed the merged requirements, without an
 absolute development interpreter path. At the first Python operation they check
 CPython and package metadata before invoking application Python code. A nonempty
 `BHASH_PYTHON` overrides environment discovery and is checked against the same
@@ -206,7 +206,7 @@ be closed explicitly. The Bhash JSON call exposes values representable in JSON.
 
 ## Native executables
 
-Build the compiler from this checkout to use Python with `--target native` on
+Use compiler 0.33.0 or build this checkout to use Python with `--target native` on
 Linux x64, Windows x64 or macOS Apple Silicon. For a project with pinned wheels,
 its setup and doctor commands select the same environment as JVM and CLR.
 Supply the actual absolute CPython path for your operating system.
@@ -223,7 +223,7 @@ environment. Set `BHASH_PYTHON_PROJECT` to the absolute project directory when
 running an executable outside the project tree. Bhash CLI `run` supplies it
 automatically for temporary outputs. The standalone executable needs CPython
 and the declared Python packages for Python calls. Its worker starts on the
-first Python operation, including a declarative binding. The default request
+first invocation; declaring and validating a binding does not start CPython. The default request
 timeout is 30 seconds and `BHASH_PYTHON_TIMEOUT_MS` overrides it. A timeout
 closes the session and invalidates its handles.
 
@@ -244,7 +244,7 @@ See [Excel summaries with pandas and openpyxl](python-excel.en.md) for the
 optional spreadsheet workflow.
 
 See [Matplotlib chart export](python-plot.en.md) to turn a worksheet summary
-into a PNG on local JVM or CLR.
+into a PNG on local JVM, CLR or native.
 
 Inline PNG display in Jupyter is implemented; see [notebook charts](python-plot.en.md#inline-charts-in-jupyter).
 The [typed pandas workflow](python-excel.en.md#filter-group-and-plot) reads a worksheet,
