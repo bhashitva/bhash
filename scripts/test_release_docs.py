@@ -65,6 +65,8 @@ class ReleaseDocsTest(unittest.TestCase):
 
     def test_published_packages_keep_independent_versions(self):
         versions = sync.release_versions()
+        catalog = (sync.ROOT / 'DOWNLOADS.md').read_text(encoding='utf-8')
+        self.assertEqual(versions, sync.release_versions(catalog.replace('\n', '\r\n')))
         self.assertNotEqual(versions['compiler']['version'], versions['jupyter']['version'])
         for language in ('hi', 'en'):
             text = sync.block(language, versions)

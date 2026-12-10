@@ -17,6 +17,7 @@ SECTIONS = {"compiler": "Standalone compiler", "vscode": "VS Code extension",
 
 def release_versions(source=None):
     source = source if source is not None else (ROOT / "DOWNLOADS.md").read_text(encoding="utf-8")
+    source = source.replace("\r\n", "\n")
     result = {}
     for key, title in SECTIONS.items():
         section = re.search(r"^## " + re.escape(title) + r"\n(.*?)(?=^## |\Z)", source, re.M | re.S)
