@@ -24,10 +24,10 @@ Suppose you are making a list of household or classroom tasks. First, ask the co
 - In [VS Code](../editors/vscode/README.md), install the Bhash extension and a full JDK 17+. Save the file as UTF-8 with a `.bhash` extension. Choose JVM before using **Bhash: Run Project or File**.
 - Install the Bhash kernel for [Jupyter](../editors/jupyter/README.md) and choose **Bhash (भाष)**. Run the complete program above in one cell. Then, in a separate notebook, run the cells of the [Hindi introductory notebook](../editors/jupyter/पहली-नोटबुक.ipynb) in order to see how declarations persist within a kernel session.
 
-For the local command line, download a full JDK 17+ and the [prebuilt Bhash compiler](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0). Save the example above as UTF-8 in `hello.bhash` and run this command in the same folder. Maven is needed only to build the compiler from source.
+For the local command line, download a full JDK 17+ and the [prebuilt Bhash compiler](https://github.com/bhashitva/bhash/releases/tag/bhash-0.33.0). Save the example above as UTF-8 in `hello.bhash` and run this command in the same folder. Maven is needed only to build the compiler from source.
 
 ```sh
-java -jar bhash-compiler-0.32.0.jar run hello.bhash --target jvm
+java -jar bhash-compiler-0.33.0.jar run hello.bhash --target jvm
 ```
 
 For later chapters, use a repository checkout with the released JAR saved at its root; paths such as `examples/` refer to that checkout. A source build uses `target/bhash-compiler-0.1.0-SNAPSHOT.jar` instead. The compiler, VSIX, wheel and container are separate downloads; installing one does not install the others. Verify downloads against their published SHA-256 files. The [current package versions](README.en.md) and [download catalog](../DOWNLOADS.md) identify each package. The offline book ZIP contains source and documentation, not Java, Python, .NET, native SDKs or a cached browser runtime.

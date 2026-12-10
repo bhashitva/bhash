@@ -57,6 +57,18 @@ The workflow builds with read-only credentials; a separate job receives permissi
 
 ## Build the offline edition
 
+Prepare the next package versions in `stage_platform_release.py`,
+`publish_python_release.py`, the editor manifests and the release workflows. Add
+clearly marked `Pending publication` catalog rows and complete
+`docs/release-review.json`; `sync_release_docs.py --write` updates both book
+editions. Build the exact merged commit with `release-python.yml`, then supply
+that successful run and its SHA to `publish-python.yml`. Publication verifies
+immutable payloads, fills actual GitHub publication times with
+`finalize_release_catalog.py`, and commits the synchronized catalogs/books.
+The successful publisher triggers the versioned book and API export workflow.
+An unavailable release or a conflicting tag/asset fails this process rather than
+inventing a publication date or replacing released bytes.
+
 Use Git, Python 3.12 and Node.js with a committed revision. The export version defaults to the documented compiler version. Hindi is the default language; select English explicitly. Keep separate output directories for each edition's checksums.
 
 ```sh

@@ -20,3 +20,5 @@ jobs:
           python scripts/sync_downloads_hi.py --check
           python scripts/check_book.py
           python -m unittest discover -s scripts -p test_release_docs.py
+          python -m unittest discover -s scripts -p test_finalize_release_catalog.py
+          python -m unittest discover -s scripts -p test_publish_python_release.py

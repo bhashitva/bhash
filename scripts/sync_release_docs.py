@@ -24,7 +24,8 @@ def release_versions(source=None):
         match = re.search(r"^\| \[(\d+\.\d+\.\d+)\]\((https://[^)]+)\)", section[1], re.M) if section else None
         if not match:
             raise ValueError(f"Missing current release in {title}")
-        result[key] = {"version": match[1], "url": match[2]}
+        row = section[1][match.start():].split("\n", 1)[0]
+        result[key] = {"version": match[1], "url": match[2], "pending": "Pending publication" in row}
     return result
 
 
@@ -51,6 +52,12 @@ def block(language, versions):
         stem = f"bhash-book-{version}-{lang}"
         lines.append(f"- {label}: [PDF]({base}/{stem}.pdf) · [ZIP]({base}/{stem}-offline.zip)")
     lines.append(f"- API: [ZIP]({base}/bhash-api-reference-{version}.zip) · [SHA-256]({base}/bhash-documentation-{version}-SHA256SUMS)")
+    if versions["compiler"].get("pending"):
+        notice = ("Release preparation: the new packages are pending publication; use a source build until they are available."
+                  if language == "en" else "प्रकाशन की तैयारी: नए पैकेज अभी प्रकाशित नहीं हुए हैं; उपलब्ध होने तक स्रोत से निर्माण करें।")
+        lines.insert(0, notice)
+        lines.insert(1, "")
+        lines = [line.replace("Published version", "Package version").replace("प्रकाशित संस्करण", "पैकेज संस्करण") for line in lines]
     return BEGIN + "\n" + "\n".join(lines) + "\n" + END
 
 

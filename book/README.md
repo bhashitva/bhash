@@ -16,19 +16,21 @@
 
 
 <!-- release-docs:start -->
-यह संस्करण **भाष संकलक 0.32.0** के लिए है। पुस्तक निर्यात संकलक का संस्करण अपनाते हैं; पुराने स्वतंत्र क्रमांक वाले संस्करण [डाउनलोड संग्रह](../DOWNLOADS-hi.md) में हैं।
+प्रकाशन की तैयारी: नए पैकेज अभी प्रकाशित नहीं हुए हैं; उपलब्ध होने तक स्रोत से निर्माण करें।
 
-| पैकेज | प्रकाशित संस्करण |
+यह संस्करण **भाष संकलक 0.33.0** के लिए है। पुस्तक निर्यात संकलक का संस्करण अपनाते हैं; पुराने स्वतंत्र क्रमांक वाले संस्करण [डाउनलोड संग्रह](../DOWNLOADS-hi.md) में हैं।
+
+| पैकेज | पैकेज संस्करण |
 | --- | --- |
-| संकलक JAR | [0.32.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0) |
-| VS Code VSIX | [0.32.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.32.0) |
-| Jupyter wheel | [0.1.20](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.20) |
-| Playground कंटेनर | [0.32.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.32.0) |
+| संकलक JAR | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.33.0) |
+| VS Code VSIX | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.33.0) |
+| Jupyter wheel | [0.1.21](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.21) |
+| Playground कंटेनर | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.33.0) |
 | C-संहिता प्रदाता | [1.0.0](https://github.com/bhashitva/bhash/releases/tag/ffi-providers-1.0.0) |
 
-- हिन्दी: [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-hi.pdf) · [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-hi-offline.zip)
-- English: [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-en.pdf) · [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-en-offline.zip)
-- API: [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-api-reference-0.32.0.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-documentation-0.32.0-SHA256SUMS)
+- हिन्दी: [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-book-0.33.0-hi.pdf) · [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-book-0.33.0-hi-offline.zip)
+- English: [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-book-0.33.0-en.pdf) · [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-book-0.33.0-en-offline.zip)
+- API: [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-api-reference-0.33.0.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-documentation-0.33.0-SHA256SUMS)
 <!-- release-docs:end -->
 
 PDF में अध्यायों के साथ उनके संदर्भ, हिन्दी API संदर्भ, ट्यूटोरियल और पूरे कोड उदाहरण हैं।

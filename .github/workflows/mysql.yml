@@ -52,9 +52,7 @@ jobs:
         run: mvn --batch-mode --no-transfer-progress -DskipTests package
       - name: Install Connector/J
         if: matrix.target == 'jvm'
-        run: |
-          mvn --batch-mode --no-transfer-progress dependency:copy \
-            -Dartifact=com.mysql:mysql-connector-j:9.3.0 -DoutputDirectory=target/mysql-driver
+        run: bash scripts/download_jupyter_jdbc.sh mysql target/mysql-driver
       - name: Install MySqlConnector and runtime dependencies
         if: matrix.target == 'clr'
         run: |

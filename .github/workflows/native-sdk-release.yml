@@ -36,7 +36,7 @@ jobs:
           cat > notes.md <<'NOTES'
           Managed Linux x86-64 native SDK for Bhash (LLVM 18.1.8).
 
-          Compiler host: Linux x86-64 with glibc 2.35+ (Ubuntu 22.04+, including WSL) and Java 17+. No separate LLVM, linker, C compiler or development packages are required. Native compilation remains experimental. Generated applications do not require Java or LLVM.
+          Compiler host: Linux x86-64 with glibc 2.35+ (Ubuntu 22.04+, including WSL) and Java 17+. No separate LLVM, linker, C compiler or development packages are required. Native compilation is supported on the documented desktop hosts. Generated applications do not require Java or LLVM.
 
           The sources archive contains corresponding sources for redistributed components; copyright and license notices are included in the SDK. Keep these files available with this release.
 

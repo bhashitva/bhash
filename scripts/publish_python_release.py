@@ -10,8 +10,8 @@ import shutil
 import subprocess
 import tempfile
 
-COMPILER="0.32.0"
-KERNEL="0.1.20"
+COMPILER="0.33.0"
+KERNEL="0.1.21"
 
 def run(*args,check=True):
     return subprocess.run(args,check=check,capture_output=True,text=True,encoding="utf-8")
@@ -71,7 +71,7 @@ def main():
     info=json.loads((packages/"release-info.json").read_text())
     assert info["source_revision"]==args.source_sha
     assert info["compiler_version"]==COMPILER and info["kernel_version"]==KERNEL
-    notes=f"Built from `{args.source_sha}`. This release adds managed Python project environments, nullable values and optional arguments, typed NumPy arrays and matrices, and mappings for records, tuples and enums across supported JVM, .NET and browser workflows. The VS Code extension adds Python project setup and wrapper generation, and an AI assistant with compiler-checked previews and Undo. See the [Python guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/python-interop.en.md) and [VS Code AI guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/ai-vscode.en.md)."
+    notes=f"Built from `{args.source_sha}`. This release adds native desktop Python interoperability with JVM/CLR parity, local binding validation without starting CPython, isolated worker descriptors, and consistent desktop binary64 text. Native support covers Linux x86-64, Windows x64 and macOS 14+ ARM64. The public Python examples include nullable/defaulted arguments, NumPy arrays and matrices, records, tuples/enums and pandas, and are tested with the shipped JAR on all three desktop targets. See the [native parity contract](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/native-parity.en.md). The VS Code extension adds Python project setup and wrapper generation, and an AI assistant with compiler-checked previews and Undo. See the [Python guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/python-interop.en.md) and [VS Code AI guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/ai-vscode.en.md)."
     groups=[
         (f"bhash-{COMPILER}",f"Bhash compiler {COMPILER}",packages,[f"bhash-compiler-{COMPILER}.jar",f"bhash-compiler-{COMPILER}.jar.sha256",f"bhash-python-examples-{COMPILER}.zip","release-info.json"]),
         (f"vscode-{COMPILER}",f"Bhash VS Code extension {COMPILER}",packages,[f"bhash-vscode-{COMPILER}.vsix",f"bhash-vscode-{COMPILER}.vsix.sha256"]),

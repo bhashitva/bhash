@@ -55,6 +55,17 @@ class ReleaseDocsTest(unittest.TestCase):
                     sync.synchronize(write=True)
             self.assertIn('0.22.0', (root / 'book/01-start.md').read_text())
 
+    def test_pending_release_is_never_described_as_published(self):
+        with TemporaryDirectory() as directory:
+            root = self.fixture(directory)
+            catalog = (root / 'DOWNLOADS.md').read_text().replace(' | now |', ' | Pending publication |')
+            versions = sync.release_versions(catalog)
+            self.assertTrue(versions['compiler']['pending'])
+            for language in ('hi', 'en'):
+                text = sync.block(language, versions)
+                self.assertNotIn('Published version', text)
+                self.assertIn('pending publication' if language == 'en' else 'प्रकाशित नहीं', text)
+
     def test_new_compiler_requires_a_feature_review(self):
         with TemporaryDirectory() as directory:
             root = self.fixture(directory)

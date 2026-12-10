@@ -1,4 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0 */
+#if !defined(_WIN32) && !defined(__APPLE__) && defined(BHASH_PYTHON)
+#define _GNU_SOURCE
+#endif
 #ifdef _WIN32
 #define _CRT_SECURE_NO_WARNINGS
 #endif

@@ -10,7 +10,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER, KERNEL = "0.32.0", "0.1.20"
+COMPILER, KERNEL = "0.33.0", "0.1.21"
 
 
 def python_examples(out):
@@ -28,6 +28,11 @@ java -jar wrappers.jar
 For .NET 10, compile the same project with --target clr -o wrappers-clr,
 then run: dotnet wrappers-clr/BhashProgram.dll
 
+For native desktop executables, install the verified LLVM 18 SDK, compile with
+--target native -o wrappers-native, then run wrappers-native (.exe on Windows).
+Use the same trusted CPython environment as JVM/CLR. Native executables do not
+require Java or .NET at run time. See docs/native-parity.en.md in the source tree.
+
 Regeneration / फिर स्रोत बनाना:
 python scripts/generate_python_bindings.py examples/typed-wrappers/bindings.json --output examples/typed-wrappers/src/generated.bhash
 
@@ -44,8 +49,8 @@ Set BHASH_PYTHON to the printed interpreter, then compile examples/typed-wrapper
         paths = [ROOT / "scripts/generate_python_bindings.py", ROOT / "scripts/setup_python_interop.py",
                  ROOT / "docs/identifier-profile.json", ROOT / "src/main/antlr4/Bhash.g4",
                  *[ROOT/name for name in ("LICENSE","NOTICE","LICENSING.md","THIRD_PARTY_NOTICES.md")]]
-        for name in ("typed-wrappers", "typed-wrappers-pandas"):
-            paths.extend(p for p in (ROOT / "src/test/resources/python" / name).rglob("*") if p.is_file())
+        for project in sorted((ROOT / "src/test/resources/python").glob("typed-wrappers*")):
+            paths.extend(p for p in project.rglob("*") if p.is_file())
         for path in sorted(paths):
             name = path.relative_to(ROOT).as_posix().replace("src/test/resources/python/", "examples/")
             info=zipfile.ZipInfo(name, (2026,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED

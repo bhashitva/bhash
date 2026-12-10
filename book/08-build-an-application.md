@@ -30,7 +30,7 @@
    loopback अनुरोध भी भेजता है।
 
 ```sh
-java -jar bhash-compiler-0.32.0.jar test examples/typed-api --target jvm
+java -jar bhash-compiler-0.33.0.jar test examples/typed-api --target jvm
 ```
 
 ब्राउज़र और Jupyter में [अभिलेख वाला छोटा रूप](../tutorial/typed-api/models.bhash)
@@ -80,7 +80,7 @@ key बनाता है। उदाहरण में कक्षा व�
 लॉकफ़ाइल पहले से तैयार हैं।
 
 ```sh
-java -jar bhash-compiler-0.32.0.jar compile examples/orm/app --target jvm -o target/school.jar
+java -jar bhash-compiler-0.33.0.jar compile examples/orm/app --target jvm -o target/school.jar
 java -jar target/school.jar --init=true --db=school.db
 ```
 

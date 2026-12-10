@@ -2,6 +2,12 @@
 
 [हिन्दी संस्करण](CHANGELOG-hi.md)
 
+## 0.33.0
+
+- Bundle compiler 0.33.0 with native Python calls and typed wrappers on Linux, Windows and Apple Silicon macOS.
+- Offer native Python setup/doctor alongside JVM and CLR. Preserve the 0.32.1 project-folder picker fix.
+- Align desktop decimal rendering and native support labels, and refresh both language editions of the bundled API guidance.
+
 ## 0.32.1
 
 - Open a project-folder picker when Python setup cannot discover a `bhash.project` in the workspace.

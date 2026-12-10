@@ -309,8 +309,17 @@ static int py_start(const char *path,int managed) {
     if(!error)error=posix_spawn_file_actions_adddup2(&actions,child,STDIN_FILENO);
     if(!error)error=posix_spawn_file_actions_adddup2(&actions,child,STDOUT_FILENO);
     if(!error)error=posix_spawn_file_actions_addopen(&actions,STDERR_FILENO,"/dev/null",O_WRONLY,0);
+#ifndef __APPLE__
+    /* Supported Linux hosts have glibc 2.35+. Close application descriptors
+       after constructing the private stdin/stdout/stderr channel. */
+    if(!error)error=posix_spawn_file_actions_addclosefrom_np(&actions,3);
+#endif
     if(!error)error=posix_spawnattr_setpgroup(&settings,0);
-    if(!error)error=posix_spawnattr_setflags(&settings,POSIX_SPAWN_SETPGROUP);
+    short flags=POSIX_SPAWN_SETPGROUP;
+#ifdef __APPLE__
+    flags|=POSIX_SPAWN_CLOEXEC_DEFAULT;
+#endif
+    if(!error)error=posix_spawnattr_setflags(&settings,flags);
     char *args[]={(char *)path,"-I","-X","utf8","-c",(char *)python_bootstrap,managed?"managed":"override",NULL};
     pid_t pid=0;
     if(!error)error=posix_spawn(&pid,path,&actions,&settings,args,environ);

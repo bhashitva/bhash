@@ -68,10 +68,9 @@ Use `--require-native` to make native toolchain availability mandatory:
 python3 scripts/build_examples.py --require-native
 ```
 
-On a supported native host, the script attempts every application. Only an explicit
-`BH9001` native-profile diagnostic can mark a general example unsupported. Syntax,
+On a supported native host, the script attempts every application. Every compilation failure, including `BH9001`, fails the build. Syntax,
 semantic, dependency-lock and tool/linker failures are errors. Every application
-under `examples/native/` must compile. Python examples compile without CPython
+must compile; missing native features cannot be hidden as skipped examples. Python examples compile without CPython
 and use the [configured Python environment](python-interop.en.md#native-execution) at runtime.
 
 Temporary compiler projects are created inside `output_root/.tmp` and cleaned up
