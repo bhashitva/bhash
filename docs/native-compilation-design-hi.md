@@ -9,6 +9,9 @@
 स्थिति: **समर्थित डेस्कटॉप लक्ष्य: Linux x86-64 (glibc), Windows x64 (UCRT) और Apple Silicon (ARM64) पर macOS 14+।**
 वास्तुकला निर्णय: 2026-10-27।
 
+वर्तमान अनुबंध और लक्ष्य की सीमाओं के लिए [डेस्कटॉप समता और प्रकाशन जाँच](native-parity.md) पढ़ें।
+
+
 <a id="decisions-and-implications"></a>
 
 ## निर्णय और परिणाम (Decisions and Implications)

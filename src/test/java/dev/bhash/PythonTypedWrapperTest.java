@@ -71,6 +71,24 @@ class PythonTypedWrapperTest {
     }
 
     @Test
+    void bindingDeclarationsValidateWithoutAnInterpreter(@TempDir Path temp) throws Exception {
+        var gson=new com.google.gson.Gson();
+        String valid="{\"module\":\"builtins\",\"function\":\"dict\",\"parameters\":[],\"result\":\"json\"}";
+        var body=new StringBuilder("आयात मानक.पाइथनबंधन; फलन मुख्य()->शून्य {\n");
+        body.append("स्थिर बंधन=पाइथनबंधन.घोषितकरो(").append(gson.toJson(valid)).append("); लिखो(\"declared\");\n");
+        var invalid=List.of("{}", valid.replace("builtins", "bad-name"),
+            valid.replace("\"parameters\":[]", "\"parameters\":[\"number\"]"),
+            valid.replace("\"result\":\"json\"", "\"result\":\"json\",\"resultShape\":\"map//list\""),
+            valid.replace("\"result\":\"json\"", "\"result\":\"json\",\"operation\":\"construct\""),
+            valid.replace("\"parameters\":[]", "\"parameters\":[{\"name\":\"x\",\"type\":\"json\"},\"json\"]"));
+        for(String declaration:invalid)body.append("प्रयास { पाइथनबंधन.घोषितकरो(")
+            .append(gson.toJson(declaration)).append("); लिखो(\"accepted\"); } पकड़ो (दोष:अपवाद) { लिखो(\"rejected\"); }\n");
+        body.append("}");
+        assertEquals("declared\n"+"rejected\n".repeat(invalid.size()),
+            execute(temp,List.of(new SourceFile("declarations.bhash",body.toString())),null,false));
+    }
+
+    @Test
     void typedStandardLibraryExampleExecutes(@TempDir Path temp) throws Exception {
         requirePython();
         assertEquals(expected("typed-wrappers"), execute(temp, ProjectLoader.load(EXAMPLES.resolve("typed-wrappers")).sources()));
@@ -289,6 +307,10 @@ class PythonTypedWrapperTest {
     }
 
     private String execute(Path directory, List<SourceFile> sources, String timeout) throws Exception {
+        return execute(directory,sources,timeout,true);
+    }
+
+    private String execute(Path directory, List<SourceFile> sources, String timeout, boolean python) throws Exception {
         Path jar = directory.resolve("typed-wrappers.jar");
         ProcessBuilder builder;
         if(nativeTarget()) {
@@ -310,7 +332,8 @@ class PythonTypedWrapperTest {
             builder.environment().put("BHASH_PYTHON_TIMEOUT_MS",timeout);
             if(!clr() && !nativeTarget())builder.command().add(1,"-Dbhash.python.timeoutMillis="+timeout);
         }
-        builder.environment().put("BHASH_PYTHON", System.getenv("BHASH_TEST_PYTHON"));
+        if(python)builder.environment().put("BHASH_PYTHON", System.getenv("BHASH_TEST_PYTHON"));
+        else {builder.environment().remove("BHASH_PYTHON");builder.environment().remove("BHASH_PYTHON_PROJECT");}
         var process = builder.start();
         try {
             assertTrue(process.waitFor(60, TimeUnit.SECONDS));

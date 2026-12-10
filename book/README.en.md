@@ -13,19 +13,21 @@ If you are programming for the first time, read the chapters in order. In each c
 ## Offline edition
 
 <!-- release-docs:start -->
-This edition targets **Bhash compiler 0.32.0**. Book exports use the compiler version; older independently numbered editions remain in the [download archive](../DOWNLOADS.md).
+Release preparation: the new packages are pending publication; use a source build until they are available.
 
-| Package | Published version |
+This edition targets **Bhash compiler 0.33.0**. Book exports use the compiler version; older independently numbered editions remain in the [download archive](../DOWNLOADS.md).
+
+| Package | Package version |
 | --- | --- |
-| Compiler JAR | [0.32.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0) |
-| VS Code VSIX | [0.32.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.32.0) |
-| Jupyter wheel | [0.1.20](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.20) |
-| Playground container | [0.32.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.32.0) |
+| Compiler JAR | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.33.0) |
+| VS Code VSIX | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.33.0) |
+| Jupyter wheel | [0.1.21](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.21) |
+| Playground container | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.33.0) |
 | C-library providers | [1.0.0](https://github.com/bhashitva/bhash/releases/tag/ffi-providers-1.0.0) |
 
-- हिन्दी: [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-hi.pdf) · [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-hi-offline.zip)
-- English: [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-en.pdf) · [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-en-offline.zip)
-- API: [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-api-reference-0.32.0.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-documentation-0.32.0-SHA256SUMS)
+- हिन्दी: [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-book-0.33.0-hi.pdf) · [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-book-0.33.0-hi-offline.zip)
+- English: [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-book-0.33.0-en.pdf) · [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-book-0.33.0-en-offline.zip)
+- API: [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-api-reference-0.33.0.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.33.0/bhash-documentation-0.33.0-SHA256SUMS)
 <!-- release-docs:end -->
 
 Both editions include the Python interoperability release. The PDF contains chapters and their references, the API reference in the corresponding language, tutorials, and complete code examples. Chapter links lead directly to the correct appendix section or file. For original runnable files, extract the ZIP and open `index.html` in a browser.

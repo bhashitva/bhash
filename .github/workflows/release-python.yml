@@ -1,20 +1,15 @@
-name: Build Bhash Python release 0.32.0
+name: Build Bhash Python release 0.33.0
 on:
   push:
-    branches: [release/python-0.32.0]
+    branches: [release/native-0.33.0]
   workflow_dispatch:
-    inputs:
-      source_sha:
-        description: Exact source revision; blank uses the workflow revision
-        type: string
-        default: ''
 permissions:
   contents: read
 concurrency:
-  group: build-python-0.32.0
+  group: build-python-0.33.0
   cancel-in-progress: false
 env:
-  RELEASE_SHA: ${{ inputs.source_sha || github.sha }}
+  RELEASE_SHA: ${{ github.sha }}
   PROVIDER_SHA256: '08497b3621f3bd2057fce901e8e31cd9e070732037b36759b1d01e9ead6f52cc'
 jobs:
   package:
@@ -79,6 +74,7 @@ jobs:
       JUPYTER_DATA_DIR: ${{ github.workspace }}/target/jupyter-user
       JAVA_TOOL_OPTIONS: '-Dbhash.ffi.gcStress=true'
       BHASH_GC_STRESS: '1'
+      BHASH_NATIVE_TOOLCHAIN: managed
     steps:
       - uses: actions/checkout@v5
         with:
@@ -106,7 +102,7 @@ jobs:
           python scripts/setup_python_interop.py target/release-python --plot
           if [[ "$RUNNER_OS" == Windows ]]; then interpreter=target/release-python/Scripts/python.exe; else interpreter=target/release-python/bin/python; fi
           "$interpreter" scripts/verify_python_release.py target/platform-release
-      - run: python -m pip install target/platform-release/bhash_jupyter-0.1.20-py3-none-any.whl
+      - run: python -m pip install target/platform-release/bhash_jupyter-0.1.21-py3-none-any.whl
       - run: python -m bhash_jupyter.install --notebook target/hindi-starter.ipynb
       - run: python editors/jupyter/test_kernel.py --installed --ffi --notebook target/hindi-starter.ipynb
       - name: Run the shipped Python notebook through the installed kernel
@@ -159,7 +155,7 @@ jobs:
       - name: Install the shipped wheel in the supported frontend
         run: |
           (cd target/platform-release && sha256sum -c SHA256SUMS)
-          python -m pip install target/platform-release/bhash_jupyter-0.1.20-py3-none-any.whl 'jupyterlab==${{ matrix.lab-version }}' 'notebook==${{ matrix.notebook-version }}'
+          python -m pip install target/platform-release/bhash_jupyter-0.1.21-py3-none-any.whl 'jupyterlab==${{ matrix.lab-version }}' 'notebook==${{ matrix.notebook-version }}'
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps chromium
       - name: Record the disabled-extension Notebook baseline
@@ -203,14 +199,14 @@ jobs:
           file: deploy/playground/Dockerfile.release
           build-contexts: release-compiler=./target/platform-release
           load: true
-          tags: bhash-playground:0.32.0
+          tags: bhash-playground:0.33.0
           labels: org.opencontainers.image.revision=${{ env.RELEASE_SHA }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Validate Compose and rootless offline container
         run: |
           PLAY_DOMAIN=play.example.org RUN_DOMAIN=run.example.org ACME_EMAIL=test@example.org docker compose config --quiet
-          docker run -d --name playground --read-only --tmpfs /tmp:rw,size=2g,uid=10001,gid=10001 -e BHASH_ORIGIN=http://localhost:8080 -e BHASH_RUN_ORIGIN=http://127.0.0.1:8080 --network none --mount type=volume,target=/data bhash-playground:0.32.0
+          docker run -d --name playground --read-only --tmpfs /tmp:rw,size=2g,uid=10001,gid=10001 -e BHASH_ORIGIN=http://localhost:8080 -e BHASH_RUN_ORIGIN=http://127.0.0.1:8080 --network none --mount type=volume,target=/data bhash-playground:0.33.0
           for attempt in $(seq 1 60); do docker exec playground curl -fsS http://localhost:8080/api/health && break || sleep 2; done
           docker exec playground curl -fsS http://localhost:8080/api/health
           docker exec playground sh -c 'test "$(id -u)" = 10001'
@@ -225,7 +221,7 @@ jobs:
       - name: Verify the image carries the exact public compiler
         run: |
           docker cp playground:/opt/bhash/compiler.jar target/container-compiler.jar
-          cmp target/container-compiler.jar target/platform-release/bhash-compiler-0.32.0.jar
+          cmp target/container-compiler.jar target/platform-release/bhash-compiler-0.33.0.jar
       - name: Container logs
         if: always()
         run: docker logs playground || true
@@ -233,8 +229,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          docker save bhash-playground:0.32.0 | gzip -n -1 > dist/bhash-playground-0.32.0-linux-amd64.tar.gz
-          (cd dist && sha256sum bhash-playground-0.32.0-linux-amd64.tar.gz > SHA256SUMS && sha256sum -c SHA256SUMS)
+          docker save bhash-playground:0.33.0 | gzip -n -1 > dist/bhash-playground-0.33.0-linux-amd64.tar.gz
+          (cd dist && sha256sum bhash-playground-0.33.0-linux-amd64.tar.gz > SHA256SUMS && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: python-release-playground
@@ -262,7 +258,7 @@ jobs:
         with:
           name: python-release-packages
           path: target/platform-release
-      - run: cp target/platform-release/bhash-compiler-0.32.0.jar target/bhash-compiler-0.1.0-SNAPSHOT.jar
+      - run: cp target/platform-release/bhash-compiler-0.33.0.jar target/bhash-compiler-0.1.0-SNAPSHOT.jar
       - run: dotnet workload install wasm-tools
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium

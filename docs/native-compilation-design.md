@@ -5,6 +5,9 @@
 Status: **Supported desktop target on Linux x86-64 (glibc), Windows x64 (UCRT), and macOS 14+ on Apple Silicon (ARM64).**
 Architecture decision: 2026-10-27.
 
+See [desktop parity and release gates](native-parity.en.md) for the current contract and target-specific constraints.
+
+
 ## Decisions and implications
 
 The owner selected direct LLVM generation, Linux first, an integer/literal-text

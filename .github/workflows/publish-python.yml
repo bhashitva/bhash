@@ -1,18 +1,19 @@
-name: Publish verified Python release 0.32.0
+name: Publish verified Python release 0.33.0
 on:
-  push:
-    branches: [main]
-    paths: [.github/workflows/publish-python.yml]
   workflow_dispatch:
     inputs:
       source_run:
-        description: Successful Build Bhash Python release 0.32.0 run
+        description: Successful Build Bhash Python release 0.33.0 run
+        required: true
+        type: string
+      source_sha:
+        description: Exact merged commit used by the successful release build
         required: true
         type: string
 permissions:
   contents: read
 concurrency:
-  group: publish-python-0.32.0
+  group: publish-python-0.33.0
   cancel-in-progress: false
 jobs:
   publish:
@@ -25,8 +26,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      SOURCE_RUN: ${{ inputs.source_run || '47889862549' }}
-      EXPECTED_SOURCE_SHA: b1f574f64d0a34c3b3fff509a8862af470732dc7
+      SOURCE_RUN: ${{ inputs.source_run }}
+      EXPECTED_SOURCE_SHA: ${{ inputs.source_sha }}
     steps:
       - name: Verify successful release-build provenance
         id: source
@@ -37,10 +38,10 @@ jobs:
           python - <<'PY'
           import json,os,re
           run=json.load(open('run.json'))
-          assert run['conclusion']=='success' and run['event']=='push'
+          assert run['conclusion']=='success' and run['event'] in ('push','workflow_dispatch')
           assert run['path']=='.github/workflows/release-python.yml'
           assert run['head_repository']['full_name']==os.environ['GH_REPO']
-          assert run['head_branch']=='release/python-0.32.0'
+          assert run['head_branch'] in ('release/native-0.33.0','main')
           assert re.fullmatch('[a-f0-9]{40}',run['head_sha'])
           assert run['head_sha']==os.environ['EXPECTED_SOURCE_SHA']
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:output.write('sha='+run['head_sha']+'\n')
@@ -67,3 +68,16 @@ jobs:
         env:
           SOURCE_SHA: ${{ steps.source.outputs.sha }}
         run: python scripts/publish_python_release.py target/release-artifacts --source-sha "$SOURCE_SHA" --publish
+      - name: Synchronize the published catalog and both book editions
+        run: |
+          git pull --ff-only origin main
+          python scripts/finalize_release_catalog.py
+          python scripts/sync_release_docs.py
+          python scripts/sync_downloads_hi.py --check
+          git add DOWNLOADS.md DOWNLOADS-hi.md book/*.md
+          if ! git diff --cached --quiet; then
+            git config user.name github-actions[bot]
+            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git commit -m "Synchronize documentation with published release packages"
+            git push origin HEAD:main
+          fi

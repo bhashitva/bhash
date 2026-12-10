@@ -31,6 +31,10 @@ The Command Palette commands **Bhash: Open Hindi Book** and **Bhash: Open Hindi 
 
 <a id="whats-new-in-0302--इस-रिलीज़-में"></a>
 
+## What's new in 0.33.0
+
+This package bundles compiler 0.33.0 with native desktop Python interoperability and consistent desktop decimal text. Select native for Python setup/doctor and compile the same typed wrapper projects for JVM, CLR or a native executable. See the [parity contract](../../docs/native-parity.en.md) and [download catalog](../../DOWNLOADS.md) for publication status.
+
 ## What's new in 0.32.0
 
 Bhash AI Assistant previews compiler-checked edits before you apply them and supports one-step Undo. Python project commands set up environments, generate wrappers, and surface mapping diagnostics. The bundled compiler adds typed NumPy arrays and matrices, records, tuples, enums, and optional arguments. See [the Python guide](https://github.com/bhashitva/bhash/blob/main/docs/python-interop.en.md).

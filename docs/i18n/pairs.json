@@ -1276,6 +1276,10 @@
     {
       "en": "docs/ai-vscode.en.md",
       "hi": "docs/ai-vscode.md"
+    },
+    {
+      "en": "docs/native-parity.en.md",
+      "hi": "docs/native-parity.md"
     }
   ],
   "shared": [

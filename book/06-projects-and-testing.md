@@ -11,9 +11,9 @@
 शामिल हैं।
 
 ```sh
-java -jar bhash-compiler-0.32.0.jar run examples/multi-file --target jvm
-java -jar bhash-compiler-0.32.0.jar deps verify examples/packages/app
-java -jar bhash-compiler-0.32.0.jar run examples/packages/app --target jvm
+java -jar bhash-compiler-0.33.0.jar run examples/multi-file --target jvm
+java -jar bhash-compiler-0.33.0.jar deps verify examples/packages/app
+java -jar bhash-compiler-0.33.0.jar run examples/packages/app --target jvm
 ```
 
 पहली परियोजना में अलग स्रोत फ़ाइलें खोजें। दूसरी में ऐप और उसकी दो
@@ -38,7 +38,7 @@ VS Code के [पाइथन प्रकल्प आदेश](../docs/pyth
 `*.test.bhash` या `*.test/bhash.project` को अपना `मुख्य` दें।
 
 ```sh
-java -jar bhash-compiler-0.32.0.jar test examples/foundations --target jvm
+java -jar bhash-compiler-0.33.0.jar test examples/foundations --target jvm
 ```
 
 इसे `--target clr` या `--target native` पर भी दोहरा सकते हैं।

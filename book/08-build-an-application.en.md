@@ -20,7 +20,7 @@ The [typed task API](../examples/typed-api/README.en.md) is divided into five sm
 4. Run the same tests on JVM, CLR, and native wherever the tools are available. Router tests execute real SQL and JSON. HTTP tests also send actual loopback requests.
 
 ```sh
-java -jar bhash-compiler-0.32.0.jar test examples/typed-api --target jvm
+java -jar bhash-compiler-0.33.0.jar test examples/typed-api --target jvm
 ```
 
 The [small record-based version](../tutorial/typed-api/models.bhash) runs in the browser and Jupyter. The full project with its HTTP server and database requires a desktop target.
@@ -55,7 +55,7 @@ The first query, Find by key, looks up student १०१. The second query, Rela
 Run from the repository root with a built compiler JAR. The example's [generated repositories](../examples/orm/models/src/generated.bhash) and lockfile are already prepared.
 
 ```sh
-java -jar bhash-compiler-0.32.0.jar compile examples/orm/app --target jvm -o target/school.jar
+java -jar bhash-compiler-0.33.0.jar compile examples/orm/app --target jvm -o target/school.jar
 java -jar target/school.jar --init=true --db=school.db
 ```
 

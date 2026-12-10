@@ -6,7 +6,7 @@
 
 [हिन्दी संस्करण](README.md)
 
-This reference is generated from the public API of **Bhash compiler 0.32.0**.
+This reference is generated from the public API of **Bhash compiler 0.33.0**.
 
 The Bhash compiler's `मानक` package exports 135 public types. Open each type for its constructors, methods, parameters, results, fields and code examples.
 

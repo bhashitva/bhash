@@ -168,7 +168,7 @@ public record CoreProgram(List<Function> functions, int entry, int entryArgument
         return new Source(LocatedToken.source(c.start,"project"), c.start.getLine(), c.start.getCharPositionInLine()+1);
     }
     private static CompilationException unsupported(ParserRuleContext c) {
-        return new CompilationException(source(c)+": [BH9001] यह सुविधा प्रारंभिक मूल-मशीन लक्ष्य में उपलब्ध नहीं है।");
+        return new CompilationException(source(c)+": [BH9001] यह सुविधा इस मूल-मशीन आउटपुट में उपलब्ध नहीं है।");
     }
     private static boolean library(ParserRuleContext c) {
         return StandardLibrary.SOURCE_NAME.equals(LocatedToken.source(c.start,""));

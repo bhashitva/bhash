@@ -44,7 +44,7 @@ jobs:
         run: mvn --batch-mode --no-transfer-progress -DskipTests package
       - name: Fetch the JDBC driver
         if: matrix.target == 'jvm'
-        run: mvn --batch-mode --no-transfer-progress dependency:copy -Dartifact=com.microsoft.sqlserver:mssql-jdbc:12.10.2.jre11 -DoutputDirectory=target/sqlserver-driver
+        run: bash scripts/download_jupyter_jdbc.sh sqlserver target/sqlserver-driver
       - uses: actions/setup-dotnet@v5
         if: matrix.target == 'clr'
         with:

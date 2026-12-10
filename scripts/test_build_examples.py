@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from build_examples import artifact_path, discover, main, unsupported_native, windows_native_container_command
+from build_examples import artifact_path, discover, main, windows_native_container_command
 
 
 class ExampleBuildTest(unittest.TestCase):
@@ -68,13 +68,7 @@ class ExampleBuildTest(unittest.TestCase):
         self.assertEqual(root / "dotnet/native/hello", artifact_path(root, "clr", "native/hello"))
         self.assertEqual(root / ("native/native/hello.exe" if __import__("os").name == "nt" else "native/native/hello"), artifact_path(root, "native", "native/hello"))
 
-    def test_only_explicit_native_profile_diagnostics_can_be_skipped(self):
-        self.assertTrue(unsupported_native(1, "a:1:1: [BH9001] unsupported"))
-        for code, message in [(1, "[BH1001] syntax"), (1, "[BH9001] unsupported\n[BH2001] semantic"),
-                              (2, "[BH9001] usage"), (1, "Cannot start clang-18"), (0, "[BH9001]")]:
-            self.assertFalse(unsupported_native(code, message))
-
-    def test_native_unsupported_report_keeps_failures_visible(self):
+    def test_native_profile_rejections_fail_the_build_for_every_application(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             examples = root / "examples"
@@ -91,7 +85,8 @@ class ExampleBuildTest(unittest.TestCase):
                 status = main(["--compiler", str(compiler), "--examples", str(examples), "--output-root", str(root / "out"), "--target", "native"])
             report = json.loads((root / "out/build-report.json").read_text(encoding="utf-8"))
             self.assertEqual(1, status)
-            self.assertEqual(["failed", "failed", "unsupported"], [e["status"] for e in report["results"]])
+            self.assertEqual(["failed", "failed", "failed"], [e["status"] for e in report["results"]])
+            self.assertEqual(0, report["summary"]["unsupported"])
             self.assertFalse(report["success"])
 
     def test_unavailable_native_is_optional_unless_required(self):

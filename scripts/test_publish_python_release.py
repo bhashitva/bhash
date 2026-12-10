@@ -56,10 +56,12 @@ class ReleasePublicationTest(unittest.TestCase):
             self.assertEqual(original,stage.python_examples(root).read_bytes())
             with zipfile.ZipFile(archive) as bundle:bundle.extractall(root/'consumer')
             consumer=root/'consumer'
-            result=subprocess.run([sys.executable,str(consumer/'scripts/generate_python_bindings.py'),
-                str(consumer/'examples/typed-wrappers/bindings.json'),'--output',
-                str(consumer/'examples/typed-wrappers/src/generated.bhash'),'--check'],capture_output=True)
-            self.assertEqual(0,result.returncode,result.stderr.decode('utf-8',errors='replace'))
+            projects=sorted((consumer/'examples').glob('typed-wrappers*'))
+            self.assertEqual(7,len(projects))
+            for project in projects:
+                result=subprocess.run([sys.executable,str(consumer/'scripts/generate_python_bindings.py'),
+                    str(project/'bindings.json'),'--output',str(project/'src/generated.bhash'),'--check'],capture_output=True)
+                self.assertEqual(0,result.returncode,result.stderr.decode('utf-8',errors='replace'))
             self.assertTrue((consumer/'LICENSE').is_file())
 
     def test_checksums_reject_tampered_and_omitted_payloads(self):
@@ -83,10 +85,12 @@ class ReleasePublicationTest(unittest.TestCase):
                 'python-release-packages':['bhash-compiler-0.32.0.jar','bhash-compiler-0.32.0.jar.sha256','bhash-python-examples-0.32.0.zip','release-info.json','bhash-vscode-0.32.0.vsix','bhash-vscode-0.32.0.vsix.sha256','bhash_jupyter-0.1.20-py3-none-any.whl','hindi-starter.ipynb','compression.ipynb','python.ipynb'],
                 'python-release-playground':['bhash-playground-0.32.0-linux-amd64.tar.gz'],
             }
+            groups={name:[file.replace('0.32.0',publisher.COMPILER).replace('0.1.20',publisher.KERNEL)
+                          for file in files] for name,files in groups.items()}
             for name,files in groups.items():
                 folder=root/name;folder.mkdir()
                 for file in files:(folder/file).write_bytes(b'payload')
-                if name=='python-release-packages':(folder/'release-info.json').write_text(json.dumps({'source_revision':'a'*40,'compiler_version':'0.32.0','kernel_version':'0.1.20'}))
+                if name=='python-release-packages':(folder/'release-info.json').write_text(json.dumps({'source_revision':'a'*40,'compiler_version':publisher.COMPILER,'kernel_version':publisher.KERNEL}))
                 (folder/'SHA256SUMS').write_text(''.join(hashlib.sha256((folder/f).read_bytes()).hexdigest()+'  '+f+'\n' for f in files))
             with patch.object(sys,'argv',[str(SCRIPT),str(root),'--source-sha','a'*40]),patch.object(publisher,'run',side_effect=AssertionError('Remote action during dry run')):publisher.main()
             with patch.object(sys,'argv',[str(SCRIPT),str(root),'--source-sha','b'*40]),patch.object(publisher,'run',side_effect=AssertionError('Remote action before source validation')):
