@@ -2,7 +2,7 @@
 import * as vscode from 'vscode';
 import * as path from 'node:path';
 import * as fs from 'node:fs/promises';
-import {boundedText,environmentOperation,Issue,loadProject,projectAt,PythonOptions,PythonTarget,registryName,wrapperOperation} from './python-project';
+import {boundedText,environmentOperation,Issue,loadProject,projectAt,PythonOptions,pythonTargets,PythonTarget,registryName,wrapperOperation} from './python-project';
 
 interface Services {tools(folder?:vscode.WorkspaceFolder):{java:string;jar:string};}
 interface Selection {wrapper?:string;target?:PythonTarget;}
@@ -203,8 +203,8 @@ export class PythonWorkflow implements vscode.Disposable {
     private async environment(root:string,operation:'setup'|'doctor',selection:Selection,signal:AbortSignal){
         const config=vscode.workspace.getConfiguration('bhash',vscode.Uri.file(path.join(root,'bhash.project')));
         const configured=config.get<PythonTarget>('python.target','jvm');
-        const preferred=(['jvm','clr','wasm-browser'].includes(configured)?configured:'jvm') as PythonTarget;
-        const choices=[preferred,...(['jvm','clr','wasm-browser'] as PythonTarget[]).filter(t=>t!==preferred)];
+        const preferred=pythonTargets.includes(configured)?configured:'jvm';
+        const choices=[preferred,...pythonTargets.filter(t=>t!==preferred)];
         const target=selection.target||await vscode.window.showQuickPick(choices,{title:`Python ${operation}: target`,placeHolder:'Select the target to check or set up'});
         if(!target)return;
         if(!vscode.workspace.isTrusted)throw Error('Workspace trust is required.');

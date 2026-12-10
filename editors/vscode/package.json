@@ -346,6 +346,7 @@
           "enum": [
             "jvm",
             "clr",
+            "native",
             "wasm-browser"
           ],
           "default": "jvm",

@@ -5,6 +5,9 @@
 #ifndef _WIN32
 #define _POSIX_C_SOURCE 200809L
 #endif
+#if defined(__APPLE__) && defined(BHASH_PYTHON)
+#define _DARWIN_C_SOURCE
+#endif
 #include "bhash_runtime.h"
 #ifdef BHASH_FFI
 #include "bhffi.h"
