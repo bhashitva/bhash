@@ -30,7 +30,7 @@ For the local command line, download a full JDK 17+ and the [prebuilt Bhash comp
 java -jar bhash-compiler-0.32.0.jar run hello.bhash --target jvm
 ```
 
-For later chapters, use a repository checkout with the released JAR saved at its root; paths such as `examples/` refer to that checkout. A source build uses `target/bhash-compiler-0.1.0-SNAPSHOT.jar` instead. The compiler, VSIX, wheel and container are separate downloads; installing one does not install the others. Verify downloads against their published SHA-256 files. The [current package versions](README.en.md#offline-edition) and [download catalog](../DOWNLOADS.md) identify each package. The offline book ZIP contains source and documentation, not Java, Python, .NET, native SDKs or a cached browser runtime.
+For later chapters, use a repository checkout with the released JAR saved at its root; paths such as `examples/` refer to that checkout. A source build uses `target/bhash-compiler-0.1.0-SNAPSHOT.jar` instead. The compiler, VSIX, wheel and container are separate downloads; installing one does not install the others. Verify downloads against their published SHA-256 files. The [current package versions](README.en.md) and [download catalog](../DOWNLOADS.md) identify each package. The offline book ZIP contains source and documentation, not Java, Python, .NET, native SDKs or a cached browser runtime.
 
 To pass a filename or another argument when running the program, write `फलन मुख्य(तर्क: पाठ[]) -> शून्य`. Arguments appear in the array in the order supplied. The [command-line arguments example](../docs/cli.md#command-line-arguments) contains a complete program and execution commands.
 
