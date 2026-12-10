@@ -11,9 +11,9 @@
 शामिल हैं।
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/multi-file --target jvm
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar deps verify examples/packages/app
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/packages/app --target jvm
+java -jar bhash-compiler-0.32.0.jar run examples/multi-file --target jvm
+java -jar bhash-compiler-0.32.0.jar deps verify examples/packages/app
+java -jar bhash-compiler-0.32.0.jar run examples/packages/app --target jvm
 ```
 
 पहली परियोजना में अलग स्रोत फ़ाइलें खोजें। दूसरी में ऐप और उसकी दो
@@ -22,6 +22,12 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/packages/app --t
 पढ़ें, फिर जानबूझकर `deps lock` चलाएँ। अपरिचित निर्भरता होने पर
 [संकुल ट्यूटोरियल](../tutorial/packages/README.md) में स्थानीय और
 ठीक Git revision वाले उदाहरण देखें।
+
+## संकुल खोजें, उपयोग करें और प्रकाशित करें
+
+[संकुल वितरण मार्गदर्शिका](../docs/package-distribution.md) में `package search`, `info`, `add`, `update`, `pack` और `publish` हैं। खोज सूचकांक पढ़ती है; add/update स्पष्ट रूप से manifest और lockfile बदलते हैं। `deps restore` बंद की हुई निर्भरताएँ लाता है और `deps verify --offline` कैश के इनपुट जाँचता है। संकलन चुपचाप निर्भरताएँ स्थापित या अद्यतन नहीं करता। pack/publish स्थानीय परिसंपत्तियाँ और सूचकांक प्रविष्टियाँ बनाते हैं; दूरस्थ अपलोड अलग कदम है। [संकुल पुनः उपयोग उदाहरण](../examples/package-reuse/bhash.project) आज़माएँ।
+
+VS Code के [पाइथन प्रकल्प आदेश](../docs/python-vscode.md) setup, doctor और आवरण निर्माण देते हैं। [AI सहायक](../docs/ai-vscode.md) संकलक से जाँचा diff सुझाता है; लगाने से पहले पढ़ें और पिछला buffer लौटाने के लिए Undo करें। मॉडल की उपलब्धता संपादक में चुने प्रदाता पर निर्भर है।
 
 ## जाँच लिखें (Assertions and test runner)
 
@@ -32,7 +38,7 @@ java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar run examples/packages/app --t
 `*.test.bhash` या `*.test/bhash.project` को अपना `मुख्य` दें।
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar test examples/foundations --target jvm
+java -jar bhash-compiler-0.32.0.jar test examples/foundations --target jvm
 ```
 
 इसे `--target clr` या `--target native` पर भी दोहरा सकते हैं।

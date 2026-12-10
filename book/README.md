@@ -14,10 +14,22 @@
 
 ## ऑफ़लाइन संस्करण
 
-- [अंग्रेज़ी पुस्तक (PDF)](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en.pdf)
-- [अंग्रेज़ी ऑफ़लाइन साथी (ZIP)](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en-offline.zip)
-- [हिन्दी पुस्तक डाउनलोड करें (PDF)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi.pdf)
-- [ट्यूटोरियल, उदाहरण और नोटबुक डाउनलोड करें (ZIP)](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi-offline.zip)
+
+<!-- release-docs:start -->
+यह संस्करण **भाष संकलक 0.32.0** के लिए है। पुस्तक निर्यात संकलक का संस्करण अपनाते हैं; पुराने स्वतंत्र क्रमांक वाले संस्करण [डाउनलोड संग्रह](../DOWNLOADS-hi.md) में हैं।
+
+| पैकेज | प्रकाशित संस्करण |
+| --- | --- |
+| संकलक JAR | [0.32.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0) |
+| VS Code VSIX | [0.32.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.32.0) |
+| Jupyter wheel | [0.1.20](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.20) |
+| Playground कंटेनर | [0.32.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.32.0) |
+| C-संहिता प्रदाता | [1.0.0](https://github.com/bhashitva/bhash/releases/tag/ffi-providers-1.0.0) |
+
+- हिन्दी: [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-hi.pdf) · [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-hi-offline.zip)
+- English: [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-en.pdf) · [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-en-offline.zip)
+- API: [ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-api-reference-0.32.0.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-documentation-0.32.0-SHA256SUMS)
+<!-- release-docs:end -->
 
 PDF में अध्यायों के साथ उनके संदर्भ, हिन्दी API संदर्भ, ट्यूटोरियल और पूरे कोड उदाहरण हैं।
 अध्यायों के लिंक सीधे परिशिष्ट में सही अनुभाग या फ़ाइल पर ले जाते हैं।

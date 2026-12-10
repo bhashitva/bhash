@@ -1,0 +1,167 @@
+name: Release documentation
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_run:
+    workflows: ['Publish*']
+    types: [completed]
+    branches: [main]
+  # GITHUB_TOKEN-created releases do not emit release workflows. Successful
+  # publisher runs above cover that case; this also retries missed deliveries.
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-documentation
+  cancel-in-progress: false
+
+jobs:
+  inspect:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    outputs:
+      needed: ${{ steps.release.outputs.needed }}
+      version: ${{ steps.release.outputs.version }}
+      source: ${{ steps.release.outputs.source }}
+      revision: ${{ steps.revision.outputs.sha }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # Never execute a publisher branch or a release event's arbitrary tag
+      # with write credentials. All code comes from protected main.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - id: revision
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Find missing documentation for the current published compiler
+        id: release
+        run: |
+          version=$(python scripts/sync_release_docs.py --version)
+          latest=$(gh api "repos/$GH_REPO/releases/latest" --jq .tag_name)
+          if [[ "$latest" != "bhash-$version" ]]; then
+            echo "Catalog version $version is not yet the latest published compiler ($latest)."
+            exit 0
+          fi
+          python scripts/sync_release_docs.py
+          source=$(git rev-list -n 1 "bhash-$version")
+          git merge-base --is-ancestor "$source" HEAD
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "source=$source" >> "$GITHUB_OUTPUT"
+          gh release view "bhash-$version" --json assets > assets.json
+          VERSION="$version" python - <<'PY'
+          import json,os
+          version=os.environ['VERSION']
+          expected={f'bhash-book-{version}-{lang}{ending}' for lang in ('hi','en') for ending in ('.pdf','-offline.zip')}
+          expected|={f'bhash-api-reference-{version}.zip',f'bhash-documentation-{version}.json',f'bhash-documentation-{version}-SHA256SUMS'}
+          assets={a['name'] for a in json.load(open('assets.json'))['assets']}
+          present=assets & expected
+          if present and present!=expected:
+              raise SystemExit('Partial documentation upload: recover the saved release-documentation artifact; existing assets will not be replaced.')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('needed='+str(not present).lower()+'\n')
+          PY
+      - name: Verify an already published documentation bundle
+        if: steps.release.outputs.needed == 'false'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          mkdir -p target/release-docs
+          gh release download "bhash-$VERSION" --pattern 'bhash-book-*' --pattern 'bhash-api-reference-*' --pattern 'bhash-documentation-*' --dir target/release-docs
+          python scripts/package_release_docs.py --verify
+
+  build:
+    needs: inspect
+    if: needs.inspect.outputs.needed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      VERSION: ${{ needs.inspect.outputs.version }}
+      COMPILER_REVISION: ${{ needs.inspect.outputs.source }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.inspect.outputs.revision }}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download and verify the shipped compiler
+        run: |
+          mkdir -p target/released
+          gh release download "bhash-$VERSION" --pattern "bhash-compiler-$VERSION.jar" --pattern "bhash-compiler-$VERSION.jar.sha256" --dir target/released
+          (cd target/released && sha256sum -c "bhash-compiler-$VERSION.jar.sha256")
+          cp "target/released/bhash-compiler-$VERSION.jar" target/bhash-compiler-0.1.0-SNAPSHOT.jar
+      - name: Check both editions against the released public API
+        run: |
+          python scripts/sync_release_docs.py
+          python scripts/sync_downloads_hi.py --check
+          python scripts/build_library_reference.py --check --test-examples jvm --test-examples clr
+          python scripts/build_playground_library.py --check
+          python scripts/check_book.py --target jvm --target clr
+          node tutorial/standard-library/verify.mjs --target jvm
+          node tutorial/standard-library/verify.mjs --target clr
+      - name: Install pinned export tools
+        run: |
+          python -m pip install -r book/requirements.txt
+          python -m playwright install --only-shell chromium
+          npm pack @fontsource/noto-sans-devanagari@5.3.0 --pack-destination "$RUNNER_TEMP"
+      - name: Check language parity and build the offline API reference
+        run: |
+          python -m unittest discover -s scripts -p 'test_*languages.py'
+          python -m unittest discover -s scripts -p 'test_release_docs.py'
+          python scripts/check_doc_languages.py --require-complete
+          python scripts/build_docs_site.py
+      - name: Export both books with fonts, links and ZIP integrity checks
+        run: |
+          for language in hi en; do
+            python scripts/build_book.py --language "$language" --version "$VERSION" --output "target/book-$language" --font-package "$RUNNER_TEMP/fontsource-noto-sans-devanagari-5.3.0.tgz"
+          done
+          python scripts/package_release_docs.py --compiler "target/released/bhash-compiler-$VERSION.jar" --compiler-revision "$COMPILER_REVISION"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-documentation-${{ env.VERSION }}
+          path: target/release-docs/
+          if-no-files-found: error
+
+  publish:
+    needs: [inspect, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.inspect.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.inspect.outputs.revision }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-documentation-${{ env.VERSION }}
+          path: target/release-docs
+      - name: Recheck the exact artifacts and attach without replacing assets
+        run: |
+          python scripts/package_release_docs.py --verify
+          gh release upload "bhash-$VERSION" target/release-docs/*

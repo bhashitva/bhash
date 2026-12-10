@@ -35,6 +35,10 @@ JVM पर SQL Server के लिए Microsoft JDBC चालक और सं
 [SQL Server का हिन्दी अभ्यास](../tutorial/database-providers/sqlserver.md)
 मापदंडयुक्त प्रश्न, लेनदेन और ORM से विद्यार्थी की कक्षा पढ़ना दिखाता है।
 
+MySQL भी [साझा प्रदाता अनुबंध](../tutorial/database-providers/mysql.md) उपयोग करता है। driver और रनटाइम की आवश्यकताएँ लक्ष्य के अनुसार बदलती हैं; अकेला संकलक JAR हर डेटाबेस सेवा या क्लाइंट रनटाइम नहीं देता।
+
+धारा वाले सर्वर और दोतरफ़ा संदेशों के लिए [असमकालिक HTTP](../docs/async-http-server.md), [WebSocket](../docs/websocket.md) और [HTTP/2](../deploy/http2-websocket/README.md) पढ़ें। इन सर्वर उदाहरणों को desktop लक्ष्य चाहिए; ब्राउज़र कोड क्लाइंट होता है। तैनाती चुनने से पहले लक्ष्य और protocol की सीमाएँ जाँचें।
+
 ## प्रतीक्षा के दौरान दूसरे काम (Tasks and cancellation)
 
 `असमकालिक फलन` बुलाने पर `कार्यफल<T>` मिलता है। उस पर

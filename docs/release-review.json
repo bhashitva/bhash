@@ -1,0 +1,45 @@
+{
+  "compiler_version": "0.32.0",
+  "features": [
+    {
+      "topic": "Installation, independent package versions, targets and offline prerequisites",
+      "reading": ["book/01-start.md", "book/01-start.en.md", "book/README.md", "book/README.en.md"],
+      "evidence": ["scripts/stage_platform_release.py", "scripts/publish_python_release.py", "DOWNLOADS.md"]
+    },
+    {
+      "topic": "Values, control flow, Unicode syntax, collections, closures and generics",
+      "reading": ["book/02-values-and-flow.md", "book/02-values-and-flow.en.md", "book/03-functions-and-collections.md", "book/03-functions-and-collections.en.md"],
+      "evidence": ["src/main/antlr4/Bhash.g4", "book/examples/count-tasks.bhash", "tutorial/functions/callbacks.bhash"]
+    },
+    {
+      "topic": "Records, classes, interfaces, strict null safety, tagged unions and Result",
+      "reading": ["book/04-modeling.md", "book/04-modeling.en.md", "tutorial/null-safety/README.md", "tutorial/null-safety/README.en.md", "tutorial/tagged-unions/README.md", "tutorial/tagged-unions/README.en.md"],
+      "evidence": ["book/examples/task-record.bhash", "tutorial/null-safety/null-safety.bhash", "tutorial/tagged-unions/results.bhash"]
+    },
+    {
+      "topic": "Standard API signatures, inherited members, legacy/strict contracts and target limitations",
+      "reading": ["tutorial/standard-library/reference/README.md", "tutorial/standard-library/reference/README.en.md", "book/05-libraries-and-resources.md", "book/05-libraries-and-resources.en.md"],
+      "evidence": ["scripts/StandardLibraryApi.java", "scripts/build_library_reference.py", "tutorial/standard-library/reference-data/notes.txt", "tutorial/standard-library/reference-data/notes.en.txt"]
+    },
+    {
+      "topic": "Python 0.32 managed environments, nullable/optional arguments, arrays, matrices, records, tuples and enums",
+      "reading": ["docs/python-interop.md", "docs/python-interop.en.md", "docs/python-wrappers.md", "docs/python-wrappers.en.md", "docs/python-vscode.md", "docs/python-vscode.en.md"],
+      "evidence": ["examples/python-matrices/bhash.project", "src/test/resources/python/typed-wrappers-records/bindings.json", "src/test/resources/python/typed-wrappers-tuples-enums/bindings.json", "scripts/generate_python_bindings.py"]
+    },
+    {
+      "topic": "Project locks, explicit restore, package distribution, tests, debugging and editor AI release status",
+      "reading": ["book/06-projects-and-testing.md", "book/06-projects-and-testing.en.md", "docs/package-distribution.md", "docs/package-distribution.en.md", "docs/ai-vscode.md", "docs/ai-vscode.en.md"],
+      "evidence": ["examples/package-reuse/bhash.project", "examples/package-reuse/bhash.lock", "editors/vscode/package.json"]
+    },
+    {
+      "topic": "HTTP, SQLite/PostgreSQL/MySQL/SQL Server, async cancellation, streaming, WebSocket and HTTP/2 gateway",
+      "reading": ["book/07-io-and-async.md", "book/07-io-and-async.en.md", "docs/websocket.md", "docs/websocket.en.md", "deploy/http2-websocket/README.md", "deploy/http2-websocket/README.en.md"],
+      "evidence": ["tutorial/async-io/sqlite.bhash", "examples/websocket/verify_http2.py", "tutorial/database-providers/mysql.md"]
+    },
+    {
+      "topic": "Typed web API, ORM, authentication, desktop deployment and Android APK/AAB packaging",
+      "reading": ["book/08-build-an-application.md", "book/08-build-an-application.en.md", "tutorial/android/release.md", "tutorial/android/release.en.md"],
+      "evidence": ["examples/typed-api/schema.json", "examples/orm/mapping.json", "src/main/resources/dev/bhash/android-starter/gradle/bhash-release.gradle"]
+    }
+  ]
+}

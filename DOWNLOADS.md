@@ -104,18 +104,20 @@ Install the wheel in the Python environment running the Jupyter server, then res
 
 ## English programming book
 
-Read the [online edition](book/README.en.md), download the PDF, or use the companion ZIP offline.
+Read the [current online edition](book/README.en.md). Current PDF/ZIP exports follow the compiler version and are attached to its release with a shared documentation checksum manifest; earlier independently numbered editions remain below.
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
+| [0.32.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0) | 2026-12-07 18:45 | [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-en.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-en-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-documentation-0.32.0-SHA256SUMS) |
 | [1.4.0](https://github.com/bhashitva/bhash/releases/tag/book-en-1.4.0) | 2026-12-06 02:00 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/bhash-book-1.4.0-en-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-en-1.4.0/SHA256SUMS) |
 
 ## Hindi programming book
 
-Read the [online Hindi edition](https://github.com/bhashitva/bhash/blob/book-hi-1.4.0/book/README.md), download the PDF, or get the companion ZIP for offline use.
+Read the [current online Hindi edition](https://bhashitva.github.io/bhash/book/README.html). Current PDF/ZIP exports follow the compiler version and are attached to its release with a shared documentation checksum manifest; earlier independently numbered editions remain below.
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |
+| [0.32.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0) | 2026-12-07 18:45 | [PDF](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-hi.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-book-0.32.0-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/bhash-0.32.0/bhash-documentation-0.32.0-SHA256SUMS) |
 | [1.4.0](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.4.0) | 2026-12-06 02:00 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/bhash-book-1.4.0-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.4.0/SHA256SUMS) |
 | [1.3.2](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.3.2) | 2026-12-01 08:20 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/bhash-book-1.3.2-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.2/SHA256SUMS) |
 | [1.3.1](https://github.com/bhashitva/bhash/releases/tag/book-hi-1.3.1) | 2026-11-15 15:10 | [PDF](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/bhash-book-1.3.1-hi.pdf) · [Offline ZIP](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/bhash-book-1.3.1-hi-offline.zip) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/book-hi-1.3.1/SHA256SUMS) |

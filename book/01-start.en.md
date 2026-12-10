@@ -24,11 +24,13 @@ Suppose you are making a list of household or classroom tasks. First, ask the co
 - In [VS Code](../editors/vscode/README.md), install the Bhash extension and a full JDK 17+. Save the file as UTF-8 with a `.bhash` extension. Choose JVM before using **Bhash: Run Project or File**.
 - Install the Bhash kernel for [Jupyter](../editors/jupyter/README.md) and choose **Bhash (भाष)**. Run the complete program above in one cell. Then, in a separate notebook, run the cells of the [Hindi introductory notebook](../editors/jupyter/पहली-नोटबुक.ipynb) in order to see how declarations persist within a kernel session.
 
-For the local command line, download a full JDK 17+ and the [prebuilt Bhash compiler](https://github.com/bhashitva/bhash/releases/tag/bhash-0.22.0). Save the example above as UTF-8 in `hello.bhash` and run this command in the same folder. Maven is needed only to build the compiler from source.
+For the local command line, download a full JDK 17+ and the [prebuilt Bhash compiler](https://github.com/bhashitva/bhash/releases/tag/bhash-0.32.0). Save the example above as UTF-8 in `hello.bhash` and run this command in the same folder. Maven is needed only to build the compiler from source.
 
 ```sh
-java -jar bhash-compiler-0.22.0.jar run hello.bhash --target jvm
+java -jar bhash-compiler-0.32.0.jar run hello.bhash --target jvm
 ```
+
+For later chapters, use a repository checkout with the released JAR saved at its root; paths such as `examples/` refer to that checkout. A source build uses `target/bhash-compiler-0.1.0-SNAPSHOT.jar` instead. The compiler, VSIX, wheel and container are separate downloads; installing one does not install the others. Verify downloads against their published SHA-256 files. The [current package versions](README.en.md#offline-edition) and [download catalog](../DOWNLOADS.md) identify each package. The offline book ZIP contains source and documentation, not Java, Python, .NET, native SDKs or a cached browser runtime.
 
 To pass a filename or another argument when running the program, write `फलन मुख्य(तर्क: पाठ[]) -> शून्य`. Arguments appear in the array in the order supplied. The [command-line arguments example](../docs/cli.md#command-line-arguments) contains a complete program and execution commands.
 
@@ -41,6 +43,7 @@ To pass a filename or another argument when running the program, write `फल�
 | JVM | Getting started and running console programs. Building requires a full JDK; running the resulting JAR requires Java. |
 | .NET CLR | Running in a .NET environment. See [installation and target instructions](../docs/clr-target.md). |
 | Native | Generating machine code for Linux x64, Windows x64, or Apple Silicon macOS. See the [SDK instructions](../docs/managed-native-toolchain.en.md). |
+| Android | Build a native library inside an Android app with the [standalone starter](../tutorial/android/README.en.md). Android SDK/NDK and Gradle are separate tools; desktop Python and C providers are unavailable. |
 | Browser WebAssembly | Examples that run in a browser. See [browser builds](../docs/wasm-browser.md). Choose a desktop target for examples using local files and databases. |
 
 <a id="पहली-त्रुटि-पढ़ें-diagnostics"></a>

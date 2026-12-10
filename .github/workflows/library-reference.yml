@@ -5,6 +5,8 @@ on:
     paths: &reference-paths
       - '.github/workflows/library-reference.yml'
       - 'scripts/build_library_reference.py'
+      - 'scripts/sync_release_docs.py'
+      - 'DOWNLOADS.md'
       - 'scripts/test_library_reference_languages.py'
       - 'scripts/StandardLibraryApi.java'
       - 'scripts/build_playground_library.py'
@@ -51,7 +53,9 @@ jobs:
       - name: Build the compiler for API inspection
         run: mvn --batch-mode --no-transfer-progress -DskipTests package
       - name: Check localization completeness and edition rendering
-        run: python -m unittest discover -s scripts -p "test_library_reference_languages.py"
+        run: |
+          python scripts/sync_release_docs.py
+          python -m unittest discover -s scripts -p "test_library_reference_languages.py"
       - name: Check tutorial editions and run their JVM examples
         run: node tutorial/standard-library/verify.mjs --target jvm
       - name: Check public API coverage and run the reference examples

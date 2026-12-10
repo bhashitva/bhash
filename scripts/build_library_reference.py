@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 import textwrap
 import unicodedata
+from sync_release_docs import compiler_version
 
 ROOT = Path(__file__).resolve().parents[1]
 TUTORIAL = ROOT / "tutorial/standard-library"
@@ -354,6 +355,7 @@ def render_type(page, api_type, types, meta, methods, descriptions, notes, examp
     out = [intro, "", f"# {code(title)} ({english})", "",
            link(page, other.relative_to(ROOT), tx(language, "English edition", "हिन्दी संस्करण"), True), "",
            link(page, OUTPUT.relative_to(ROOT) / "README.md", tx(language, "सभी प्रकार", "All types")), "",
+           tx(language, f"संकलक संस्करण: **{compiler_version()}**।", f"Compiler version: **{compiler_version()}**."), "",
            introduction, "", f"**{tx(language, 'प्रकार', 'Type')}** · {tx(language, KINDS[api_type['kind']], api_type['kind'])} · {code('मानक.' + title)}", ""]
     if internal:
         out += [tx(language, "**रनटाइम का सहायक प्रकार।** इसके सीधे उपयोग के लिए नीचे संहिता के कार्यान्वयन के अंश देखें।", "**Runtime helper type.** For direct use, see the library implementation excerpts below."), ""]
@@ -417,6 +419,7 @@ def render_index(page, types, meta, language="hi"):
     group_names = [name for name, _ in GROUPS.values()] if language == "hi" else ENGLISH_GROUPS
     out = [intro, "", heading(1, "मानक संहिता की प्रकार सूची (Standard Library API)", "Standard-library API", language), "",
            link(page, other.relative_to(ROOT), tx(language, "English edition", "हिन्दी संस्करण"), True), "",
+           tx(language, f"यह संदर्भ **भाष संकलक {compiler_version()}** के सार्वजनिक API से बनाया गया है।", f"This reference is generated from the public API of **Bhash compiler {compiler_version()}**."), "",
            tx(language, f"भाष संकलक के {code('मानक')} संकुल में {len(types)} सार्वजनिक प्रकार हैं। हर नाम से उसके निर्माता, फलन, मापदंड, फल, क्षेत्र और कोड उदाहरण खोलें।", f"The Bhash compiler's {code('मानक')} package exports {len(types)} public types. Open each type for its constructors, methods, parameters, results, fields and code examples."), "",
            tx(language, f"आम तौर पर {code('आयात मानक.प्रकार;')} से नाम आयात करें। साझा फलन के लिए प्रकार का नाम, और सदस्य फलन के लिए बनी वस्तु का नाम उपयोग करें।", f"Normally import names with {code('आयात मानक.प्रकार;')}. Use the type name for static methods and an object name for instance methods."), "",
            tx(language, "यह सूची default legacy profile के हस्ताक्षर दिखाती है। Strict profile में अनुपस्थित परिणाम और सर्ववस्तु सीमा nullable होते हैं; JSON null का प्रकार सर्ववस्तु? है। ", "This list shows default legacy-profile signatures. In the strict profile, absent results and universal-value boundaries are nullable; JSON null has type सर्ववस्तु?. ") + link(page, "tutorial/null-safety/README.md", tx(language, "रिक्त-सुरक्षा और migration के नियम", "Null-safety and migration rules")) + tx(language, " भी पढ़ें।", " provide more detail."), "",

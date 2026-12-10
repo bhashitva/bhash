@@ -63,3 +63,13 @@ Run the same project on [.NET/CLR](../docs/python-wrappers.en.md#clr-execution)
 with `--target clr` and compare its output with the JVM example.
 
 Generated wrappers also run [in browser/Pyodide programs](../docs/python-wrappers.en.md#browser-execution), including the hosted Playground. Try its Python / NumPy example without installing local Python.
+
+## Python projects and typed data
+
+Bhash 0.32.0 adds managed project environments. Declare exact Python package versions in `bhash.project`, run `python setup` explicitly, then `python doctor` before running the project. Compilation and doctor do not install packages. JVM and CLR discover the project's `.bhash/python`; a nonempty `BHASH_PYTHON` overrides that discovery. Jupyter and single-file programs still need the explicitly selected interpreter. Follow [project setup and offline wheels](../docs/python-interop.en.md#project-python-environments).
+
+Generated wrappers now accept nullable values and trailing optional arguments, copied NumPy arrays and rectangular matrices, named records, tuples, named tuples and enums. A nullable value passes `रिक्त` as Python `None`; omitting an optional argument uses Python's default. Arrays and matrices use bounded binary copying, not shared NumPy storage. Records and tuples carry values; handles still require cleanup. Read the exact bounds and mappings in the [wrapper guide](../docs/python-wrappers.en.md).
+
+Run the [matrix project](../examples/python-matrices/bhash.project) on JVM and CLR, then follow its [browser instructions](../docs/python-interop.en.md#project-python-environments). Browser requirements use the pinned Pyodide catalog; desktop wheels cannot be installed there. The hosted Playground accepts code rather than a project manifest, and native/Android targets do not support Python calls. For [records](../src/test/resources/python/typed-wrappers-records/bhash.project) and [tuples/enums](../src/test/resources/python/typed-wrappers-tuples-enums/bhash.project), use a matching repository checkout: the separate Python examples ZIP includes only the original standard and pandas wrapper projects.
+
+**Try it yourself.** Change one matrix element and predict the product. Then make the rows unequal and inspect the diagnostic. In a nullable wrapper, compare an omitted optional argument with an explicit `रिक्त` argument.

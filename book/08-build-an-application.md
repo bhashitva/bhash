@@ -30,7 +30,7 @@
    loopback अनुरोध भी भेजता है।
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar test examples/typed-api --target jvm
+java -jar bhash-compiler-0.32.0.jar test examples/typed-api --target jvm
 ```
 
 ब्राउज़र और Jupyter में [अभिलेख वाला छोटा रूप](../tutorial/typed-api/models.bhash)
@@ -80,7 +80,7 @@ key बनाता है। उदाहरण में कक्षा व�
 लॉकफ़ाइल पहले से तैयार हैं।
 
 ```sh
-java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar compile examples/orm/app --target jvm -o target/school.jar
+java -jar bhash-compiler-0.32.0.jar compile examples/orm/app --target jvm -o target/school.jar
 java -jar target/school.jar --init=true --db=school.db
 ```
 
@@ -139,6 +139,8 @@ CLR आउटपुट के लिए उपयुक्त .NET रनटा�
 और [नमूना तैनाती](../examples/web-tasks/README-hi.md) के साथ जाँचें।
 पुरानी तालिका का बैकअप लें, फिर माइग्रेशन पहले एक परीक्षण प्रति पर
 चलाएँ।
+
+फ़ोन ऐप के लिए [Android स्टार्टर और उपकरण कार्यप्रवाह](../tutorial/android/README.md) तथा [हस्ताक्षरित APK/AAB प्रकाशन मार्गदर्शिका](../tutorial/android/release.md) अपनाएँ। स्टार्टर अपना संकलक कॉपी करके checksum जाँचता है; desktop विस्तार अद्यतन करने से भीतर का संकलक नहीं बदलता। desktop native SDK मेज़बान के अनुसार अलग डाउनलोड हैं, जबकि Android निर्माण Android NDK उपयोग करते हैं। पुनर्वितरण में संकलक, रनटाइम/प्रदाता सामग्री और आवश्यक सूचनाएँ साथ रखें।
 
 **अंतिम अभ्यास।** नया कार्य क्षेत्र जोड़ें, पुराने डेटा पर माइग्रेशन
 चलाएँ, दो गलत अनुरोधों के परीक्षण जोड़ें और साफ़ वातावरण में पैकेज से
