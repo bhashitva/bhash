@@ -219,3 +219,60 @@ records both the changed-source improvement and the cached-run/startup tradeoff.
 Python-enabled submissions use the visitor's Pyodide worker, with NumPy preloaded.
 The browser needs access to the pinned CDN path in the execution origin's CSP;
 compiler-container networking remains disabled. See [browser Python](../../docs/python-wrappers.en.md#browser-execution).
+
+## Release identity and automatic updates
+
+The CLI link is generated from the compiler section of `DOWNLOADS.md`; it is not
+an independently maintained version label. Every production image serves
+`/version.json` with `compilerVersion`, `compilerSha256`, `playgroundVersion`
+and `playgroundRevision`. Image construction calculates the hash from the actual
+JAR, and startup refuses a JAR/frontend metadata mismatch. Verify the public hash
+against the compiler release's `release-info.json`, not just its displayed label.
+Service-worker cache names also change with the built editor assets.
+
+Frontend fixes can ship independently: Playground 0.33.1 uses the unmodified
+published compiler 0.33.0. `playground-update.yml` downloads and verifies the
+published compiler, tests the rootless image and real browser execution, and
+publishes a separate immutable Playground release. The compiler release builder
+continues to package a matching Playground image for each new compiler version.
+Both builders check the public version metadata and compiler labels.
+
+The reviewed VPS installation uses `scripts/deploy_playground.py` with the
+`bhash-playground-update.timer` and service in this directory. Every 15 minutes
+it checks the latest stable compiler and matching public Playground release,
+verifies the archive SHA-256 and the JAR inside the image, and replaces only the
+Playground service. It verifies public health, version metadata, CLI labels and
+a real compilation before accepting the deployment. Failure restores the previous
+image and exact override configuration. Existing gateway settings, volumes and
+rollback images are retained. Missing releases, checksum mismatches and compiler
+downgrades fail before replacing the service. Public downloads require no stored
+GitHub or Hostinger credentials on the server.
+
+`channel.json` selects the current frontend-only patch for its stated compiler.
+It does not pin later compiler versions: after compiler 0.34.0 is published, the
+updater automatically selects `playground-0.34.0` instead of 0.33.1. Change the
+channel only for a separately reviewed frontend patch; release assets remain
+immutable. The publisher records actual publication times in the download catalog
+and synchronizes both book editions. Successful publication refreshes the docs
+website through the existing documentation export workflow.
+
+Before installing the timer, inspect the effective Compose configuration and
+record the actual project directory, service name and every active Compose file
+in `/etc/bhash/playground-deploy.json`. Do not guess these paths or remove other
+applications' overrides. Remove an obsolete frontend bind mount only after
+backing up its configuration; it can otherwise hide the new image's web files.
+The generated `playground-release.override.json` is appended last and pins the
+verified local image ID. The configuration file must be root-owned and mode 600.
+
+```sh
+sudo install -Dm755 scripts/deploy_playground.py /opt/bhash/operator/deploy_playground.py
+sudo install -Dm644 deploy/playground/bhash-playground-update.service /etc/systemd/system/bhash-playground-update.service
+sudo install -Dm644 deploy/playground/bhash-playground-update.timer /etc/systemd/system/bhash-playground-update.timer
+sudo systemctl daemon-reload
+sudo systemctl start bhash-playground-update.service
+sudo systemctl enable --now bhash-playground-update.timer
+sudo systemctl status bhash-playground-update.timer --no-pager
+```
+
+The timer is enabled only after the first deployment and browser checks pass.
+Inspect `journalctl -u bhash-playground-update.service` for subsequent deployments.

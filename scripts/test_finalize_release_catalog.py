@@ -1,10 +1,23 @@
 # SPDX-License-Identifier: Apache-2.0
 import unittest
-from finalize_release_catalog import finalize
+from finalize_release_catalog import finalize, record_playground
 from sync_release_docs import SECTIONS
 
 
 class CatalogPublicationTest(unittest.TestCase):
+    def test_frontend_patch_keeps_compiler_and_other_packages_unchanged(self):
+        catalog = finalize(self.catalog(), self.metadata())
+        metadata = {'isDraft': False, 'publishedAt': '2026-12-12T09:10:11Z'}
+        actual = record_playground(catalog, '1.0.1', metadata)
+        self.assertIn('[1.0.1](https://github.com/bhashitva/bhash/releases/tag/playground-1.0.1) | 2026-12-12 09:10', actual)
+        self.assertIn('bhash-playground-1.0.1-linux-amd64.tar.gz', actual)
+        self.assertEqual(record_playground(actual, '1.0.1', metadata), actual)
+        self.assertEqual(actual.count('2026-12-10 17:23'), 6)
+        with self.assertRaises(ValueError):
+            record_playground(actual, '1.0.0', metadata)
+        with self.assertRaises(ValueError):
+            record_playground(catalog, '1.0.1', metadata | {'isDraft': True})
+
     def catalog(self):
         rows = '\n'.join(f'## {title}\n| [1.0.0](https://github.com/a/b/releases/tag/{key}) | Pending publication | file |'
                          for key, title in SECTIONS.items())

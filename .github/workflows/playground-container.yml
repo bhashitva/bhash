@@ -41,6 +41,7 @@ jobs:
           file: deploy/playground/Dockerfile
           load: true
           tags: bhash-playground:test
+          build-args: BHASH_PLAYGROUND_REVISION=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
       - name: Validate Compose and rootless offline container
@@ -52,6 +53,12 @@ jobs:
           docker exec playground sh -c 'test "$(id -u)" = 10001'
           docker exec playground sh -c 'mkdir -p /tmp/test; printf "फलन मुख्य() -> शून्य { लिखो(१); }" > /tmp/test/main.bhash; java -jar /opt/bhash/compiler.jar compile /tmp/test/main.bhash --target wasm-browser -o /tmp/test/web'
           docker exec playground sh -c 'printf "फलन मुख्य() -> शून्य { लिखो(अज्ञात); }" > /tmp/test/invalid.bhash; if java -jar /opt/bhash/compiler.jar compile /tmp/test/invalid.bhash --target wasm-browser -o /tmp/test/invalid-web > /tmp/test/diagnostic.txt 2>&1; then exit 1; fi; grep -F "अज्ञात" /tmp/test/diagnostic.txt'
+      - name: Verify current labels and compiler identity on the public endpoint
+        run: |
+          mkdir -p target
+          docker cp playground:/opt/bhash/compiler.jar target/playground-image-compiler.jar
+          version=$(python3 scripts/sync_release_docs.py --version)
+          python3 scripts/verify_playground_image.py --compiler target/playground-image-compiler.jar --version "$version"
       - name: Container logs
         if: always()
         run: docker logs playground || true

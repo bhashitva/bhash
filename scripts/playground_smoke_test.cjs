@@ -43,6 +43,7 @@ let logs=''; server.stderr.on('data', data => {logs+=data;});
     await execute('नमस्ते, दुनिया!\n');console.log('PASS playground cached rerun');
     await page.selectOption('#example','factorial');await execute('गुणनफल: १२०\n');console.log('PASS playground input factorial');
     await page.selectOption('#example','types');await execute('तैयार २ ३\nसत्य सत्य\n');console.log('PASS playground records enums');
+    await require('./playground_console_checks.cjs')(page);
     await page.selectOption('#mode','program');
     await page.selectOption('#example','python');
     await execute('3.0\n२.०\n२.०\n०.६६६६६६६६६६६६६६६६\n');

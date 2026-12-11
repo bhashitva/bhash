@@ -1,0 +1,140 @@
+name: Publish Playground update
+on:
+  workflow_dispatch:
+    inputs:
+      playground_version:
+        description: Separate frontend version; blank uses the reviewed deployment channel
+        type: string
+        default: ''
+  pull_request:
+    paths:
+      - '.github/workflows/playground-update.yml'
+      - 'deploy/playground/**'
+      - 'playground/**'
+      - 'scripts/deploy_playground.py'
+      - 'scripts/test_deploy_playground.py'
+      - 'scripts/prepare_playground_release.py'
+      - 'scripts/test_deployed_playground.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: playground-update-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      compiler: ${{ steps.version.outputs.compiler }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Require tested release selection, checksums and rollback
+        run: |
+          python -m unittest discover -s scripts -p test_deploy_playground.py
+          python -m unittest discover -s scripts -p test_finalize_release_catalog.py
+          node --test playground/src/*.test.mjs
+      - name: Stage the exact published compiler
+        env:
+          REQUESTED_VERSION: ${{ inputs.playground_version }}
+        run: |
+          python scripts/prepare_playground_release.py --playground-version "$REQUESTED_VERSION"
+          cat target/playground-build.env >> "$GITHUB_ENV"
+      - id: version
+        run: |
+          echo "version=$PLAYGROUND_VERSION" >> "$GITHUB_OUTPUT"
+          echo "compiler=$COMPILER_VERSION" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/playground/Dockerfile.release
+          build-contexts: release-compiler=./target/container-compiler
+          build-args: |
+            BHASH_PLAYGROUND_REVISION=${{ github.sha }}
+            BHASH_PLAYGROUND_VERSION=${{ env.PLAYGROUND_VERSION }}
+          load: true
+          tags: bhash-playground:${{ env.PLAYGROUND_VERSION }}
+          labels: org.opencontainers.image.revision=${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Start the rootless image and verify compiler identity and labels
+        run: |
+          docker run -d --name playground -p 8080:8080 --read-only --tmpfs /tmp:rw,size=2g,uid=10001,gid=10001 -e BHASH_ORIGIN=http://localhost:8080 -e BHASH_RUN_ORIGIN=http://127.0.0.1:8080 --mount type=volume,target=/data "bhash-playground:$PLAYGROUND_VERSION"
+          for attempt in $(seq 1 60); do curl -fsS http://localhost:8080/api/health && break || sleep 2; done
+          test "$(docker exec playground sha256sum /opt/bhash/compiler.jar | cut -d ' ' -f 1)" = "$COMPILER_SHA256"
+          python scripts/deploy_playground.py --verify-url http://localhost:8080 --compiler-version "$COMPILER_VERSION" --compiler-sha256 "$COMPILER_SHA256" --playground-version "$PLAYGROUND_VERSION"
+      - name: Reject a compiler substituted after image construction
+        run: python scripts/verify_playground_image.py --compiler "target/published-compiler/bhash-compiler-$COMPILER_VERSION.jar" --version "$COMPILER_VERSION" --playground-version "$PLAYGROUND_VERSION"
+      - name: Execute real browser programs through the tested image
+        env:
+          BHASH_EXPECTED_COMPILER: ${{ env.COMPILER_VERSION }}
+          BHASH_EXPECTED_COMPILER_SHA256: ${{ env.COMPILER_SHA256 }}
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node scripts/test_deployed_playground.cjs
+      - name: Export only the tested image and its public provenance
+        run: |
+          mkdir -p dist
+          docker save "bhash-playground:$PLAYGROUND_VERSION" | gzip -n -1 > "dist/bhash-playground-$PLAYGROUND_VERSION-linux-amd64.tar.gz"
+          docker cp playground:/opt/bhash/web/version.json dist/playground-release.json
+          (cd dist && sha256sum *.tar.gz playground-release.json > SHA256SUMS && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playground-update-${{ env.PLAYGROUND_VERSION }}
+          path: dist/
+          compression-level: 0
+          if-no-files-found: error
+      - name: Container diagnostics
+        if: always()
+        run: docker logs playground || true
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: package
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.package.outputs.version }}
+      COMPILER: ${{ needs.package.outputs.compiler }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: playground-update-${{ env.VERSION }}
+          path: dist
+      - name: Publish the verified frontend separately without replacing compiler or old images
+        run: |
+          cd dist
+          sha256sum -c SHA256SUMS
+          if gh release view "playground-$VERSION" >/dev/null 2>&1; then
+            echo 'This immutable release already exists; no assets will be replaced.' >&2
+            exit 1
+          fi
+          gh release create "playground-$VERSION" --target "$GITHUB_SHA" --draft --latest=false --title "Bhash Playground $VERSION" --notes "Playground frontend and deployment update using the exact published compiler $COMPILER JAR. Includes generated compiler labels, public version/hash metadata, verified automatic deployment and rollback. Verify SHA256SUMS before loading the image."
+          gh release upload "playground-$VERSION" ./*
+          gh release edit "playground-$VERSION" --draft=false --latest=false
+      - name: Record the actual publication time and synchronize both documentation editions
+        run: |
+          git pull --ff-only origin main
+          python scripts/finalize_release_catalog.py --playground-version "$VERSION"
+          python scripts/sync_release_docs.py
+          python scripts/sync_downloads_hi.py --check
+          git add DOWNLOADS.md DOWNLOADS-hi.md book/*.md
+          if ! git diff --cached --quiet; then
+            git config user.name github-actions[bot]
+            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git commit -m "Synchronize documentation with Playground $VERSION"
+            git push origin HEAD:main
+          fi
