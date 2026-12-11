@@ -133,29 +133,3 @@ jobs:
           cmp target/hindi-starter.ipynb release/hindi-starter.ipynb
           python editors/jupyter/test_kernel.py --installed --notebook target/hindi-starter.ipynb
 
-  publish:
-    needs: verify
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v4
-        with:
-          name: bhash-0.22.0-release
-          path: release
-      - name: Publish versioned GitHub releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          (
-            cd release
-            sha256sum -c bhash-compiler-0.22.0.jar.sha256
-            sha256sum -c bhash-vscode-0.22.0.vsix.sha256
-            sha256sum -c SHA256SUMS
-          )
-          gh release create bhash-0.22.0 --target "$GITHUB_SHA" --latest --title "Bhash compiler 0.22.0" --notes "Download the shaded compiler JAR and its SHA-256 checksum. Run it with a full JDK 17 or newer. Includes general-purpose string formatting, generic sets, and precise missing-semicolon diagnostics. See the [command-line guide](https://github.com/bhashitva/bhash/blob/$GITHUB_SHA/docs/cli.md)." release/bhash-compiler-0.22.0.jar release/bhash-compiler-0.22.0.jar.sha256
-          gh release create vscode-0.22.0 --target "$GITHUB_SHA" --latest=false --title "Bhash VS Code extension 0.22.0" --notes "Includes the Bhash 0.22.0 compiler, general-purpose string formatting, generic sets, and precise missing-semicolon diagnostics. See the [changelog](https://github.com/bhashitva/bhash/blob/$GITHUB_SHA/editors/vscode/CHANGELOG.md)." release/bhash-vscode-0.22.0.vsix release/bhash-vscode-0.22.0.vsix.sha256
-          gh release create jupyter-0.1.8 --target "$GITHUB_SHA" --latest=false --title "Bhash Jupyter kernel 0.1.8" --notes-file editors/jupyter/RELEASE.md release/bhash_jupyter-0.1.8-py3-none-any.whl release/SHA256SUMS release/hindi-starter.ipynb

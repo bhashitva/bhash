@@ -82,6 +82,8 @@ the same gates before making any release changes. Fix a failed check and rerun
 it; do not weaken the gates to publish. Changing the gate contract requires
 updating the verifier and its rejection tests together.
 
+Historical compiler publisher jobs have been removed; remaining archival builds have read-only tokens. Use the gated release builder and publisher for new compiler releases.
+
 ## Build the offline edition
 
 Prepare the next package versions in `stage_platform_release.py`,
