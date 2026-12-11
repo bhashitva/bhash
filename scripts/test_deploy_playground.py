@@ -5,11 +5,19 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from types import SimpleNamespace
 
 import deploy_playground as deploy
 
 
 class PlaygroundDeploymentTest(unittest.TestCase):
+    def test_insufficient_disk_space_prevents_loading_an_image(self):
+        with patch.object(deploy.shutil, 'disk_usage', return_value=SimpleNamespace(free=12 * 1024**3)):
+            deploy.require_space(['/tmp', '/var/lib/docker'])
+        with patch.object(deploy.shutil, 'disk_usage', return_value=SimpleNamespace(free=12 * 1024**3 - 1)):
+            with self.assertRaisesRegex(ValueError, 'free space'):
+                deploy.require_space(['/var/lib/docker'])
+
     def test_live_checks_reject_wrong_compiler_hash_version_and_frontend(self):
         metadata = {'compilerVersion': '0.33.0', 'compilerSha256': 'a' * 64, 'playgroundVersion': '0.33.1'}
         html = b'<a href="https://github.com/bhashitva/bhash/releases/tag/bhash-0.33.0">CLI 0.33.0</a>'

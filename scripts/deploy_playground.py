@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import time
@@ -61,6 +62,12 @@ def checksum(text, name):
     if len(matches) != 1 or not re.fullmatch('[a-f0-9]{64}', matches[0]):
         raise ValueError('Missing or duplicate image checksum')
     return matches[0]
+
+
+def require_space(paths, minimum=12 * 1024**3):
+    for path in paths:
+        if shutil.disk_usage(path).free < minimum:
+            raise ValueError('At least 12 GiB free space is required before loading a new Playground image')
 
 
 def verify_live(url, compiler, digest, playground):
@@ -173,6 +180,7 @@ def deploy(config):
     image_release = read_json(API + '/tags/playground-' + playground)
     if image_release.get('draft') or image_release.get('prerelease') or image_release['tag_name'] != 'playground-' + playground:
         raise ValueError('Matching Playground image is not published')
+    require_space([tempfile.gettempdir(), command('docker', 'info', '--format', '{{.DockerRootDir}}')])
     name = f'bhash-playground-{playground}-linux-amd64.tar.gz'
     with fetch(asset(image_release, 'SHA256SUMS')) as response:
         expected = checksum(response.read(16384).decode('ascii'), name)

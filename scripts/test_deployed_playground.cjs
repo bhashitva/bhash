@@ -22,6 +22,7 @@ const origin = process.env.BHASH_PLAYGROUND_URL || 'http://localhost:8080';
       assert.equal((await page.locator('#output').textContent()).replaceAll('\r\n', '\n'), expected);
       console.log('PASS deployed Playground:', example);
     }
+    await require('./playground_console_checks.cjs')(page);
     console.log('Verified live compiler identity and real browser WebAssembly execution:', JSON.stringify(metadata));
   } finally {
     await browser.close();
