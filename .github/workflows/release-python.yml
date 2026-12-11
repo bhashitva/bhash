@@ -212,6 +212,7 @@ jobs:
           build-contexts: release-compiler=./target/container-compiler
           load: true
           tags: bhash-playground:0.33.0
+          build-args: BHASH_PLAYGROUND_REVISION=${{ env.RELEASE_SHA }}
           labels: org.opencontainers.image.revision=${{ env.RELEASE_SHA }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
@@ -234,6 +235,10 @@ jobs:
         run: |
           docker cp playground:/opt/bhash/compiler.jar target/container-compiler.jar
           cmp target/container-compiler.jar target/platform-release/bhash-compiler-0.33.0.jar
+      - name: Require public compiler identity, current labels and mismatch rejection
+        run: |
+          version=$(python scripts/sync_release_docs.py --version)
+          python scripts/verify_playground_image.py --compiler "target/platform-release/bhash-compiler-$version.jar" --version "$version"
       - name: Container logs
         if: always()
         run: docker logs playground || true

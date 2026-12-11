@@ -7,8 +7,9 @@ COPY playground/ ./
 COPY deploy/analytics/ /src/deploy/analytics/
 COPY src/main/antlr4/Bhash.g4 /src/src/main/antlr4/Bhash.g4
 COPY examples/python-browser.bhash /src/examples/python-browser.bhash
-COPY LICENSE NOTICE LICENSING.md THIRD_PARTY_NOTICES.md /src/
-RUN npm run build
+COPY LICENSE NOTICE LICENSING.md THIRD_PARTY_NOTICES.md DOWNLOADS.md /src/
+ARG BHASH_PLAYGROUND_VERSION
+RUN BHASH_PLAYGROUND_VERSION="$BHASH_PLAYGROUND_VERSION" npm run build
 
 FROM maven:3.9-eclipse-temurin-17 AS compiler
 WORKDIR /src
@@ -29,6 +30,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends openjdk-17-jre-
 RUN dotnet workload install wasm-tools
 COPY --from=compiler /src/target/bhash-compiler-0.1.0-SNAPSHOT.jar /opt/bhash/compiler.jar
 COPY --from=editor /src/playground/dist /opt/bhash/web
+ARG BHASH_PLAYGROUND_REVISION=development
+COPY deploy/playground/finalize-web.sh /opt/bhash/finalize-web.sh
+RUN sh /opt/bhash/finalize-web.sh /opt/bhash/compiler.jar /opt/bhash/web "$BHASH_PLAYGROUND_REVISION"
 RUN mkdir -p /data /opt/nuget /tmp/warm \
     && printf 'फलन मुख्य() -> शून्य { लिखो("तैयार"); }' > /tmp/warm/hello.bhash \
     && BHASH_WASM_OFFLINE=false NUGET_PACKAGES=/opt/nuget java -jar /opt/bhash/compiler.jar compile /tmp/warm/hello.bhash --target wasm-browser -o /tmp/warm/web \

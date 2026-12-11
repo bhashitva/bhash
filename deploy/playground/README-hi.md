@@ -171,3 +171,59 @@ API अनुरोध form-encoded `source` और `mode` (`scratch` या `pr
 पाइथन प्रोग्राम आगंतुक के Pyodide worker में चलते हैं, जिसमें NumPy पहले लोड होता है।
 ब्राउज़र को निष्पादन origin की CSP में निश्चित CDN पथ तक पहुँच चाहिए; संकलक कंटेनर
 का बाहरी नेटवर्क बंद रहता है। [ब्राउज़र पाइथन](../../docs/python-wrappers.md#browser-execution) देखें।
+
+## प्रकाशन की पहचान और अपने-आप अद्यतन
+
+CLI लिंक `DOWNLOADS.md` के संकलक अनुभाग से बनता है; उसका संस्करण अलग से नहीं
+लिखा जाता। हर उत्पादन इमेज `/version.json` में `compilerVersion`,
+`compilerSha256`, `playgroundVersion` और `playgroundRevision` देती है। इमेज
+बनाते समय वास्तविक JAR का हैश निकलता है और शुरू होते समय JAR तथा अग्रभाग
+के स्रोत-विवरण का अंतर मिलने पर सेवा रुक जाती है। सार्वजनिक हैश को संकलक
+रिलीज़ की `release-info.json` से मिलाएँ; केवल दिखता संस्करण पर्याप्त नहीं है।
+बने संपादक के साथ service-worker कैश का नाम भी बदलता है।
+
+अग्रभाग सुधार स्वतंत्र रूप से प्रकाशित हो सकते हैं: Playground 0.33.1 बिना
+बदला प्रकाशित संकलक 0.33.0 उपयोग करता है। `playground-update.yml` प्रकाशित
+संकलक डाउनलोड व सत्यापित करता, rootless इमेज और वास्तविक ब्राउज़र निष्पादन
+जाँचता और अलग अपरिवर्तनीय Playground रिलीज़ बनाता है। संकलक प्रकाशन का
+builder हर नए संकलक संस्करण के लिए मिलती Playground इमेज बनाता रहता है।
+दोनों builder सार्वजनिक संस्करण स्रोत-विवरण और CLI लेबल जाँचते हैं।
+
+समीक्षित VPS स्थापना `scripts/deploy_playground.py` और इसी फ़ोल्डर की
+`bhash-playground-update.timer` तथा सेवा उपयोग करती है। हर 15 मिनट पर यह
+नवीनतम स्थिर संकलक और मिलती सार्वजनिक Playground रिलीज़ देखती, संग्रह का
+SHA-256 और इमेज के अंदर JAR सत्यापित करती और केवल Playground सेवा बदलती है।
+परिनियोजन स्वीकार करने से पहले सार्वजनिक स्वास्थ्य, संस्करण स्रोत-विवरण,
+CLI लेबल और वास्तविक संकलन जाँचे जाते हैं। विफलता पर पिछली इमेज और वही
+override विन्यास वापस आता है। gateway विन्यास, volume और वापसी की इमेज
+सुरक्षित रहते हैं। अनुपलब्ध रिलीज़, गलत checksum और पुराने संकलक पर जाने का
+प्रयास सेवा बदलने से पहले विफल होते हैं। सार्वजनिक डाउनलोड के लिए सर्वर पर
+GitHub या Hostinger परिचय-पत्र रखने की जरूरत नहीं है।
+
+`channel.json` घोषित संकलक के लिए मौजूदा अग्रभाग सुधार चुनता है। यह बाद के
+संकलक संस्करण नहीं रोकता: संकलक 0.34.0 प्रकाशित होने पर updater अपने-आप
+0.33.1 के बजाय `playground-0.34.0` चुनेगा। अलग समीक्षित अग्रभाग सुधार के लिए
+ही channel बदलें; रिलीज़ के संग्रह अपरिवर्तनीय रहते हैं। प्रकाशक डाउनलोड सूची
+में वास्तविक प्रकाशन समय लिखता और दोनों पुस्तक संस्करण मिलाता है। सफल
+प्रकाशन के बाद मौजूदा दस्तावेज़ निर्यात workflow दस्तावेज़ वेबसाइट अद्यतन करता है।
+
+timer स्थापित करने से पहले प्रभावी Compose विन्यास देखें और वास्तविक प्रकल्प
+फ़ोल्डर, सेवा नाम तथा हर सक्रिय Compose फ़ाइल
+`/etc/bhash/playground-deploy.json` में लिखें। पथ न मानें और दूसरे अनुप्रयोगों
+के override न हटाएँ। पुराने अग्रभाग bind mount को उसका विन्यास सुरक्षित करके
+ही हटाएँ; वह नई इमेज की वेब फ़ाइलें छिपा सकता है। बना
+`playground-release.override.json` सबसे आखिर में जुड़ता और सत्यापित स्थानीय
+इमेज ID चुनता है। विन्यास फ़ाइल root की और mode 600 होनी चाहिए।
+
+```sh
+sudo install -Dm755 scripts/deploy_playground.py /opt/bhash/operator/deploy_playground.py
+sudo install -Dm644 deploy/playground/bhash-playground-update.service /etc/systemd/system/bhash-playground-update.service
+sudo install -Dm644 deploy/playground/bhash-playground-update.timer /etc/systemd/system/bhash-playground-update.timer
+sudo systemctl daemon-reload
+sudo systemctl start bhash-playground-update.service
+sudo systemctl enable --now bhash-playground-update.timer
+sudo systemctl status bhash-playground-update.timer --no-pager
+```
+
+timer पहली स्थापना और ब्राउज़र जाँच सफल होने पर ही चालू करें। बाद के
+परिनियोजन `journalctl -u bhash-playground-update.service` में देखें।

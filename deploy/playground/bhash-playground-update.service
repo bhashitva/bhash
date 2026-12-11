@@ -1,0 +1,11 @@
+[Unit]
+Description=Deploy the verified Playground for the latest published Bhash compiler
+After=network-online.target docker.service
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/flock -n /run/bhash-playground-update.lock /usr/bin/python3 /opt/bhash/operator/deploy_playground.py --config /etc/bhash/playground-deploy.json
+TimeoutStartSec=1800
+UMask=0077
