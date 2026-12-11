@@ -1280,6 +1280,10 @@
     {
       "en": "docs/native-parity.en.md",
       "hi": "docs/native-parity.md"
+    },
+    {
+      "en": "deploy/wordpress/README.md",
+      "hi": "deploy/wordpress/README-hi.md"
     }
   ],
   "shared": [
