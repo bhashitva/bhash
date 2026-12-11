@@ -153,6 +153,7 @@ Jupyter सर्वर चलाने वाले पाइथन परि�
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.33.1](https://github.com/bhashitva/bhash/releases/tag/playground-0.33.1) | 2026-12-11 17:06 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.33.1/bhash-playground-0.33.1-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.33.1/SHA256SUMS) |
 | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.33.0) | 2026-12-11 02:59 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.33.0/bhash-playground-0.33.0-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.33.0/SHA256SUMS) |
 | [0.32.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.32.0) | 2026-12-07 18:45 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.32.0/bhash-playground-0.32.0-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.32.0/SHA256SUMS) |
 | [0.31.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.31.0) | 2026-12-06 02:00 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.31.0/bhash-playground-0.31.0-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.31.0/SHA256SUMS) |
