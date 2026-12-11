@@ -9,8 +9,8 @@ links point to WiByte's public class website.
 ## Publish the companion page
 
 1. Create a WordPress page titled **Bhash Playground Demo with Vineet Srivastava**.
-2. Set its slug to **playground-demo** (no parent page). The expected URL is
-   `https://bhashitva.org/playground-demo/`.
+2. Set its slug to **playground-demo** (no parent page). The published URL for page ID 148 is
+   `https://bhashitva.org/index.php/playground-demo/`.
 3. In the editor's Code editor, paste the contents of `playground-demo.html`.
 4. Return to the Visual editor and preview. Check that the video embeds, the
    YouTube fallback link works, and the playground and WiByte links work.

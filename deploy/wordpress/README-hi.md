@@ -9,8 +9,8 @@ core blocks हैं। मूल वीडियो YouTube पर रहत�
 ## वीडियो का पृष्ठ प्रकाशित करें
 
 1. WordPress में **Bhash Playground Demo with Vineet Srivastava** शीर्षक का पृष्ठ बनाएँ।
-2. Slug **playground-demo** रखें और कोई अभिभावक पृष्ठ न चुनें। अपेक्षित URL
-   `https://bhashitva.org/playground-demo/` है।
+2. Slug **playground-demo** रखें और कोई अभिभावक पृष्ठ न चुनें। पृष्ठ आईडी 148 का प्रकाशित URL
+   `https://bhashitva.org/index.php/playground-demo/` है।
 3. संपादक के Code editor में `playground-demo.html` की सामग्री चिपकाएँ।
 4. Visual editor पर लौटकर पूर्वावलोकन करें। वीडियो, YouTube का वैकल्पिक लिंक,
    Playground का बटन और WiByte के लिंक जाँचें।

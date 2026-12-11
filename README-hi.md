@@ -14,7 +14,7 @@
 
 ## भाष डाउनलोड करें और चलाएँ
 
-**भाष पहली बार उपयोग कर रहे हैं? [विनीत श्रीवास्तव के साथ Playground का परिचय देखें](https://bhashitva.org/playground-demo/)।**
+**भाष पहली बार उपयोग कर रहे हैं? [विनीत श्रीवास्तव के साथ Playground का परिचय देखें](https://bhashitva.org/index.php/playground-demo/)।**
 विनीत ने यह वीडियो बनाया है और [WiByte](https://wibyte.in/) के माध्यम से बच्चों को ऑनलाइन प्रोग्रामिंग सिखाते हैं।
 [YouTube पर देखें](https://www.youtube.com/watch?v=saZvubkgni4), फिर बिना स्थापना के [Playground आज़माएँ](https://play.bhashitva.org/)।
 
