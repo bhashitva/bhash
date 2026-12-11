@@ -55,6 +55,33 @@ Build the compiler first for API inspection. Both generated API editions must ma
 
 The workflow builds with read-only credentials; a separate job receives permission to upload only after checks pass. Completed bundles are downloaded and checksum-verified on retries. It never replaces existing release assets or compiler tags. For an interrupted partial upload, recover the exact files from the saved `release-documentation-<version>` Actions artifact, verify its checksum manifest, and upload only the missing files. Review PDF layout when changing print styles, fonts or long tables.
 
+## Required compiler release gates
+
+`release-python.yml` always calls `compiler-release-gates.yml` for its exact
+source commit. Release builds cannot opt out with path filters or a dispatch
+input. The required suites cover JVM/CLR, the full Linux and Windows native
+checks, macOS native checks, and decimal/Python parity on Linux, Windows and
+macOS. Missing native or CLR tools fail their required suites. Platform-specific
+limitations and external-service prerequisites still apply as documented in the
+[native parity contract](../docs/native-parity.en.md).
+
+The documentation gate inspects the exact packaged compiler, checks the book,
+package catalog, feature review, translations, generated API and Playground
+catalog, and runs book/reference/tutorial examples on JVM, CLR and native. Both
+PDF/ZIP editions and the offline API bundle must build before publication. The
+preflight artifact is retained for inspection; the post-publication export adds
+the finalized publication times.
+
+`Required compiler release gates v1` runs even when a prerequisite fails and
+rejects failed, cancelled, skipped or missing gate groups. Final payload staging
+requires that verdict. The publisher checks both jobs in the selected successful
+build attempt, with the matching repository, workflow and source SHA. Historical
+green builds without these gates are rejected. Direct use of
+`publish_python_release.py --publish` also requires `--source-run` and verifies
+the same gates before making any release changes. Fix a failed check and rerun
+it; do not weaken the gates to publish. Changing the gate contract requires
+updating the verifier and its rejection tests together.
+
 ## Build the offline edition
 
 Prepare the next package versions in `stage_platform_release.py`,

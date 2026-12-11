@@ -1,5 +1,6 @@
 name: Bhash managed target checks
 on:
+  workflow_call:
   pull_request:
     paths: &ci-paths
       - 'src/main/**'

@@ -50,10 +50,13 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+      - name: Require parity and documentation gates from this build attempt
+        run: python scripts/verify_release_gates.py --repository "$GH_REPO" --run "$SOURCE_RUN" --source-sha "$EXPECTED_SOURCE_SHA"
       - name: Verify publication tooling
         run: |
           python scripts/sync_release_docs.py
           python -m unittest discover -s scripts -p test_publish_python_release.py
+          python -m unittest discover -s scripts -p test_release_gates.py
       - name: Require the tested release source to be merged
         env:
           SOURCE_SHA: ${{ steps.source.outputs.sha }}
@@ -67,7 +70,7 @@ jobs:
       - name: Publish complete releases without replacing existing bytes
         env:
           SOURCE_SHA: ${{ steps.source.outputs.sha }}
-        run: python scripts/publish_python_release.py target/release-artifacts --source-sha "$SOURCE_SHA" --publish
+        run: python scripts/publish_python_release.py target/release-artifacts --source-sha "$SOURCE_SHA" --source-run "$SOURCE_RUN" --publish
       - name: Synchronize the published catalog and both book editions
         run: |
           git pull --ff-only origin main

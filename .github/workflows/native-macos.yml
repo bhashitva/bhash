@@ -1,12 +1,13 @@
 name: macOS Apple Silicon native compiler
 on:
+  workflow_call:
   schedule:
     - cron: '23 8 * * 1'
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: native-macos-${{ github.ref_name }}
+  group: ${{ github.workflow }}-native-macos-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
   typed-c-bindings:

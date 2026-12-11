@@ -1,0 +1,120 @@
+name: Compiler release gates
+on:
+  workflow_call:
+    inputs:
+      compiler-artifact:
+        description: Release package artifact containing the exact compiler to inspect
+        type: string
+        default: ''
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/compiler-release-gates.yml'
+      - '.github/workflows/release-python.yml'
+      - '.github/workflows/publish-python.yml'
+      - 'scripts/verify_release_gates.py'
+      - 'scripts/test_release_gates.py'
+permissions:
+  contents: read
+jobs:
+  managed:
+    uses: ./.github/workflows/build.yml
+  native-linux:
+    uses: ./.github/workflows/native.yml
+  native-windows:
+    uses: ./.github/workflows/windows-native.yml
+  native-macos:
+    uses: ./.github/workflows/native-macos.yml
+  python:
+    uses: ./.github/workflows/native-python-parity.yml
+  decimal:
+    uses: ./.github/workflows/decimal-parity.yml
+  documentation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      BHASH_NATIVE_TOOLCHAIN: managed
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test fail-closed publication checks
+        run: python -m unittest discover -s scripts -p test_release_gates.py
+      - name: Build the candidate compiler for a standalone gate check
+        if: inputs.compiler-artifact == ''
+        run: mvn --batch-mode --no-transfer-progress -DskipTests package
+      - uses: actions/download-artifact@v4
+        if: inputs.compiler-artifact != ''
+        with:
+          name: ${{ inputs.compiler-artifact }}
+          path: target/platform-release
+      - name: Inspect the exact packaged compiler
+        if: inputs.compiler-artifact != ''
+        run: |
+          python - <<'PY'
+          import json, shutil, subprocess
+          from pathlib import Path
+          from scripts.stage_platform_release import stage_container_compiler
+          directory=Path('target/platform-release')
+          info=json.loads((directory/'release-info.json').read_text())
+          assert info['source_revision']==subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
+          compiler=stage_container_compiler(directory,Path('target/gate-compiler'))
+          shutil.copyfile(compiler,'target/bhash-compiler-0.1.0-SNAPSHOT.jar')
+          PY
+      - name: Require fresh versions, reviewed features, translations and public API
+        run: |
+          python scripts/sync_release_docs.py
+          python scripts/sync_downloads_hi.py --check
+          python -m unittest discover -s scripts -p 'test_*languages.py'
+          python -m unittest discover -s scripts -p test_release_docs.py
+          python -m unittest discover -s scripts -p test_finalize_release_catalog.py
+          python -m unittest discover -s scripts -p test_publish_python_release.py
+          python scripts/check_doc_languages.py --require-complete
+          python scripts/build_library_reference.py --check --test-examples jvm --test-examples clr --test-examples native
+          python scripts/build_playground_library.py --check
+          python scripts/check_book.py --target jvm --target clr --target native
+          node tutorial/standard-library/verify.mjs --target jvm
+          node tutorial/standard-library/verify.mjs --target clr
+          node tutorial/standard-library/verify.mjs --target native
+      - name: Require successful offline site and both PDF/ZIP exports before publication
+        run: |
+          python -m pip install -r book/requirements.txt
+          python -m playwright install --with-deps --only-shell chromium
+          npm pack @fontsource/noto-sans-devanagari@5.3.0 --pack-destination "$RUNNER_TEMP"
+          python scripts/build_docs_site.py
+          version=$(python scripts/sync_release_docs.py --version)
+          for language in hi en; do
+            python scripts/build_book.py --language "$language" --version "$version" --output "target/book-$language" --font-package "$RUNNER_TEMP/fontsource-noto-sans-devanagari-5.3.0.tgz"
+          done
+          python scripts/package_release_docs.py --compiler target/bhash-compiler-0.1.0-SNAPSHOT.jar --compiler-revision "$(git rev-parse HEAD)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compiler-release-documentation-preflight
+          path: target/release-docs/
+          if-no-files-found: error
+  required:
+    name: Required compiler release gates v1
+    if: always()
+    needs: [managed, native-linux, native-windows, native-macos, python, decimal, documentation]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Reject missing, failed, cancelled or skipped gates
+        env:
+          GATE_RESULTS: ${{ toJSON(needs) }}
+        run: |
+          printf '%s' "$GATE_RESULTS" > gate-results.json
+          python scripts/verify_release_gates.py --results gate-results.json

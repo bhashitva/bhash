@@ -1,5 +1,6 @@
 name: Windows x64 native SDK and compiler
 on:
+  workflow_call:
   pull_request:
     paths: &ci-paths
       - 'src/main/**'
@@ -33,7 +34,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: windows-native-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-windows-native-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   windows-native:
