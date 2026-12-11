@@ -13,11 +13,9 @@ If you are programming for the first time, read the chapters in order. In each c
 ## Offline edition
 
 <!-- release-docs:start -->
-Release preparation: the new packages are pending publication; use a source build until they are available.
-
 This edition targets **Bhash compiler 0.33.0**. Book exports use the compiler version; older independently numbered editions remain in the [download archive](../DOWNLOADS.md).
 
-| Package | Package version |
+| Package | Published version |
 | --- | --- |
 | Compiler JAR | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.33.0) |
 | VS Code VSIX | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.33.0) |
