@@ -78,6 +78,8 @@ body:has(#library-dialog[open]){overflow:hidden}
 /* Community links stay visible on narrow screens. */
 .community-note{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 24px}.community-note strong{color:var(--green)}.community-link{white-space:nowrap;text-underline-offset:4px}.masthead nav{flex-wrap:wrap;justify-content:flex-end}@media(max-width:760px){.masthead{height:auto;min-height:73px;gap:16px;padding-top:14px;padding-bottom:14px}.masthead nav{gap:10px 14px}.community-note{padding:0 3px}}
 
+.video-intro{margin:0 0 20px;padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:#f3f7f0;color:var(--green);font-size:14px;line-height:1.7}
+.video-intro p{margin:0}.video-intro p+p{margin-top:4px;font-size:12px}.video-intro a{color:inherit;text-decoration:underline;text-underline-offset:3px}.video-intro a:focus-visible{outline:3px solid #eab083;outline-offset:3px}
 .console-settings, #console-form { padding: 0 16px 12px; }
 .console-settings label, #console-form label { font-size: 13px; }
 .console-settings label { display: inline-flex; align-items: center; gap: 6px; }

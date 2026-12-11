@@ -18,6 +18,12 @@ Desktop native executables can use [typed Python bindings](docs/python-interop.e
 
 ## Download and run Bhash
 
+**New to Bhash? [Watch the playground demo with Vineet Srivastava](https://bhashitva.org/playground-demo/).**
+Vineet created this introduction to the Bhash Playground and teaches online
+programming classes for children through [WiByte](https://wibyte.in/).
+[Watch on YouTube](https://www.youtube.com/watch?v=saZvubkgni4), then
+[try the playground](https://play.bhashitva.org/) without installing anything.
+
 [Browse all Bhash downloads by publication date](DOWNLOADS.md).
 
 | Environment | Get started |
