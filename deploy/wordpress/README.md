@@ -1,5 +1,7 @@
 # Playground video on bhashitva.org
 
+[हिन्दी](README-hi.md)
+
 These files contain editable WordPress core blocks for Vineet Srivastava's
 playground introduction. The original video remains on YouTube; all educator
 links point to WiByte's public class website.
