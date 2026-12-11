@@ -1,5 +1,6 @@
 name: Desktop Python interoperability parity
 on:
+  workflow_call:
   push:
     branches: [main]
     paths:
@@ -20,7 +21,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: desktop-python-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-desktop-python-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   python:

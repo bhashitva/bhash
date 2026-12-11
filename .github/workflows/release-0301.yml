@@ -163,80 +163,6 @@ jobs:
             target/jupyter-lookup-notebook-baseline/*.json
             target/jupyter-lookup-notebook-baseline/*.png
             target/jupyter-lookup-notebook-baseline/server.log
-  publish:
-    needs: [verify, lookup]
-    if: github.ref == 'refs/heads/release/sanhita-0.30.1'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ env.RELEASE_SHA }}
-          fetch-depth: 0
-      - uses: actions/download-artifact@v4
-        with:
-          name: platform-0.30.1-release
-          path: target/platform-release
-      - name: Publish verified GitHub assets
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          cd target/platform-release
-          sha256sum -c SHA256SUMS
-          # Establish tags remotely without force; reject concurrent conflicting tags.
-          verify_source_tag() {
-            local tag="$1"
-            local remote_ref="refs/release-verification/$tag"
-            git fetch --no-tags origin "+refs/tags/$tag:$remote_ref"
-            test "$(git rev-parse "$remote_ref^{commit}")" = "$RELEASE_SHA" || { echo "Conflicting source tag: $tag"; exit 1; }
-          }
-          for tag in bhash-0.30.1 vscode-0.30.1 jupyter-0.1.18; do
-            if ! git ls-remote --exit-code --refs origin "refs/tags/$tag" >/dev/null; then
-              # A concurrent creation is safe only if the fetched commit agrees.
-              git push origin "$RELEASE_SHA:refs/tags/$tag" || echo "Checking concurrently created tag: $tag"
-            fi
-            verify_source_tag "$tag"
-          done
-          publish_release() {
-            local tag="$1"; shift
-            if gh release view "$tag" >/dev/null 2>&1; then
-              local saved existing asset
-              saved=$(mktemp -d)
-              existing=$(gh release view "$tag" --json assets --jq '.assets[].name')
-              while IFS= read -r asset; do
-                test -n "$asset" || continue
-                case " $ASSETS " in
-                  *" $asset "*) ;;
-                  *) echo "Unexpected asset: $tag/$asset"; exit 1 ;;
-                esac
-                gh release download "$tag" --pattern "$asset" --dir "$saved"
-                cmp "$asset" "$saved/$asset" || { echo "Conflicting asset: $tag/$asset"; exit 1; }
-              done <<< "$existing"
-              # Compare all existing files before uploading any missing asset.
-              for asset in $ASSETS; do
-                if ! test -f "$saved/$asset"; then gh release upload "$tag" "$asset"; fi
-              done
-              verify_source_tag "$tag"
-              if test "$(gh release view "$tag" --json isDraft --jq .isDraft)" = true; then
-                gh release edit "$tag" --draft=false
-              fi
-              echo "Verified existing release: $tag"
-            else
-              # Asset names are fixed above, with no whitespace or wildcards.
-              # shellcheck disable=SC2086
-              gh release create "$tag" --verify-tag "$@" $ASSETS
-            fi
-          }
-          ASSETS="bhash-compiler-0.30.1.jar bhash-compiler-0.30.1.jar.sha256"
-          publish_release bhash-0.30.1 --latest --title "Bhash standalone compiler 0.30.1" --notes "Use संहिता in Hindi compiler and runtime diagnostics. Includes the verified three-platform native compression providers. Full JDK 17+ required."
-          ASSETS="bhash-vscode-0.30.1.vsix bhash-vscode-0.30.1.vsix.sha256"
-          publish_release vscode-0.30.1 --latest=false --title "Bhash VS Code extension 0.30.1" --notes "Use संहिता in Hindi library lookup and bundle Bhash compiler 0.30.1."
-          sha256sum bhash_jupyter-0.1.18-py3-none-any.whl hindi-starter.ipynb compression.ipynb release-info.json > SHA256SUMS
-          ASSETS="bhash_jupyter-0.1.18-py3-none-any.whl SHA256SUMS hindi-starter.ipynb compression.ipynb release-info.json"
-          publish_release jupyter-0.1.18 --latest=false --title "Bhash Jupyter kernel 0.1.18" --notes-file ../../editors/jupyter/RELEASE.md
   book:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -270,23 +196,3 @@ jobs:
           name: bhash-book-${{ env.BOOK_VERSION }}-hi
           path: target/book/
           if-no-files-found: error
-  publish-book:
-    if: github.ref == 'refs/heads/release/sanhita-0.30.1'
-    needs: book
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: bhash-book-1.3.2-hi
-          path: dist
-      - name: Publish the verified Hindi book
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          cd dist
-          sha256sum -c SHA256SUMS
-          gh release create book-hi-1.3.2 --repo "$GITHUB_REPOSITORY" --target "$RELEASE_SHA" --latest=false --title "भाष में प्रोग्रामिंग 1.3.2" --notes "Uses संहिता throughout the Hindi reference and fixes the tutorial link to the पाठ्य API. Includes the Hindi PDF, offline companion ZIP, and checksums." bhash-book-1.3.2-hi.pdf bhash-book-1.3.2-hi-offline.zip SHA256SUMS

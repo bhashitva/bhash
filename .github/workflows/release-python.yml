@@ -61,6 +61,11 @@ jobs:
           name: python-release-packages
           path: target/platform-release/
           if-no-files-found: error
+  gates:
+    needs: package
+    uses: ./.github/workflows/compiler-release-gates.yml
+    with:
+      compiler-artifact: python-release-packages
   verify:
     needs: package
     strategy:
@@ -281,7 +286,7 @@ jobs:
           node scripts/browser_python_test.cjs
           node scripts/playground_smoke_test.cjs
   stage:
-    needs: [verify, lookup, container, browser]
+    needs: [gates, verify, lookup, container, browser]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5

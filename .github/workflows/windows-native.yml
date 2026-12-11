@@ -1,5 +1,6 @@
 name: Windows x64 native SDK and compiler
 on:
+  workflow_call:
   pull_request:
     paths: &ci-paths
       - 'src/main/**'
@@ -33,12 +34,12 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: windows-native-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-windows-native-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   windows-native:
     runs-on: windows-2022
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       BHASH_REQUIRE_NATIVE: 'true'
       BHASH_REQUIRE_CLR: 'true'

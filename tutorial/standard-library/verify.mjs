@@ -58,7 +58,7 @@ console.log(`PASS reference coverage: ${coverage.length} functions, ${catalog.le
 if(process.argv.includes('--coverage-only'))process.exit(0);
 const targetAt=process.argv.indexOf('--target');
 const target=targetAt<0?'jvm':process.argv[targetAt+1];
-assert.ok(['jvm','clr'].includes(target),'Use --target jvm or --target clr.');
+assert.ok(['jvm','clr','native'].includes(target),'Use --target jvm, --target clr or --target native.');
 const compiler=path.resolve(process.env.BHASH_COMPILER||path.join(root,'target/bhash-compiler-0.1.0-SNAPSHOT.jar'));
 assert.ok(fs.existsSync(compiler),'Build the compiler first or set BHASH_COMPILER.');
 const java=process.env.BHASH_JAVA||'java';
@@ -72,20 +72,28 @@ function execute(command,args,cwd,timeout=180000){
  return result.stdout.replaceAll('\r\n','\n');
 }
 const examples=fs.readdirSync(path.join(directory,'examples')).filter(name=>name.endsWith('.bhash')).sort();
+function artifact(name){
+ return path.join(scratch,target==='jvm'?name+'.jar':target==='clr'?name+'-clr':name+(process.platform==='win32'?'.exe':''));
+}
+function runCompiled(output){
+ if(target==='jvm')return execute(java,['-jar',output],scratch);
+ if(target==='clr')return execute(process.env.BHASH_DOTNET||'dotnet',[path.join(output,'BhashProgram.dll')],scratch);
+ return execute(output,[],scratch);
+}
 for(const example of examples){
  const name=example.replace('.bhash','');
- const output=path.join(scratch,target==='jvm'?name+'.jar':name+'-clr');
+ const output=artifact(name);
  execute(java,['-jar',compiler,'compile',path.join(directory,'examples',example),'--target',target,'-o',output],root);
- const actual=target==='jvm'?execute(java,['-jar',output],scratch):execute(process.env.BHASH_DOTNET||'dotnet',[path.join(output,'BhashProgram.dll')],scratch);
+ const actual=runCompiled(output);
  const expected=read(path.join(directory,'examples',name+'.expected.txt'));
  assert.equal(actual,expected,`${target}: ${example} output mismatch`);
  console.log(`PASS ${target}: ${example}`);
 }
 for(const program of narrativePrograms){
  const source=path.join(scratch,program.name+'.bhash');fs.writeFileSync(source,program.source+'\n');
- const output=path.join(scratch,target==='jvm'?program.name+'.jar':program.name+'-clr');
+ const output=artifact(program.name);
  execute(java,['-jar',compiler,'compile',source,'--target',target,'-o',output],root);
- const actual=target==='jvm'?execute(java,['-jar',output],scratch):execute(process.env.BHASH_DOTNET||'dotnet',[path.join(output,'BhashProgram.dll')],scratch);
+ const actual=runCompiled(output);
  assert.equal(actual,program.expected,program.name+' output mismatch');console.log(`PASS ${target}: narrative ${program.name}`);
 }
 console.log(`All ${examples.length+narrativePrograms.length} tutorial programs passed on ${target}. Files stayed in ${path.relative(root,scratch)}.`);

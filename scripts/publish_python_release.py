@@ -4,10 +4,12 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 
 COMPILER="0.33.0"
@@ -64,7 +66,16 @@ def main():
     parser.add_argument("directory",type=Path)
     parser.add_argument("--source-sha",required=True)
     parser.add_argument("--publish",action="store_true")
+    parser.add_argument("--source-run",type=int,help="successful release build with all required gates")
     args=parser.parse_args()
+    if args.publish:
+        if not args.source_run:
+            parser.error("--publish requires --source-run with parity and documentation gates")
+        # Keep the protection in the tool as well as the workflow: direct CLI
+        # publication must not bypass the release gate provenance check.
+        run(sys.executable,str(Path(__file__).with_name('verify_release_gates.py')),
+            '--repository',os.environ.get('GH_REPO','bhashitva/bhash'),
+            '--run',str(args.source_run),'--source-sha',args.source_sha)
     assert re.fullmatch(r"[a-f0-9]{40}",args.source_sha)
     root=args.directory;packages=root/"python-release-packages"
     covered={root/name:verify(root/name) for name in ("python-release-packages","python-release-playground")}

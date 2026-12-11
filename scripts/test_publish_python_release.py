@@ -15,6 +15,18 @@ spec=importlib.util.spec_from_file_location('publisher',SCRIPT)
 publisher=importlib.util.module_from_spec(spec);spec.loader.exec_module(publisher)
 
 class ReleasePublicationTest(unittest.TestCase):
+    def test_publication_cannot_bypass_release_gates(self):
+        with patch.object(sys, 'argv', [str(SCRIPT), 'missing-payloads', '--source-sha', 'a'*40, '--publish']), patch.object(publisher, 'run') as command:
+            with self.assertRaises(SystemExit):
+                publisher.main()
+            command.assert_not_called()
+        with patch.object(sys, 'argv', [str(SCRIPT), 'missing-payloads', '--source-sha', 'a'*40, '--source-run', '123', '--publish']), patch.object(publisher, 'run', side_effect=ValueError('Missing required release job')) as command:
+            with self.assertRaisesRegex(ValueError, 'Missing required release job'):
+                publisher.main()
+            self.assertEqual(command.call_count, 1)
+            self.assertIn('verify_release_gates.py', command.call_args.args[1])
+            self.assertEqual(command.call_args.args[-4:], ('--run', '123', '--source-sha', 'a'*40))
+
     def test_container_uses_the_provenance_version_and_exact_compiler_bytes(self):
         stage_spec=importlib.util.spec_from_file_location('container_stage',SCRIPT.with_name('stage_platform_release.py'))
         stage=importlib.util.module_from_spec(stage_spec);stage_spec.loader.exec_module(stage)
