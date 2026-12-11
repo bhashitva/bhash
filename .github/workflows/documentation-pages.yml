@@ -36,6 +36,12 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+  # Token-created releases and catalog commits do not emit release/push events.
+  # Refresh only after the versioned books and API have been exported.
+  workflow_run:
+    workflows: ['Release documentation']
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -57,7 +63,7 @@ jobs:
         run: gh workflow run documentation-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
 
   build:
-    if: github.event_name != 'release'
+    if: github.event_name != 'release' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
