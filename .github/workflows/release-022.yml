@@ -132,4 +132,3 @@ jobs:
           python -m bhash_jupyter.install --notebook target/hindi-starter.ipynb
           cmp target/hindi-starter.ipynb release/hindi-starter.ipynb
           python editors/jupyter/test_kernel.py --installed --notebook target/hindi-starter.ipynb
-
