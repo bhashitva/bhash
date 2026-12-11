@@ -16,6 +16,9 @@ on:
       - 'scripts/test_release_gates.py'
 permissions:
   contents: read
+concurrency:
+  group: compiler-release-gates-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   managed:
     uses: ./.github/workflows/build.yml
@@ -76,6 +79,10 @@ jobs:
           compiler=stage_container_compiler(directory,Path('target/gate-compiler'))
           shutil.copyfile(compiler,'target/bhash-compiler-0.1.0-SNAPSHOT.jar')
           PY
+      - name: Install the verified native SDK for documentation examples
+        run: |
+          curl --fail --location --retry 3 https://github.com/bhashitva/bhash/releases/download/native-sdk-1.1.0/bhash-linux-x86_64-llvm18-v1-jammy.zip --output target/documentation-sdk.zip
+          java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar native toolchain install --archive target/documentation-sdk.zip --sha256 52e8a1c7bd1b71082c0c9d7364776a53f5d7a3b8b87d6501f1cf0894ed09e844
       - name: Require fresh versions, reviewed features, translations and public API
         run: |
           python scripts/sync_release_docs.py
