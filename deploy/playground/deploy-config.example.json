@@ -1,0 +1,9 @@
+{
+  "directory": "/opt/bhash",
+  "composeFiles": [
+    "/opt/bhash/compose.yaml",
+    "/opt/bhash/compose.override.yaml"
+  ],
+  "service": "service",
+  "url": "https://play.bhashitva.org"
+}

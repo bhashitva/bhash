@@ -2,17 +2,20 @@
 
 [हिन्दी संस्करण](README-hi.md)
 
-Deployment target: **unused Ubuntu 24.04 / AMD64 VPS, 2 vCPUs, 8 GB RAM,
-100 GB NVMe**. The existing site and DNS are separate from this new application.
-This package is ready for a first deployment; repository preparation does not
-install anything on the VPS or create DNS records.
+Reference deployment profile: **Ubuntu 24.04 / AMD64 VPS, 2 vCPUs, 8 GB RAM,
+100 GB NVMe**. The initial provisioning procedure below is for a new installation.
+For an existing installation, use the verified image updater described under
+[release identity and automatic updates](#release-identity-and-automatic-updates).
+Inspect the running configuration and preserve other applications and DNS records.
 
 ## Compiler release
 
-The Playground is built with the Bhash 0.30.0 compiler. The editor links to the
-[standalone compiler release](https://github.com/bhashitva/bhash/releases/tag/bhash-0.30.0)
-for local use. Use the JVM, .NET or native target for applications that listen
-for incoming HTTP or WebSocket connections.
+The Playground uses the verified published compiler selected by the
+[standalone compiler catalog](../../DOWNLOADS.md#standalone-compiler). Its CLI
+link is generated from that catalog. The public `/version.json` reports the
+actual compiler version and JAR SHA-256; compare it with the compiler release
+provenance after deployment. Use the JVM, .NET or native target for applications
+that listen for incoming HTTP or WebSocket connections.
 
 ## Components
 
@@ -97,9 +100,9 @@ available queue. Measure real workload and increase capacity only when needed.
 
 ## Information needed before provisioning
 
-The VPS is confirmed unused. Obtain its public IPv4 address and verify console/
-SSH access through Hostinger. Verify actual free disk/RAM, OS updates, existing
-listeners, and firewall rules before any change. Keep working SSH access when
+Identify the intended VPS and its public IPv4 address, then verify console/
+SSH access. Do not assume that an existing server is unused. Verify actual free
+disk/RAM, OS updates, existing listeners, and firewall rules before any change. Keep working SSH access when
 adding HTTPS rules. Do not recreate the OS or reset the DNS zone.
 
 The Hostinger account/VPS must be identified from an authenticated list before
@@ -137,8 +140,8 @@ docker compose logs --tail=100 service gateway
 
 Hostinger Docker Manager can monitor the resulting project. Do not assume
 "Compose from URL" downloads every build-context file and bind-mounted config;
-this deployment uses a full checkout. A later release can publish prebuilt images
-for a simpler image-only deployment through hPanel.
+the source-build procedure uses a full checkout. Published Playground releases
+provide prebuilt images; use the verified updater below for ongoing deployments.
 
 ## Acceptance checks
 
@@ -160,9 +163,10 @@ and are not verified by a local preview or CI.
 
 ## Updating and rollback
 
-Review a new compiler commit, rebuild and replace the service image. The compiler
-JAR digest is part of cache identity. The entrypoint refreshes package dependencies
-when the SDK/compiler version changes. Runtime packages are copied from the image;
+Use the verified image updater below for published compiler releases. Rebuild
+from a reviewed commit for local development or an initial source deployment.
+The compiler JAR digest is part of cache identity. The entrypoint refreshes package
+dependencies when the SDK/compiler version changes. Runtime packages are copied from the image;
 there is no runtime package-download path.
 
 The Compose named volumes hold TLS material and NuGet caches. Restarting the
@@ -230,7 +234,7 @@ JAR, and startup refuses a JAR/frontend metadata mismatch. Verify the public has
 against the compiler release's `release-info.json`, not just its displayed label.
 Service-worker cache names also change with the built editor assets.
 
-Frontend fixes can ship independently: Playground 0.33.1 uses the unmodified
+Frontend fixes can ship independently: for example, Playground 0.33.1 uses the unmodified
 published compiler 0.33.0. `playground-update.yml` downloads and verifies the
 published compiler, tests the rootless image and real browser execution, and
 publishes a separate immutable Playground release. The compiler release builder
@@ -261,10 +265,13 @@ record the actual project directory, service name and every active Compose file
 in `/etc/bhash/playground-deploy.json`. Do not guess these paths or remove other
 applications' overrides. Remove an obsolete frontend bind mount only after
 backing up its configuration; it can otherwise hide the new image's web files.
+Start from [the configuration template](deploy-config.example.json), review its
+paths against the running installation, and install the reviewed file below.
 The generated `playground-release.override.json` is appended last and pins the
 verified local image ID. The configuration file must be root-owned and mode 600.
 
 ```sh
+sudo install -Dm600 deploy/playground/deploy-config.example.json /etc/bhash/playground-deploy.json
 sudo install -Dm755 scripts/deploy_playground.py /opt/bhash/operator/deploy_playground.py
 sudo install -Dm644 deploy/playground/bhash-playground-update.service /etc/systemd/system/bhash-playground-update.service
 sudo install -Dm644 deploy/playground/bhash-playground-update.timer /etc/systemd/system/bhash-playground-update.timer
@@ -273,6 +280,10 @@ sudo systemctl start bhash-playground-update.service
 sudo systemctl enable --now bhash-playground-update.timer
 sudo systemctl status bhash-playground-update.timer --no-pager
 ```
+
+The updater requires at least 12 GiB free on both the temporary-download and
+Docker storage filesystems before downloading an image. Insufficient space leaves
+the current service running.
 
 The timer is enabled only after the first deployment and browser checks pass.
 Inspect `journalctl -u bhash-playground-update.service` for subsequent deployments.
