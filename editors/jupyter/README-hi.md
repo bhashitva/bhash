@@ -56,29 +56,81 @@ wheel Jupyter **सर्वर** वाले Python परिवेश मे�
 
 ## स्थापना (Install)
 
-पूर्वनिर्मित संकलक और नोटबुक के लिए [Jupyter कर्नेल डाउनलोड](../../DOWNLOADS-hi.md#jupyter-kernel) की पहली प्रविष्टि के प्रकाशन निर्देश अपनाएँ। नीचे स्रोत निर्माण विकास के लिए है। देवनागरी समतुल्यता, योजक निदान और उदाहरण [पहचानकर्ता मार्गदर्शिका](../../tutorial/unicode-identifiers/README.md) में हैं।
+Python **3.11 या 3.12** और पूरा **JDK 17 या नया** उपयोग करें; `java` PATH पर होना चाहिए। `python --version` और `java -version` से जाँचें। [PyPI पैकेज](https://pypi.org/project/bhash-jupyter/) में मेल खाता संकलक, आरंभिक नोटबुक और पूर्वनिर्मित ब्राउज़र नियंत्रण हैं। Maven, Node.js और npm केवल स्रोत विकास के लिए चाहिए।
 
-Jupyter सर्वर वाले Python परिवेश में स्थापित करके सर्वर और पृष्ठ पुनः खोलें। **पंजीकरण से पहले बचाने वाले अपने विन्यास दर्ज करें।** पिछले `--compiler`, `--java`, `--mysql-driver` और `--sqlserver-driver` विकल्प नीचे पंजीकरण में दोहराएँ। पंजीकरण kernelspec बदलता है। `--compiler` बंडल संकलक के बजाय अपना JAR चुनता है; वही संकलक रखना हो तभी दोहराएँ।
+स्थापना, पंजीकरण और Jupyter चलाने के लिए वही Python परिवेश उपयोग करें। **मौजूदा कर्नेल फिर पंजीकृत करने से पहले उसके अपने विन्यास दर्ज करें।** पुराने `--compiler`, `--java`, `--mysql-driver` और `--sqlserver-driver` विकल्प दोहराएँ। पंजीकरण उपयोगकर्ता का kernelspec बदलता है; `--compiler` मिलते बंडल संकलक के बजाय अपना JAR बनाए रखता है।
 
-[PyPI](https://pypi.org/project/bhash-jupyter/) से नवीनतम कर्नेल स्थापित करें। [स्वचालित प्रकाशन](../../docs/documentation-publishing-hi.md#pypi-पर-jupyter-कर्नेल-प्रकाशन) जाँचता है कि साथ दिया संकलक संबंधित संकलक रिलीज़ से मेल खाता है:
+### Jupyter Notebook 7
+
+```sh
+python -m pip install --upgrade "bhash-jupyter[notebook]"
+python -m bhash_jupyter.install
+python -m notebook
+```
+
+Jupyter का बताया स्थानीय URL खोलें, नोटबुक बनाएँ और **Bhash (भाष)** चुनें। कोड कक्ष में `लिखो("नमस्ते");` लिखकर **Shift+Enter** दबाएँ; `नमस्ते` छपना चाहिए। पैकेज समर्थित Notebook 7 अग्रभाग और भाष कर्नेल साथ स्थापित करता है।
+
+### JupyterLab
+
+JupyterLab पसंद हो तो यह विकल्प उपयोग करें:
 
 ```sh
 python -m pip install --upgrade "bhash-jupyter[lab]"
 python -m bhash_jupyter.install
-python -m pip show bhash-jupyter
+python -m jupyterlab
 ```
 
-GitHub से स्थापना के लिए सूची की मौजूदा wheel उपयोग करें। नीचे का उदाहरण जानबूझकर कर्नेल 0.1.21 स्थापित करता है, जिसमें संकलक 0.33.0 है; आगे के प्रकाशनों के लिए सूची की वर्तमान प्रविष्टि चुनें:
+Notebook 7.2+ (7.x) और JupyterLab 4.2+ (4.x) में बंडल **⌨ शब्द/ढाँचे** और **📚 संहिता** नियंत्रण खुलते हैं। Notebook 6/NbClassic और VS Code इस ब्राउज़र विस्तार को नहीं लोड करते; VS Code में भाष एक्सटेंशन का lookup उपयोग करें।
+
+### अलग Python परिवेश
+
+किसी कार्य फ़ोल्डर में virtual environment बनाकर स्थापना अलग रख सकते हैं। Windows PowerShell में उसके Python को सीधे चलाएँ:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade "bhash-jupyter[notebook]"
+.\.venv\Scripts\python.exe -m bhash_jupyter.install
+.\.venv\Scripts\python.exe -m notebook
+```
+
+macOS/Linux पर:
 
 ```sh
-python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.21/bhash_jupyter-0.1.21-py3-none-any.whl"
-python -m bhash_jupyter.install
-python -m pip show bhash-jupyter
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade "bhash-jupyter[notebook]"
+.venv/bin/python -m bhash_jupyter.install
+.venv/bin/python -m notebook
 ```
 
-Notebook 7 के लिए `[lab]` को `[notebook]` करें। ऊपर के अनुसार अपने संकलक/Java/डेटाबेस-चालक पंजीकरण विकल्प दोहराएँ। फिर सर्वर/पृष्ठ पुनः खोलकर **Bhash (भाष)** कर्नेल चुनें।
+JupyterLab के लिए `[lab]` और `-m jupyterlab` उपयोग करें। इन उदाहरणों में जाँच और अद्यतन आदेश भी उसी परिवेश के Python से चलाएँ।
 
-<a id="build-from-source"></a>
+### अद्यतन और जाँच (Upgrade and Verify)
+
+Jupyter सर्वर रोकें, चुने अग्रभाग का स्थापना आदेश दोहराएँ और अपने विकल्प बचाकर कर्नेल फिर पंजीकृत करें। सर्वर फिर चलाएँ और ब्राउज़र पुनः लोड करें; केवल कर्नेल पुनः शुरू करने से ब्राउज़र नियंत्रण ताज़ा नहीं होते। स्थापना जाँचें:
+
+```sh
+python -m pip show bhash-jupyter
+python -m jupyter_client.kernelspecapp list
+```
+
+सूची में `bhash` होना चाहिए। ये module आदेश चुने Python को सीधे उपयोग करते हैं, भले ही PATH पर दूसरी Jupyter स्थापना हो। `bhash` न हो तो सर्वर चलाने वाले Python से पंजीकरण करें। कर्नेल और संकलक के संस्करण क्रम अलग हैं; [स्वचालित प्रकाशन](../../docs/documentation-publishing-hi.md#pypi-पर-jupyter-कर्नेल-प्रकाशन) बंडल JAR को संबंधित संकलक रिलीज़ से मिलाता है।
+
+### आरंभिक नोटबुक और संस्करण वाले डाउनलोड (Starter Notebook and Versioned Downloads)
+
+[Jupyter डाउनलोड](../../DOWNLOADS-hi.md#jupyter-kernel) से हिन्दी, संपीड़न और पाइथन नोटबुक लें। पंजीकरण के समय बंडल हिन्दी आरंभिक नोटबुक **नए** फ़ाइल नाम पर कॉपी भी कर सकते हैं:
+
+```sh
+python -m bhash_jupyter.install --notebook first-bhash.ipynb
+```
+
+मौजूदा फ़ाइल नहीं बदली जाती। किसी निश्चित GitHub रिलीज़ के लिए सूची की wheel/checksum कड़ियाँ अपनाएँ। यह उदाहरण जानबूझकर कर्नेल 0.1.21 और संकलक 0.33.0 स्थापित करता है:
+
+```sh
+python -m pip install --upgrade "bhash-jupyter[notebook] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.21/bhash_jupyter-0.1.21-py3-none-any.whl"
+python -m bhash_jupyter.install
+```
+
+अगली रिलीज़ के लिए सूची की वर्तमान प्रविष्टि चुनें। ऑफ़लाइन स्थापना के लिए wheel तथा सभी आवश्यक Python निर्भरताएँ पहले डाउनलोड करें और पूरा JDK उपलब्ध रखें। देवनागरी समतुल्यता और योजक निदान के लिए [पहचानकर्ता मार्गदर्शिका](../../tutorial/unicode-identifiers/README.md) पढ़ें।
 
 ### स्रोत से निर्माण (Build from Source)
 
@@ -88,9 +140,9 @@ Notebook 7 के लिए `[lab]` को `[notebook]` करें। ऊप�
 mvn package -DskipTests
 python -m pip install build "jupyterlab==4.6.6"
 python scripts/package_jupyter.py
-python -m pip install target/jupyter-dist/bhash_jupyter-0.1.21-py3-none-any.whl
+python -m pip install ./editors/jupyter
 bhash-jupyter-install --compiler target/bhash-compiler-0.1.0-SNAPSHOT.jar
-jupyter kernelspec list
+python -m jupyter_client.kernelspecapp list
 ```
 
 JDK PATH में न हो तो `--java /path/to/jdk/bin/java` दें। JupyterLab/Notebook में नोटबुक बनाकर **Bhash (भाष)** चुनें। VS Code में उसी होस्ट पर Jupyter एक्सटेंशन का kernel picker उपयोग करें जहाँ kernelspec पंजीकृत है। टर्मिनल में `jupyter console --kernel bhash` चलाएँ।

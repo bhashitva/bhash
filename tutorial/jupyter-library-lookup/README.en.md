@@ -12,7 +12,7 @@ The standard library provides ready-made types and functions. Instead of memoriz
 
 This feature starts with Bhash Jupyter **0.1.15**. Use JupyterLab **4.2 or newer 4.x**, or Jupyter Notebook **7.2 or newer 7.x**. Install the package in the **Python environment running the Jupyter server**; installation only in another kernel's environment does not change browser controls.
 
-The prepared wheel includes the kernel, compiler, reference catalog and prebuilt browser extension. Users need neither Node.js, npm nor a JavaScript build. Running Bhash in the kernel requires JDK 17+. See [0.1.15 installation and kernel registration](../../editors/jupyter/README.md#install). After updating, restart the Jupyter server and reload the browser page. Restarting only the kernel does not replace an already loaded browser extension.
+The prepared wheel includes the kernel, compiler, reference catalog and prebuilt browser extension. Users need neither Node.js, npm nor a JavaScript build. Running Bhash in the kernel requires JDK 17+. See [current installation and kernel registration](../../editors/jupyter/README.md#install). After updating, restart the Jupyter server and reload the browser page. Restarting only the kernel does not replace an already loaded browser extension.
 
 This is a JupyterLab/Notebook 7 browser extension. Older Notebook 6/NbClassic does not provide the control. VS Code's notebook view does not load JupyterLab extensions; use **Bhash: Standard Library Lookup** in the Bhash VS Code extension there.
 
@@ -73,7 +73,7 @@ With the local Jupyter server available, catalog search and call insertion work 
 
 ## Troubleshooting
 
-- In the server environment, check `python -m pip show bhash-jupyter` and `python -m jupyter labextension list`. `@bhashitva/library-lookup` should be enabled.
+- In the server environment, check `python -m pip show bhash-jupyter` and `python -m jupyterlab.labextensions list`. `@bhashitva/library-lookup` should be enabled. These module commands use that Python environment directly.
 - Restart the Jupyter server and reload the browser page. Select a code cell using the Bhash kernel; Markdown and other-language kernels have no toolbar control.
 - Update older JupyterLab/Notebook to supported versions above. Notebook 6's `nbextension` command does not apply to this extension.
 - If Jupyter itself cannot install under a very long Windows Python-environment path, use a shorter virtual-environment path. The feature needs no machine-security or policy changes.

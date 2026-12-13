@@ -8,7 +8,7 @@
 
 यह सुविधा Bhash Jupyter पैकेज **0.1.15** से जुड़ती है। JupyterLab **4.2 या नया 4.x** अथवा Jupyter Notebook **7.2 या नया 7.x** उपयोग करें। पैकेज Jupyter **सर्वर चलाने वाले Python वातावरण** में लगना चाहिए; केवल किसी दूसरे कर्नेल के वातावरण में लगाने से ब्राउज़र के नियंत्रण नहीं बदलते।
 
-तैयार wheel में कर्नेल, संकलक, संदर्भ सूची और पहले से बना ब्राउज़र विस्तार आते हैं। उपयोगकर्ता को Node.js, npm या JavaScript build चलाने की आवश्यकता नहीं है। कर्नेल में Bhash चलाने के लिए JDK 17+ चाहिए। [0.1.15 की स्थापना और कर्नेल पंजीकरण](../../editors/jupyter/README-hi.md#install) देखें। पैकेज अद्यतन करने के बाद Jupyter सर्वर और ब्राउज़र पृष्ठ दोबारा खोलें। केवल कर्नेल पुनः शुरू करने से पहले से खुला ब्राउज़र विस्तार नहीं बदलता।
+तैयार wheel में कर्नेल, संकलक, संदर्भ सूची और पहले से बना ब्राउज़र विस्तार आते हैं। उपयोगकर्ता को Node.js, npm या JavaScript build चलाने की आवश्यकता नहीं है। कर्नेल में Bhash चलाने के लिए JDK 17+ चाहिए। [वर्तमान स्थापना और कर्नेल पंजीकरण](../../editors/jupyter/README-hi.md#install) देखें। पैकेज अद्यतन करने के बाद Jupyter सर्वर और ब्राउज़र पृष्ठ दोबारा खोलें। केवल कर्नेल पुनः शुरू करने से पहले से खुला ब्राउज़र विस्तार नहीं बदलता।
 
 यह JupyterLab/Notebook 7 का ब्राउज़र विस्तार है। पुराने Notebook 6/NbClassic में यह नियंत्रण नहीं आता। VS Code का notebook दृश्य JupyterLab विस्तार नहीं लोड करता; वहाँ Bhash VS Code extension का **Bhash: Standard Library Lookup** उपयोग करें।
 
@@ -59,7 +59,7 @@ JupyterLab में संदर्भ नोटबुक के साथ द�
 
 ## नियंत्रण नहीं दिख रहा (Troubleshooting)
 
-- सर्वर वाले वातावरण में `python -m pip show bhash-jupyter` और `python -m jupyter labextension list` देखें। सूची में `@bhashitva/library-lookup` enabled होना चाहिए।
+- सर्वर वाले वातावरण में `python -m pip show bhash-jupyter` और `python -m jupyterlab.labextensions list` देखें। सूची में `@bhashitva/library-lookup` enabled होना चाहिए। ये module आदेश उसी Python परिवेश को सीधे उपयोग करते हैं।
 - Jupyter सर्वर और ब्राउज़र पृष्ठ दोबारा शुरू करें। Bhash कर्नेल वाला code कक्ष चुनें; Markdown और दूसरे भाषा-कर्नेल के लिए toolbar नियंत्रण नहीं दिखता।
 - बहुत पुराने JupyterLab/Notebook को ऊपर दिए समर्थित संस्करण पर अद्यतन करें। Notebook 6 का `nbextension` कमांड इस विस्तार के लिए नहीं है।
 - Windows में Jupyter स्वयं बहुत लंबे Python वातावरण-पथ पर स्थापित नहीं हो पाए तो छोटा virtual-environment पथ चुनें; इस सुविधा के लिए मशीन की सुरक्षा या नीति बदलना आवश्यक नहीं है।

@@ -16,7 +16,7 @@
       "en": "Jupyter kernel",
       "anchor": "jupyter-kernel",
       "hi": "Jupyter कर्नेल",
-      "description": "Jupyter सर्वर चलाने वाले पाइथन परिवेश में wheel स्थापित करें; सर्वर पुनः आरंभ कर पृष्ठ पुनः लोड करें। हिन्दी आरंभिक नोटबुक खोलें। **⌨ शब्द/ढाँचे** से आरक्षित शब्द/संरचनाएँ और **📚 संहिता** से मानक संहिता API खोजें। दोनों हिन्दी/अंग्रेज़ी खोज और कोड समावेश देते हैं। [कर्नेल स्थापना](editors/jupyter/README-hi.md) और [खोज अभ्यास](tutorial/jupyter-library-lookup/README.md) देखें।"
+      "description": "स्थापना या अद्यतन [PyPI](https://pypi.org/project/bhash-jupyter/) से करें: `python -m pip install --upgrade \"bhash-jupyter[notebook]\"`। `python -m bhash_jupyter.install` से पंजीकरण करें, फिर `python -m notebook` चलाकर **Bhash (भाष)** चुनें। JupyterLab के लिए `[lab]` और `python -m jupyterlab` उपयोग करें। पूरा JDK 17+ चाहिए; स्थापना, पंजीकरण और Jupyter सर्वर में वही Python परिवेश उपयोग करें। [पूरी स्थापना और अद्यतन मार्गदर्शिका](editors/jupyter/README-hi.md#install) देखें। अद्यतन के बाद सर्वर फिर चलाएँ और पृष्ठ पुनः लोड करें। संस्करण वाली GitHub wheel, उदाहरण नोटबुक और checksum नीचे उपलब्ध हैं।"
     },
     {
       "en": "English programming book",

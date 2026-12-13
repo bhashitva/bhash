@@ -24,7 +24,7 @@
 | --- | --- |
 | कमांड लाइन | [संकलक और चेकसम](DOWNLOADS-hi.md#standalone-compiler); पूरा JDK 17+ चाहिए। |
 | VS Code | [VSIX](DOWNLOADS-hi.md#vs-code-extension) या [Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash)। |
-| Jupyter | [कर्नेल और हिन्दी आरंभिक नोटबुक](DOWNLOADS-hi.md#jupyter-kernel)। |
+| Jupyter | [PyPI से स्थापना](https://pypi.org/project/bhash-jupyter/) · [Notebook 7 और JupyterLab स्थापना](editors/jupyter/README-hi.md#install) · [नोटबुक और संस्करण वाले डाउनलोड](DOWNLOADS-hi.md#jupyter-kernel)। |
 | हिन्दी पुस्तक | [PDF अथवा ऑफ़लाइन ZIP](DOWNLOADS-hi.md#hindi-programming-book)। |
 | ब्राउज़र | [Playground खोलें](https://play.bhashitva.org/) अथवा [कंटेनर डाउनलोड](DOWNLOADS-hi.md#playground-container)। |
 
