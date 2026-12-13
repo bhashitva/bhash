@@ -38,3 +38,37 @@ python -m http.server 8000 --directory target/docs-site
 Open <http://localhost:8000/> to browse the site. The build checks local
 page, image and heading links. Links to executable examples and other
 repository files open on GitHub at the revision used for that deployment.
+
+## VS Code Marketplace releases
+
+**VS Code Marketplace release** publishes the exact VSIX attached to the matching
+compiler release; it never rebuilds the extension or assigns a separate version.
+The release builder and Marketplace publisher both require the extension's JSON
+and VSIX XML versions to equal the compiler version and its bundled JAR to match
+the compiler SHA-256. Published compiler and VSIX checksums are checked before
+upload. A successful run also downloads the public Marketplace package and
+requires identical VSIX bytes and the same compiler hash. Missing packages,
+version mismatches, downgrades, changed existing versions and verification
+timeouts fail the workflow instead of reporting a successful release.
+
+The workflow follows successful `Publish verified *` workflows on `main`.
+Compiler release events dispatch it on `main`; the publisher's built-in token
+does not generate release events, so the workflow-completion trigger covers that
+case. A check every 30 minutes catches missed events and retries interrupted
+publication. Manual dispatch exercises authentication even if the current
+extension is already published. Existing matching versions are never replaced.
+
+Enable publishing once with Marketplace **Trusted Publishing**. Configure the
+GitHub environment `vscode-marketplace` to allow deployment from the branch
+`main` only, then create a policy on publisher `bhashitva` with repository owner
+`bhashitva`, repository `bhash`, workflow `publish-vscode-marketplace.yml` and
+environment `vscode-marketplace`. The workflow requests a short-lived OIDC
+credential only in its publishing job. Pull requests have no publishing
+permission and run only tests plus read-only public-package verification.
+No Marketplace personal access token is stored. Follow Microsoft's
+[Trusted Publishing setup](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing).
+
+For recovery, open **Actions → VS Code Marketplace release → Run workflow** on
+`main`. It selects the latest stable public compiler and its matching VSIX
+automatically. If Marketplace verification takes longer than 20 minutes, let it
+finish and rerun; do not rebuild, renumber or replace the already uploaded VSIX.

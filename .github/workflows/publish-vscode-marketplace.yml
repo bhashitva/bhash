@@ -1,0 +1,85 @@
+name: VS Code Marketplace release
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  workflow_run:
+    workflows: ['Publish verified *']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '17,47 * * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/publish-vscode-marketplace.yml'
+      - 'scripts/publish_vscode_marketplace.py'
+      - 'scripts/test_vscode_marketplace.py'
+      - 'scripts/stage_platform_release.py'
+permissions:
+  contents: read
+concurrency:
+  group: vscode-marketplace-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+jobs:
+  request-publication:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'bhash-') && !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Start publication from the protected main branch, never a release tag
+        run: gh workflow run publish-vscode-marketplace.yml --repo "$GITHUB_REPOSITORY" --ref main
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'refs/heads/main' }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -p test_vscode_marketplace.py
+      - name: Verify the actual released VSIX and public Marketplace package
+        run: python scripts/publish_vscode_marketplace.py
+        if: github.event_name == 'pull_request'
+  publish:
+    needs: checks
+    if: >-
+      github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      (github.event_name != 'release' ||
+      (startsWith(github.event.release.tag_name, 'bhash-') && !github.event.release.prerelease))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: vscode-marketplace
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/heads/main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download and verify the exact released compiler and matching VSIX
+        id: release
+        run: python scripts/publish_vscode_marketplace.py
+      - name: Publish the verified VSIX with a short-lived Marketplace identity
+        # Authentication is exercised even for an already published version.
+        # Existing bytes are checked above before allowing an idempotent retry.
+        if: steps.release.outputs.needed == 'true' || github.event_name == 'workflow_dispatch'
+        run: npx --yes --package @vscode/vsce@4.1.0 vsce publish --oidc --skip-duplicate --packagePath "${{ steps.release.outputs.package }}"
+      - name: Require public availability and identical compiler and extension bytes
+        run: python scripts/publish_vscode_marketplace.py --verify --timeout 1200
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vscode-marketplace-publication
+          path: target/marketplace-release/publication.json
+          if-no-files-found: error

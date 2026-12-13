@@ -9,6 +9,7 @@ import subprocess
 from pathlib import Path
 import shutil
 import zipfile
+from publish_vscode_marketplace import verify_vsix
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPILER, KERNEL = "0.33.0", "0.1.21"
@@ -95,9 +96,8 @@ def main():
             data = compiler.read("dev/bhash/ffi/" + path)
             assert data == providers.read(path) and hashlib.sha256(data).hexdigest() == item["sha256"]
             assert compiler.read("dev/bhash/ffi/artifacts/" + item["license"])
+    verify_vsix(vsix.read_bytes(), COMPILER, hashlib.sha256(payload).hexdigest())
     with zipfile.ZipFile(vsix) as package:
-        assert package.read("extension/server/bhash-compiler.jar") == payload
-        assert json.loads(package.read("extension/package.json"))["version"] == COMPILER
         overview = package.read("extension/readme.md").decode("utf-8")
         assert f"What's new in {COMPILER}" in overview and "package search" in overview
     with zipfile.ZipFile(wheel) as package:

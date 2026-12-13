@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: Apache-2.0
+import gzip
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+import zipfile
+
+import publish_vscode_marketplace as publisher
+
+
+def package(version='0.33.0', compiler=b'published compiler', publisher_name='bhashitva', xml_version=None):
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, 'w') as archive:
+        archive.writestr('extension/package.json', json.dumps(dict(name='bhash', publisher=publisher_name, version=version)))
+        archive.writestr('extension/server/bhash-compiler.jar', compiler)
+        archive.writestr('extension.vsixmanifest', f'<PackageManifest xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011"><Metadata><Identity Id="bhash" Publisher="{publisher_name}" Version="{xml_version or version}"/></Metadata></PackageManifest>')
+    return output.getvalue()
+
+
+class MarketplaceTest(unittest.TestCase):
+    def setUp(self):
+        self.compiler = b'published compiler'
+        self.digest = publisher.sha256(self.compiler)
+        self.vsix = package()
+        self.metadata = dict(compilerVersion='0.33.0', compilerSha256=self.digest, vsixSha256=publisher.sha256(self.vsix))
+
+    def test_matching_current_and_future_versions(self):
+        for version in ('0.33.0', '0.40.0', '1.0.0'):
+            publisher.verify_vsix(package(version), version, self.digest)
+
+    def test_stale_manifest_xml_publisher_and_compiler_are_rejected(self):
+        for data in (package('0.32.0'), package(xml_version='0.32.0'),
+                     package(publisher_name='another'), package(compiler=b'another compiler')):
+            with self.subTest(data=publisher.sha256(data)), self.assertRaises(ValueError):
+                publisher.verify_vsix(data, '0.33.0', self.digest)
+
+    def test_duplicate_entries_are_rejected(self):
+        output = io.BytesIO(self.vsix)
+        with zipfile.ZipFile(output, 'a') as archive:
+            archive.writestr('extension/package.json', '{}')
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            publisher.verify_vsix(output.getvalue(), '0.33.0', self.digest)
+
+    def test_draft_prerelease_and_foreign_tags_are_rejected(self):
+        for values in (dict(draft=True), dict(prerelease=True), dict(tag_name='vscode-0.33.0')):
+            release = dict(tag_name='bhash-0.33.0', draft=False, prerelease=False)
+            release.update(values)
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                publisher.release_identity(release, 'bhash-')
+
+    def test_staging_checks_both_download_checksums_and_provenance(self):
+        def release(prefix):
+            tag = prefix + '0.33.0'
+            names = (['release-info.json', 'bhash-compiler-0.33.0.jar', 'bhash-compiler-0.33.0.jar.sha256']
+                     if prefix == 'bhash-' else ['bhash-vscode-0.33.0.vsix', 'bhash-vscode-0.33.0.vsix.sha256'])
+            return dict(tag_name=tag, draft=False, prerelease=False,
+                        assets=[dict(name=name, state='uploaded', browser_download_url=f'https://github.com/bhashitva/bhash/releases/download/{tag}/{name}') for name in names])
+        payloads = {'bhash-compiler-0.33.0.jar': self.compiler, 'bhash-vscode-0.33.0.vsix': self.vsix}
+        def download(url):
+            name = url.rsplit('/', 1)[1]
+            if name.endswith('.sha256'):
+                name = name[:-7]
+                return f'{publisher.sha256(payloads[name])}  {name}\n'.encode()
+            return payloads[name]
+        def read_json(url):
+            if url.endswith('release-info.json'):
+                return dict(compiler_version='0.33.0', compiler_sha256=self.digest, source_revision='a'*40)
+            return release('vscode-' if '/tags/vscode-' in url else 'bhash-')
+        with tempfile.TemporaryDirectory() as directory, patch.object(publisher, 'read_json', side_effect=read_json), patch.object(publisher, 'download', side_effect=download), patch.object(publisher, 'marketplace_versions', return_value=[]):
+            result = publisher.stage(Path(directory))
+            self.assertEqual((Path(directory) / result['package']).read_bytes(), self.vsix)
+            payloads['bhash-compiler-0.33.0.jar'] = b'tampered'
+            with self.assertRaisesRegex(ValueError, 'compiler checksum'):
+                publisher.stage(Path(directory))
+
+    def test_missing_version_waits_but_downgrade_or_different_bytes_fail(self):
+        with patch.object(publisher, 'marketplace_versions', return_value=[dict(version='0.32.1')]):
+            self.assertFalse(publisher.verify_marketplace(self.metadata, required=False))
+            with self.assertRaises(TimeoutError):
+                publisher.wait_for_marketplace(self.metadata, 0)
+        with patch.object(publisher, 'marketplace_versions', return_value=[dict(version='0.34.0')]):
+            with self.assertRaisesRegex(ValueError, 'downgrade'):
+                publisher.verify_marketplace(self.metadata, required=False)
+        for data in (package(compiler=b'tampered'), self.vsix + b'changed bytes'):
+            with patch.object(publisher, 'marketplace_versions', return_value=[dict(version='0.33.0')]), patch.object(publisher, 'download', return_value=data), self.assertRaises(ValueError):
+                publisher.verify_marketplace(self.metadata, required=False)
+
+    def test_existing_version_is_verified_and_safe_to_retry(self):
+        with patch.object(publisher, 'marketplace_versions', return_value=[dict(version='0.33.0')]), patch.object(publisher, 'download', return_value=self.vsix):
+            self.assertTrue(publisher.verify_marketplace(self.metadata))
+
+    def test_gzip_marketplace_transport_is_decoded_before_checksum(self):
+        response = io.BytesIO(gzip.compress(self.vsix))
+        response.headers = {'Content-Encoding': 'gzip'}
+        with patch.object(publisher, 'fetch', return_value=response):
+            self.assertEqual(publisher.download('https://example.test/package'), self.vsix)
+
+
+if __name__ == '__main__':
+    unittest.main()

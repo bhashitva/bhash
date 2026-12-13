@@ -21,3 +21,35 @@ python -m http.server 8000 --directory target/docs-site
 ```
 
 <http://localhost:8000/> खोलें। निर्माण स्थानीय पृष्ठ, चित्र और अनुभाग लिंक जाँचता है। निष्पादन योग्य उदाहरण और अन्य रिपॉज़िटरी फ़ाइल के लिंक तैनाती में उपयोग किए गए संशोधन पर GitHub खोलते हैं।
+
+## VS Code Marketplace प्रकाशन
+
+**VS Code Marketplace release** मिलती संकलक रिलीज़ में संलग्न वही VSIX प्रकाशित
+करता है; वह विस्तार फिर नहीं बनाता या अलग संस्करण नहीं देता। रिलीज़ builder और
+Marketplace प्रकाशक, दोनों विस्तार के JSON और VSIX XML संस्करण को संकलक संस्करण
+से तथा साथ दिए JAR को संकलक SHA-256 से मिलाते हैं। अपलोड से पहले प्रकाशित संकलक
+और VSIX checksum जाँचे जाते हैं। सफल कार्यप्रवाह सार्वजनिक Marketplace पैकेज भी
+डाउनलोड करके वही VSIX बाइट और संकलक हैश माँगता है। अनुपलब्ध पैकेज, संस्करण का
+अंतर, पुराने संस्करण पर जाना, बदला मौजूदा संस्करण या सत्यापन की समय-सीमा समाप्त
+होना कार्यप्रवाह विफल करते हैं; उन्हें सफल प्रकाशन नहीं बताया जाता।
+
+कार्यप्रवाह `main` पर सफल `Publish verified *` कार्यप्रवाहों के बाद चलता है। संकलक
+रिलीज़ घटनाएँ उसे `main` पर आरंभ करती हैं। प्रकाशक के अंतर्निहित token से रिलीज़
+घटनाएँ नहीं निकलतीं, इसलिए कार्यप्रवाह पूरा होने की घटना वह स्थिति संभालती है।
+हर 30 मिनट की जाँच छूटी घटनाएँ और अधूरे प्रकाशन फिर चलाती है। हस्तचालित आरंभ में
+मौजूदा विस्तार प्रकाशित होने पर भी प्रमाणीकरण जाँचा जाता है। मिलते मौजूदा
+संस्करण कभी बदले नहीं जाते।
+
+प्रकाशन एक बार Marketplace **Trusted Publishing** से सक्षम करें। GitHub environment
+`vscode-marketplace` में केवल `main` शाखा से deployment की अनुमति दें। फिर प्रकाशक
+`bhashitva` पर repository owner `bhashitva`, repository `bhash`, workflow
+`publish-vscode-marketplace.yml` और environment `vscode-marketplace` वाली नीति बनाएँ।
+कार्यप्रवाह केवल publishing job में अल्पकालिक OIDC परिचय-पत्र माँगता है। pull
+request को प्रकाशन अनुमति नहीं मिलती; उसमें केवल परीक्षण और सार्वजनिक पैकेज की
+पठन-मात्र जाँच होती है। Marketplace personal access token संग्रहित नहीं होता।
+Microsoft के [Trusted Publishing निर्देश](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing) देखें।
+
+पुनर्प्राप्ति के लिए `main` पर **Actions → VS Code Marketplace release → Run workflow**
+खोलें। नवीनतम स्थिर सार्वजनिक संकलक और मिलती VSIX अपने-आप चुने जाते हैं।
+Marketplace सत्यापन में 20 मिनट से अधिक लगें तो उसे पूरा होने दें और फिर चलाएँ;
+पहले अपलोड की VSIX दोबारा न बनाएँ, उसका संस्करण न बदलें या उसे प्रतिस्थापित न करें।
