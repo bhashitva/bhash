@@ -2,6 +2,7 @@
 import gzip
 import io
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
@@ -97,6 +98,33 @@ class MarketplaceTest(unittest.TestCase):
         response.headers = {'Content-Encoding': 'gzip'}
         with patch.object(publisher, 'fetch', return_value=response):
             self.assertEqual(publisher.download('https://example.test/package'), self.vsix)
+
+    def test_api_token_is_scoped_to_exact_repository_host_and_cannot_redirect(self):
+        response = io.BytesIO(b'{"tag_name":"bhash-0.33.0"}')
+        with patch.dict(os.environ, {'GH_TOKEN': 'test-only-token'}), patch.object(publisher.urllib.request, 'build_opener') as opener:
+            opener.return_value.open.return_value = response
+            self.assertEqual(publisher.read_json(publisher.API + '/latest')['tag_name'], 'bhash-0.33.0')
+            request = opener.return_value.open.call_args.args[0]
+            self.assertEqual(request.get_header('Authorization'), 'Bearer test-only-token')
+            self.assertIsInstance(opener.call_args.args[0], publisher.NoApiRedirects)
+        with self.assertRaisesRegex(ValueError, 'redirect'):
+            publisher.NoApiRedirects().redirect_request(None, None, 302, '', {}, 'https://another.test')
+        with patch.dict(os.environ, {'GH_TOKEN': 'test-only-token'}), patch.object(publisher, 'public_read_json', return_value={}) as public, patch.object(publisher.urllib.request, 'build_opener') as opener:
+            for url in ('https://github.com/bhashitva/bhash/releases/download/file',
+                        'https://marketplace.visualstudio.com/',
+                        'https://api.github.com.attacker.test/repos/bhashitva/bhash/releases/latest',
+                        'https://api.github.com/repos/another/repository/releases/latest',
+                        'http://api.github.com/repos/bhashitva/bhash/releases/latest'):
+                publisher.read_json(url)
+            self.assertEqual(public.call_count, 5)
+            opener.assert_not_called()
+
+    def test_public_asset_download_never_uses_the_api_credential(self):
+        response = io.BytesIO(self.vsix)
+        response.headers = {}
+        with patch.dict(os.environ, {'GH_TOKEN': 'test-only-token'}), patch.object(publisher, 'fetch', return_value=response) as fetch:
+            self.assertEqual(publisher.download('https://github.com/public.vsix'), self.vsix)
+            fetch.assert_called_once_with('https://github.com/public.vsix')
 
 
 if __name__ == '__main__':

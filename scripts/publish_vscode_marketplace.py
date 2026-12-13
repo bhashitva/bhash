@@ -10,14 +10,38 @@ import os
 from pathlib import Path
 import re
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 
-from deploy_playground import API, asset, checksum, fetch, read_json, version
+from deploy_playground import API, asset, checksum, fetch, read_json as public_read_json, version
 
 GALLERY = 'https://marketplace.visualstudio.com/_apis/public/gallery'
 LIMIT = 128 * 1024 * 1024
+
+
+class NoApiRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, response, code, message, headers, new_url):
+        raise ValueError('Unexpected GitHub API redirect')
+
+
+def read_json(url):
+    """Use the job's read-only token only for this repository's API metadata."""
+    parsed = urllib.parse.urlsplit(url)
+    token = os.environ.get('GH_TOKEN')
+    if (not token or parsed.scheme != 'https' or parsed.netloc != 'api.github.com'
+            or not parsed.path.startswith('/repos/bhashitva/bhash/')):
+        return public_read_json(url)
+    request = urllib.request.Request(url, headers={
+        'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json',
+        'User-Agent': 'bhash-marketplace-release', 'X-GitHub-Api-Version': '2022-11-28'})
+    # Never forward this credential to release-asset/CDN or Marketplace hosts.
+    with urllib.request.build_opener(NoApiRedirects()).open(request, timeout=30) as response:
+        data = response.read(2 * 1024 * 1024 + 1)
+    if len(data) > 2 * 1024 * 1024:
+        raise ValueError('Oversized GitHub release metadata')
+    return json.loads(data)
 
 
 def sha256(data):
