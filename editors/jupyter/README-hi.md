@@ -60,7 +60,7 @@ wheel Jupyter **सर्वर** वाले Python परिवेश मे�
 
 Jupyter सर्वर वाले Python परिवेश में स्थापित करके सर्वर और पृष्ठ पुनः खोलें। **पंजीकरण से पहले बचाने वाले अपने विन्यास दर्ज करें।** पिछले `--compiler`, `--java`, `--mysql-driver` और `--sqlserver-driver` विकल्प नीचे पंजीकरण में दोहराएँ। पंजीकरण kernelspec बदलता है। `--compiler` बंडल संकलक के बजाय अपना JAR चुनता है; वही संकलक रखना हो तभी दोहराएँ।
 
-पहले [स्वचालित PyPI प्रकाशन](../../docs/documentation-publishing-hi.md#pypi-पर-jupyter-कर्नेल-प्रकाशन) के बाद संस्करण वाला डाउनलोड URL सँभाले बिना नवीनतम कर्नेल स्थापित करें:
+[PyPI](https://pypi.org/project/bhash-jupyter/) से नवीनतम कर्नेल स्थापित करें। [स्वचालित प्रकाशन](../../docs/documentation-publishing-hi.md#pypi-पर-jupyter-कर्नेल-प्रकाशन) जाँचता है कि साथ दिया संकलक संबंधित संकलक रिलीज़ से मेल खाता है:
 
 ```sh
 python -m pip install --upgrade "bhash-jupyter[lab]"
@@ -68,7 +68,7 @@ python -m bhash_jupyter.install
 python -m pip show bhash-jupyter
 ```
 
-PyPI सक्रियण पूरा होने तक सूची की मौजूदा GitHub wheel उपयोग करें। नीचे का उदाहरण जानबूझकर कर्नेल 0.1.21 स्थापित करता है, जिसमें संकलक 0.33.0 है; आगे के प्रकाशनों के लिए सूची की वर्तमान प्रविष्टि चुनें:
+GitHub से स्थापना के लिए सूची की मौजूदा wheel उपयोग करें। नीचे का उदाहरण जानबूझकर कर्नेल 0.1.21 स्थापित करता है, जिसमें संकलक 0.33.0 है; आगे के प्रकाशनों के लिए सूची की वर्तमान प्रविष्टि चुनें:
 
 ```sh
 python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.21/bhash_jupyter-0.1.21-py3-none-any.whl"
