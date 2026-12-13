@@ -81,9 +81,9 @@ pending GitHub Trusted Publisher जोड़ें: project name `bhash-jupyter
 OIDC पहचान उपयोग करती है। pull request में केवल परीक्षण और पठन-मात्र रिलीज़
 सत्यापन होता है। [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) देखें।
 
-पहला सफल trusted प्रकाशन PyPI प्रकल्प बनाता है। सक्रियण पूरा होने तक
-[कर्नेल डाउनलोड सूची](../DOWNLOADS-hi.md#jupyter-kernel) की GitHub wheel उपयोग करें।
-सक्रियण के बाद Jupyter सर्वर के Python परिवेश में स्थापित या अद्यतन करें:
+[PyPI प्रकल्प](https://pypi.org/project/bhash-jupyter/) इसी कार्यप्रवाह से प्रकाशित
+होता है। [कर्नेल डाउनलोड सूची](../DOWNLOADS-hi.md#jupyter-kernel) में GitHub पर भी
+वही सत्यापित wheel सुरक्षित है। Jupyter सर्वर के Python परिवेश में स्थापित या अद्यतन करें:
 
 ```sh
 python -m pip install --upgrade "bhash-jupyter[lab]"

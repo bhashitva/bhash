@@ -101,9 +101,10 @@ publishing settings. No API token is stored; the official PyPA publishing action
 uses a short-lived OIDC identity. Pull requests only run tests and read-only
 release validation. See [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/).
 
-The first successful trusted publication creates the PyPI project. Until that
-activation completes, use the GitHub wheel in the [kernel download catalog](../DOWNLOADS.md#jupyter-kernel).
-After activation, install or upgrade in the Jupyter server's Python environment:
+The [PyPI project](https://pypi.org/project/bhash-jupyter/) is published through
+this workflow. GitHub retains the same verified wheel in the
+[kernel download catalog](../DOWNLOADS.md#jupyter-kernel). Install or upgrade
+in the Jupyter server's Python environment:
 
 ```sh
 python -m pip install --upgrade "bhash-jupyter[lab]"
