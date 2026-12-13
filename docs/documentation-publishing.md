@@ -72,3 +72,43 @@ For recovery, open **Actions → VS Code Marketplace release → Run workflow** 
 `main`. It selects the latest stable public compiler and its matching VSIX
 automatically. If Marketplace verification takes longer than 20 minutes, let it
 finish and rerun; do not rebuild, renumber or replace the already uploaded VSIX.
+
+## Jupyter kernel releases on PyPI
+
+**Jupyter PyPI release** follows successful `Publish verified *` workflows and
+compiler release events, with a 30-minute recovery check and manual dispatch on
+`main`. It takes `kernel_version` from the compiler's published `release-info.json`
+and selects that GitHub Jupyter release. Kernel and compiler version numbers have
+separate histories; matching means that both releases declare the same compiler
+version, source revision and JAR SHA-256. New compiler bytes require a new kernel
+version; existing kernel versions are never rebuilt or replaced.
+
+The workflow verifies the standalone compiler checksum, the kernel release's
+provenance/checksum manifest, the wheel metadata, every wheel RECORD hash and the
+bundled compiler JAR. The compiler-release staging gate uses the same verifier.
+Only the exact tested wheel goes to PyPI. After upload, the workflow downloads
+PyPI's public wheel and requires identical wheel bytes and compiler hash before
+reporting success. A conflicting or yanked version, downgrade, missing package
+or failed verification stops publication. Retries verify an existing matching
+version instead of replacing it.
+
+Configure the GitHub environment `jupyter-pypi` for deployment from branch `main`
+only. In [PyPI account publishing settings](https://pypi.org/manage/account/publishing/),
+add a pending GitHub Trusted Publisher with project name `bhash-jupyter`, owner
+`bhashitva`, repository `bhash`, workflow `publish-jupyter-pypi.yml` and environment
+`jupyter-pypi`. For an existing project, add those same details in that project's
+publishing settings. No API token is stored; the official PyPA publishing action
+uses a short-lived OIDC identity. Pull requests only run tests and read-only
+release validation. See [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/).
+
+The first successful trusted publication creates the PyPI project. Until that
+activation completes, use the GitHub wheel in the [kernel download catalog](../DOWNLOADS.md#jupyter-kernel).
+After activation, install or upgrade in the Jupyter server's Python environment:
+
+```sh
+python -m pip install --upgrade "bhash-jupyter[lab]"
+```
+
+Restart the Jupyter server and reload its browser afterward. To recover an
+interrupted publication, dispatch **Jupyter PyPI release** on `main`; do not
+repackage a wheel or use a different compiler to fill an existing version.

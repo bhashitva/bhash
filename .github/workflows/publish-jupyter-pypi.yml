@@ -1,0 +1,87 @@
+name: Jupyter PyPI release
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+  workflow_run:
+    workflows: ['Publish verified *']
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '23,53 * * * *'
+  pull_request:
+    paths:
+      - '.github/workflows/publish-jupyter-pypi.yml'
+      - 'scripts/publish_jupyter_pypi.py'
+      - 'scripts/test_jupyter_pypi.py'
+      - 'scripts/stage_platform_release.py'
+      - 'scripts/publish_vscode_marketplace.py'
+permissions:
+  contents: read
+concurrency:
+  group: jupyter-pypi-${{ github.event_name == 'pull_request' && github.ref || 'production' }}
+  cancel-in-progress: false
+jobs:
+  request-publication:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'bhash-') && !github.event.release.prerelease
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: gh workflow run publish-jupyter-pypi.yml --repo "$GITHUB_REPOSITORY" --ref main
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'refs/heads/main' }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s scripts -p test_jupyter_pypi.py
+      - name: Verify the actual released kernel and its compiler
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/publish_jupyter_pypi.py
+  publish:
+    needs: checks
+    if: >-
+      github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      (github.event_name != 'release' ||
+      (startsWith(github.event.release.tag_name, 'bhash-') && !github.event.release.prerelease))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: jupyter-pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: refs/heads/main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Stage only the verified release wheel
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/publish_jupyter_pypi.py
+      - name: Publish the tested wheel using PyPI Trusted Publishing
+        if: steps.release.outputs.needed == 'true'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
+        with:
+          packages-dir: target/jupyter-pypi-release/dist/
+          skip-existing: false
+      - name: Require the public PyPI wheel and bundled compiler to match
+        run: python scripts/publish_jupyter_pypi.py --verify --timeout 600
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jupyter-pypi-publication
+          path: target/jupyter-pypi-release/publication.json
+          if-no-files-found: error
