@@ -78,7 +78,7 @@ Install or update from the [Visual Studio Marketplace](https://marketplace.visua
 
 ## Jupyter kernel
 
-Install the wheel in the Python environment running the Jupyter server, then restart the server and reload the page. Open the Hindi starter notebook and use **⌨ शब्द/ढाँचे** for keyword/construct lookup or **📚 संहिता** for standard-library API lookup. Both support Hindi/English search and code insertion. See the [kernel installation guide](editors/jupyter/README.md) and [Hindi lookup tutorial](tutorial/jupyter-library-lookup/README.en.md).
+Install or upgrade from [PyPI](https://pypi.org/project/bhash-jupyter/): `python -m pip install --upgrade "bhash-jupyter[notebook]"`. Register with `python -m bhash_jupyter.install`, then launch with `python -m notebook` and select **Bhash (भाष)**. For JupyterLab, use `[lab]` and `python -m jupyterlab`. Use a full JDK 17+ and the same Python environment for installation, registration and the Jupyter server. See the [complete setup and upgrade guide](editors/jupyter/README.md#install). Restart the server and reload the page after upgrading. The versioned GitHub wheels, example notebooks and checksums remain available below.
 
 | Version | Published (UTC) | Downloads |
 | --- | --- | --- |

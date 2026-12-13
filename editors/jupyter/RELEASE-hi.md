@@ -1,14 +1,19 @@
-<a id="bhash-jupyter-kernel-0118"></a>
+<a id="bhash-jupyter-kernel-0121"></a>
 
-# भाष Jupyter कर्नेल 0.1.20
+# भाष Jupyter कर्नेल 0.1.21
 
 [English edition](RELEASE.md)
 
-इसमें भाष संकलक **0.32.0**, प्रकारयुक्त पाइथन आवरण, नामित तर्क, निर्माता, विधियाँ और गुण हैं। स्थानीय JVM/CLR में भरोसेमंद CPython और ब्राउज़र में Pyodide चलता है। JVM नोटबुक में पाइथन हैंडल और सीधे आलेख समर्थित हैं। पाइथन पैकेज वैकल्पिक बाहरी निर्भरताएँ हैं। [पाइथन मार्गदर्शिका](../../docs/python-interop.md) देखें।
+इसमें भाष संकलक **0.33.0**, मेल खाती मानक संहिता सूची और Notebook 7 तथा JupyterLab 4 के लिए पूर्वनिर्मित शब्द/संहिता नियंत्रण हैं। नोटबुक कर्नेल स्थानीय JVM worker में भाष चलाता है; प्रकारयुक्त पाइथन आवरण, स्थायी पाइथन हैंडल और सीधे आलेख अपनी बताई निर्भरताओं के साथ उपलब्ध हैं। [पाइथन मार्गदर्शिका](../../docs/python-interop.md) देखें।
+
+[PyPI](https://pypi.org/project/bhash-jupyter/) से स्थापित या अद्यतन करें। Python 3.11 या 3.12 और पूरा JDK 17+ PATH पर रखकर Jupyter सर्वर वाले Python परिवेश में चलाएँ:
 
 ```sh
-python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.20/bhash_jupyter-0.1.20-py3-none-any.whl"
+python -m pip install --upgrade "bhash-jupyter[notebook]"
 python -m bhash_jupyter.install
+python -m notebook
 ```
 
-Notebook 7 के लिए `[lab]` के स्थान पर `[notebook]` उपयोग करें। स्थापना के बाद Jupyter सर्वर फिर शुरू करें और ब्राउज़र पुनः लोड करें। [कर्नेल मार्गदर्शिका](https://github.com/bhashitva/bhash/blob/jupyter-0.1.20/editors/jupyter/README.md) में स्थापना और उपयोग हैं। रिलीज़ में हिन्दी आरंभिक और संपीड़न नोटबुक, स्रोत-प्रामाणिकता (Provenance) और SHA-256 जाँच-योग हैं।
+JupyterLab के लिए `[lab]` और `python -m jupyterlab` उपयोग करें। नोटबुक के कर्नेल चयन में **Bhash (भाष)** चुनें। अद्यतन में अपने संकलक, Java और JDBC-driver पंजीकरण विकल्प बचाएँ; फिर सर्वर और ब्राउज़र पृष्ठ पुनः खोलें। [स्थापना मार्गदर्शिका](README-hi.md#install) में अलग परिवेश के आदेश, जाँच और समस्या-समाधान हैं।
+
+निश्चित संस्करण डाउनलोड करने के लिए इस रिलीज़ की [GitHub wheel, उदाहरण नोटबुक और checksum](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.21) उपलब्ध हैं। PyPI wheel परीक्षित GitHub wheel के समान है; स्वचालित प्रकाशन साथ दिए संकलक को संकलक रिलीज़ से मिलाता है। अगली रिलीज़ के लिए [वर्तमान डाउनलोड सूची](../../DOWNLOADS-hi.md#jupyter-kernel) देखें।

@@ -30,7 +30,7 @@ programming classes for children through [WiByte](https://wibyte.in/).
 | --- | --- |
 | Command line | [Download the compiler and its checksum](DOWNLOADS.md#standalone-compiler). Use a full JDK 17+. |
 | VS Code | [Download the VSIX](DOWNLOADS.md#vs-code-extension) or [view Bhash on the Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash). |
-| Jupyter | [Get the Bhash kernel and Hindi starter notebook](DOWNLOADS.md#jupyter-kernel). |
+| Jupyter | [Install from PyPI](https://pypi.org/project/bhash-jupyter/) · [Notebook 7 and JupyterLab setup](editors/jupyter/README.md#install) · [Notebooks and versioned downloads](DOWNLOADS.md#jupyter-kernel). |
 | Hindi book | [Download the PDF or offline ZIP](DOWNLOADS.md#hindi-programming-book). |
 | Browser | [Open the Playground](https://play.bhashitva.org/) or [download the Playground container](DOWNLOADS.md#playground-container). |
 

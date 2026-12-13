@@ -42,27 +42,81 @@ Restart the kernel and put `// bhash:null-safety=strict` at the start of the fir
 
 ## Install
 
-For the prebuilt compiler and notebook, follow the first release entry under [Jupyter kernel downloads](../../DOWNLOADS.md#jupyter-kernel). Source builds below are for development. See the [identifier guide](../../tutorial/unicode-identifiers/README.en.md) for Devanagari equivalence, joiner diagnostics and examples.
+Use Python **3.11 or 3.12** and a full **JDK 17 or newer** with `java` on PATH. Run `python --version` and `java -version` to check. The [PyPI package](https://pypi.org/project/bhash-jupyter/) includes the matching compiler, starter notebook and prebuilt browser controls. Maven, Node.js and npm are needed only for source development.
 
-Install in the Python environment running the Jupyter server, then restart it and reload the browser. **Record custom settings before registration.** Repeat previous `--compiler`, `--java`, `--mysql-driver` and `--sqlserver-driver` options in the registration command. Registration replaces the kernelspec. `--compiler` selects your own JAR instead of the bundled compiler; repeat it only if keeping that compiler.
+Use the same Python environment to install, register and launch Jupyter. **Before re-registering an existing kernel, record its custom settings.** Repeat any previous `--compiler`, `--java`, `--mysql-driver` and `--sqlserver-driver` options. Registration replaces the user kernelspec; `--compiler` keeps a custom JAR instead of using the matching bundled compiler.
 
-Install the latest kernel from [PyPI](https://pypi.org/project/bhash-jupyter/). [Automated publication](../../docs/documentation-publishing.md#jupyter-kernel-releases-on-pypi) verifies that its bundled compiler matches the corresponding compiler release:
+### Jupyter Notebook 7
+
+```sh
+python -m pip install --upgrade "bhash-jupyter[notebook]"
+python -m bhash_jupyter.install
+python -m notebook
+```
+
+Open the local URL printed by Jupyter, create a notebook and select **Bhash (भाष)**. Enter `लिखो("नमस्ते");` in a code cell and press **Shift+Enter**; it should print `नमस्ते`. The package installs a supported Notebook 7 frontend and the Bhash kernel together.
+
+### JupyterLab
+
+Use this alternative if you prefer JupyterLab:
 
 ```sh
 python -m pip install --upgrade "bhash-jupyter[lab]"
 python -m bhash_jupyter.install
-python -m pip show bhash-jupyter
+python -m jupyterlab
 ```
 
-For installation from GitHub, use the current wheel from the catalog. The following example intentionally installs kernel 0.1.21, which bundles compiler 0.33.0; choose the current catalog entry for later releases:
+Notebook 7.2+ (7.x) and JupyterLab 4.2+ (4.x) load the bundled **⌨ शब्द/ढाँचे** and **📚 संहिता** controls. Notebook 6/NbClassic and VS Code do not load this browser extension; use the Bhash VS Code extension's lookup in VS Code.
+
+### A separate Python environment
+
+From a working directory, create a virtual environment to keep the installation separate. On Windows PowerShell, call its Python directly:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade "bhash-jupyter[notebook]"
+.\.venv\Scripts\python.exe -m bhash_jupyter.install
+.\.venv\Scripts\python.exe -m notebook
+```
+
+On macOS/Linux:
 
 ```sh
-python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.21/bhash_jupyter-0.1.21-py3-none-any.whl"
-python -m bhash_jupyter.install
-python -m pip show bhash-jupyter
+python3 -m venv .venv
+.venv/bin/python -m pip install --upgrade "bhash-jupyter[notebook]"
+.venv/bin/python -m bhash_jupyter.install
+.venv/bin/python -m notebook
 ```
 
-For Notebook 7, replace `[lab]` with `[notebook]`. Repeat custom compiler/Java/database-driver registration options as described above. Then restart server/page and select kernel **Bhash (भाष)**.
+Use `[lab]` and `-m jupyterlab` for JupyterLab. In these examples, use that environment's Python for the verification and upgrade commands too.
+
+### Upgrade and verify
+
+Stop the Jupyter server, repeat the installation command for your chosen frontend and re-register the kernel with any custom options preserved. Restart the server and reload the browser; restarting only the kernel does not refresh the browser controls. Check the installation with:
+
+```sh
+python -m pip show bhash-jupyter
+python -m jupyter_client.kernelspecapp list
+```
+
+The list should include `bhash`. These module commands use the selected Python directly, including when a different Jupyter installation is on PATH. If `bhash` is missing, register with the Python that launches the server. The kernel and compiler have separate version numbers; [automatic publication](../../docs/documentation-publishing.md#jupyter-kernel-releases-on-pypi) checks the bundled JAR against the corresponding compiler release.
+
+### Starter notebook and versioned downloads
+
+Download the Hindi, compression and Python notebooks from [Jupyter downloads](../../DOWNLOADS.md#jupyter-kernel). You can also copy the bundled Hindi starter to a **new** filename while registering:
+
+```sh
+python -m bhash_jupyter.install --notebook first-bhash.ipynb
+```
+
+An existing file is not overwritten. For a specific GitHub release, follow its wheel/checksum links in the catalog. This example intentionally installs kernel 0.1.21 with compiler 0.33.0:
+
+```sh
+python -m pip install --upgrade "bhash-jupyter[notebook] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.21/bhash_jupyter-0.1.21-py3-none-any.whl"
+python -m bhash_jupyter.install
+```
+
+Choose the current catalog entry for later releases. For offline installation, download the wheel and all required Python dependencies beforehand, and keep a full JDK available. Read the [identifier guide](../../tutorial/unicode-identifiers/README.en.md) for Devanagari equivalence and joiner diagnostics.
 
 ### Build from source
 
@@ -72,9 +126,9 @@ Build the compiler with full JDK 17+ and Maven. Building the browser extension f
 mvn package -DskipTests
 python -m pip install build "jupyterlab==4.6.6"
 python scripts/package_jupyter.py
-python -m pip install target/jupyter-dist/bhash_jupyter-0.1.21-py3-none-any.whl
+python -m pip install ./editors/jupyter
 bhash-jupyter-install --compiler target/bhash-compiler-0.1.0-SNAPSHOT.jar
-jupyter kernelspec list
+python -m jupyter_client.kernelspecapp list
 ```
 
 Use `--java /path/to/jdk/bin/java` if JDK is outside PATH. Create a notebook in JupyterLab/Notebook and select **Bhash (भाष)**. In VS Code, use the Jupyter extension's kernel picker on the host where the kernelspec was registered. For a terminal, run `jupyter console --kernel bhash`.
