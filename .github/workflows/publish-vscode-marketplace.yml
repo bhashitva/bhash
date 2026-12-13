@@ -42,6 +42,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts -p test_vscode_marketplace.py
       - name: Verify the actual released VSIX and public Marketplace package
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python scripts/publish_vscode_marketplace.py
         if: github.event_name == 'pull_request'
   publish:
@@ -69,6 +71,8 @@ jobs:
           node-version: '22'
       - name: Download and verify the exact released compiler and matching VSIX
         id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python scripts/publish_vscode_marketplace.py
       - name: Publish the verified VSIX with a short-lived Marketplace identity
         # Authentication is exercised even for an already published version.
