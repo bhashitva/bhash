@@ -53,3 +53,42 @@ Microsoft के [Trusted Publishing निर्देश](https://code.visuals
 खोलें। नवीनतम स्थिर सार्वजनिक संकलक और मिलती VSIX अपने-आप चुने जाते हैं।
 Marketplace सत्यापन में 20 मिनट से अधिक लगें तो उसे पूरा होने दें और फिर चलाएँ;
 पहले अपलोड की VSIX दोबारा न बनाएँ, उसका संस्करण न बदलें या उसे प्रतिस्थापित न करें।
+
+## PyPI पर Jupyter कर्नेल प्रकाशन
+
+**Jupyter PyPI release** सफल `Publish verified *` कार्यप्रवाहों और संकलक रिलीज़
+घटनाओं के बाद चलता है। हर 30 मिनट की पुनर्प्राप्ति जाँच और `main` पर हस्तचालित
+आरंभ भी उपलब्ध हैं। यह संकलक की प्रकाशित `release-info.json` से `kernel_version`
+लेकर वही GitHub Jupyter रिलीज़ चुनता है। कर्नेल और संकलक संस्करणों का क्रम अलग
+है; मेल का अर्थ है दोनों रिलीज़ में वही संकलक संस्करण, स्रोत संशोधन और JAR
+SHA-256 होना। संकलक की बाइट बदलने पर नया कर्नेल संस्करण चाहिए; पुराने कर्नेल
+संस्करण फिर नहीं बनाए या बदले जाते।
+
+कार्यप्रवाह स्वतंत्र संकलक का checksum, कर्नेल रिलीज़ के स्रोत-विवरण और checksum
+सूची, wheel metadata, हर wheel RECORD हैश तथा साथ दिया संकलक JAR जाँचता है।
+संकलक रिलीज़ की staging जाँच भी वही verifier उपयोग करती है। केवल परीक्षित wheel
+PyPI पर जाता है। अपलोड के बाद सार्वजनिक PyPI wheel फिर डाउनलोड करके वही wheel
+बाइट और संकलक हैश माँगा जाता है; तभी सफलता बताई जाती है। विरोधी या वापस लिया
+संस्करण, पुराने संस्करण पर जाना, अनुपलब्ध पैकेज या असफल सत्यापन प्रकाशन रोकता
+है। फिर चलाने पर मिलते मौजूदा संस्करण को जाँचा जाता है, बदला नहीं जाता।
+
+GitHub environment `jupyter-pypi` में केवल `main` शाखा से deployment की अनुमति दें।
+[PyPI खाते की publishing settings](https://pypi.org/manage/account/publishing/) में
+pending GitHub Trusted Publisher जोड़ें: project name `bhash-jupyter`, owner
+`bhashitva`, repository `bhash`, workflow `publish-jupyter-pypi.yml` और environment
+`jupyter-pypi`। प्रकल्प पहले से हो तो उसकी publishing settings में वही विवरण
+जोड़ें। API token संग्रहित नहीं होता; आधिकारिक PyPA publishing action अल्पकालिक
+OIDC पहचान उपयोग करती है। pull request में केवल परीक्षण और पठन-मात्र रिलीज़
+सत्यापन होता है। [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/) देखें।
+
+पहला सफल trusted प्रकाशन PyPI प्रकल्प बनाता है। सक्रियण पूरा होने तक
+[कर्नेल डाउनलोड सूची](../DOWNLOADS-hi.md#jupyter-kernel) की GitHub wheel उपयोग करें।
+सक्रियण के बाद Jupyter सर्वर के Python परिवेश में स्थापित या अद्यतन करें:
+
+```sh
+python -m pip install --upgrade "bhash-jupyter[lab]"
+```
+
+उसके बाद Jupyter सर्वर पुनः आरंभ करें और ब्राउज़र पुनः लोड करें। अधूरे प्रकाशन
+की पुनर्प्राप्ति के लिए `main` पर **Jupyter PyPI release** चलाएँ; पुराने संस्करण
+की जगह भरने के लिए wheel फिर न बनाएँ या दूसरा संकलक न रखें।

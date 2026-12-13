@@ -46,6 +46,16 @@ For the prebuilt compiler and notebook, follow the first release entry under [Ju
 
 Install in the Python environment running the Jupyter server, then restart it and reload the browser. **Record custom settings before registration.** Repeat previous `--compiler`, `--java`, `--mysql-driver` and `--sqlserver-driver` options in the registration command. Registration replaces the kernelspec. `--compiler` selects your own JAR instead of the bundled compiler; repeat it only if keeping that compiler.
 
+After the first [automated PyPI publication](../../docs/documentation-publishing.md#jupyter-kernel-releases-on-pypi), install the latest kernel without maintaining a versioned download URL:
+
+```sh
+python -m pip install --upgrade "bhash-jupyter[lab]"
+python -m bhash_jupyter.install
+python -m pip show bhash-jupyter
+```
+
+Until PyPI activation is complete, use the current GitHub wheel from the catalog. The following example intentionally installs kernel 0.1.21, which bundles compiler 0.33.0; choose the current catalog entry for later releases:
+
 ```sh
 python -m pip install --upgrade "bhash-jupyter[lab] @ https://github.com/bhashitva/bhash/releases/download/jupyter-0.1.21/bhash_jupyter-0.1.21-py3-none-any.whl"
 python -m bhash_jupyter.install

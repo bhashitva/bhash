@@ -10,6 +10,7 @@ from pathlib import Path
 import shutil
 import zipfile
 from publish_vscode_marketplace import verify_vsix
+from publish_jupyter_pypi import verify_wheel
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPILER, KERNEL = "0.33.0", "0.1.21"
@@ -100,9 +101,8 @@ def main():
     with zipfile.ZipFile(vsix) as package:
         overview = package.read("extension/readme.md").decode("utf-8")
         assert f"What's new in {COMPILER}" in overview and "package search" in overview
+    verify_wheel(wheel.read_bytes(), KERNEL, hashlib.sha256(payload).hexdigest())
     with zipfile.ZipFile(wheel) as package:
-        assert package.read("bhash_jupyter/assets/bhash-compiler.jar") == payload
-        assert f"Version: {KERNEL}" in package.read(f"bhash_jupyter-{KERNEL}.dist-info/METADATA").decode()
         assert package.read("bhash_jupyter/assets/compression.ipynb") == (ROOT / "editors/jupyter/compression.ipynb").read_bytes()
         assert package.read("bhash_jupyter/assets/python.ipynb") == (ROOT / "editors/jupyter/python.ipynb").read_bytes()
     examples = python_examples(out)
