@@ -20,6 +20,9 @@
     "esbuild": "0.25.12"
   },
   "overrides": {
+    "@jupyterlab/builder": {
+      "glob": "15.0.9"
+    },
     "@jupyterlab/apputils": {
       "sanitize-html": "2.18.2"
     },
