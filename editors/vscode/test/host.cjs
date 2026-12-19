@@ -2,10 +2,13 @@
 const vscode=require('vscode');const assert=require('node:assert/strict');const path=require('node:path');const fs=require('node:fs/promises');const {execFile}=require('node:child_process');const {promisify}=require('node:util');
 async function until(action,predicate,description){const deadline=Date.now()+45000;let last;while(Date.now()<deadline){last=await action();if(predicate(last))return last;await new Promise(r=>setTimeout(r,100));}throw new Error(`Timed out: ${description}; ${JSON.stringify(last)}`);}
 exports.run=async()=>{
+    console.log('Starting Bhash VS Code integration tests');
     const workspace=process.env.BHASH_TEST_WORKSPACE;let uri=vscode.Uri.file(path.join(workspace,'src','main.bhash'));
     const document=await vscode.workspace.openTextDocument(uri);uri=document.uri;await vscode.window.showTextDocument(document);
     assert.equal(document.languageId,'bhash');const extension=vscode.extensions.getExtension('bhashitva.bhash');assert.ok(extension);await extension.activate();
+    console.log('Bhash extension activated, starting Python editor tests');
     await require('./python-host.cjs')(extension,workspace);await vscode.window.showTextDocument(document);
+    console.log('Starting library editor tests');
     await require('./library-host.cjs')(extension);await vscode.window.showTextDocument(document);
     // Resolve the shipped task type, then exercise VS Code's real CustomExecution
     // dispatch. A provider-less task fails here on Windows before open() runs.
