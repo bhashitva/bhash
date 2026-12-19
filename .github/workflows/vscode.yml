@@ -85,7 +85,8 @@ jobs:
         run: npm run test:integration --prefix editors/vscode
         env:
           BHASH_TEST_NATIVE: '1'
-          VSCODE_VERSION: stable
+          # VS Code 1.151.1 cancels the macOS extension-host test runner.
+          VSCODE_VERSION: '1.150.0'
       - run: npm run package --prefix editors/vscode
       - uses: actions/upload-artifact@v4
         with:
