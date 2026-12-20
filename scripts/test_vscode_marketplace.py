@@ -26,7 +26,8 @@ class MarketplaceTest(unittest.TestCase):
         self.compiler = b'published compiler'
         self.digest = publisher.sha256(self.compiler)
         self.vsix = package()
-        self.metadata = dict(compilerVersion='0.33.0', compilerSha256=self.digest, vsixSha256=publisher.sha256(self.vsix))
+        self.metadata = dict(extensionVersion='0.33.0', compilerVersion='0.33.0',
+                             compilerSha256=self.digest, vsixSha256=publisher.sha256(self.vsix))
 
     def test_matching_current_and_future_versions(self):
         for version in ('0.33.0', '0.40.0', '1.0.0'):
@@ -53,13 +54,15 @@ class MarketplaceTest(unittest.TestCase):
                 publisher.release_identity(release, 'bhash-')
 
     def test_staging_checks_both_download_checksums_and_provenance(self):
+        extension_version = '0.33.1'
         def release(prefix):
-            tag = prefix + '0.33.0'
+            tag = prefix + ('0.33.0' if prefix == 'bhash-' else extension_version)
             names = (['release-info.json', 'bhash-compiler-0.33.0.jar', 'bhash-compiler-0.33.0.jar.sha256']
-                     if prefix == 'bhash-' else ['bhash-vscode-0.33.0.vsix', 'bhash-vscode-0.33.0.vsix.sha256'])
+                     if prefix == 'bhash-' else [f'bhash-vscode-{extension_version}.vsix', f'bhash-vscode-{extension_version}.vsix.sha256'])
             return dict(tag_name=tag, draft=False, prerelease=False,
                         assets=[dict(name=name, state='uploaded', browser_download_url=f'https://github.com/bhashitva/bhash/releases/download/{tag}/{name}') for name in names])
-        payloads = {'bhash-compiler-0.33.0.jar': self.compiler, 'bhash-vscode-0.33.0.vsix': self.vsix}
+        vsix = package(extension_version)
+        payloads = {'bhash-compiler-0.33.0.jar': self.compiler, f'bhash-vscode-{extension_version}.vsix': vsix}
         def download(url):
             name = url.rsplit('/', 1)[1]
             if name.endswith('.sha256'):
@@ -71,11 +74,15 @@ class MarketplaceTest(unittest.TestCase):
                 return dict(compiler_version='0.33.0', compiler_sha256=self.digest, source_revision='a'*40)
             return release('vscode-' if '/tags/vscode-' in url else 'bhash-')
         with tempfile.TemporaryDirectory() as directory, patch.object(publisher, 'read_json', side_effect=read_json), patch.object(publisher, 'download', side_effect=download), patch.object(publisher, 'marketplace_versions', return_value=[]):
-            result = publisher.stage(Path(directory))
-            self.assertEqual((Path(directory) / result['package']).read_bytes(), self.vsix)
+            result = publisher.stage(Path(directory), extension_version)
+            self.assertEqual((result['extensionVersion'], result['compilerVersion']), (extension_version, '0.33.0'))
+            self.assertEqual((Path(directory) / result['package']).read_bytes(), vsix)
+            with patch.object(publisher, 'marketplace_versions', return_value=[dict(version=extension_version)]), patch.object(publisher, 'download', return_value=vsix) as marketplace_download:
+                self.assertTrue(publisher.verify_marketplace(result))
+                marketplace_download.assert_called_once_with(f'{publisher.GALLERY}/publishers/bhashitva/vsextensions/bhash/{extension_version}/vspackage')
             payloads['bhash-compiler-0.33.0.jar'] = b'tampered'
             with self.assertRaisesRegex(ValueError, 'compiler checksum'):
-                publisher.stage(Path(directory))
+                publisher.stage(Path(directory), extension_version)
 
     def test_missing_version_waits_but_downgrade_or_different_bytes_fail(self):
         with patch.object(publisher, 'marketplace_versions', return_value=[dict(version='0.32.1')]):

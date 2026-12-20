@@ -22,7 +22,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   request-publication:
-    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'bhash-') && !github.event.release.prerelease
+    if: >-
+      github.event_name == 'release' && !github.event.release.prerelease &&
+      (startsWith(github.event.release.tag_name, 'bhash-') || startsWith(github.event.release.tag_name, 'vscode-'))
     runs-on: ubuntu-24.04
     permissions:
       actions: write
@@ -42,17 +44,22 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s scripts -p test_vscode_marketplace.py
       - name: Verify the actual released VSIX and public Marketplace package
+        if: github.event_name == 'pull_request'
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/publish_vscode_marketplace.py
-        if: github.event_name == 'pull_request'
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          version=$(gh api "repos/$GITHUB_REPOSITORY/contents/editors/vscode/package.json?ref=$BASE_SHA" --jq .content | base64 --decode | jq -er .version)
+          python scripts/publish_vscode_marketplace.py --extension-version "$version"
   publish:
     needs: checks
     if: >-
       github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
       (github.event_name != 'release' ||
-      (startsWith(github.event.release.tag_name, 'bhash-') && !github.event.release.prerelease))
+      (!github.event.release.prerelease &&
+      (startsWith(github.event.release.tag_name, 'bhash-') || startsWith(github.event.release.tag_name, 'vscode-'))))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: vscode-marketplace
@@ -69,11 +76,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Download and verify the exact released compiler and matching VSIX
+      - name: Download and verify the released VSIX and its compiler
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/publish_vscode_marketplace.py
+        run: |
+          version=$(node -p "require('./editors/vscode/package.json').version")
+          python scripts/publish_vscode_marketplace.py --extension-version "$version"
       - name: Publish the verified VSIX with a short-lived Marketplace identity
         # Authentication is exercised even for an already published version.
         # Existing bytes are checked above before allowing an idempotent retry.

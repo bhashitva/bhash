@@ -48,8 +48,8 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def verify_vsix(data, compiler, digest):
-    version(compiler)
+def verify_vsix(data, extension_version, digest):
+    version(extension_version)
     if not re.fullmatch('[a-f0-9]{64}', digest):
         raise ValueError('Invalid compiler checksum')
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
@@ -60,11 +60,11 @@ def verify_vsix(data, compiler, digest):
                 raise ValueError('Missing, duplicate or oversized VSIX entry: ' + name)
         manifest = json.loads(archive.read(required[0]))
         identity = ET.fromstring(archive.read(required[2])).find('.//{*}Identity')
-        if (manifest.get('version') != compiler or manifest.get('publisher') != 'bhashitva'
+        if (manifest.get('version') != extension_version or manifest.get('publisher') != 'bhashitva'
                 or manifest.get('name') != 'bhash' or identity is None
-                or identity.get('Version') != compiler or identity.get('Publisher') != 'bhashitva'
+                or identity.get('Version') != extension_version or identity.get('Publisher') != 'bhashitva'
                 or identity.get('Id') != 'bhash' or identity.get('TargetPlatform')):
-            raise ValueError('VSIX identity/version does not match the compiler release')
+            raise ValueError('VSIX identity/version does not match the extension release')
         if sha256(archive.read(required[1])) != digest:
             raise ValueError('VSIX bundles a different compiler JAR')
 
@@ -89,7 +89,8 @@ def release_identity(release, prefix):
     return version(release['tag_name'][len(prefix):])
 
 
-def stage(output):
+def stage(output, extension_version):
+    version(extension_version)
     release = read_json(API + '/latest')
     compiler = release_identity(release, 'bhash-')
     provenance = read_json(asset(release, 'release-info.json'))
@@ -100,26 +101,26 @@ def stage(output):
     jar = download(asset(release, jar_name))
     if sha256(jar) != digest or checksum(download(asset(release, jar_name + '.sha256')).decode('ascii'), jar_name) != digest:
         raise ValueError('Published compiler checksum mismatch')
-    extension = read_json(API + '/tags/vscode-' + compiler)
-    if release_identity(extension, 'vscode-') != compiler:
-        raise ValueError('Matching extension release is missing')
-    name = f'bhash-vscode-{compiler}.vsix'
+    extension = read_json(API + '/tags/vscode-' + extension_version)
+    if release_identity(extension, 'vscode-') != extension_version:
+        raise ValueError('Requested extension release is missing')
+    name = f'bhash-vscode-{extension_version}.vsix'
     vsix = download(asset(extension, name))
     expected = checksum(download(asset(extension, name + '.sha256')).decode('ascii'), name)
     if sha256(vsix) != expected:
         raise ValueError('Published VSIX checksum mismatch')
-    verify_vsix(vsix, compiler, digest)
+    verify_vsix(vsix, extension_version, digest)
     output.mkdir(parents=True, exist_ok=True)
     (output / name).write_bytes(vsix)
-    metadata = dict(compilerVersion=compiler, compilerSha256=digest, vsixSha256=expected,
+    metadata = dict(extensionVersion=extension_version, compilerVersion=compiler, compilerSha256=digest, vsixSha256=expected,
                     package=name, sourceRevision=provenance['source_revision'])
     (output / 'publication.json').write_text(json.dumps(metadata, indent=2) + '\n', encoding='utf-8')
     # Refuse an existing version with different bytes before an idempotent retry.
     published = verify_marketplace(metadata, required=False)
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
-            stream.write(f'version={compiler}\npackage={output.as_posix()}/{name}\nneeded={str(not published).lower()}\n')
-    print(f'Verified extension {compiler} and exact compiler JAR {digest}')
+            stream.write(f'version={extension_version}\npackage={output.as_posix()}/{name}\nneeded={str(not published).lower()}\n')
+    print(f'Verified extension {extension_version} with compiler {compiler} ({digest})')
     return metadata
 
 
@@ -141,23 +142,23 @@ def marketplace_versions():
 
 
 def verify_marketplace(metadata, required=True):
-    compiler = version(metadata['compilerVersion'])
+    extension_version = version(metadata['extensionVersion'])
     versions = marketplace_versions()
     numbers = lambda value: tuple(map(int, version(value).split('.')))
     stable = [entry for entry in versions if re.fullmatch(r'\d+\.\d+\.\d+', entry['version'])
               and not any(p.get('key') == 'Microsoft.VisualStudio.Code.PreRelease' and p.get('value') == 'true'
                           for p in entry.get('properties', []))]
-    if any(numbers(entry['version']) > numbers(compiler) for entry in stable):
+    if any(numbers(entry['version']) > numbers(extension_version) for entry in stable):
         raise ValueError('Refusing a Marketplace version downgrade')
-    if not any(entry['version'] == compiler for entry in stable):
+    if not any(entry['version'] == extension_version for entry in stable):
         if required:
             raise LookupError('Marketplace verification is still pending')
         return False
-    package = download(f'{GALLERY}/publishers/bhashitva/vsextensions/bhash/{compiler}/vspackage')
-    verify_vsix(package, compiler, metadata['compilerSha256'])
+    package = download(f'{GALLERY}/publishers/bhashitva/vsextensions/bhash/{extension_version}/vspackage')
+    verify_vsix(package, extension_version, metadata['compilerSha256'])
     if sha256(package) != metadata['vsixSha256']:
         raise ValueError('Marketplace VSIX differs from the verified release asset')
-    print(f'Marketplace extension {compiler} matches the published VSIX and compiler')
+    print(f'Marketplace extension {extension_version} matches the published VSIX and compiler')
     return True
 
 
@@ -174,6 +175,7 @@ def wait_for_marketplace(metadata, timeout):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--extension-version')
     parser.add_argument('--output', type=Path, default=Path('target/marketplace-release'))
     parser.add_argument('--verify', action='store_true')
     parser.add_argument('--timeout', type=int, default=1200)
@@ -181,7 +183,9 @@ def main():
     if args.verify:
         wait_for_marketplace(json.loads((args.output / 'publication.json').read_text()), args.timeout)
     else:
-        stage(args.output)
+        if not args.extension_version:
+            parser.error('--extension-version is required when staging a release')
+        stage(args.output, args.extension_version)
 
 
 if __name__ == '__main__':
