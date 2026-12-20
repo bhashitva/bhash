@@ -2,6 +2,10 @@
 
 [हिन्दी संस्करण](CHANGELOG-hi.md)
 
+## 0.33.1
+
+- Bundle `semver` 7.8.6 to address CVE-2026-137201 in version range parsing. The extension includes compiler 0.33.0.
+
 ## 0.33.0
 
 - Bundle compiler 0.33.0 with native Python calls and typed wrappers on Linux, Windows and Apple Silicon macOS.
