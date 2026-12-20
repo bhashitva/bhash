@@ -18,7 +18,7 @@ This edition targets **Bhash compiler 0.33.0**. Book exports use the compiler ve
 | Package | Published version |
 | --- | --- |
 | Compiler JAR | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.33.0) |
-| VS Code VSIX | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.33.0) |
+| VS Code VSIX | [0.33.1](https://github.com/bhashitva/bhash/releases/tag/vscode-0.33.1) |
 | Jupyter wheel | [0.1.21](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.21) |
 | Playground container | [0.33.2](https://github.com/bhashitva/bhash/releases/tag/playground-0.33.2) |
 | C-library providers | [1.0.0](https://github.com/bhashitva/bhash/releases/tag/ffi-providers-1.0.0) |

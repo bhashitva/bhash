@@ -21,7 +21,7 @@
 | पैकेज | प्रकाशित संस्करण |
 | --- | --- |
 | संकलक JAR | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.33.0) |
-| VS Code VSIX | [0.33.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.33.0) |
+| VS Code VSIX | [0.33.1](https://github.com/bhashitva/bhash/releases/tag/vscode-0.33.1) |
 | Jupyter wheel | [0.1.21](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.21) |
 | Playground कंटेनर | [0.33.2](https://github.com/bhashitva/bhash/releases/tag/playground-0.33.2) |
 | C-संहिता प्रदाता | [1.0.0](https://github.com/bhashitva/bhash/releases/tag/ffi-providers-1.0.0) |
