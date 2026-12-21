@@ -7,6 +7,15 @@ bundles the Bhash compiler and a Java language server. Source analysis stays on
 the extension host; it does not send code to the public playground or execute
 programs while you edit.
 
+## Security update in 0.33.1
+
+Upgrade Bhash for VS Code to **0.33.1 or later**. Version 0.33.1 bundles
+`semver` 7.8.6, which fixes a denial-of-service vulnerability in version range
+parsing (CVE-2026-137201). This release bundles Bhash compiler 0.33.0.
+[Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash) ·
+[VSIX and SHA-256](https://github.com/bhashitva/bhash/releases/tag/vscode-0.33.1) ·
+[Security advisory](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)
+
 <a id="hindi-documentation--हिन्दी-प्रलेखन"></a>
 
 ## Documentation

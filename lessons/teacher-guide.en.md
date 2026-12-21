@@ -25,7 +25,9 @@ Use working example → small change → challenge → explanation in every less
 
 ## Classroom release baseline
 
-For the December 2026 course, use compiler **0.32.0**, VS Code extension **0.32.1** (includes the Python project-picker fix), and Jupyter kernel **0.1.20**. Download published packages and SHA-256 checksums from [Downloads](../DOWNLOADS.md). Local JVM lessons need a full JDK 17+; Maven is needed only when building from source. The introductory lessons need no Python installation.
+Before class, install or upgrade the VS Code extension to **0.33.1 or later** on teacher and student machines. Get the update from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash) or use the [current VSIX and SHA-256 checksum](../DOWNLOADS.md#vs-code-extension) for offline installation. See the [extension installation guide](../editors/vscode/README.md) for VSIX steps.
+
+The standalone compiler and Jupyter kernel used in the December 2026 course are **0.32.0** and **0.1.20**, respectively. Their packages and SHA-256 checksums are in [Downloads](../DOWNLOADS.md). Local JVM lessons need a full JDK 17+. Maven is needed only when building from source. The introductory lessons need no Python installation.
 
 For notebooks, install the wheel in the Jupyter server's Python environment, register the kernel, restart the server, and select **Bhash (भाष)**. Follow the [Jupyter installation guide](../editors/jupyter/README.md#install); retain any custom compiler, Java, or database-driver registration options when upgrading.
 
