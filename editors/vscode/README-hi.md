@@ -6,6 +6,16 @@
 
 Windows, macOS, Linux, WSL या दूरस्थ VS Code होस्ट पर भाष लिखें। इस विस्तार में भाष संकलक और Java भाषा सर्वर बंडल हैं। स्रोत विश्लेषण विस्तार होस्ट पर रहता है; वह कोड सार्वजनिक Playground नहीं भेजता और संपादन के समय क्रमानुदेश नहीं चलाता।
 
+## 0.33.1 में सुरक्षा अद्यतन
+
+भाष VS Code विस्तार को **0.33.1 या नए संस्करण** पर अद्यतन करें। संस्करण
+0.33.1 में `semver` 7.8.6 शामिल है, जो संस्करण-सीमा पढ़ते समय सेवा बाधित
+कर सकने वाली सुरक्षा खामी (CVE-2026-137201) को ठीक करता है। इस रिलीज़ में
+भाष संकलक 0.33.0 शामिल है।
+[Marketplace](https://marketplace.visualstudio.com/items?itemName=bhashitva.bhash) ·
+[VSIX और SHA-256](https://github.com/bhashitva/bhash/releases/tag/vscode-0.33.1) ·
+[सुरक्षा परामर्श](https://github.com/advisories/GHSA-rfgr-cjwv-66j6)
+
 <a id="hindi-documentation--हिन्दी-प्रलेखन"></a>
 
 <a id="documentation"></a>
