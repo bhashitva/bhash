@@ -46,7 +46,9 @@ grammar Bhash;
     }
 }
 
-program : packageDecl? importDecl* (PUBLIC? (functionDecl | classDecl | interfaceDecl | enumDecl))* EOF ;
+program : packageDecl? importDecl* (PUBLIC? (functionDecl | classDecl | interfaceDecl | enumDecl | constantDecl)
+    | PRIVATE constantDecl)* EOF ;
+constantDecl : CONST IDENTIFIER COLON valueType ASSIGN expression SEMI ;
 notebookCell : packageDecl? importDecl* notebookDeclaration* variableDecl* statement* expression? EOF ;
 notebookDeclaration : PUBLIC? (functionDecl | classDecl | interfaceDecl | enumDecl) ;
 packageDecl : PACKAGE qualifiedName SEMI ;
@@ -237,7 +239,7 @@ LBRACK : '[' ; RBRACK : ']' ;
 
 // Each numeric literal uses one digit script; signs are unary operators.
 REAL_LITERAL : ASCII_DIGIT+ '.' ASCII_DIGIT+ | DEV_DIGIT+ '.' DEV_DIGIT+ ;
-INTEGER_LITERAL : ASCII_DIGIT+ | DEV_DIGIT+ ;
+INTEGER_LITERAL : '0' [xX] [0-9a-fA-F]+ | ASCII_DIGIT+ | DEV_DIGIT+ ;
 STRING_LITERAL : '"' (ESCAPE | ~["\\\r\n])* '"' ;
 fragment ESCAPE : '\\' (["\\nrt] | 'u' HEX HEX HEX HEX) ;
 fragment HEX : [0-9a-fA-F] ;

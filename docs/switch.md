@@ -29,11 +29,11 @@ body. A section may contain ordinary statements or an explicit braced block.
 - In this historical milestone, supported selector types are `पूर्णांक`, `पाठ` and `तार्किक`. Integers use their full
   signed 64-bit range. For current enum selection rules see the [language specification](language-spec.md#section-9). Reals, objects/interfaces, `रिक्त` and void results are rejected.
 
-- A label must be a literal of the selector's exact type: a signed/unsigned integer
+- A label may be a visible top-level constant of the selector's exact type or a matching literal such as a signed/unsigned integer
   literal, a string literal, `सत्य`, or `असत्य`. Integer `+` and `-` signs are allowed.
-  Variables, constant bindings, arithmetic expressions, ranges and patterns are not labels.
+  Variables, local bindings, arithmetic expressions, ranges and patterns are not labels.
 
-- Integer labels are compared by numeric value. `१`, `1` and `+१` are duplicates;
+- Integer labels are compared by numeric value. `१`, `1`, `0x1` and `+१` are duplicates;
   `-०` and `०` are duplicates. Range checks include the minimum signed integer literal.
 
 - Text labels compare exact decoded Unicode values, using the same ordinal/value equality

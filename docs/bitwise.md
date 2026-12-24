@@ -21,7 +21,7 @@ bitwise Boolean overloads; use `&&`, `||` and `!` for Boolean logic.
 
 Integers remain signed 64-bit two's-complement values. A bitboard uses all 64 bits;
 setting bit 63 produces a negative displayed value but preserves the entire bit
-pattern. No new unsigned type or binary/hexadecimal literal syntax is introduced.
+pattern. Hexadecimal masks such as `0xFF` use the same signed range as decimal integers.
 
 The effective shift distance is **`count & 63`**, in the range 0–63, for all three
 shift operators. Counts are not range errors: 64 means zero, 65 means one, and
@@ -67,7 +67,7 @@ retaining separate angle tokens for generic types. Package lowering and generic
 specialization preserve the joined operator spelling and original source locations.
 
 Compound assignments such as `&=` or `<<=` are not part of this addition. Write
-`पट्ट = पट्ट & मुखौटा;`. Selection labels remain literals, not bitwise expressions.
+`पट्ट = पट्ट & मुखौटा;`. Selection labels accept literals and top-level constants.
 
 ## Run the bitboard example
 

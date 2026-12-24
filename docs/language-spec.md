@@ -95,8 +95,13 @@ See [Hindi syntax and migration examples](hindi-syntax.en.md).
 - Numeric literals use ASCII digits (`123`) or Devanagari digits (`१२३`).
   A single literal cannot mix scripts. Different literals in one file may use either.
 
-- Integers are decimal digits. Real literals require digits on both sides of `.`:
-  `१२.५`, `12.5`. No exponent, radix prefix or digit separator is accepted.
+- Integers may be decimal or hexadecimal. Hexadecimal literals start with `0x` or
+  `0X` followed by one or more ASCII digits or letters `A`–`F` or `a`–`f`.
+  `0xFFAD4567` equals `4289545575`. The signed 64-bit limits are
+  `-0x8000000000000000` and `0x7FFFFFFFFFFFFFFF`. The same rules apply to
+  enum values, selection labels and integer match patterns.
+  Real literals require decimal digits on both sides of `.`, as in `१२.५` or
+  `12.5`. Exponents and digit separators are invalid.
 
 - String literals use double quotes and allow arbitrary Unicode text. Escapes:
   `\"`, `\\`, `\n`, `\r`, `\t`, and `\uXXXX` with four hexadecimal digits.
@@ -179,12 +184,12 @@ keywords. `_` is a pattern wildcard, not a declaration name.
 ```
 
 A compilation unit has an optional `संकुल` declaration, then zero or more `आयात`
-declarations, then top-level functions, classes, interfaces, enums, records and tagged unions. Project builds collect
+declarations, then top-level constants, functions, classes, interfaces, enums, records and tagged unions. Project builds collect
 all source files from `bhash.project` source roots. Top-level declarations are
 package-private unless marked `सार्वजनिक`; imports are scoped to their file.
 Qualified names and `उपनाम` aliases resolve cross-file references. See the
 [project and package rules](projects-packages.md) for source discovery, resolution,
-visibility and commands. No top-level executable statements, globals or nested
+visibility and commands. No top-level executable statements, mutable globals or nested
 class declarations are supported. Executables must define exactly one `मुख्य`
 returning `शून्य` across the whole project. It can take zero parameters or one
 `पाठ[]` parameter containing the [command-line arguments](cli.md#command-line-arguments).
@@ -207,6 +212,25 @@ are documented in the [kernel guide](../editors/jupyter/README.md).
 <a id="section-4"></a>
 
 ## 4. Bindings, scope and control flow
+
+A top-level `स्थिर` declaration requires an explicit type and a compile-time
+initializer. Use `निजी` for file scope, omit the modifier for package scope,
+or use `सार्वजनिक` to export the constant.
+
+```bhash
+संकुल रंग;
+निजी स्थिर मुखौटा: पूर्णांक = 0xFFAD4567;
+स्थिर सीमा: पूर्णांक = मुखौटा & 0xFF;
+सार्वजनिक स्थिर सफ़ेद: पूर्णांक = 0xFFFFFF;
+```
+
+The type must be `पूर्णांक`, `दशमलव`, `तार्किक` or `पाठ`. Initializers may
+combine literals and visible constants using grouping, unary operators,
+arithmetic, bitwise operations, comparisons, boolean operators and text
+concatenation. The result must match the declared type. Calls, object creation,
+cyclic references, integer division by zero and nonfinite real results are
+compile-time errors. Forward references work across files. Parameters, fields
+and local bindings take precedence over unqualified constant names.
 
 Local bindings require an initializer; an omitted type is inferred from it. Public signatures and fields
 retain explicit types. Class fields follow the object-model
@@ -406,7 +430,7 @@ Native static references are precise GC roots.
 ## 9. Selection statements
 
 `चयन (expression) { विकल्प literal: statements शेष: statements }` supports integer,
-text, boolean and enum selectors. Typed enum labels belong to the selector family;
+text, boolean and enum selectors. A visible top-level constant may label an integer, text or boolean case. Typed enum labels belong to the selector family;
 raw integral labels do not substitute for enum members. The selector evaluates once; sections have independent scopes
 and do not fall through. Consecutive case labels may share a body. `विराम` exits the
 nearest loop or selection; `जारी` continues the enclosing loop. See [selection rules](switch.md).

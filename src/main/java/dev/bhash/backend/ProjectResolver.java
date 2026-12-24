@@ -15,6 +15,7 @@ public final class ProjectResolver {
     private static final class Unit {
         final ProgramContext tree;
         final String pkg;
+        final Map<String,Constant> privateConstants = new LinkedHashMap<>();
         final Map<String,String> imports = new HashMap<>();
         final Map<Integer,String> replacements = new HashMap<>();
         final Set<Integer> removed = new HashSet<>();
@@ -26,6 +27,10 @@ public final class ProjectResolver {
     }
     private record Members(Set<String> fields, Set<String> methods) {}
     private record Symbol(String full, String lowered, Kind kind, boolean exported, Unit unit, ParserRuleContext declaration) {}
+    private record Constant(Unit unit, ConstantDeclContext declaration, boolean exported) {}
+    private final Map<String,Constant> constants = new LinkedHashMap<>();
+    private final Map<Constant,Object> values = new HashMap<>();
+    private final Set<Constant> evaluating = new HashSet<>();
     private final List<Unit> units = new ArrayList<>();
     private final Map<String,Symbol> types = new LinkedHashMap<>(), functions = new LinkedHashMap<>();
     private final Set<String> spellings = new HashSet<>();
@@ -84,7 +89,7 @@ public final class ProjectResolver {
     }
     private static String key(String text) { return Identifiers.key(text); }
     private static String full(Unit unit, String name) { return unit.pkg.isEmpty() ? key(name) : unit.pkg + "." + key(name); }
-    private static CompilationException error(Token token, String message) {
+    static CompilationException error(Token token, String message) {
         return new CompilationException(LocatedToken.source(token, "project") + ":" + token.getLine() + ":"
                 + (token.getCharPositionInLine()+1) + ": " + message);
     }
@@ -92,18 +97,23 @@ public final class ProjectResolver {
         if (trees.isEmpty()) throw new CompilationException("Project contains no .bhash source files.");
         for (var tree : trees) { units.add(new Unit(tree)); collectSpellings(tree); }
         for (var unit : units) {
-            boolean exported = false;
+            boolean exported = false, fileOnly = false;
             for (int i=0; i<unit.tree.getChildCount(); i++) {
                 ParseTree child = unit.tree.getChild(i);
                 if (child instanceof TerminalNode t && t.getSymbol().getType() == BhashParser.PUBLIC) { exported = true; continue; }
-                if (child instanceof ClassDeclContext c) register(unit, c, c.IDENTIFIER().getSymbol(), Kind.TYPE, exported);
+                if (child instanceof TerminalNode t && t.getSymbol().getType() == BhashParser.PRIVATE) { fileOnly = true; continue; }
+                if (child instanceof ConstantDeclContext c) registerConstant(unit, c, exported, fileOnly);
+                else if (child instanceof ClassDeclContext c) register(unit, c, c.IDENTIFIER().getSymbol(), Kind.TYPE, exported);
                 else if (child instanceof EnumDeclContext c) register(unit, c, c.IDENTIFIER().getSymbol(), Kind.TYPE, exported);
                 else if (child instanceof InterfaceDeclContext c) register(unit, c, c.IDENTIFIER().getSymbol(), Kind.TYPE, exported);
                 else if (child instanceof FunctionDeclContext f) register(unit, f, f.IDENTIFIER().getSymbol(), Kind.FUNCTION, exported);
-                exported = false;
+                exported = fileOnly = false;
             }
         }
         for (var unit : units) resolveImports(unit);
+        for (var constant : constants.values()) evaluate(constant);
+        for (var unit : units)
+            for (var constant : unit.privateConstants.values()) evaluate(constant);
         var combined = new ProgramContext(null, -1);
         combined.start = trees.get(0).start;
         for (var unit : units) {
@@ -123,6 +133,48 @@ public final class ProjectResolver {
         if (node instanceof TerminalNode t) spellings.add(key(t.getText()));
         else for (int i=0;i<node.getChildCount();i++) collectSpellings(node.getChild(i));
     }
+    private void registerConstant(Unit unit, ConstantDeclContext declaration, boolean exported, boolean fileOnly)
+            throws CompilationException {
+        Token token = declaration.IDENTIFIER().getSymbol();
+        String name = key(token.getText());
+        String full = full(unit, name);
+        if (BUILTINS.contains(name) || CollectionTypes.builtin(name) || name.equals(key("अपवाद"))
+                || name.equals(key("मुख्य")) || dev.bhash.stdlib.StandardLibrary.owns(full))
+            throw error(token, "Reserved constant name: " + name);
+        var table = fileOnly ? unit.privateConstants : constants;
+        if (table.putIfAbsent(fileOnly ? name : full, new Constant(unit, declaration, exported)) != null)
+            throw error(token, "Duplicate constant: " + full);
+    }
+
+    private Constant constant(Unit unit, String name, Token at) throws CompilationException {
+        name = key(name);
+        if (!name.contains(".")) {
+            var local = unit.privateConstants.get(name);
+            if (local != null) return local;
+            name = unit.imports.getOrDefault(name, full(unit, name));
+        }
+        var constant = constants.get(name);
+        if (constant != null && !constant.exported && !constant.unit.pkg.equals(unit.pkg))
+            throw error(at, "Declaration is not public outside its package: " + name);
+        return constant;
+    }
+
+    private Object evaluate(Constant constant) throws CompilationException {
+        if (values.containsKey(constant)) return values.get(constant);
+        var declaration = constant.declaration;
+        if (!evaluating.add(constant))
+            throw error(declaration.start, "Circular constant dependency: " + declaration.IDENTIFIER().getText());
+        var evaluator = new ConstantExpression(name -> {
+            var dependency = constant(constant.unit, name.getText(), name.start);
+            if (dependency == null) throw error(name.start, "Unknown constant: " + name.getText());
+            return evaluate(dependency);
+        });
+        Object value = evaluator.evaluate(declaration);
+        evaluating.remove(constant);
+        values.put(constant, value);
+        return value;
+    }
+
     private void register(Unit unit, ParserRuleContext declaration, Token name, Kind kind, boolean exported) throws CompilationException {
         String shortName = key(name.getText()), full = full(unit, shortName);
         if(dev.bhash.stdlib.StandardLibrary.owns(full)&&!dev.bhash.stdlib.StandardLibrary.reserved(LocatedToken.source(name,"")))
@@ -155,16 +207,29 @@ public final class ProjectResolver {
         unit.replacements.put(name.getTokenIndex(), lowered);
     }
     private void resolveImports(Unit unit) throws CompilationException {
+        for (var declaration : unit.tree.constantDecl()) {
+            String name = key(declaration.IDENTIFIER().getText());
+            String full = full(unit, name);
+            if (types.containsKey(full) || functions.containsKey(full)
+                    || unit.privateConstants.containsKey(name) && constants.containsKey(full))
+                throw error(declaration.start, "Constant conflicts with declaration: " + full);
+        }
         for (var declaration : unit.tree.importDecl()) {
             String name = key(declaration.qualifiedName().getText());
             Symbol type = types.get(name), function = functions.get(name);
-            if (type == null && function == null) throw error(declaration.start, "Unknown import: " + name);
+            var imported = constants.get(name);
+            if (imported != null && !imported.exported && !imported.unit.pkg.equals(unit.pkg))
+                throw error(declaration.start, "Declaration is not public outside its package: " + name);
+            if (type == null && function == null && imported == null) throw error(declaration.start, "Unknown import: " + name);
             if (type != null) accessible(type, unit, declaration.start);
             if (function != null) accessible(function, unit, declaration.start);
             String alias = declaration.IDENTIFIER() == null
                     ? name.substring(name.lastIndexOf('.')+1) : key(declaration.IDENTIFIER().getText());
             if (BUILTINS.contains(alias) || CollectionTypes.builtin(alias) || alias.equals(key("अपवाद")) || alias.equals(key("मुख्य"))) throw error(declaration.start, "Reserved import name: " + alias);
             if (unit.imports.putIfAbsent(alias, name) != null) throw error(declaration.start, "Duplicate or ambiguous import: " + alias);
+            if (unit.privateConstants.containsKey(alias)
+                    || constants.containsKey(full(unit, alias)) && !full(unit, alias).equals(name))
+                throw error(declaration.start, "Import conflicts with constant: " + alias);
             for (var table : List.of(types, functions)) {
                 var local = table.get(full(unit, alias));
                 if (local != null && !local.full.equals(name)) throw error(declaration.start, "Import conflicts with package declaration: " + alias);
@@ -259,7 +324,7 @@ public final class ProjectResolver {
                 replace(unit,ids.get(0).getSymbol(),ids.get(length-1).getSymbol(),found.lowered);
             }
         }
-        if (node instanceof PackageDeclContext || node instanceof ImportDeclContext) return;
+        if (node instanceof PackageDeclContext || node instanceof ImportDeclContext || node instanceof ConstantDeclContext) return;
         if (node instanceof TypeParametersContext parameters) {
             var scope=parameters(parameters,typeParameters);
             for(var constraint:parameters.typeConstraint())walk(constraint,unit,scopes,scope,members);
@@ -316,6 +381,13 @@ public final class ProjectResolver {
             }
         }
         if (node instanceof CaseValueContext label && label.qualifiedName()!=null) {
+            var value = constant(unit, label.qualifiedName().getText(), label.start);
+            if (value != null) {
+                Object literal = values.get(value);
+                if (literal instanceof Double) throw error(label.start, "Real constants cannot label a selection.");
+                replace(unit, label.start, label.stop, ConstantExpression.literal(literal));
+                return;
+            }
             var ids=label.qualifiedName().IDENTIFIER();
             if (ids.size()<2) throw error(label.start,"Enum case requires Type.Member.");
             String path=String.join(".",ids.subList(0,ids.size()-1).stream().map(id->key(id.getText())).toList());
@@ -341,6 +413,13 @@ public final class ProjectResolver {
         Token first = p.IDENTIFIER().getSymbol();
         String name = key(first.getText());
         if (bound(scopes,members,name,p.LPAREN()!=null)) return;
+        if (p.LPAREN() == null && p.typeArguments() == null && !typeParameters.contains(name)) {
+            var value = constant(unit, name, first);
+            if (value != null) {
+                replaceConstant(unit, postfix, first, value);
+                return;
+            }
+        }
         // A visible short type name is a receiver, even if a root package has the same spelling.
         if (p.LPAREN()==null && !typeParameters.contains(name)) {
             Symbol receiver = lookup(unit,name,Kind.TYPE,first);
@@ -357,6 +436,13 @@ public final class ProjectResolver {
             for (var part : postfix.postfixPart()) {
                 if (part.IDENTIFIER()==null) break;
                 path += "." + key(part.IDENTIFIER().getText());
+                if (part.LPAREN() == null && part.typeArguments() == null && part.DOT() != null) {
+                    var value = constant(unit, path, first);
+                    if (value != null) {
+                        replaceConstant(unit, postfix, part.stop, value);
+                        return;
+                    }
+                }
                 Symbol candidate = (part.LPAREN()==null ? types : functions).get(path);
                 if(candidate==null && part.LPAREN()==null)candidate=functions.get(path);
                 if (candidate!=null) { match=candidate; end=part; }
@@ -373,6 +459,14 @@ public final class ProjectResolver {
         if (symbol!=null && (p.LPAREN()!=null || !typeParameters.contains(name))) unit.replacements.put(first.getTokenIndex(),symbol.lowered);
         else if (name.equals(key("मुख्य")) && p.LPAREN()!=null) throw error(first,"Undefined function in this package: मुख्य");
     }
+    private void replaceConstant(Unit unit, PostfixContext postfix, Token end, Constant constant)
+            throws CompilationException {
+        if (postfix.getParent() instanceof AssignmentContext && end == postfix.stop)
+            throw error(postfix.start, "Cannot assign to constant: " + postfix.getText());
+        String literal = ConstantExpression.literal(values.get(constant));
+        replace(unit, postfix.start, end, "(" + literal + ")");
+    }
+
     private void replace(Unit unit, Token first, Token last, String text) {
         unit.replacements.put(first.getTokenIndex(),text);
         for (int i=first.getTokenIndex()+1;i<=last.getTokenIndex();i++) unit.removed.add(i);
@@ -387,7 +481,7 @@ public final class ProjectResolver {
         return parsed.tree();
     }
     private void render(ParseTree node, Unit unit, StringBuilder text, NavigableMap<Integer,Token> origins) throws CompilationException {
-        if (node instanceof PackageDeclContext || node instanceof ImportDeclContext) return;
+        if (node instanceof PackageDeclContext || node instanceof ImportDeclContext || node instanceof ConstantDeclContext) return;
         if (node instanceof ShiftOperatorContext operator) {
             origins.put(unit.renderedCodePoints,operator.start);
             String value=operator.getText();
@@ -397,7 +491,8 @@ public final class ProjectResolver {
         if (node instanceof TerminalNode t) {
             Token token = t.getSymbol();
             if (token.getType()==Token.EOF || unit.removed.contains(token.getTokenIndex())) return;
-            if (token.getType()==BhashParser.PUBLIC && t.getParent() instanceof ProgramContext) return;
+            if (t.getParent() instanceof ProgramContext &&
+                    (token.getType()==BhashParser.PUBLIC || token.getType()==BhashParser.PRIVATE)) return;
             origins.put(unit.renderedCodePoints,token);
             String value=unit.replacements.getOrDefault(token.getTokenIndex(),token.getText());
             text.append(value).append(' ');unit.renderedCodePoints+=value.codePointCount(0,value.length())+1;

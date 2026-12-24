@@ -737,11 +737,18 @@ final class GenericExpander {
         String literal=null,tag=null;
         if(p.TRUE()!=null||p.FALSE()!=null){if(!selector.nonNull().equals(BOOL)&&!selector.nonNull().equals(ANY))throw error(p,"[BH3310] तार्किक प्रतिरूप का प्रकार असंगत है।");literal=p.getText();tag=p.TRUE()!=null?"true":"false";}
         if(p.STRING_LITERAL()!=null){if(!selector.nonNull().equals(TEXT)&&!selector.nonNull().equals(ANY))throw error(p,"[BH3310] पाठ प्रतिरूप का प्रकार असंगत है।");literal=p.getText();tag="text:"+decodePatternText(literal);}
-        if(p.INTEGER_LITERAL()!=null){if(!Set.of(INT,ANY,new Ty("बाइट"),new Ty("लघुपूर्णांक")).contains(selector.nonNull()))throw error(p,"[BH3310] पूर्णांक प्रतिरूप का प्रकार असंगत है।");literal=p.getText();var digits=new StringBuilder();for(int cp:literal.codePoints().toArray())digits.appendCodePoint(Character.isDigit(cp)?'0'+Character.digit(cp,10):cp);try{var number=new java.math.BigInteger(digits.toString());var selected=selector.nonNull();
-            long min=selected.name.equals("बाइट")?0:selected.name.equals("लघुपूर्णांक")?Integer.MIN_VALUE:Long.MIN_VALUE;
-            long max=selected.name.equals("बाइट")?255:selected.name.equals("लघुपूर्णांक")?Integer.MAX_VALUE:Long.MAX_VALUE;
-            if(number.compareTo(java.math.BigInteger.valueOf(min))<0||number.compareTo(java.math.BigInteger.valueOf(max))>0)throw error(p,"[BH3310] पूर्णांक प्रतिरूप चयनकर्ता की सीमा के बाहर है।");
-            tag="int:"+number;}catch(NumberFormatException bad){throw error(p,"Invalid integer pattern.");}}
+        if (p.INTEGER_LITERAL() != null) {
+            var selected = selector.nonNull();
+            if (!Set.of(INT, ANY, new Ty("बाइट"), new Ty("लघुपूर्णांक")).contains(selected))
+                throw error(p, "[BH3310] पूर्णांक प्रतिरूप का प्रकार असंगत है।");
+            literal = p.getText();
+            var number = IntegerLiterals.decode(literal);
+            long min = selected.name.equals("बाइट") ? 0 : selected.name.equals("लघुपूर्णांक") ? Integer.MIN_VALUE : Long.MIN_VALUE;
+            long max = selected.name.equals("बाइट") ? 255 : selected.name.equals("लघुपूर्णांक") ? Integer.MAX_VALUE : Long.MAX_VALUE;
+            if (number.compareTo(java.math.BigInteger.valueOf(min)) < 0 || number.compareTo(java.math.BigInteger.valueOf(max)) > 0)
+                throw error(p, "[BH3310] पूर्णांक प्रतिरूप चयनकर्ता की सीमा के बाहर है।");
+            tag = "int:" + number;
+        }
         if(literal!=null){Ty actual=p.STRING_LITERAL()!=null?TEXT:p.TRUE()!=null||p.FALSE()!=null?BOOL:INT;return new Pattern(typedCoverage(selector,actual,new Pat(new Shape(tag,List.of(),List.of(),null),List.of())),value+"=="+literal,vars,declarations);}
         var pn=p.patternName();var ids=new ArrayList<String>();for(var child:pn.children){if(child instanceof TerminalNode n&&n.getSymbol().getType()==dev.bhash.parser.BhashParser.IDENTIFIER)ids.add(n.getText());if(child instanceof TypeQualifierContext q)ids.add(q.IDENTIFIER().getText());}
         String name=ids.get(0);var args=arguments(pn.typeArguments(),s);Ty owner=new Ty(name,args,0);Shape shape=null;

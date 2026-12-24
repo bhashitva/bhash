@@ -1265,10 +1265,10 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
                         value=readField(label,classReceiver(owner),names.get(1).getText());
                         key=value.java;
                     } else if (label.INTEGER_LITERAL()!=null) {
-                        value=integer(label,digits(label.getText()));
+                        value=integer(label,label.getText());
                         key=value.java;
                     } else if (label.STRING_LITERAL()!=null) {
-                        String decoded=decodeString(label,label.getText());
+                        String decoded=TextLiterals.decode(label.getText());
                         value=textLiteral(label,decoded);
                         key=decoded;
                     } else {
@@ -1442,7 +1442,7 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
             if (name.equals(Identifiers.key("नाम")) || name.equals(Identifiers.key("अंक"))) throw error(entry,"Reserved enum property: "+name);
             long code=next;
             if (entry.INTEGER_LITERAL()!=null) {
-                String literal=(entry.MINUS()!=null?"-":"")+digits(entry.INTEGER_LITERAL().getText());
+                String literal=(entry.MINUS()!=null?"-":"")+entry.INTEGER_LITERAL().getText();
                 Expr value=integer(entry,literal); code=Long.parseLong(value.java.substring(0,value.java.length()-1));
             }
             if (!codes.add(code)) throw error(entry,"Duplicate enum numeric value.");
@@ -1868,7 +1868,7 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         String op = ctx.getChild(0).getText();
         // Accept the minimum signed literal, including parenthesized magnitude.
         String magnitude = ctx.unary().getText().replace("(", "").replace(")", "");
-        if (op.equals("-") && magnitude.matches("[0-9०-९]+")) return integer(ctx, "-" + digits(magnitude));
+        if (op.equals("-") && IntegerLiterals.magnitude(magnitude)) return integer(ctx, "-" + magnitude);
         var value = promote(visit(ctx.unary()));
         if (op.equals("!")) require(ctx, Type.BOOL, value.type);
         else if (op.equals("~")) require(ctx, Type.INT, value.type);
@@ -2010,14 +2010,14 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
             }finally{returnType=savedReturn;constructorBody=savedConstructor;loopDepth=savedLoop;finallyContexts.clear();finallyContexts.addAll(savedFinally);breakTargets.clear();breakTargets.addAll(savedBreaks);nonNullBindings.clear();nonNullBindings.putAll(savedFacts);nonNullBindings.keySet().removeIf(Binding::mutable);output.setLength(length);}
             return new Expr(result,"null");
         }
-        if (ctx.INTEGER_LITERAL() != null) return integer(ctx, digits(ctx.getText()));
+        if (ctx.INTEGER_LITERAL() != null) return integer(ctx, ctx.getText());
         if (ctx.REAL_LITERAL() != null) {
-            double value = Double.parseDouble(digits(ctx.getText()));
+            double value = Double.parseDouble(IntegerLiterals.digits(ctx.getText()));
             if (!Double.isFinite(value)) throw error(ctx, "Real literal is outside the finite binary64 range.");
             if (analysis != null) analysis.constants.put(ctx, value);
             return new Expr(Type.REAL, Double.toString(value));
         }
-        if (ctx.STRING_LITERAL() != null) return string(ctx);
+        if (ctx.STRING_LITERAL() != null) return textLiteral(ctx, TextLiterals.decode(ctx.getText()));
         if (ctx.TRUE() != null || ctx.FALSE() != null) return new Expr(Type.BOOL, ctx.TRUE() != null ? "true" : "false");
         if (ctx.NULL() != null) return new Expr(Type.NULL, "null");
         if (ctx.THIS() != null) return self(ctx, false);
@@ -2094,37 +2094,11 @@ public final class ManagedEmitter extends BhashBaseVisitor<ManagedEmitter.Expr> 
         return new Expr(value.type, value.type == Type.VOID ? value.java : "(" + value.java + ")", value.call);
     }
 
-    private Expr integer(ParserRuleContext at, String decimal) {
-        var value = new BigInteger(decimal);
+    private Expr integer(ParserRuleContext at, String literal) {
+        var value = IntegerLiterals.decode(literal);
         if (value.compareTo(MIN) < 0 || value.compareTo(MAX) > 0) throw error(at, "Integer literal is outside signed 64-bit range.");
         if (analysis != null) analysis.constants.put(at, value.longValueExact());
         return new Expr(Type.INT, value + "L");
-    }
-
-    private static String digits(String input) {
-        var result = new StringBuilder();
-        for (char c : input.toCharArray()) result.append(c >= '०' && c <= '९' ? (char) ('0' + c - '०') : c);
-        return result.toString();
-    }
-
-    private Expr string(PrimaryContext ctx) { return textLiteral(ctx,decodeString(ctx,ctx.getText())); }
-
-    private String decodeString(ParserRuleContext ctx,String raw) {
-        var decoded = new StringBuilder();
-        for (int i = 1; i < raw.length() - 1; i++) {
-            char c = raw.charAt(i);
-            if (c != '\\') { decoded.append(c); continue; }
-            c = raw.charAt(++i);
-            switch (c) {
-                case 'n' -> decoded.append('\n');
-                case 'r' -> decoded.append('\r');
-                case 't' -> decoded.append('\t');
-                case '"', '\\' -> decoded.append(c);
-                case 'u' -> { decoded.append((char) Integer.parseInt(raw.substring(i + 1, i + 5), 16)); i += 4; }
-                default -> throw error(ctx, "Invalid string escape.");
-            }
-        }
-        return decoded.toString();
     }
 
     private Expr textLiteral(ParserRuleContext ctx,String value) {
