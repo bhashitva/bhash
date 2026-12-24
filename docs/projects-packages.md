@@ -81,10 +81,12 @@ establish type identity. Mirroring packages with directories is recommended but
 not enforced. A package cannot contain duplicate type names; two different packages
 may each declare a class named `ग्राहक`.
 
-Top-level classes, interfaces and functions are package-private unless marked
+Top-level classes, interfaces, constants and functions are package-private unless marked
 `सार्वजनिक`. A declaration used from another package must be public, whether
-referenced through an import or its fully qualified name. `निजी` and `संरक्षित`
-remain member modifiers, not top-level visibility modifiers. Existing member
+referenced through an import or its fully qualified name. A top-level `निजी स्थिर` declaration
+is visible only in its file. Different files may reuse a private constant name.
+A constant cannot share a name with another top-level declaration visible in its file.
+`संरक्षित` applies to members. Existing member
 visibility and override rules are unchanged; public top-level visibility does not
 make private members public.
 
@@ -114,11 +116,16 @@ Imports follow the optional package declaration and precede declarations:
 }
 ```
 
-Imports name a type or an entire top-level function overload group. They are
+Imports name a type, a visible package-level constant, or an entire top-level function overload group. They are
 lexical to the importing file: an import in one file does not expose that name in
 another file in the same package. There are no wildcard imports, relative file
 imports, re-exports, or import-time execution. Missing or inaccessible imports
 are errors even when unused.
+
+For example, given `सार्वजनिक स्थिर सफ़ेद: पूर्णांक = 0xFFFFFF;` in `रंग`,
+another package can use `रंग.सफ़ेद` directly or import it with
+`आयात रंग.सफ़ेद उपनाम उजला;` and use `उजला`. File-private constants
+cannot be imported or qualified.
 
 Aliases distinguish equal short names:
 
@@ -148,7 +155,7 @@ Qualified generic type receivers, such as `संस्था.संग्रह
 are supported. Generic member methods, constraints and call inference follow the
 [safer everyday rules](../tutorial/safer-everyday/README.en.md).
 Names and every package segment use the existing Devanagari identifier profile;
-NFC-equivalent spellings identify the same package/type/function. Keywords cannot
+NFC-equivalent spellings identify the same package, type, function or constant. Keywords cannot
 be package segments. Strings and filesystem names are not rewritten or normalized.
 
 ## Cross-file type checking and runtime identity

@@ -7,7 +7,9 @@
 1. Discover project sources with `ProjectLoader` (or accept one file), decode UTF-8,
    accept an optional leading BOM in each file, then independently lex/parse with ANTLR.
 2. `ProjectResolver` collects package-qualified declarations, validates file-local
-   imports and package visibility, and resolves type/function references. A combined
+   imports and visibility, and resolves type, function and constant references.
+   It evaluates top-level constants in dependency order and substitutes their
+   scalar literals at each use before generic specialization. A combined
    declaration tree retains original source tokens; files are not concatenated before parsing.
 3. Specialize used generic types/functions across the resolved project with `GenericExpander`.
 4. Collect function signatures and reject duplicate or reserved names.

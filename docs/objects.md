@@ -83,8 +83,8 @@ mutation, base calls and inheritance with a small account model.
   or `रिक्त`, according to type. Immutable instance fields have either a declaration
   initializer or exactly one assignment on every successful constructor path. Reading before initialization or assigning again is invalid.
 
-- Field initializers support constant expressions, not names, calls, `यह`, `आधार`
-  or `नया`. Put object construction and parameter-dependent initialization in the
+- Field initializers support constant expressions including references to top-level constants.
+  Calls, `यह`, `आधार` and `नया` are invalid in these expressions. Put object construction and parameter-dependent initialization in the
   constructor using mutable fields or constructor-assigned immutable fields. See [safer everyday programming](../tutorial/safer-everyday/README.en.md) for flow rules.
 
 - Constructor parameters are immutable locals, just like function parameters.
