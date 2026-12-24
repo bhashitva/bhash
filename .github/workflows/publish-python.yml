@@ -1,9 +1,9 @@
-name: Publish verified Python release 0.33.0
+name: Publish verified Python release 0.34.0
 on:
   workflow_dispatch:
     inputs:
       source_run:
-        description: Successful Build Bhash Python release 0.33.0 run
+        description: Successful Build Bhash Python release 0.34.0 run
         required: true
         type: string
       source_sha:
@@ -13,7 +13,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: publish-python-0.33.0
+  group: publish-python-0.34.0
   cancel-in-progress: false
 jobs:
   publish:
@@ -41,7 +41,7 @@ jobs:
           assert run['conclusion']=='success' and run['event'] in ('push','workflow_dispatch')
           assert run['path']=='.github/workflows/release-python.yml'
           assert run['head_repository']['full_name']==os.environ['GH_REPO']
-          assert run['head_branch'] in ('release/native-0.33.0','main')
+          assert run['head_branch'] in ('release/native-0.34.0','main')
           assert re.fullmatch('[a-f0-9]{40}',run['head_sha'])
           assert run['head_sha']==os.environ['EXPECTED_SOURCE_SHA']
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:output.write('sha='+run['head_sha']+'\n')
