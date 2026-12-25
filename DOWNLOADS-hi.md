@@ -159,6 +159,7 @@
 
 | संस्करण | प्रकाशित (UTC) | डाउनलोड |
 | --- | --- | --- |
+| [0.34.1](https://github.com/bhashitva/bhash/releases/tag/playground-0.34.1) | 2026-12-25 03:33 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.34.1/bhash-playground-0.34.1-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.34.1/SHA256SUMS) |
 | [0.34.0](https://github.com/bhashitva/bhash/releases/tag/playground-0.34.0) | 2026-12-25 01:55 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.34.0/bhash-playground-0.34.0-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.34.0/SHA256SUMS) |
 | [0.33.2](https://github.com/bhashitva/bhash/releases/tag/playground-0.33.2) | 2026-12-11 22:32 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.33.2/bhash-playground-0.33.2-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.33.2/SHA256SUMS) |
 | [0.33.1](https://github.com/bhashitva/bhash/releases/tag/playground-0.33.1) | 2026-12-11 17:06 | [Linux x64 कंटेनर](https://github.com/bhashitva/bhash/releases/download/playground-0.33.1/bhash-playground-0.33.1-linux-amd64.tar.gz) · [SHA-256](https://github.com/bhashitva/bhash/releases/download/playground-0.33.1/SHA256SUMS) |
