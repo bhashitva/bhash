@@ -1,5 +1,5 @@
 {
-  "compiler_version": "0.33.0",
+  "compiler_version": "0.34.0",
   "features": [
     {
       "topic": "Installation, independent package versions, targets and offline prerequisites",
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "topic": "Values, control flow, Unicode syntax, collections, closures and generics",
+      "topic": "Values, hexadecimal integers, scoped constants, control flow, Unicode syntax, collections, closures and generics",
       "reading": [
         "book/02-values-and-flow.md",
         "book/02-values-and-flow.en.md",
@@ -25,6 +25,7 @@
       ],
       "evidence": [
         "src/main/antlr4/Bhash.g4",
+        "src/test/java/dev/bhash/ConstantTest.java",
         "book/examples/count-tasks.bhash",
         "tutorial/functions/callbacks.bhash"
       ]

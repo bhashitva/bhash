@@ -9,11 +9,9 @@ import subprocess
 from pathlib import Path
 import shutil
 import zipfile
-from publish_vscode_marketplace import verify_vsix
-from publish_jupyter_pypi import verify_wheel
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER, KERNEL = "0.33.0", "0.1.21"
+COMPILER, KERNEL = "0.34.0", "0.1.22"
 
 
 def stage_container_compiler(directory, destination):
@@ -77,6 +75,9 @@ Set BHASH_PYTHON to the printed interpreter, then compile examples/typed-wrapper
 
 
 def main():
+    from publish_vscode_marketplace import verify_vsix
+    from publish_jupyter_pypi import verify_wheel
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--providers", type=Path, required=True)
     args = parser.parse_args()

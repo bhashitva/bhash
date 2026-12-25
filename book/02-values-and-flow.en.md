@@ -17,6 +17,8 @@ There are six tasks on the list, and four are complete. Calculating the remainin
 
 These statements run in the Playground's Statements mode. They display a line only when you add `लिखो(शेषकार्य);`. The result is `१`. Use `पूर्णांक` for ordinary counts, `दशमलव` for approximate fractions, `पाठ` for names, and `तार्किक` for yes/no values. `दशमलव` is binary floating point. For exact money calculations, one option is to store a smaller currency unit, such as paise, as an integer. See the [type rules](../docs/types-conversions.md) for limits and explicit conversions.
 
+For a value shared by several functions, declare a typed constant at the top of the file. In a full program, `स्थिर सीमा: पूर्णांक = 0xFF;` gives every file in the package access to the value 255. The `0x` prefix introduces hexadecimal digits. Add `निजी` to restrict the name to this file or `सार्वजनिक` to export it. The compiler evaluates these initializers before the program runs. See [constant declarations](../docs/language-spec.md#section-4).
+
 <a id="निर्णय-और-दोहराव-conditions-and-loops"></a>
 
 ## Conditions and loops

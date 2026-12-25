@@ -7,6 +7,10 @@ bundles the Bhash compiler and a Java language server. Source analysis stays on
 the extension host; it does not send code to the public playground or execute
 programs while you edit.
 
+## What's new in 0.34.0
+
+The bundled compiler accepts hexadecimal integers such as `0xFFAD4567` and typed top-level constants. Use `निजी स्थिर` for file scope, `स्थिर` for package scope and `सार्वजनिक स्थिर` for exports.
+
 ## Security update in 0.33.1
 
 Upgrade Bhash for VS Code to **0.33.1 or later**. Version 0.33.1 bundles

@@ -12,8 +12,8 @@ import subprocess
 import sys
 import tempfile
 
-COMPILER="0.33.0"
-KERNEL="0.1.21"
+COMPILER="0.34.0"
+KERNEL="0.1.22"
 
 def run(*args,check=True):
     return subprocess.run(args,check=check,capture_output=True,text=True,encoding="utf-8")
@@ -82,7 +82,12 @@ def main():
     info=json.loads((packages/"release-info.json").read_text())
     assert info["source_revision"]==args.source_sha
     assert info["compiler_version"]==COMPILER and info["kernel_version"]==KERNEL
-    notes=f"Built from `{args.source_sha}`. This release adds native desktop Python interoperability with JVM/CLR parity, local binding validation without starting CPython, isolated worker descriptors, and consistent desktop binary64 text. Native support covers Linux x86-64, Windows x64 and macOS 14+ ARM64. The public Python examples include nullable/defaulted arguments, NumPy arrays and matrices, records, tuples/enums and pandas, and are tested with the shipped JAR on all three desktop targets. See the [native parity contract](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/native-parity.en.md). The VS Code extension adds Python project setup and wrapper generation, and an AI assistant with compiler-checked previews and Undo. See the [Python guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/python-interop.en.md) and [VS Code AI guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/ai-vscode.en.md)."
+    notes=f"""Built from `{args.source_sha}`.
+
+Bhash 0.34.0 accepts signed hexadecimal integer literals, including `0xFFAD4567`, in expressions, enum values, selection labels and match patterns. Top-level `स्थिर` declarations support file, package and public visibility. The compiler evaluates typed scalar constants before lowering, resolves cross-file references and rejects cycles.
+
+The VS Code extension, Jupyter kernel and Playground bundle the same compiler. See the [language specification](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/language-spec.md) and [package rules](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/projects-packages.md). Verify the downloads against SHA256SUMS.
+"""
     groups=[
         (f"bhash-{COMPILER}",f"Bhash compiler {COMPILER}",packages,[f"bhash-compiler-{COMPILER}.jar",f"bhash-compiler-{COMPILER}.jar.sha256",f"bhash-python-examples-{COMPILER}.zip","release-info.json"]),
         (f"vscode-{COMPILER}",f"Bhash VS Code extension {COMPILER}",packages,[f"bhash-vscode-{COMPILER}.vsix",f"bhash-vscode-{COMPILER}.vsix.sha256"]),
