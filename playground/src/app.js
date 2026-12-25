@@ -22,7 +22,7 @@ const language = StreamLanguage.define({
     if (stream.match('//')) { stream.skipToEnd(); return 'comment'; }
     if (stream.match('/*')) { state.block = true; return 'comment'; }
     if (stream.eat('"')) { let escaped = false, next; while ((next = stream.next()) !== undefined) { if (next === '"' && !escaped) break; escaped = next === '\\' && !escaped; } return 'string'; }
-    if (stream.match(/^[0-9०-९]+(?:\.[0-9०-९]+)?/u)) return 'number';
+    if (stream.match(/^0[xX][0-9a-fA-F]+|^[0-9०-९]+(?:\.[0-9०-९]+)?/u)) return 'number';
     const name = stream.match(new RegExp('^' + identifierWord.source, 'u'));
     if (name) return keywordStyle(words.get(identifierKey(name[0])), stream.string.slice(stream.pos));
     stream.next(); return 'operator';
@@ -42,6 +42,7 @@ const completionOptions = [...keywordData.map(({value}) => ({label: value, type:
 const examples = {
   python: {mode:'program', source:BHASH_PYTHON_EXAMPLE, input:''},
   hello: {mode: 'scratch', source: 'लिखो("नमस्ते, दुनिया!");', input: ''},
+  'hex-constants': {mode: 'program', source: BHASH_HEX_CONSTANTS_EXAMPLE, input: ''},
   factorial: {mode: 'program', input: '५', source: `फलन गुणनफल(अंक: पूर्णांक) -> पूर्णांक {
     यदि (अंक <= १) { लौटाओ १; }
     लौटाओ अंक * गुणनफल(अंक - १);

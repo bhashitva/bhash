@@ -5,6 +5,7 @@ import {contextualKeywords} from './src/keywords.mjs';
 import {createHash} from 'node:crypto';
 import {compilerRelease, releaseHtml} from './src/release-version.mjs';
 const grammar = await readFile('../src/main/antlr4/Bhash.g4', 'utf8');
+const hexConstantsExample = await readFile('../book/examples/hex-constants.bhash', 'utf8');
 const pythonExample = await readFile('../examples/python-browser.bhash', 'utf8');
 const words = [...grammar.matchAll(/^([A-Z][A-Z_0-9]*)\s*:\s*'([^']+)'/gm)]
   .filter(([, , value]) => /\p{L}/u.test(value)).map(([, token, value]) => ({token, value}));
@@ -18,7 +19,8 @@ await writeFile('dist/version.json', JSON.stringify({schema: 1, compilerVersion,
   compilerSha256: '__BHASH_COMPILER_SHA256__', playgroundRevision: '__BHASH_PLAYGROUND_REVISION__'}, null, 2) + '\n');
 await cp('../deploy/analytics/bhash-analytics.js', 'dist/bhash-analytics.js');
 await build({entryPoints: ['src/app.js'], bundle: true, minify: true, target: ['es2022'], outfile: 'dist/app.js',
-  define: {BHASH_KEYWORDS: JSON.stringify(words), BHASH_PYTHON_EXAMPLE: JSON.stringify(pythonExample)}, legalComments: 'eof'});
+  define: {BHASH_KEYWORDS: JSON.stringify(words), BHASH_PYTHON_EXAMPLE: JSON.stringify(pythonExample),
+    BHASH_HEX_CONSTANTS_EXAMPLE: JSON.stringify(hexConstantsExample)}, legalComments: 'eof'});
 const cache = createHash('sha256');
 for (const file of ['index.html', 'app.js', 'style.css', 'library.json']) cache.update(await readFile('dist/' + file));
 await writeFile('dist/sw.js', (await readFile('public/sw.js', 'utf8')).replace('__BHASH_WEB_CACHE__', cache.digest('hex').slice(0, 20)));
