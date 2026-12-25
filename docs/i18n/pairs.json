@@ -230,6 +230,10 @@
       "en": "tutorial/README.en.md"
     },
     {
+      "hi": "tutorial/hex-constants/README.md",
+      "en": "tutorial/hex-constants/README.en.md"
+    },
+    {
       "hi": "tutorial/CONTRIBUTING.md",
       "en": "tutorial/CONTRIBUTING.en.md"
     },

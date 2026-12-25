@@ -7,6 +7,7 @@ COPY playground/ ./
 COPY deploy/analytics/ /src/deploy/analytics/
 COPY src/main/antlr4/Bhash.g4 /src/src/main/antlr4/Bhash.g4
 COPY examples/python-browser.bhash /src/examples/python-browser.bhash
+COPY book/examples/hex-constants.bhash /src/book/examples/hex-constants.bhash
 COPY LICENSE NOTICE LICENSING.md THIRD_PARTY_NOTICES.md DOWNLOADS.md /src/
 ARG BHASH_PLAYGROUND_VERSION
 RUN BHASH_PLAYGROUND_VERSION="$BHASH_PLAYGROUND_VERSION" npm run build

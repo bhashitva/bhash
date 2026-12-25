@@ -11,6 +11,7 @@
 
 | ट्यूटोरियल | क्या मिलेगा |
 | --- | --- |
+| [षोडशाधारी पूर्णांक और स्थिरांक (Hexadecimal integers and constants)](hex-constants/README.md) | रंगों के मान निकालना और फ़ाइलों व संकुलों में स्थिरांक साझा करना |
 | [नोटबुक में संहिता खोज (Jupyter Library Lookup)](jupyter-library-lookup/README.md) | हिन्दी/English खोज, हस्ताक्षर, उदाहरण, चुने कक्ष में कॉल और नए उदाहरण कक्ष |
 | [संपीड़न और बाहरी C संहिता (Compression and C bindings)](compression/README.md) | जेडलिब, गज़िप, सीमित memory, Result त्रुटियाँ और सुरक्षित provider वितरण |
 | [सुरक्षित दैनिक प्रोग्रामिंग (Safer Everyday Programming)](safer-everyday/README.md) | निर्माता में अचल क्षेत्र, प्रकार-अनुमान, generic methods/constraints और सुरक्षित rename/references |
