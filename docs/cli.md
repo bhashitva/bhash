@@ -39,6 +39,36 @@ the source file. The same compiler supports additional targets with their
 respective toolchains. See [.NET](clr-target.md),
 [native](managed-native-toolchain.en.md), and [browser WebAssembly](wasm-browser.md).
 
+## Emit Hindi assembly during native compilation
+
+On Windows and Linux x86-64, add `--emit-hasm` to `compile --target native`.
+Use a compiler built from this source tree and a working [native LLVM 18
+toolchain](managed-native-toolchain.en.md). The Hindi vocabulary is bundled
+in the compiler JAR.
+
+```sh
+java -jar bhash-compiler.jar compile examples/factorial.bhash --target native --debug --emit-hasm -o build/factorial
+```
+
+This writes `build/factorial.hasm` before assembling and linking
+`build/factorial`. On Windows use `-o build/factorial.exe` for the same
+listing name. If you leave out `-o`, the listing follows the default native
+output path. An existing listing at that path is replaced.
+
+The UTF-8 file shows the program instructions in the
+[Hi-Assembly vocabulary](https://github.com/bhashitva/Hi-Assembly-x86-64).
+Search for `सच्चिह्न-गुणा` to see the multiplication in factorial. The
+`--debug` option keeps source locations and disables optimization. Without it,
+LLVM can inline functions or fold constants before emitting the listing.
+
+The compiler writes the listing from the same Intel assembly that Clang
+assembles into the program object. The listing includes compiler-generated
+helpers and preserves directives and literal data on `;@` lines. Separately
+compiled runtime code and linked libraries appear only in the final executable.
+The flag is available for native compilation on x86-64 only. Use the
+[executable reader](https://github.com/bhashitva/Hi-Assembly-x86-64/blob/main/docs/PROGRAMS.md#start-with-an-existing-executable)
+to inspect the linked code.
+
 ## Command-line arguments
 
 Declare `फलन मुख्य(तर्क: पाठ[]) -> शून्य` to receive the arguments in order,

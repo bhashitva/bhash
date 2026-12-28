@@ -3,6 +3,7 @@ package dev.bhash.cli;
 
 import dev.bhash.backend.Target;
 import dev.bhash.backend.llvm.NativeCompiler;
+import dev.bhash.backend.llvm.NativePlatform;
 import dev.bhash.backend.CompilationException;
 import dev.bhash.backend.jvm.JvmCompiler;
 import dev.bhash.backend.clr.ClrCompiler;
@@ -88,7 +89,7 @@ public final class Main {
                     System.arraycopy(args, 1, libraryArgs, 2, args.length - 1);
                     return NativeCommands.library(libraryArgs, true, out, err);
                 }
-                if (args[i].equals("--debug")) i--;
+                if (args[i].equals("--debug") || args[i].equals("--emit-hasm")) i--;
             }
             return compile(args, out, err);
         }
@@ -130,7 +131,8 @@ public final class Main {
     private static int usage(PrintStream err) {
         err.println("Usage: java -jar bhash-compiler.jar check <file.bhash|project-directory|bhash.project>");
         err.println("       java -jar bhash-compiler.jar parse <file.bhash>");
-        err.println("       java -jar bhash-compiler.jar compile <file.bhash|project-directory|bhash.project> [-o <output>] [--target jvm|clr|wasm-browser|native] [--debug]");
+        err.println("       java -jar bhash-compiler.jar compile <file.bhash|project-directory|bhash.project> [-o <output>] [--target jvm|clr|wasm-browser|native] [--debug] [--emit-hasm]");
+        err.println("       --emit-hasm writes a Hindi assembly listing beside the native x86-64 executable.");
         err.println("       java -jar bhash-compiler.jar run <file.bhash|project-directory|bhash.project> [--target jvm|clr|native] [--debug] [-- <program arguments...>]");
         err.println("       java -jar bhash-compiler.jar python setup|doctor <project> [--target jvm|clr|native|wasm-browser] [--python PATH] [--offline --wheelhouse PATH] [--json]");
         err.println("       java -jar bhash-compiler.jar deps lock|restore|verify <project> [--offline]");
@@ -158,14 +160,14 @@ public final class Main {
         return 2;
     }
 
-    private record Options(Path source, Path output, Target target, boolean debug, Path sourceRoot, List<String> arguments,Boolean strictNulls) {}
+    private record Options(Path source, Path output, Target target, boolean debug, Path sourceRoot, List<String> arguments,Boolean strictNulls, Path hasm) {}
 
     private static Options options(String[] args, boolean allowOutput) throws IOException {
         Path source = Path.of(args[1]);
         if (source.getFileName() == null) throw new IOException("Expected a Bhash source file.");
         Path output = null, sourceRoot = null;
         Target target = Target.JVM;
-        boolean targetSet = false, debug = false;
+        boolean targetSet = false, debug = false, emitHasm = false;
         Boolean strictNulls=null;
         List<String> arguments = List.of();
         for (int i = 2; i < args.length; i++) {
@@ -187,10 +189,14 @@ public final class Main {
             } else if(args[i].equals("--null-safety")&&strictNulls==null&&i+1<args.length){
                 strictNulls=switch(args[++i]){case "strict"->true;case "legacy"->false;default->throw new IllegalArgumentException("--null-safety requires strict or legacy.");};
             } else if(args[i].equals("--debug") && !debug){debug=true;
+            } else if (args[i].equals("--emit-hasm") && !emitHasm && allowOutput) {
+                emitHasm = true;
             } else throw new IllegalArgumentException("Invalid or incomplete option: " + args[i]);
         }
         if(sourceRoot!=null && target!=Target.NATIVE)throw new IllegalArgumentException("--source-root requires --target native.");
         if(debug && target!=Target.NATIVE)throw new IllegalArgumentException("--debug currently requires --target native.");
+        if (emitHasm && (target != Target.NATIVE || NativePlatform.macos()))
+            throw new IllegalArgumentException("--emit-hasm requires --target native on Windows or Linux x86-64.");
         if (output == null && allowOutput) {
             var project = ProjectLoader.load(source);
             String suffix = target == Target.JVM ? ".jar" : target == Target.CLR ? "-clr" : target == Target.NATIVE ? "-native"+dev.bhash.backend.llvm.NativePlatform.executableSuffix() : "-web";
@@ -198,17 +204,19 @@ public final class Main {
                     ? project.root().resolve("build").resolve(project.name() + suffix)
                     : source.resolveSibling(project.name() + suffix);
         }
-        return new Options(source, output, target, debug, sourceRoot, arguments,strictNulls);
+        Path hasm = emitHasm ? NativeCompiler.hasmPath(output) : null;
+        return new Options(source, output, target, debug, sourceRoot, arguments,strictNulls, hasm);
     }
 
     private static void build(Options options) throws IOException, CompilationException {
         var project = ProjectLoader.load(options.source);
         if (project.library()) throw new IOException("[BH8001] Library packages are shared source, not executable programs. Build an application that depends on this library.");
         project.protectOutput(options.output,options.target == Target.CLR || options.target == Target.WASM);
+        if (options.hasm != null) project.protectOutput(options.hasm, false);
         var sources=options.strictNulls==null?project.sources():project.sources().stream().map(s->new dev.bhash.frontend.SourceFile(s.name(),s.text(),options.strictNulls,s.foreign(),s.python())).toList();
         if (options.target == Target.JVM) new JvmCompiler().compile(sources, options.output);
         else if (options.target == Target.WASM) new WasmCompiler().compile(sources, options.output);
-        else if (options.target == Target.NATIVE) new NativeCompiler(false,options.debug,options.sourceRoot).compile(sources, options.output);
+        else if (options.target == Target.NATIVE) new NativeCompiler(false,options.debug,options.sourceRoot).compile(sources, options.output, options.hasm);
         else new ClrCompiler().compile(sources, options.output);
     }
 
@@ -230,6 +238,7 @@ public final class Main {
                 out.println("Compiled browser WebAssembly program: " + options.output);
                 out.println("Serve this directory over HTTP, then open index.html (see docs/wasm-browser.md).");
             } else if (options.target == Target.NATIVE) {
+                if (options.hasm != null) out.println("Hindi assembly: " + options.hasm);
                 out.println("Compiled native program: " + options.output);
                 out.println("Run: \"" + options.output + "\"");
             } else {
@@ -261,7 +270,7 @@ public final class Main {
             }
             temporary = Files.createTempDirectory("bhash-run-");
             Path output = temporary.resolve(requested.target == Target.JVM ? "program.jar" : requested.target == Target.NATIVE ? "program"+dev.bhash.backend.llvm.NativePlatform.executableSuffix() : "clr");
-            var options = new Options(requested.source, output, requested.target, requested.debug, requested.sourceRoot, requested.arguments,requested.strictNulls);
+            var options = new Options(requested.source, output, requested.target, requested.debug, requested.sourceRoot, requested.arguments,requested.strictNulls, null);
             build(options);
             ProcessBuilder builder;
             if (options.target == Target.JVM) {

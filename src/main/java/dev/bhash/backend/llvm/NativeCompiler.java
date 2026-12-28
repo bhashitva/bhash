@@ -39,9 +39,22 @@ public final class NativeCompiler {
         if(sanitize)command.addAll(List.of("-fsanitize=address,undefined","-fno-omit-frame-pointer"));
         return command;
     }
+    public static Path hasmPath(Path output) {
+        String name = output.getFileName().toString();
+        if (NativePlatform.windows() && name.toLowerCase(Locale.ROOT).endsWith(".exe"))
+            name = name.substring(0, name.length() - 4);
+        return output.resolveSibling(name + ".hasm");
+    }
+
     public void compile(List<SourceFile> sources,Path output) throws IOException,CompilationException {
+        compile(sources, output, null);
+    }
+
+    public void compile(List<SourceFile> sources,Path output,Path hasm) throws IOException,CompilationException {
         var core=ManagedEmitter.core(sources); // Diagnose source before invoking external tools.
         NativeToolchain.requirePlatform();
+        if (hasm != null && NativePlatform.macos())
+            throw new CompilationException("--emit-hasm supports only x86-64 native builds.");
         if(sourceRoot!=null)core=ManagedEmitter.core(normalizeSources(sources,sourceRoot));
         var foreign=new LinkedHashMap<String,dev.bhash.ffi.ForeignManifest>();
         var foreignArchives=new LinkedHashMap<String,Path>();
@@ -53,6 +66,12 @@ public final class NativeCompiler {
         Path destination=output.toAbsolutePath().normalize();
         if(destination.getParent()==null || Files.isSymbolicLink(destination) || Files.isDirectory(destination))
             throw new IOException("Native output must be an executable file, not a directory or symbolic link.");
+        if (hasm != null) {
+            hasm = hasm.toAbsolutePath().normalize();
+            if (hasm.equals(destination) || Files.isSymbolicLink(hasm) || Files.isDirectory(hasm)
+                    || Files.exists(hasm) && Files.exists(destination) && Files.isSameFile(hasm, destination))
+                throw new IOException("Hindi assembly output must be a separate regular file: " + hasm);
+        }
         Path work=Files.createTempDirectory("bhash-native-");
         if(NativePlatform.macos())work=work.toRealPath();
         Path staged=null,stagedSymbols=null;
@@ -135,7 +154,15 @@ public final class NativeCompiler {
             // Clang verifies its input IR; POSIX builds also run opt's verifier above.
             // Re-verifying the whole module after every optimization pass makes the
             // generated async state machines exceed the tool deadline unnecessarily.
-            NativeToolchain.run(work,mapped(work,sdk,clangCommand(List.of(clang,debug?"-O0":"-O2","-c","program.ll","-o","program.o"))));
+            if (hasm == null) {
+                NativeToolchain.run(work,mapped(work,sdk,clangCommand(List.of(clang,debug?"-O0":"-O2","-c","program.ll","-o","program.o"))));
+            } else {
+                // Use the same instruction stream for the listing and the executable.
+                NativeToolchain.run(work, mapped(work, sdk, clangCommand(List.of(clang, debug ? "-O0" : "-O2",
+                        "-S", "-masm=intel", "-fno-addrsig", "program.ll", "-o", "program.s"))));
+                HindiAssembly.write(work.resolve("program.s"), hasm);
+                NativeToolchain.run(work, mapped(work, sdk, clangCommand(List.of(clang, "-c", "program.s", "-o", "program.o"))));
+            }
             var runtimeCommand=new ArrayList<>(List.of(clang,"-std=c17",debug?"-O0":"-O2","-Wall","-Wextra","-Werror","-c","bhash_runtime.c","-o","runtime.o"));
             if(core.foreignRuntime())runtimeCommand.add("-DBHASH_FFI=1");
             if(core.database())runtimeCommand.add("-DBHASH_SQLITE=1");
