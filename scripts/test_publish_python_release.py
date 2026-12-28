@@ -123,10 +123,35 @@ class ReleasePublicationTest(unittest.TestCase):
             for name,files in groups.items():
                 folder=root/name;folder.mkdir()
                 for file in files:(folder/file).write_bytes(b'payload')
-                if name=='python-release-packages':(folder/'release-info.json').write_text(json.dumps({'source_revision':'a'*40,'compiler_version':publisher.COMPILER,'kernel_version':publisher.KERNEL}))
+                if name=='python-release-packages':(folder/'release-info.json').write_text(json.dumps({'source_revision':'a'*40,'compiler_version':publisher.COMPILER,'kernel_version':publisher.KERNEL,'compiler_sha256':hashlib.sha256(b'payload').hexdigest()}))
                 (folder/'SHA256SUMS').write_text(''.join(hashlib.sha256((folder/f).read_bytes()).hexdigest()+'  '+f+'\n' for f in files))
             with patch.object(sys,'argv',[str(SCRIPT),str(root),'--source-sha','a'*40]),patch.object(publisher,'run',side_effect=AssertionError('Remote action during dry run')):publisher.main()
             with patch.object(sys,'argv',[str(SCRIPT),str(root),'--source-sha','b'*40]),patch.object(publisher,'run',side_effect=AssertionError('Remote action before source validation')):
                 with self.assertRaises(AssertionError):publisher.main()
+
+    def test_compiler_only_plan_requires_matching_provenance_and_jar(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root=Path(temporary)
+            folder=root/'python-release-packages'
+            folder.mkdir()
+            jar=folder/f'bhash-compiler-{publisher.COMPILER}.jar'
+            jar.write_bytes(b'compiler')
+            (folder/(jar.name+'.sha256')).write_text(hashlib.sha256(jar.read_bytes()).hexdigest()+'  '+jar.name)
+            (folder/f'bhash-python-examples-{publisher.COMPILER}.zip').write_bytes(b'examples')
+            metadata={'source_revision':'a'*40,'compiler_version':publisher.COMPILER,'kernel_version':publisher.KERNEL,
+                      'compiler_sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'compiler_only':True}
+            def write_inventory():
+                (folder/'release-info.json').write_text(json.dumps(metadata))
+                (folder/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n'
+                                                         for p in folder.iterdir() if p.name!='SHA256SUMS'))
+            write_inventory()
+            with patch.object(sys,'argv',[str(SCRIPT),str(root),'--source-sha','a'*40,'--compiler-only']),patch.object(publisher,'run',side_effect=AssertionError('Unexpected remote action')):
+                publisher.main()
+                for field,value in [('compiler_only',False),('compiler_sha256','b'*64)]:
+                    original=metadata[field]
+                    metadata[field]=value
+                    write_inventory()
+                    with self.assertRaises(AssertionError):publisher.main()
+                    metadata[field]=original
 
 if __name__=='__main__':unittest.main()

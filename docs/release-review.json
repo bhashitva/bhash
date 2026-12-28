@@ -1,6 +1,17 @@
 {
-  "compiler_version": "0.34.0",
+  "compiler_version": "0.35.0",
   "features": [
+    {
+      "topic": "Native x86-64 Hindi assembly output with --emit-hasm",
+      "reading": [
+        "docs/cli.md",
+        "docs/cli-hi.md"
+      ],
+      "evidence": [
+        "src/main/java/dev/bhash/backend/llvm/HindiAssembly.java",
+        "src/test/java/dev/bhash/backend/llvm/HindiAssemblyTest.java"
+      ]
+    },
     {
       "topic": "Installation, independent package versions, targets and offline prerequisites",
       "reading": [

@@ -11,7 +11,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER, KERNEL = "0.34.0", "0.1.22"
+COMPILER, KERNEL = "0.35.0", "0.1.22"
 
 
 def stage_container_compiler(directory, destination):
@@ -80,6 +80,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--providers", type=Path, required=True)
+    parser.add_argument("--compiler-only", action="store_true", help="Stage the standalone compiler and Python examples")
     args = parser.parse_args()
     out = ROOT / "target/platform-release"
     out.mkdir(parents=True, exist_ok=True)
@@ -98,20 +99,23 @@ def main():
             data = compiler.read("dev/bhash/ffi/" + path)
             assert data == providers.read(path) and hashlib.sha256(data).hexdigest() == item["sha256"]
             assert compiler.read("dev/bhash/ffi/artifacts/" + item["license"])
-    verify_vsix(vsix.read_bytes(), COMPILER, hashlib.sha256(payload).hexdigest())
-    with zipfile.ZipFile(vsix) as package:
-        overview = package.read("extension/readme.md").decode("utf-8")
-        assert f"What's new in {COMPILER}" in overview and "package search" in overview
-    verify_wheel(wheel.read_bytes(), KERNEL, hashlib.sha256(payload).hexdigest())
-    with zipfile.ZipFile(wheel) as package:
-        assert package.read("bhash_jupyter/assets/compression.ipynb") == (ROOT / "editors/jupyter/compression.ipynb").read_bytes()
-        assert package.read("bhash_jupyter/assets/python.ipynb") == (ROOT / "editors/jupyter/python.ipynb").read_bytes()
     examples = python_examples(out)
-    files = {f"bhash-compiler-{COMPILER}.jar": jar, vsix.name: vsix, wheel.name: wheel, examples.name: examples,
-             "hindi-starter.ipynb": ROOT / "editors/jupyter/पहली-नोटबुक.ipynb",
-             "python.ipynb": ROOT / "editors/jupyter/python.ipynb",
-             "compression.ipynb": ROOT / "editors/jupyter/compression.ipynb"}
+    files = {f"bhash-compiler-{COMPILER}.jar": jar, examples.name: examples}
+    if not args.compiler_only:
+        verify_vsix(vsix.read_bytes(), COMPILER, hashlib.sha256(payload).hexdigest())
+        with zipfile.ZipFile(vsix) as package:
+            overview = package.read("extension/readme.md").decode("utf-8")
+            assert f"What's new in {COMPILER}" in overview and "package search" in overview
+        verify_wheel(wheel.read_bytes(), KERNEL, hashlib.sha256(payload).hexdigest())
+        with zipfile.ZipFile(wheel) as package:
+            assert package.read("bhash_jupyter/assets/compression.ipynb") == (ROOT / "editors/jupyter/compression.ipynb").read_bytes()
+            assert package.read("bhash_jupyter/assets/python.ipynb") == (ROOT / "editors/jupyter/python.ipynb").read_bytes()
+        files.update({vsix.name: vsix, wheel.name: wheel,
+                      "hindi-starter.ipynb": ROOT / "editors/jupyter/पहली-नोटबुक.ipynb",
+                      "python.ipynb": ROOT / "editors/jupyter/python.ipynb",
+                      "compression.ipynb": ROOT / "editors/jupyter/compression.ipynb"})
     provenance = {"compiler_version": COMPILER, "kernel_version": KERNEL,
+                  "compiler_only": args.compiler_only,
                   "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                   "compiler_sha256": hashlib.sha256(payload).hexdigest()}
     (out / "release-info.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
@@ -124,10 +128,10 @@ def main():
         rows.append(row)
         if name.endswith((".jar", ".vsix")):
             (out / (name + ".sha256")).write_text(row, encoding="ascii")
-    for name in (f"bhash-compiler-{COMPILER}.jar.sha256",f"bhash-vscode-{COMPILER}.vsix.sha256"):
+    for name in (filename + ".sha256" for filename in files if filename.endswith((".jar", ".vsix"))):
         rows.append(hashlib.sha256((out/name).read_bytes()).hexdigest()+"  "+name+"\n")
     (out / "SHA256SUMS").write_text("".join(rows), encoding="ascii")
-    print("Verified identical compiler payloads, six provider artifacts, notices and notebooks")
+    print("Verified compiler and six provider artifacts" + ("" if args.compiler_only else ", notices and notebooks"))
 
 
 if __name__ == "__main__":

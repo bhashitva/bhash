@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-COMPILER="0.34.0"
+COMPILER="0.35.0"
 KERNEL="0.1.22"
 
 def run(*args,check=True):
@@ -66,6 +66,7 @@ def main():
     parser.add_argument("directory",type=Path)
     parser.add_argument("--source-sha",required=True)
     parser.add_argument("--publish",action="store_true")
+    parser.add_argument("--compiler-only", action="store_true", help="Publish only the standalone compiler release")
     parser.add_argument("--source-run",type=int,help="successful release build with all required gates")
     args=parser.parse_args()
     if args.publish:
@@ -78,15 +79,23 @@ def main():
             '--run',str(args.source_run),'--source-sha',args.source_sha)
     assert re.fullmatch(r"[a-f0-9]{40}",args.source_sha)
     root=args.directory;packages=root/"python-release-packages"
-    covered={root/name:verify(root/name) for name in ("python-release-packages","python-release-playground")}
+    covered={packages:verify(packages)}
+    if not args.compiler_only:
+        covered[root/"python-release-playground"]=verify(root/"python-release-playground")
     info=json.loads((packages/"release-info.json").read_text())
     assert info["source_revision"]==args.source_sha
     assert info["compiler_version"]==COMPILER and info["kernel_version"]==KERNEL
+    assert info.get("compiler_only",False)==args.compiler_only
+    assert hashlib.sha256((packages/f"bhash-compiler-{COMPILER}.jar").read_bytes()).hexdigest()==info["compiler_sha256"]
     notes=f"""Built from `{args.source_sha}`.
 
-Bhash 0.34.0 accepts signed hexadecimal integer literals, including `0xFFAD4567`, in expressions, enum values, selection labels and match patterns. Top-level `स्थिर` declarations support file, package and public visibility. The compiler evaluates typed scalar constants before lowering, resolves cross-file references and rejects cycles.
+Bhash 0.35.0 adds `--emit-hasm` for native x86-64 compilation on Windows and Linux. The compiler writes a UTF-8 Hindi assembly listing beside the executable before assembling and linking. Use `--debug` to keep the factorial loop visible.
 
-The VS Code extension, Jupyter kernel and Playground bundle the same compiler. See the [language specification](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/language-spec.md) and [package rules](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/projects-packages.md). Verify the downloads against SHA256SUMS.
+```sh
+java -jar bhash-compiler-{COMPILER}.jar compile examples/factorial.bhash --target native --debug --emit-hasm -o build/factorial
+```
+
+On Windows use `-o build/factorial.exe`. Both commands write `build/factorial.hasm`. See the [command-line guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/cli.md) and [Hindi guide](https://github.com/bhashitva/bhash/blob/{args.source_sha}/docs/cli-hi.md). Verify the downloads against SHA256SUMS.
 """
     groups=[
         (f"bhash-{COMPILER}",f"Bhash compiler {COMPILER}",packages,[f"bhash-compiler-{COMPILER}.jar",f"bhash-compiler-{COMPILER}.jar.sha256",f"bhash-python-examples-{COMPILER}.zip","release-info.json"]),
@@ -94,6 +103,8 @@ The VS Code extension, Jupyter kernel and Playground bundle the same compiler. S
         (f"jupyter-{KERNEL}",f"Bhash Jupyter kernel {KERNEL}",packages,[f"bhash_jupyter-{KERNEL}-py3-none-any.whl","hindi-starter.ipynb","compression.ipynb","python.ipynb","release-info.json"]),
         (f"playground-{COMPILER}",f"Bhash Playground {COMPILER}",root/"python-release-playground",[f"bhash-playground-{COMPILER}-linux-amd64.tar.gz"]),
     ]
+    if args.compiler_only:
+        groups = groups[:1]
     with tempfile.TemporaryDirectory(prefix="bhash-release-publication-") as temporary:
         work=Path(temporary);staged=[]
         for tag,title,source,names in groups:

@@ -1,14 +1,15 @@
-name: Build Bhash Python release 0.34.0
+name: Build Bhash compiler 0.35.0
 on:
   push:
-    branches: [release/native-0.34.0]
+    branches: [release/native-0.35.0]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: build-python-0.34.0
+  group: build-python-0.35.0
   cancel-in-progress: false
 env:
+  COMPILER_ONLY: ${{ github.ref == 'refs/heads/release/native-0.35.0' }}
   RELEASE_SHA: ${{ github.sha }}
   PROVIDER_SHA256: '08497b3621f3bd2057fce901e8e31cd9e070732037b36759b1d01e9ead6f52cc'
 jobs:
@@ -46,16 +47,31 @@ jobs:
       - run: mvn --batch-mode --no-transfer-progress package -DskipTests
       - run: java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar ffi verify compression --offline
       - run: npm ci --prefix editors/vscode --no-audit --no-fund
+        if: env.COMPILER_ONLY != 'true'
       - run: npm run package --prefix editors/vscode
+        if: env.COMPILER_ONLY != 'true'
       - run: npm test --prefix editors/vscode
+        if: env.COMPILER_ONLY != 'true'
       - run: npm ci --prefix playground --no-audit --no-fund
+        if: env.COMPILER_ONLY != 'true'
       - run: npm test --prefix playground
+        if: env.COMPILER_ONLY != 'true'
       - run: npm run build --prefix playground
+        if: env.COMPILER_ONLY != 'true'
       - uses: ./.github/actions/build-jupyter-ui
+        if: env.COMPILER_ONLY != 'true'
       - run: python -m pip install build
+        if: env.COMPILER_ONLY != 'true'
       - run: python scripts/package_jupyter.py
+        if: env.COMPILER_ONLY != 'true'
       - run: python scripts/check_jupyter_package.py
-      - run: python scripts/stage_platform_release.py --providers target/providers.zip
+        if: env.COMPILER_ONLY != 'true'
+      - name: Stage release payload
+        shell: bash
+        run: |
+          options=()
+          if [[ "$COMPILER_ONLY" == true ]]; then options+=(--compiler-only); fi
+          python scripts/stage_platform_release.py --providers target/providers.zip "${options[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: python-release-packages
@@ -108,9 +124,13 @@ jobs:
           if [[ "$RUNNER_OS" == Windows ]]; then interpreter=target/release-python/Scripts/python.exe; else interpreter=target/release-python/bin/python; fi
           "$interpreter" scripts/verify_python_release.py target/platform-release
       - run: python -m pip install target/platform-release/bhash_jupyter-0.1.22-py3-none-any.whl
+        if: env.COMPILER_ONLY != 'true'
       - run: python -m bhash_jupyter.install --notebook target/hindi-starter.ipynb
+        if: env.COMPILER_ONLY != 'true'
       - run: python editors/jupyter/test_kernel.py --installed --ffi --notebook target/hindi-starter.ipynb
+        if: env.COMPILER_ONLY != 'true'
       - name: Run the shipped Python notebook through the installed kernel
+        if: env.COMPILER_ONLY != 'true'
         shell: bash
         run: |
           if [[ "$RUNNER_OS" == Windows ]]; then export BHASH_PYTHON="$PWD/target/release-python/Scripts/python.exe"; else export BHASH_PYTHON="$PWD/target/release-python/bin/python"; fi
@@ -124,6 +144,7 @@ jobs:
           assert '३.०' in output and output.count('२.०')==2,output
           PYTHON
   lookup:
+    if: github.ref != 'refs/heads/release/native-0.35.0'
     needs: package
     strategy:
       fail-fast: false
@@ -181,6 +202,7 @@ jobs:
             target/jupyter-lookup-notebook-baseline/server.log
 
   container:
+    if: github.ref != 'refs/heads/release/native-0.35.0'
     needs: package
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -211,7 +233,7 @@ jobs:
           file: deploy/playground/Dockerfile.release
           build-contexts: release-compiler=./target/container-compiler
           load: true
-          tags: bhash-playground:0.34.0
+          tags: bhash-playground:0.35.0
           build-args: BHASH_PLAYGROUND_REVISION=${{ env.RELEASE_SHA }}
           labels: org.opencontainers.image.revision=${{ env.RELEASE_SHA }}
           cache-from: type=gha
@@ -219,7 +241,7 @@ jobs:
       - name: Validate Compose and rootless offline container
         run: |
           PLAY_DOMAIN=play.example.org RUN_DOMAIN=run.example.org ACME_EMAIL=test@example.org docker compose config --quiet
-          docker run -d --name playground --read-only --tmpfs /tmp:rw,size=2g,uid=10001,gid=10001 -e BHASH_ORIGIN=http://localhost:8080 -e BHASH_RUN_ORIGIN=http://127.0.0.1:8080 --network none --mount type=volume,target=/data bhash-playground:0.34.0
+          docker run -d --name playground --read-only --tmpfs /tmp:rw,size=2g,uid=10001,gid=10001 -e BHASH_ORIGIN=http://localhost:8080 -e BHASH_RUN_ORIGIN=http://127.0.0.1:8080 --network none --mount type=volume,target=/data bhash-playground:0.35.0
           for attempt in $(seq 1 60); do docker exec playground curl -fsS http://localhost:8080/api/health && break || sleep 2; done
           docker exec playground curl -fsS http://localhost:8080/api/health
           docker exec playground sh -c 'test "$(id -u)" = 10001'
@@ -234,7 +256,7 @@ jobs:
       - name: Verify the image carries the exact public compiler
         run: |
           docker cp playground:/opt/bhash/compiler.jar target/container-compiler.jar
-          cmp target/container-compiler.jar target/platform-release/bhash-compiler-0.34.0.jar
+          cmp target/container-compiler.jar target/platform-release/bhash-compiler-0.35.0.jar
       - name: Require public compiler identity, current labels and mismatch rejection
         run: |
           version=$(python scripts/sync_release_docs.py --version)
@@ -246,14 +268,15 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          docker save bhash-playground:0.34.0 | gzip -n -1 > dist/bhash-playground-0.34.0-linux-amd64.tar.gz
-          (cd dist && sha256sum bhash-playground-0.34.0-linux-amd64.tar.gz > SHA256SUMS && sha256sum -c SHA256SUMS)
+          docker save bhash-playground:0.35.0 | gzip -n -1 > dist/bhash-playground-0.35.0-linux-amd64.tar.gz
+          (cd dist && sha256sum bhash-playground-0.35.0-linux-amd64.tar.gz > SHA256SUMS && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: python-release-playground
           path: dist/
           if-no-files-found: error
   browser:
+    if: github.ref != 'refs/heads/release/native-0.35.0'
     needs: package
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -275,7 +298,7 @@ jobs:
         with:
           name: python-release-packages
           path: target/platform-release
-      - run: cp target/platform-release/bhash-compiler-0.34.0.jar target/bhash-compiler-0.1.0-SNAPSHOT.jar
+      - run: cp target/platform-release/bhash-compiler-0.35.0.jar target/bhash-compiler-0.1.0-SNAPSHOT.jar
       - run: dotnet workload install wasm-tools
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
@@ -292,6 +315,10 @@ jobs:
           node scripts/playground_smoke_test.cjs
   stage:
     needs: [gates, verify, lookup, container, browser]
+    if: >-
+      !cancelled() && needs.gates.result == 'success' && needs.verify.result == 'success' &&
+      (github.ref == 'refs/heads/release/native-0.35.0' ||
+      (needs.lookup.result == 'success' && needs.container.result == 'success' && needs.browser.result == 'success'))
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
@@ -301,4 +328,8 @@ jobs:
         with:
           pattern: python-release-*
           path: target/release-artifacts
-      - run: python scripts/publish_python_release.py target/release-artifacts --source-sha "$RELEASE_SHA"
+      - name: Verify the publication plan
+        run: |
+          options=()
+          if [[ "$COMPILER_ONLY" == true ]]; then options+=(--compiler-only); fi
+          python scripts/publish_python_release.py target/release-artifacts --source-sha "$RELEASE_SHA" "${options[@]}"
