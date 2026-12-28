@@ -84,7 +84,7 @@ public final class NativeToolchain {
             if(Files.isRegularFile(real))command.set(0,real.toString());
         }
         if(command.stream().noneMatch(a->a.startsWith("--target=") || a.equals("-target")))command.add("--target="+NativeBuildInfo.TARGET);
-        if(command.contains("-c"))command.add("-fintegrated-cc1");
+        if(command.contains("-c") || command.contains("-S"))command.add("-fintegrated-cc1");
         return List.copyOf(command);
     }
     static List<String> windowsLinkCommand(String plan)throws CompilationException{
@@ -127,7 +127,7 @@ public final class NativeToolchain {
             String name=Path.of(args.get(0)).getFileName().toString().toLowerCase(Locale.ROOT);
             if(name.equals("clang.exe") || name.equals("clang-18.exe")){
                 var command=windowsClangInvocation(args);
-                if(command.contains("-o") && !command.contains("-c")){
+                if(command.contains("-o") && !command.contains("-c") && !command.contains("-S")){
                     var plan=new ArrayList<>(command);plan.add("-###");
                     return runProcess(work,windowsLinkCommand(runProcess(work,plan)));
                 }
