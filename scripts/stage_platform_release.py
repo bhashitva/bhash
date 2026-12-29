@@ -11,7 +11,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER, KERNEL = "0.35.0", "0.1.22"
+COMPILER, KERNEL = "0.36.0", "0.1.22"
 
 
 def stage_container_compiler(directory, destination):

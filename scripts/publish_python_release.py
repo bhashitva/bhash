@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tempfile
 
-COMPILER="0.35.0"
+COMPILER="0.36.0"
 KERNEL="0.1.22"
 
 def run(*args,check=True):
@@ -89,7 +89,7 @@ def main():
     assert hashlib.sha256((packages/f"bhash-compiler-{COMPILER}.jar").read_bytes()).hexdigest()==info["compiler_sha256"]
     notes=f"""Built from `{args.source_sha}`.
 
-Bhash 0.35.0 adds `--emit-hasm` for native x86-64 compilation on Windows and Linux. The compiler writes a UTF-8 Hindi assembly listing beside the executable before assembling and linking. Use `--debug` to keep the factorial loop visible.
+Bhash 0.36.0 writes labels, directives and comments in Devanagari with `--emit-hasm` on Windows and Linux x86-64. The compiler writes the UTF-8 listing before assembly and linking. Use `--debug` to see the factorial loop under `.खंड२_१:` in `फलन०:`. The [factorial showcase](https://github.com/bhashitva/Hi-Assembly-x86-64/blob/main/docs/PROGRAMS.md#run-the-bhash-showcase) reads the compiler output directly.
 
 ```sh
 java -jar bhash-compiler-{COMPILER}.jar compile examples/factorial.bhash --target native --debug --emit-hasm -o build/factorial

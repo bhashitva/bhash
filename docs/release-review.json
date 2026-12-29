@@ -1,8 +1,8 @@
 {
-  "compiler_version": "0.35.0",
+  "compiler_version": "0.36.0",
   "features": [
     {
-      "topic": "Native x86-64 Hindi assembly output with --emit-hasm",
+      "topic": "Devanagari labels, directives and comments in native x86-64 --emit-hasm output",
       "reading": [
         "docs/cli.md",
         "docs/cli-hi.md"
