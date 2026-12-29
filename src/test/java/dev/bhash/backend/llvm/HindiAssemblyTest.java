@@ -18,35 +18,76 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 class HindiAssemblyTest {
     @TempDir Path directory;
 
-    @Test void translatesInstructionsButPreservesSymbolsAndLongLiteralData() throws Exception {
+    @Test void translatesInstructionsLabelsDirectivesAndComments() throws Exception {
         Path assembly = directory.resolve("program.s");
         Path listing = directory.resolve("program.hasm");
-        String data = ".asciz \"" + "x#y\\\"".repeat(5000) + "\"";
         Files.writeString(assembly, """
                 .intel_syntax noprefix
                 .text
-                bfn0:
+                .globl bfn0
+                .p2align 4, 0x90 # -- Begin function bfn0
+                bfn0: # @bfn0
                     mov rax, qword ptr [rsp + 104] # reload
                     imul rax, r8
                     cmp rax, 0x10
                     je .LBB2_3
+                .LBB2_1: # %bb.1: # %loop
+                # in Loop: Header=BB2_1 Depth=1
                     dec rcx
                     jne .LBB2_1
+                .LBB2_3:
                     call bh_trace_enter
+                    lea rdx, [rip + ".Lclass-5"]
                     ret
-                """ + data + " # literal\n");
+                # -- End function
+                .long .Lfunc_end2-.Lfunc_begin2 # DW_AT_high_pc
+                .section .rodata,"a",@progbits
+                .cfi_def_cfa_offset 16
+                .seh_stackalloc 48
+                .loc 1 8 5 is_stmt 0
+                .globl unknown_9
+                unknown_9:
+                """);
         HindiAssembly.write(assembly, listing);
         String text = Files.readString(listing);
         assertTrue(text.contains("रखो आर-ए-एक्स, ६४ [आर-एस-पी + १०४]"));
         assertTrue(text.contains("सच्चिह्न-गुणा आर-ए-एक्स, आर-८"));
         assertTrue(text.contains("तुलना आर-ए-एक्स, १६"));
-        assertTrue(text.contains("बराबर-पर-कूदो .LBB2_3"));
-        assertTrue(text.contains("अशून्य-पर-कूदो .LBB2_1"));
-        assertTrue(text.contains("बुलाओ bh_trace_enter"));
-        assertTrue(text.endsWith(";@ " + data + "\n"));
+        assertTrue(text.startsWith("; हिंदी-असेंबली एक्स८६-६४ भाष "));
+        assertTrue(text.contains(";@ .इंटेल_वाक्यविन्यास बिना_उपसर्ग\n;@ .कोड"));
+        assertTrue(text.contains(";@ .सार्वजनिक फलन०"));
+        assertTrue(text.contains("; फलन आरंभ फलन०\n;@ .घात_संरेखण ४, १४४\nफलन०:"));
+        assertTrue(text.contains("; फिर से पढ़ा"));
+        assertTrue(text.contains("बराबर-पर-कूदो .खंड२_३"));
+        assertTrue(text.contains(".खंड२_१:"));
+        assertTrue(text.contains("; खंड.१: दोहराव"));
+        assertTrue(text.contains("; में दोहराव: आरंभ=.खंड२_१ गहराई=१"));
+        assertTrue(text.contains("; ड्वार्फ़_गुण_ऊपरी_निर्देश_पता"));
+        assertTrue(text.contains("अशून्य-पर-कूदो .खंड२_१"));
+        assertTrue(text.contains("बुलाओ अनुसरण_प्रवेश"));
+        assertTrue(text.contains("\".वर्ग-५\""));
+        assertTrue(text.contains("; फलन अंत"));
+        assertTrue(text.contains(";@ .दीर्घ .फलन_अंत२-.फलन_आरंभ२"));
+        assertTrue(text.contains(";@ .खंड .पठनीय_डेटा,\"\\{९७}\",@डेटा"));
+        assertTrue(text.contains(";@ .ढाँचा_विस्थापन १६"));
+        assertTrue(text.contains(";@ .ढेर_आवंटन ४८"));
+        assertTrue(text.contains(";@ .स्थान १ ८ ५ कथन ०"));
+        assertTrue(text.contains(";@ .सार्वजनिक चिह्न{११७.११०.१०७.११०.१११.११९.११०.९५.५७}\n"
+                + "चिह्न{११७.११०.१०७.११०.१११.११९.११०.९५.५७}:"));
+        assertFalse(text.matches("(?s).*[a-zA-Z0-9].*"));
         Files.writeString(assembly, "unknown_opcode rax\n");
         assertThrows(CompilationException.class, () -> HindiAssembly.write(assembly, listing));
         assertEquals(text, Files.readString(listing));
+    }
+
+    @Test void preservesEscapesAndHashesInLongLiteralRecords() throws Exception {
+        Path assembly = directory.resolve("program.s");
+        Path listing = directory.resolve("program.hasm");
+        String data = "x#y\\\"".repeat(5000);
+        Files.writeString(assembly, ".asciz \"" + data + "\" # end\n");
+        HindiAssembly.write(assembly, listing);
+        assertTrue(Files.readString(listing).endsWith("; अंत\n;@ .शून्यांत_अक्षर \""
+                + "\\{१२०}#\\{१२१}\\\"".repeat(5000) + "\"\n"));
     }
 
     private int invoke(String... args) {
@@ -86,7 +127,10 @@ class HindiAssemblyTest {
                 "--debug", "-o", program.toString()));
         String listing = Files.readString(directory.resolve("factorial.hasm"));
         assertTrue(listing.contains("सच्चिह्न-गुणा"));
-        assertTrue(listing.contains("बुलाओ bh_print_int"));
+        assertTrue(listing.contains("बुलाओ पूर्णांक_छापो"));
+        assertTrue(listing.contains("फलन०:"));
+        assertTrue(listing.contains(";@ .स्थान"));
+        assertFalse(listing.matches("(?s).*[a-zA-Z0-9].*"));
         var process = new ProcessBuilder(program.toString()).start();
         assertTrue(process.waitFor(30, TimeUnit.SECONDS));
         assertEquals(0, process.exitValue());
