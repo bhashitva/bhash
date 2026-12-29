@@ -55,16 +55,22 @@ This writes `build/factorial.hasm` before assembling and linking
 listing name. If you leave out `-o`, the listing follows the default native
 output path. An existing listing at that path is replaced.
 
-The UTF-8 file shows the program instructions in the
+The compiler writes the UTF-8 listing directly in Devanagari using the
 [Hi-Assembly vocabulary](https://github.com/bhashitva/Hi-Assembly-x86-64).
-Search for `सच्चिह्न-गुणा` to see the multiplication in factorial. The
+The header, instructions, registers, labels, directives and comments use
+Hindi names. In factorial, find `फलन०:` and the loop at `.खंड२_१:`.
+Search for `सच्चिह्न-गुणा` to see the multiplication. The
 `--debug` option keeps source locations and disables optimization. Without it,
 LLVM can inline functions or fold constants before emitting the listing.
 
 The compiler writes the listing from the same Intel assembly that Clang
 assembles into the program object. The listing includes compiler-generated
-helpers and preserves directives and literal data on `;@` lines. Separately
-compiled runtime code and linked libraries appear only in the final executable.
+helpers. Lines beginning with `;@` hold directives such as `;@ .कोड` and
+literal data. Ordinary comments start with `;`. For names without a Hindi
+alias, `चिह्न{…}` records the original character codes in Devanagari digits.
+Inside quoted data, `\{…}` preserves the original characters the same way.
+Separately compiled runtime code and linked libraries appear only in the
+final executable.
 The flag is available for native compilation on x86-64 only. Use the
 [executable reader](https://github.com/bhashitva/Hi-Assembly-x86-64/blob/main/docs/PROGRAMS.md#start-with-an-existing-executable)
 to inspect the linked code.
