@@ -11,12 +11,13 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import time
+import tomllib
 import urllib.error
 import urllib.parse
 import zipfile
 
 from deploy_playground import API, asset, checksum, version
-from publish_vscode_marketplace import LIMIT, download, read_json, release_identity, sha256
+from publish_vscode_marketplace import LIMIT, download, read_json, release_identity, sha256, verified_compiler
 
 PYPI = 'https://pypi.org/pypi/bhash-jupyter/json'
 
@@ -101,20 +102,11 @@ def verify_pypi(metadata, required=True):
     return True
 
 
-def stage(output):
-    compiler_release = read_json(API + '/latest')
-    compiler = release_identity(compiler_release, 'bhash-')
-    provenance = json.loads(download(asset(compiler_release, 'release-info.json')))
-    kernel = version(provenance['kernel_version'])
-    digest = provenance['compiler_sha256']
-    if (provenance['compiler_version'] != compiler
-            or not re.fullmatch('[a-f0-9]{40}', provenance['source_revision'])):
-        raise ValueError('Invalid compiler release provenance')
-    jar_name = f'bhash-compiler-{compiler}.jar'
-    jar = download(asset(compiler_release, jar_name))
-    if (sha256(jar) != digest
-            or checksum(download(asset(compiler_release, jar_name + '.sha256')).decode('ascii'), jar_name) != digest):
-        raise ValueError('Published compiler checksum mismatch')
+def stage(output, kernel=None):
+    if kernel is None:
+        manifest = Path(__file__).resolve().parents[1] / 'editors/jupyter/pyproject.toml'
+        kernel = tomllib.loads(manifest.read_text(encoding='utf-8'))['project']['version']
+    kernel = version(kernel)
     release = read_json(API + '/tags/jupyter-' + kernel)
     if release_identity(release, 'jupyter-') != kernel:
         raise ValueError('Matching kernel release is missing')
@@ -123,6 +115,11 @@ def stage(output):
     if sha256(kernel_info) != checksum(sums, 'release-info.json'):
         raise ValueError('Kernel release provenance checksum mismatch')
     info = json.loads(kernel_info)
+    if info.get('kernel_version') != kernel:
+        raise ValueError('Kernel release provenance version mismatch')
+    compiler = version(info['compiler_version'])
+    provenance = verified_compiler(compiler)
+    digest = provenance['compiler_sha256']
     for key in ('compiler_version', 'kernel_version', 'compiler_sha256', 'source_revision'):
         if info.get(key) != provenance[key]:
             raise ValueError('Kernel/compiler release provenance mismatch: ' + key)

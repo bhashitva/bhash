@@ -12,6 +12,7 @@ import urllib.error
 import zipfile
 
 import publish_jupyter_pypi as publisher
+import publish_vscode_marketplace as compiler
 
 
 def wheel(kernel='0.1.21', compiler=b'published compiler', name='bhash-jupyter', corrupt_record=False):
@@ -123,19 +124,29 @@ class JupyterPyPITest(unittest.TestCase):
                 if filename == 'release-info.json' and '/jupyter-' in url:
                     return kernel_info
                 return payloads[filename]
-            with self.subTest(compiler=compiler_version), tempfile.TemporaryDirectory() as directory, patch.object(publisher, 'read_json', side_effect=[compiler_release, kernel_release]*3), patch.object(publisher, 'download', side_effect=download), patch.object(publisher, 'pypi_project', return_value=None):
-                result = publisher.stage(Path(directory))
+            def read_json(url):
+                if url == publisher.API + '/tags/jupyter-' + kernel:
+                    return kernel_release
+                self.assertEqual(url, publisher.API + '/tags/bhash-' + compiler_version)
+                return compiler_release
+            with (self.subTest(compiler=compiler_version), tempfile.TemporaryDirectory() as directory,
+                  patch.object(publisher, 'read_json', side_effect=read_json),
+                  patch.object(compiler, 'read_json', side_effect=read_json),
+                  patch.object(compiler, 'download', side_effect=download),
+                  patch.object(publisher, 'download', side_effect=download),
+                  patch.object(publisher, 'pypi_project', return_value=None)):
+                result = publisher.stage(Path(directory), kernel)
                 self.assertEqual(result['compilerVersion'], compiler_version)
                 self.assertEqual(result['kernelVersion'], kernel)
                 self.assertEqual((Path(directory) / 'dist' / name).read_bytes(), payloads[name])
                 payloads[name] = wheel(kernel, compiler=b'wrong compiler')
                 with self.assertRaisesRegex(ValueError, 'wheel checksum'):
-                    publisher.stage(Path(directory))
+                    publisher.stage(Path(directory), kernel)
                 payloads[name] = wheel(kernel)
-                kernel_info = json.dumps({**info, 'compiler_version': '0.32.0'}).encode()
+                kernel_info = json.dumps({**info, 'source_revision': 'b'*40}).encode()
                 sums = ''.join(f'{publisher.sha256(data)}  {filename}\n' for filename, data in {**payloads, 'release-info.json': kernel_info}.items()).encode()
                 with self.assertRaisesRegex(ValueError, 'provenance mismatch'):
-                    publisher.stage(Path(directory))
+                    publisher.stage(Path(directory), kernel)
 
 
 if __name__ == '__main__':

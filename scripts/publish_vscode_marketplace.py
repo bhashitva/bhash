@@ -48,10 +48,8 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def verify_vsix(data, extension_version, digest):
+def vsix_compiler_digest(data, extension_version):
     version(extension_version)
-    if not re.fullmatch('[a-f0-9]{64}', digest):
-        raise ValueError('Invalid compiler checksum')
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         required = ['extension/package.json', 'extension/server/bhash-compiler.jar', 'extension.vsixmanifest']
         for name in required:
@@ -65,8 +63,14 @@ def verify_vsix(data, extension_version, digest):
                 or identity.get('Version') != extension_version or identity.get('Publisher') != 'bhashitva'
                 or identity.get('Id') != 'bhash' or identity.get('TargetPlatform')):
             raise ValueError('VSIX identity/version does not match the extension release')
-        if sha256(archive.read(required[1])) != digest:
-            raise ValueError('VSIX bundles a different compiler JAR')
+        return sha256(archive.read(required[1]))
+
+
+def verify_vsix(data, extension_version, digest):
+    if not re.fullmatch('[a-f0-9]{64}', digest):
+        raise ValueError('Invalid compiler checksum')
+    if vsix_compiler_digest(data, extension_version) != digest:
+        raise ValueError('VSIX bundles a different compiler JAR')
 
 
 def download(url):
@@ -89,18 +93,43 @@ def release_identity(release, prefix):
     return version(release['tag_name'][len(prefix):])
 
 
-def stage(output, extension_version):
-    version(extension_version)
-    release = read_json(API + '/latest')
-    compiler = release_identity(release, 'bhash-')
-    provenance = read_json(asset(release, 'release-info.json'))
-    if provenance.get('compiler_version') != compiler:
-        raise ValueError('Compiler provenance version mismatch')
+def verified_compiler(compiler):
+    release = read_json(API + '/tags/bhash-' + version(compiler))
+    if release_identity(release, 'bhash-') != compiler:
+        raise ValueError('Requested compiler release is missing')
+    provenance = json.loads(download(asset(release, 'release-info.json')))
+    if (provenance.get('compiler_version') != compiler
+            or not re.fullmatch('[a-f0-9]{40}', provenance['source_revision'])):
+        raise ValueError('Invalid compiler release provenance')
     digest = provenance['compiler_sha256']
     jar_name = f'bhash-compiler-{compiler}.jar'
     jar = download(asset(release, jar_name))
     if sha256(jar) != digest or checksum(download(asset(release, jar_name + '.sha256')).decode('ascii'), jar_name) != digest:
         raise ValueError('Published compiler checksum mismatch')
+    return provenance
+
+
+def compiler_for_vsix(digest):
+    # Extension patches and compiler-only releases have independent versions.
+    # Use GitHub's asset digest to locate the tag, then verify the actual JAR.
+    page = 1
+    while True:
+        releases = read_json(f'{API}?per_page=10&page={page}')
+        for release in releases:
+            if (release.get('draft') or release.get('prerelease')
+                    or not re.fullmatch(r'bhash-\d+\.\d+\.\d+', release['tag_name'])):
+                continue
+            compiler = release_identity(release, 'bhash-')
+            if any(a['name'] == f'bhash-compiler-{compiler}.jar' and a.get('digest') == 'sha256:' + digest
+                   for a in release['assets']):
+                return compiler
+        if len(releases) < 10:
+            raise ValueError('No stable compiler release matches the VSIX JAR')
+        page += 1
+
+
+def stage(output, extension_version):
+    version(extension_version)
     extension = read_json(API + '/tags/vscode-' + extension_version)
     if release_identity(extension, 'vscode-') != extension_version:
         raise ValueError('Requested extension release is missing')
@@ -109,7 +138,11 @@ def stage(output, extension_version):
     expected = checksum(download(asset(extension, name + '.sha256')).decode('ascii'), name)
     if sha256(vsix) != expected:
         raise ValueError('Published VSIX checksum mismatch')
-    verify_vsix(vsix, extension_version, digest)
+    digest = vsix_compiler_digest(vsix, extension_version)
+    compiler = compiler_for_vsix(digest)
+    provenance = verified_compiler(compiler)
+    if provenance['compiler_sha256'] != digest:
+        raise ValueError('VSIX bundles a different compiler JAR')
     output.mkdir(parents=True, exist_ok=True)
     (output / name).write_bytes(vsix)
     metadata = dict(extensionVersion=extension_version, compilerVersion=compiler, compilerSha256=digest, vsixSha256=expected,
