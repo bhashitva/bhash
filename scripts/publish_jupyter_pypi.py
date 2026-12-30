@@ -120,9 +120,15 @@ def stage(output, kernel=None):
     compiler = version(info['compiler_version'])
     provenance = verified_compiler(compiler)
     digest = provenance['compiler_sha256']
-    for key in ('compiler_version', 'kernel_version', 'compiler_sha256', 'source_revision'):
+    for key in ('compiler_version', 'compiler_sha256', 'source_revision'):
         if info.get(key) != provenance[key]:
             raise ValueError('Kernel/compiler release provenance mismatch: ' + key)
+    # A compiler-only release records the kernel current at the time, not a wheel.
+    if provenance.get('compiler_only') is True:
+        if not re.fullmatch('[a-f0-9]{40}', info.get('package_revision', '')):
+            raise ValueError('Missing independent kernel package revision')
+    elif provenance.get('kernel_version') != kernel:
+        raise ValueError('Kernel/compiler release provenance mismatch: kernel_version')
     name = f'bhash_jupyter-{kernel}-py3-none-any.whl'
     wheel = download(asset(release, name))
     expected = checksum(sums, name)

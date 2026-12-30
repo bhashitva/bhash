@@ -102,13 +102,16 @@ class JupyterPyPITest(unittest.TestCase):
             publisher.verify_pypi(self.metadata, required=False)
 
     def test_stage_binds_kernel_provenance_and_wheel_to_compiler_release(self):
-        for compiler_version, kernel in (('0.33.0', '0.1.21'), ('0.40.0', '0.1.30')):
+        for compiler_version, kernel in (('0.33.0', '0.1.21'), ('0.36.0', '0.1.23'), ('0.40.0', '0.1.30')):
             info = dict(compiler_version=compiler_version, kernel_version=kernel,
                         compiler_sha256=self.digest, source_revision='a'*40)
             name = f'bhash_jupyter-{kernel}-py3-none-any.whl'
             jar_name = f'bhash-compiler-{compiler_version}.jar'
             payloads = {'release-info.json': json.dumps(info).encode(), name: wheel(kernel), jar_name: self.compiler}
             kernel_info = payloads['release-info.json']
+            if compiler_version == '0.36.0':
+                info['package_revision'] = 'c'*40
+                kernel_info = payloads['release-info.json'] = json.dumps(info).encode()
             sums = ''.join(f'{publisher.sha256(data)}  {filename}\n' for filename, data in payloads.items()).encode()
             def release(tag, names):
                 return dict(tag_name=tag, draft=False, prerelease=False, assets=[dict(
@@ -123,6 +126,8 @@ class JupyterPyPITest(unittest.TestCase):
                     return f'{self.digest}  {jar_name}\n'.encode()
                 if filename == 'release-info.json' and '/jupyter-' in url:
                     return kernel_info
+                if filename == 'release-info.json' and compiler_version == '0.36.0':
+                    return json.dumps({**info, 'compiler_only': True, 'kernel_version': '0.1.22'}).encode()
                 return payloads[filename]
             def read_json(url):
                 if url == publisher.API + '/tags/jupyter-' + kernel:

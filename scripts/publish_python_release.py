@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 COMPILER="0.36.0"
-KERNEL="0.1.22"
+KERNEL="0.1.23"
 
 def run(*args,check=True):
     return subprocess.run(args,check=check,capture_output=True,text=True,encoding="utf-8")
@@ -105,6 +105,10 @@ On Windows use `-o build/factorial.exe`. Both commands write `build/factorial.ha
     ]
     if args.compiler_only:
         groups = groups[:1]
+    publish_groups(groups, covered, notes, args.source_sha, args.publish)
+
+
+def publish_groups(groups, covered, notes, source_sha, publish):
     with tempfile.TemporaryDirectory(prefix="bhash-release-publication-") as temporary:
         work=Path(temporary);staged=[]
         for tag,title,source,names in groups:
@@ -113,15 +117,15 @@ On Windows use `-o build/factorial.exe`. Both commands write `build/factorial.ha
             for name in names:shutil.copyfile(source/name,directory/name)
             (directory/"SHA256SUMS").write_text("".join(hashlib.sha256((directory/name).read_bytes()).hexdigest()+"  "+name+"\n" for name in names),encoding="ascii")
             verify(directory);staged.append((tag,title,directory))
-        if not args.publish:
+        if not publish:
             print("Verified release plan:",", ".join(tag for tag,_,_ in staged));return
         # Check every existing tag before creating anything. Never force a tag.
-        for tag,_,_ in staged:assert tag_sha(tag) in (None,args.source_sha),f"Conflicting tag: {tag}"
+        for tag,_,_ in staged:assert tag_sha(tag) in (None,source_sha),f"Conflicting tag: {tag}"
         for tag,_,_ in staged:
             if tag_sha(tag) is None:
-                pushed=run("git","push","origin",f"{args.source_sha}:refs/tags/{tag}",check=False)
-                assert pushed.returncode==0 or tag_sha(tag)==args.source_sha,pushed.stderr
-            assert tag_sha(tag)==args.source_sha
+                pushed=run("git","push","origin",f"{source_sha}:refs/tags/{tag}",check=False)
+                assert pushed.returncode==0 or tag_sha(tag)==source_sha,pushed.stderr
+            assert tag_sha(tag)==source_sha
         # Prepare all drafts and compare existing remote bytes before uploading.
         starters=[]
         for tag,title,directory in staged:
@@ -160,8 +164,8 @@ On Windows use `-o build/factorial.exe`. Both commands write `build/factorial.ha
             for path in directory.iterdir():
                 if not (saved/path.name).exists():run("gh","release","upload",tag,str(path))
         # Publish only after every group is complete. Mark the compiler latest last.
-        for tag,_,_ in staged[1:]+staged[:1]:
-            assert tag_sha(tag)==args.source_sha
+        for tag,_,_ in sorted(staged, key=lambda item: item[0] == f"bhash-{COMPILER}"):
+            assert tag_sha(tag)==source_sha
             run("gh","release","edit",tag,"--draft=false","--latest" if tag==f"bhash-{COMPILER}" else "--latest=false")
             print("Published",tag)
 

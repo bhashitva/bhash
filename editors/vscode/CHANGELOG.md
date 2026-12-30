@@ -2,6 +2,10 @@
 
 [हिन्दी संस्करण](CHANGELOG-hi.md)
 
+## 0.36.0
+
+- Bundle Bhash compiler 0.36.0 with Devanagari labels, directives and comments in native `--emit-hasm` output.
+
 ## 0.34.0
 
 - Bundle compiler 0.34.0 with hexadecimal integers and file, package and public constants.

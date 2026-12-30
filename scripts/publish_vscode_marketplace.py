@@ -93,7 +93,7 @@ def release_identity(release, prefix):
     return version(release['tag_name'][len(prefix):])
 
 
-def verified_compiler(compiler):
+def verified_compiler(compiler, destination=None):
     release = read_json(API + '/tags/bhash-' + version(compiler))
     if release_identity(release, 'bhash-') != compiler:
         raise ValueError('Requested compiler release is missing')
@@ -106,6 +106,9 @@ def verified_compiler(compiler):
     jar = download(asset(release, jar_name))
     if sha256(jar) != digest or checksum(download(asset(release, jar_name + '.sha256')).decode('ascii'), jar_name) != digest:
         raise ValueError('Published compiler checksum mismatch')
+    if destination is not None:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(jar)
     return provenance
 
 

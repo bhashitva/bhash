@@ -1,0 +1,184 @@
+name: Publish verified Bhash editors
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: bhash-editor-release
+  cancel-in-progress: false
+env:
+  PYTHONUTF8: '1'
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: editors/vscode/package-lock.json
+      - name: Verify the release plan and download the published compiler
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/sync_release_docs.py
+          python scripts/sync_downloads_hi.py --check
+          python -m unittest discover -s scripts -p 'test_*release*.py'
+          python -m unittest discover -s scripts -p test_vscode_marketplace.py
+          python -m unittest discover -s scripts -p test_jupyter_pypi.py
+          python scripts/release_editors.py download
+          java -jar target/bhash-compiler-0.1.0-SNAPSHOT.jar ffi verify compression --offline
+      - name: Build and test the VS Code package
+        run: |
+          npm ci --prefix editors/vscode --no-audit --no-fund
+          npm run package --prefix editors/vscode
+          npm test --prefix editors/vscode
+      - uses: ./.github/actions/build-jupyter-ui
+      - name: Build and verify the editor payloads
+        run: |
+          python -m pip install build
+          python scripts/package_jupyter.py
+          python scripts/check_jupyter_package.py
+      - name: Verify both bundled compiler copies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/release_editors.py stage
+          python scripts/release_editors.py check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: editor-release
+          path: target/editor-release/
+          if-no-files-found: error
+  kernel:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      JUPYTER_DATA_DIR: ${{ github.workspace }}/target/jupyter-user
+      JAVA_TOOL_OPTIONS: '-Dbhash.ffi.gcStress=true'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: editor-release
+          path: target/editor-release
+      - name: Test the installed wheel and its bundled compiler
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/release_editors.py check
+          python -m pip install target/editor-release/bhash_jupyter-0.1.23-py3-none-any.whl nbclient
+          python -m bhash_jupyter.install --notebook target/hindi-starter.ipynb
+          python editors/jupyter/test_kernel.py --installed --ffi --notebook target/hindi-starter.ipynb
+      - name: Execute the packaged Python notebook
+        shell: bash
+        run: |
+          python scripts/setup_python_interop.py target/release-python --plot
+          if [[ "$RUNNER_OS" == Windows ]]; then export BHASH_PYTHON="$PWD/target/release-python/Scripts/python.exe"; else export BHASH_PYTHON="$PWD/target/release-python/bin/python"; fi
+          python - <<'PY'
+          import nbformat
+          from nbclient import NotebookClient
+          notebook = nbformat.read('target/editor-release/python.ipynb', as_version=4)
+          NotebookClient(notebook, timeout=120, kernel_name='bhash').execute()
+          output = ''.join(o.get('text', '') for c in notebook.cells if c.cell_type == 'code' for o in c.outputs)
+          assert '३.०' in output and output.count('२.०') == 2, output
+          PY
+  lookup:
+    needs: package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        frontend: [lab, notebook]
+        profile: [current, minimum]
+        include:
+          - profile: current
+            lab: '4.6.6'
+            notebook: '7.6.5'
+          - profile: minimum
+            lab: '4.2.7'
+            notebook: '7.2.3'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: editor-release
+          path: target/editor-release
+      - name: Test the installed wheel in JupyterLab and Notebook
+        run: |
+          (cd target/editor-release && sha256sum -c SHA256SUMS)
+          python -m pip install target/editor-release/bhash_jupyter-0.1.23-py3-none-any.whl 'jupyterlab==${{ matrix.lab }}' 'notebook==${{ matrix.notebook }}'
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          if [[ "${{ matrix.frontend }}" == notebook ]]; then node scripts/test_jupyter_lookup.cjs notebook --baseline; fi
+          node scripts/test_jupyter_lookup.cjs ${{ matrix.frontend }}
+  publish:
+    needs: [package, kernel, lookup]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: editor-release
+          path: target/editor-release
+      - name: Publish both verified packages from main
+        run: |
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          python scripts/release_editors.py publish
+      - name: Synchronize the published catalog and both book editions
+        run: |
+          git pull --ff-only origin main
+          python scripts/finalize_release_catalog.py
+          python scripts/sync_release_docs.py
+          python scripts/sync_downloads_hi.py --check
+          git add DOWNLOADS.md DOWNLOADS-hi.md book/*.md
+          if ! git diff --cached --quiet; then
+            git config user.name github-actions[bot]
+            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git commit -m "Synchronize documentation with published editor packages"
+            git push origin HEAD:main
+          fi

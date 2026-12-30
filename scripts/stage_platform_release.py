@@ -11,7 +11,7 @@ import shutil
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPILER, KERNEL = "0.36.0", "0.1.22"
+COMPILER, KERNEL = "0.36.0", "0.1.23"
 
 
 def stage_container_compiler(directory, destination):
@@ -74,10 +74,44 @@ Set BHASH_PYTHON to the printed interpreter, then compile examples/typed-wrapper
     return examples
 
 
-def main():
+def editor_files(digest):
     from publish_vscode_marketplace import verify_vsix
     from publish_jupyter_pypi import verify_wheel
 
+    vsix = ROOT / f"target/bhash-vscode-{COMPILER}.vsix"
+    wheel = ROOT / f"target/jupyter-dist/bhash_jupyter-{KERNEL}-py3-none-any.whl"
+    verify_vsix(vsix.read_bytes(), COMPILER, digest)
+    with zipfile.ZipFile(vsix) as package:
+        overview = package.read("extension/readme.md").decode("utf-8")
+        assert f"What's new in {COMPILER}" in overview and "package search" in overview
+    verify_wheel(wheel.read_bytes(), KERNEL, digest)
+    with zipfile.ZipFile(wheel) as package:
+        assert package.read("bhash_jupyter/assets/compression.ipynb") == (ROOT / "editors/jupyter/compression.ipynb").read_bytes()
+        assert package.read("bhash_jupyter/assets/python.ipynb") == (ROOT / "editors/jupyter/python.ipynb").read_bytes()
+    return {vsix.name: vsix, wheel.name: wheel,
+            "hindi-starter.ipynb": ROOT / "editors/jupyter/पहली-नोटबुक.ipynb",
+            "python.ipynb": ROOT / "editors/jupyter/python.ipynb",
+            "compression.ipynb": ROOT / "editors/jupyter/compression.ipynb"}
+
+
+def write_payload(out, files, provenance):
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "release-info.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
+    files["release-info.json"] = out / "release-info.json"
+    rows = []
+    for name, source in files.items():
+        if source.resolve() != (out / name).resolve():
+            shutil.copyfile(source, out / name)
+        row = hashlib.sha256((out / name).read_bytes()).hexdigest() + "  " + name + "\n"
+        rows.append(row)
+        if name.endswith((".jar", ".vsix")):
+            (out / (name + ".sha256")).write_text(row, encoding="ascii")
+    for name in (filename + ".sha256" for filename in files if filename.endswith((".jar", ".vsix"))):
+        rows.append(hashlib.sha256((out/name).read_bytes()).hexdigest()+"  "+name+"\n")
+    (out / "SHA256SUMS").write_text("".join(rows), encoding="ascii")
+
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--providers", type=Path, required=True)
     parser.add_argument("--compiler-only", action="store_true", help="Stage the standalone compiler and Python examples")
@@ -85,8 +119,6 @@ def main():
     out = ROOT / "target/platform-release"
     out.mkdir(parents=True, exist_ok=True)
     jar = ROOT / "target/bhash-compiler-0.1.0-SNAPSHOT.jar"
-    vsix = ROOT / f"target/bhash-vscode-{COMPILER}.vsix"
-    wheel = ROOT / f"target/jupyter-dist/bhash_jupyter-{KERNEL}-py3-none-any.whl"
     payload = jar.read_bytes()
     with zipfile.ZipFile(jar) as compiler, zipfile.ZipFile(args.providers) as providers:
         catalog = json.loads(compiler.read("dev/bhash/ffi/compression-artifacts.json"))
@@ -102,35 +134,12 @@ def main():
     examples = python_examples(out)
     files = {f"bhash-compiler-{COMPILER}.jar": jar, examples.name: examples}
     if not args.compiler_only:
-        verify_vsix(vsix.read_bytes(), COMPILER, hashlib.sha256(payload).hexdigest())
-        with zipfile.ZipFile(vsix) as package:
-            overview = package.read("extension/readme.md").decode("utf-8")
-            assert f"What's new in {COMPILER}" in overview and "package search" in overview
-        verify_wheel(wheel.read_bytes(), KERNEL, hashlib.sha256(payload).hexdigest())
-        with zipfile.ZipFile(wheel) as package:
-            assert package.read("bhash_jupyter/assets/compression.ipynb") == (ROOT / "editors/jupyter/compression.ipynb").read_bytes()
-            assert package.read("bhash_jupyter/assets/python.ipynb") == (ROOT / "editors/jupyter/python.ipynb").read_bytes()
-        files.update({vsix.name: vsix, wheel.name: wheel,
-                      "hindi-starter.ipynb": ROOT / "editors/jupyter/पहली-नोटबुक.ipynb",
-                      "python.ipynb": ROOT / "editors/jupyter/python.ipynb",
-                      "compression.ipynb": ROOT / "editors/jupyter/compression.ipynb"})
+        files.update(editor_files(hashlib.sha256(payload).hexdigest()))
     provenance = {"compiler_version": COMPILER, "kernel_version": KERNEL,
                   "compiler_only": args.compiler_only,
                   "source_revision": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                   "compiler_sha256": hashlib.sha256(payload).hexdigest()}
-    (out / "release-info.json").write_text(json.dumps(provenance, indent=2) + "\n", encoding="utf-8")
-    files["release-info.json"] = out / "release-info.json"
-    rows = []
-    for name, source in files.items():
-        if source.resolve() != (out / name).resolve():
-            shutil.copyfile(source, out / name)
-        row = hashlib.sha256((out / name).read_bytes()).hexdigest() + "  " + name + "\n"
-        rows.append(row)
-        if name.endswith((".jar", ".vsix")):
-            (out / (name + ".sha256")).write_text(row, encoding="ascii")
-    for name in (filename + ".sha256" for filename in files if filename.endswith((".jar", ".vsix"))):
-        rows.append(hashlib.sha256((out/name).read_bytes()).hexdigest()+"  "+name+"\n")
-    (out / "SHA256SUMS").write_text("".join(rows), encoding="ascii")
+    write_payload(out, files, provenance)
     print("Verified compiler and six provider artifacts" + ("" if args.compiler_only else ", notices and notebooks"))
 
 

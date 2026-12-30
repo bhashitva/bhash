@@ -18,8 +18,8 @@ This edition targets **Bhash compiler 0.36.0**. Book exports use the compiler ve
 | Package | Published version |
 | --- | --- |
 | Compiler JAR | [0.36.0](https://github.com/bhashitva/bhash/releases/tag/bhash-0.36.0) |
-| VS Code VSIX | [0.34.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.34.0) |
-| Jupyter wheel | [0.1.22](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.22) |
+| VS Code VSIX | [0.36.0](https://github.com/bhashitva/bhash/releases/tag/vscode-0.36.0) |
+| Jupyter wheel | [0.1.23](https://github.com/bhashitva/bhash/releases/tag/jupyter-0.1.23) |
 | Playground container | [0.34.1](https://github.com/bhashitva/bhash/releases/tag/playground-0.34.1) |
 | C-library providers | [1.0.0](https://github.com/bhashitva/bhash/releases/tag/ffi-providers-1.0.0) |
 
